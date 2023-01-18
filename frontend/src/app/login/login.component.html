@@ -1,0 +1,127 @@
+<div class="app-login">
+  <div class="container" style="background-color: #152e4d">
+    <div class="row justify-content-center">
+      <div class="col-12 col-md-7 col-lg-5 my-5">
+        <div class="logo text-center mb-4">
+          <h1 class="text-white">Sistema GED</h1>
+        </div>
+
+        <nz-card class="shadow">
+          <!-- LOGIN -->
+          <form
+            *ngIf="!showResetPassword"
+            nz-form
+            nzLayout="vertical"
+            [formGroup]="loginForm"
+            (ngSubmit)="submitLoginForm()"
+          >
+            <nz-form-item>
+              <nz-form-label nzFor="email">Login</nz-form-label>
+              <nz-form-control>
+                <nz-input-group nzPrefixIcon="user">
+                  <input type="text" nz-input formControlName="login" />
+                </nz-input-group>
+              </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+              <nz-form-label nzFor="password">Senha</nz-form-label>
+              <nz-form-control>
+                <nz-input-group nzPrefixIcon="lock" [nzSuffix]="suffixTemplate">
+                  <input
+                    [type]="passwordVisible ? 'text' : 'password'"
+                    nz-input
+                    formControlName="password"
+                  />
+                </nz-input-group>
+              </nz-form-control>
+            </nz-form-item>
+
+            <ng-template #suffixTemplate>
+              <i
+                nz-icon
+                [nzType]="passwordVisible ? 'eye-invisible' : 'eye'"
+                (click)="passwordVisible = !passwordVisible"
+              ></i>
+            </ng-template>
+
+         
+            <button
+              nz-button
+              nzType="primary"
+              nzBlock
+              nzSize="large"
+              class="mt-4"
+              [nzLoading]="loading"
+              (click)="submitLoginForm()"
+            >
+              Acessar
+            </button>
+
+            <div class="text-center mt-4">
+              <button
+                type="button"
+                nz-button
+                nzType="link"
+                (click)="showResetPassword = true"
+              >
+                Recuperar Senha
+              </button>
+            </div>
+          </form>
+
+          <!-- ESQUECEU A SENHA -->
+          <form
+            *ngIf="showResetPassword"
+            nz-form
+            nzLayout="vertical"
+            [formGroup]="passwordResetForm"
+            (ngSubmit)="submitPasswordResetForm()"
+          >
+            <h2 class="text-center mb-4">Recuperar Senha</h2>
+
+            <p class="text-muted">
+              <!-- An email will be sent with instructions to change your password. -->
+              Recuperar Mensagem
+            </p>
+
+            <nz-form-item>
+              <nz-form-label nzFor="email">Login</nz-form-label>
+              <nz-form-control>
+                <nz-input-group nzPrefixIcon="user">
+                  <input type="text" nz-input formControlName="login" />
+                </nz-input-group>
+              </nz-form-control>
+            </nz-form-item>
+
+            <button
+              nz-button
+              [nzType]="'primary'"
+              nzBlock
+              nzSize="large"
+              class="mt-4"
+              [nzLoading]="loading"
+            >
+            Solicitar Recuperação
+            </button>
+
+            <div class="text-center mt-4">
+              <button
+                type="button"
+                nz-button
+                nzType="link"
+                (click)="showResetPassword = false"
+              >
+                Voltar no Login
+              </button>
+            </div>
+          </form>
+        </nz-card>
+
+        <div class="text-muted text-center mt-2">
+          <small>Version: 0.0.0.28</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

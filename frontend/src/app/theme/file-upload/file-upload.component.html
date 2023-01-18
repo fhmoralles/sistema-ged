@@ -1,0 +1,44 @@
+<nz-upload
+  style="display: inline"
+  #nzUpload
+  nzAction=""
+  [nzListType]="!styleSelect ? 'picture-card' : 'text'"
+  [(nzFileList)]="fileList"
+  [nzShowButton]="fileList.length === 0 && showButton"
+  [nzShowUploadList]="{
+    showPreviewIcon: true,
+    showRemoveIcon: showUploadList,
+    showDownloadIcon: showUploadList
+  }"
+  [nzBeforeUpload]="beforeUpload"
+  (nzChange)="handleChange($event)"
+  [nzPreview]="handlePreview"
+  [nzDisabled]="disabled"
+>
+  <span *ngIf="!styleSelect" [style.color]="getColor()">
+    <i class="upload-icon" nz-icon nzType="plus"></i>
+    <div class="ant-upload-text">Arquivo</div>
+  </span>
+
+  <button
+    type="button"
+    nz-button
+    (click)="handleChange($event)"
+    *ngIf="styleSelect"
+    [disabled]="disabled"
+  >
+    <span nz-icon nzType="upload"></span>
+    Selecionar
+  </button>
+
+  <nz-modal
+    [nzVisible]="previewVisible"
+    [nzContent]="modalContent"
+    [nzFooter]="null"
+    (nzOnCancel)="previewVisible = false"
+  >
+    <ng-template #modalContent>
+      <img [src]="previewImage" [ngStyle]="{ width: '100%' }" />
+    </ng-template>
+  </nz-modal>
+</nz-upload>
