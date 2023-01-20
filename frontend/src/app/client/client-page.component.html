@@ -14,7 +14,7 @@
   [fields]="[
     { label: '#', key: 'id' },
     { label: 'Nome', template: name },
-    { label: 'CNPJ/CPF', key: 'cnpjCpf' },
+    { label: 'CNPJ/CPF', template: cnpjCpf },
     { label: 'Inspeção', key: 'inspectionInfo' },
     { label: 'Situação', template: status }
   ]"
@@ -78,5 +78,10 @@
   <ng-template #status let-data>
     <nz-tag nzColor="green" *ngIf="data.active">Ativo</nz-tag>
     <nz-tag nzColor="red" *ngIf="!data.active">Inativo</nz-tag>
+  </ng-template>
+
+  <ng-template #cnpjCpf let-data>
+    <span *ngIf="data.cnpjCpf.length === 14">{{data.cnpjCpf | cnpj}}</span>    
+    <span *ngIf="data.cnpjCpf.length === 11">{{data.cnpjCpf | cpf}}</span>
   </ng-template>
 </app-crud-table>

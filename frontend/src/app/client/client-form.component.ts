@@ -53,7 +53,7 @@ export class ClientFormComponent extends CheckPermissoesFormComponent implements
       socialName: [null, [Validators.required]],
       tradeName: [null, [Validators.required]],
       clientType: [null, [Validators.required]],
-      cnpjCpf: [null, [Validators.required]],
+      cnpjCpf: ['', [Validators.required]],
       inspectionInfo: [null],
       cep: [null],
       address: [null],

@@ -1,3 +1,6 @@
+#Quarkus
+quarkus.log
+
 #Maven
 target/
 pom.xml.tag
