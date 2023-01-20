@@ -6,7 +6,7 @@
   nzAccept="image/png, image/jpeg"
   [(nzFileList)]="fileList"
   [nzShowButton]="fileList.length === 0 && showButton"
-  [nzShowUploadList]="showUploadList"
+  [nzShowUploadList]="{ 'showPreviewIcon': true, 'showRemoveIcon': showUploadList, 'showDownloadIcon': showUploadList }"
   [nzBeforeUpload]="beforeUpload"
   (nzChange)="handleChange($event)"
   [nzPreview]="handlePreview"

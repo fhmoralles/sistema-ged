@@ -1,40 +1,47 @@
-2023-01-18 14:03:34,231 desktop-9uho24c sistemaged-dev.jar[11556] INFO  [org.fly.cor.int.lic.VersionPrinter] (Quarkus Main Thread) Flyway Community Edition 9.8.3 by Redgate
-2023-01-18 14:03:34,233 desktop-9uho24c sistemaged-dev.jar[11556] INFO  [org.fly.cor.int.lic.VersionPrinter] (Quarkus Main Thread) See what's new here: https://flywaydb.org/documentation/learnmore/releaseNotes#9.8.3
-2023-01-18 14:03:34,234 desktop-9uho24c sistemaged-dev.jar[11556] INFO  [org.fly.cor.int.lic.VersionPrinter] (Quarkus Main Thread) 
-2023-01-18 14:03:34,360 desktop-9uho24c sistemaged-dev.jar[11556] INFO  [org.fly.cor.int.dat.bas.BaseDatabaseType] (Quarkus Main Thread) Database: jdbc:postgresql://localhost:5432/sistemaGED (PostgreSQL 13.2)
-2023-01-18 14:03:34,406 desktop-9uho24c sistemaged-dev.jar[11556] INFO  [org.fly.cor.int.com.DbValidate] (Quarkus Main Thread) Successfully validated 1 migration (execution time 00:00.025s)
-2023-01-18 14:03:34,453 desktop-9uho24c sistemaged-dev.jar[11556] INFO  [org.fly.cor.int.com.DbMigrate] (Quarkus Main Thread) Current version of schema "public": 2023.01.16.14.12.00
-2023-01-18 14:03:34,454 desktop-9uho24c sistemaged-dev.jar[11556] WARN  [org.fly.cor.int.com.DbMigrate] (Quarkus Main Thread) outOfOrder mode is active. Migration of schema "public" may not be reproducible.
-2023-01-18 14:03:34,455 desktop-9uho24c sistemaged-dev.jar[11556] INFO  [org.fly.cor.int.com.DbMigrate] (Quarkus Main Thread) Schema "public" is up to date. No migration necessary.
-2023-01-18 14:03:34,748 desktop-9uho24c sistemaged-dev.jar[11556] INFO  [io.qua.sch.run.SimpleScheduler] (Quarkus Main Thread) No scheduled business methods found - Simple scheduler will not be started
-2023-01-18 14:03:34,909 desktop-9uho24c sistemaged-dev.jar[11556] INFO  [io.quarkus] (Quarkus Main Thread) sistemaged 0.0.0.1 on JVM (powered by Quarkus 2.15.0.Final) started in 4.625s. Listening on: http://localhost:8080
-2023-01-18 14:03:34,911 desktop-9uho24c sistemaged-dev.jar[11556] INFO  [io.quarkus] (Quarkus Main Thread) Profile dev activated. Live Coding activated.
-2023-01-18 14:03:34,911 desktop-9uho24c sistemaged-dev.jar[11556] INFO  [io.quarkus] (Quarkus Main Thread) Installed features: [agroal, amazon-s3, cdi, flyway, hibernate-orm, hibernate-validator, jdbc-postgresql, mailer, narayana-jta, qute, reactive-routes, resteasy, resteasy-jackson, resteasy-mutiny, scheduler, security, smallrye-context-propagation, smallrye-jwt, smallrye-openapi, swagger-ui, vertx]
-2023-01-18 14:03:55,695 desktop-9uho24c sistemaged-dev.jar[11556] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request POST /auth/login from IP 127.0.0.1:58430
-2023-01-18 14:03:55,695 desktop-9uho24c sistemaged-dev.jar[11556] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request POST /auth/login from IP 127.0.0.1:58429
-2023-01-18 14:04:01,006 desktop-9uho24c sistemaged-dev.jar[11556] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request POST /auth/login from IP 127.0.0.1:58430
-2023-01-18 14:04:01,026 desktop-9uho24c sistemaged-dev.jar[11556] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request POST /auth/login from IP 127.0.0.1:58429
-2023-01-18 14:04:06,742 desktop-9uho24c sistemaged-dev.jar[11556] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request POST /auth/login from IP 127.0.0.1:58430
-2023-01-18 14:04:06,761 desktop-9uho24c sistemaged-dev.jar[11556] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request POST /auth/login from IP 127.0.0.1:58429
-2023-01-18 14:07:59,269 desktop-9uho24c sistemaged-dev.jar[11556] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request POST /auth/login from IP 127.0.0.1:58430
-2023-01-18 14:07:59,288 desktop-9uho24c sistemaged-dev.jar[11556] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request POST /auth/login from IP 127.0.0.1:58429
-2023-01-18 14:12:07,611 desktop-9uho24c sistemaged-dev.jar[11556] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request POST /auth/login from IP 127.0.0.1:58430
-2023-01-18 14:12:07,649 desktop-9uho24c sistemaged-dev.jar[11556] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-3) Request POST /auth/login from IP 127.0.0.1:58429
-2023-01-18 14:12:33,035 desktop-9uho24c sistemaged-dev.jar[11556] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-3) Request POST /auth/login from IP 127.0.0.1:58430
-2023-01-18 14:12:33,054 desktop-9uho24c sistemaged-dev.jar[11556] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request POST /auth/login from IP 127.0.0.1:58429
-2023-01-18 14:14:09,133 desktop-9uho24c sistemaged-dev.jar[11556] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request POST /auth/login from IP 127.0.0.1:58430
-2023-01-18 14:14:09,153 desktop-9uho24c sistemaged-dev.jar[11556] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-4) Request POST /auth/login from IP 127.0.0.1:58429
-2023-01-18 14:14:11,097 desktop-9uho24c sistemaged-dev.jar[11556] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-4) Request POST /auth/login from IP 127.0.0.1:58429
-2023-01-18 14:14:11,101 desktop-9uho24c sistemaged-dev.jar[11556] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request POST /auth/login from IP 127.0.0.1:58430
-2023-01-18 14:16:54,429 desktop-9uho24c sistemaged-dev.jar[11556] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request POST /auth/login from IP 127.0.0.1:58429
-2023-01-18 14:16:54,449 desktop-9uho24c sistemaged-dev.jar[11556] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-5) Request POST /auth/login from IP 127.0.0.1:58430
-2023-01-18 14:17:23,648 desktop-9uho24c sistemaged-dev.jar[11556] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-5) Request POST /auth/login from IP 127.0.0.1:58429
-2023-01-18 14:17:23,667 desktop-9uho24c sistemaged-dev.jar[11556] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request POST /auth/login from IP 127.0.0.1:58430
-2023-01-18 14:17:26,445 desktop-9uho24c sistemaged-dev.jar[11556] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request POST /auth/login from IP 127.0.0.1:58429
-2023-01-18 14:17:26,465 desktop-9uho24c sistemaged-dev.jar[11556] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-5) Request POST /auth/login from IP 127.0.0.1:58430
-2023-01-18 14:45:03,745 desktop-9uho24c sistemaged-dev.jar[11556] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-5) Request POST /auth/login from IP 127.0.0.1:62029
-2023-01-18 14:45:03,785 desktop-9uho24c sistemaged-dev.jar[11556] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-6) Request POST /auth/login from IP 127.0.0.1:62030
-2023-01-18 14:49:36,236 desktop-9uho24c sistemaged-dev.jar[11556] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-6) Request POST /auth/login from IP 127.0.0.1:62029
-2023-01-18 14:49:36,516 desktop-9uho24c sistemaged-dev.jar[11556] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-7) Request POST /auth/login from IP 127.0.0.1:62075
-2023-01-18 14:49:40,306 desktop-9uho24c sistemaged-dev.jar[11556] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-7) Request POST /auth/login from IP 127.0.0.1:62029
-2023-01-18 14:49:40,330 desktop-9uho24c sistemaged-dev.jar[11556] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-6) Request POST /auth/login from IP 127.0.0.1:62075
+2023-01-20 14:40:28,550 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [org.fly.cor.int.dat.bas.BaseDatabaseType] (Quarkus Main Thread) Database: jdbc:postgresql://localhost:5432/sistemaGED (PostgreSQL 13.2)
+2023-01-20 14:40:28,561 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [org.fly.cor.int.com.DbValidate] (Quarkus Main Thread) Successfully validated 2 migrations (execution time 00:00.007s)
+2023-01-20 14:40:28,605 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [org.fly.cor.int.com.DbMigrate] (Quarkus Main Thread) Current version of schema "public": 2023.01.18.15.03.00
+2023-01-20 14:40:28,606 desktop-9uho24c sistemaged-dev.jar[11764] WARN  [org.fly.cor.int.com.DbMigrate] (Quarkus Main Thread) outOfOrder mode is active. Migration of schema "public" may not be reproducible.
+2023-01-20 14:40:28,608 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [org.fly.cor.int.com.DbMigrate] (Quarkus Main Thread) Schema "public" is up to date. No migration necessary.
+2023-01-20 14:40:28,650 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [io.qua.sch.run.SimpleScheduler] (Quarkus Main Thread) No scheduled business methods found - Simple scheduler will not be started
+2023-01-20 14:40:28,655 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [io.quarkus] (Quarkus Main Thread) sistemaged 0.0.0.1 on JVM (powered by Quarkus 2.15.0.Final) started in 0.867s. Listening on: http://localhost:8080
+2023-01-20 14:40:28,656 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [io.quarkus] (Quarkus Main Thread) Profile dev activated. Live Coding activated.
+2023-01-20 14:40:28,657 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [io.quarkus] (Quarkus Main Thread) Installed features: [agroal, amazon-s3, cdi, flyway, hibernate-orm, hibernate-validator, jdbc-postgresql, mailer, narayana-jta, qute, reactive-routes, resteasy, resteasy-jackson, resteasy-mutiny, scheduler, security, smallrye-context-propagation, smallrye-jwt, smallrye-openapi, swagger-ui, vertx]
+2023-01-20 14:40:28,659 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [io.qua.dep.dev.RuntimeUpdatesProcessor] (vert.x-worker-thread-0) Live reload total time: 1.507s 
+2023-01-20 14:40:28,673 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:40:34,084 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:40:34,116 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/72c6f9a3-43ab-4b8e-9660-9ce29a024edc.jpg from IP 127.0.0.1:58996
+2023-01-20 14:40:36,168 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request PUT /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:40:36,211 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:40:37,317 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:40:37,351 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/72c6f9a3-43ab-4b8e-9660-9ce29a024edc.jpg from IP 127.0.0.1:58996
+2023-01-20 14:40:40,970 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request PUT /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:40:41,003 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:40:42,101 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:40:42,137 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/72c6f9a3-43ab-4b8e-9660-9ce29a024edc.jpg from IP 127.0.0.1:58996
+2023-01-20 14:40:43,444 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request PUT /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:40:43,458 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:40:45,300 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:40:45,384 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/72c6f9a3-43ab-4b8e-9660-9ce29a024edc.jpg from IP 127.0.0.1:58996
+2023-01-20 14:40:47,777 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:41:28,902 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:41:30,688 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:41:30,741 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/72c6f9a3-43ab-4b8e-9660-9ce29a024edc.jpg from IP 127.0.0.1:58996
+2023-01-20 14:41:32,779 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request PUT /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:41:32,792 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:41:37,445 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request PUT /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:41:37,459 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:41:39,901 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:41:39,960 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/72c6f9a3-43ab-4b8e-9660-9ce29a024edc.jpg from IP 127.0.0.1:58996
+2023-01-20 14:41:42,351 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request PUT /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:41:42,364 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:41:44,838 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:41:44,898 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/72c6f9a3-43ab-4b8e-9660-9ce29a024edc.jpg from IP 127.0.0.1:58996
+2023-01-20 14:41:49,284 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request PUT /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:41:49,699 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:41:52,943 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:41:53,024 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/04d502ea-349b-4093-a4c7-10dc8a756c61.jpg from IP 127.0.0.1:58996
+2023-01-20 14:41:55,716 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:41:57,797 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:41:57,826 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/04d502ea-349b-4093-a4c7-10dc8a756c61.jpg from IP 127.0.0.1:58996
+2023-01-20 14:42:06,187 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996

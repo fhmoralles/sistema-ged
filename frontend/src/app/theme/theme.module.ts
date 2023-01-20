@@ -58,6 +58,7 @@ import { CrudTableComponent } from './crud-table/crud-table.component';
 import { FormFooterComponent } from './form-footer/form-footer.component';
 import { EnumTagComponent } from './enum-tag/enum-tag.component';
 import { CnpjInputComponent } from './cnpj-input/cnpj-input.component';
+import { CpfInputComponent } from './cpf-input/cpf-input.component';
 import { ActiveStatusTagComponent } from './active-status-tag/active-status-tag.component';
 import { DocumentUploadComponent } from './document-upload/document-upload.component';
 import { CalendarModule, DateAdapter } from 'angular-calendar';
@@ -73,6 +74,7 @@ const publicComponents = [
   FormFooterComponent,
   EnumTagComponent,
   CnpjInputComponent,
+  CpfInputComponent,
   ActiveStatusTagComponent,
   DocumentUploadComponent,
   FileUploadComponent,

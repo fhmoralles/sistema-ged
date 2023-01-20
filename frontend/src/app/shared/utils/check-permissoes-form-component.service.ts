@@ -38,29 +38,10 @@ export abstract class CheckPermissoesFormComponent extends AbstractFormComponent
 
   ngOnInit(): void {
     this.menu = this.removeBar(this.router.url);
-    if (this.authService.isCompany) {
       const partes = this.menu.split('/');
       this.menu = partes[0];
       let canOpen = false;
       canOpen = true;
-      if (partes[1].includes('new')) {
-        canOpen = this.canCreate();
-      } else {
-        canOpen = this.canEdit();
-      }
-
-      if (!canOpen) {
-        this.location.back();
-      }
-   }
-  }
-
-  public canCreate() {
-    return this.authService.isAdmin || this.authService.canCreate(this.menu);
-  }
-
-  public canEdit() {
-    return this.authService.isAdmin || this.authService.canEdit(this.menu);
   }
 
   private removeBar(menu: string) {

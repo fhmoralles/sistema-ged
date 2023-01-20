@@ -1,0 +1,9 @@
+<input
+  nz-input
+  type="text"
+  placeholder="000.000.000-00"
+  [mask]="cpfMask"
+  [disabled]="disabled"
+  [ngModel]="value"
+  (ngModelChange)="updateChanges($event)"
+/>

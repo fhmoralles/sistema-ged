@@ -1,0 +1,83 @@
+package br.com.thinkproject.ged.client;
+
+import br.com.thinkproject.ged.infra.exceptions.BusinessException;
+import br.com.thinkproject.ged.infra.jaxrs.upload.ByteArrayFile;
+import br.com.thinkproject.ged.infra.storage.StorageService;
+import br.com.thinkproject.ged.infra.util.PaginationDTO;
+import java.io.ByteArrayInputStream;
+import java.util.List;
+import javax.enterprise.context.ApplicationScoped;
+import javax.inject.Inject;
+import javax.transaction.Transactional;
+import software.amazon.awssdk.core.sync.RequestBody;
+import software.amazon.awssdk.services.s3.model.PutObjectResponse;
+
+@ApplicationScoped
+@Transactional
+public class ClientService {
+
+    @Inject
+    ClientRepository clientRepository;
+
+    @Inject
+    StorageService storageService;
+
+    public Client findByIdOrThrow(long clientId) {
+        return clientRepository.findByIdOptional(clientId)
+            .orElseThrow(() -> new BusinessException("Usuário não encontrado"));
+    }
+
+    public List<Client> filter(ClientFilter filters) {
+        return clientRepository.filter(filters);
+    }
+
+    public PaginationDTO<ClientFullDTO> filterPagination(ClientFilter filters) {
+        return clientRepository.filterPagination(filters);
+    }
+
+    public Client create(ClientParams params) {
+
+        Client client = new Client(
+            params.getSocialName(), params.getTradeName(), params.getClientType(), params.getCnpjCpf(),
+            params.getInspectionInfo(), params.getCep(), params.getAddress(), params.getNumber(),
+            params.getNeighborhood(), params.getCity(), params.getState(), params.getComplement(),
+            params.getPhone(), params.getCellphone(), params.getActive()
+        );
+
+        if (params.getImageFile() != null) {
+            client.setImage(storageService
+                .createImageFile(params.getImageFile()));
+        }
+
+        return clientRepository.persist(client);
+    }
+
+    public Client persist(Client client) {
+        return clientRepository.persist(client);
+    }
+
+    public Client update(long clientId, ClientParams params) {
+
+        Client client = findByIdOrThrow(clientId);
+
+        client.update(
+            params.getSocialName(), params.getTradeName(), params.getClientType(), params.getCnpjCpf(),
+            params.getInspectionInfo(), params.getCep(), params.getAddress(), params.getNumber(),
+            params.getNeighborhood(), params.getCity(), params.getState(), params.getComplement(),
+            params.getPhone(), params.getCellphone(), params.getActive()
+        );
+
+        if (params.getImageFile() != null) {
+            client.setImage(storageService
+                .createImageFile(params.getImageFile()));
+        }
+
+        return clientRepository.persist(client);
+    }
+
+    public void delete(long clientId) {
+        Client client = findByIdOrThrow(clientId);
+        clientRepository.delete(client);
+    }
+
+}

@@ -1,57 +1,106 @@
-2023-01-17 21:12:08,858 desktop-9uho24c sistemaged-dev.jar[19476] INFO  [org.fly.cor.int.dat.bas.BaseDatabaseType] (Quarkus Main Thread) Database: jdbc:postgresql://localhost:5432/sistemaGED (PostgreSQL 13.2)
-2023-01-17 21:12:08,870 desktop-9uho24c sistemaged-dev.jar[19476] INFO  [org.fly.cor.int.com.DbValidate] (Quarkus Main Thread) Successfully validated 1 migration (execution time 00:00.006s)
-2023-01-17 21:12:08,912 desktop-9uho24c sistemaged-dev.jar[19476] INFO  [org.fly.cor.int.com.DbMigrate] (Quarkus Main Thread) Current version of schema "public": 2023.01.16.14.12.00
-2023-01-17 21:12:08,913 desktop-9uho24c sistemaged-dev.jar[19476] WARN  [org.fly.cor.int.com.DbMigrate] (Quarkus Main Thread) outOfOrder mode is active. Migration of schema "public" may not be reproducible.
-2023-01-17 21:12:08,914 desktop-9uho24c sistemaged-dev.jar[19476] INFO  [org.fly.cor.int.com.DbMigrate] (Quarkus Main Thread) Schema "public" is up to date. No migration necessary.
-2023-01-17 21:12:08,954 desktop-9uho24c sistemaged-dev.jar[19476] INFO  [io.qua.sch.run.SimpleScheduler] (Quarkus Main Thread) No scheduled business methods found - Simple scheduler will not be started
-2023-01-17 21:12:08,958 desktop-9uho24c sistemaged-dev.jar[19476] INFO  [io.quarkus] (Quarkus Main Thread) sistemaged 0.0.0.1 on JVM (powered by Quarkus 2.15.0.Final) started in 0.746s. Listening on: http://localhost:8080
-2023-01-17 21:12:08,959 desktop-9uho24c sistemaged-dev.jar[19476] INFO  [io.quarkus] (Quarkus Main Thread) Profile dev activated. Live Coding activated.
-2023-01-17 21:12:08,960 desktop-9uho24c sistemaged-dev.jar[19476] INFO  [io.quarkus] (Quarkus Main Thread) Installed features: [agroal, amazon-s3, cdi, flyway, hibernate-orm, hibernate-validator, jdbc-postgresql, mailer, narayana-jta, qute, reactive-routes, resteasy, resteasy-jackson, resteasy-mutiny, scheduler, security, smallrye-context-propagation, smallrye-jwt, smallrye-openapi, swagger-ui, vertx]
-2023-01-17 21:12:08,961 desktop-9uho24c sistemaged-dev.jar[19476] INFO  [io.qua.dep.dev.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Live reload total time: 0.794s 
-2023-01-17 21:12:08,972 desktop-9uho24c sistemaged-dev.jar[19476] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request POST /auth/login from IP 127.0.0.1:56841
-2023-01-17 21:12:09,004 desktop-9uho24c sistemaged-dev.jar[19476] ERROR [br.com.thi.ged.inf.jax.exm.RuntimeExceptionMapper] (executor-thread-0) Não foi possível realizar a operação!: java.lang.NullPointerException
-	at br.com.thinkproject.ged.auth.AuthResponse.<init>(AuthResponse.java:17)
-	at br.com.thinkproject.ged.auth.AuthService.authenticate(AuthService.java:47)
-	at br.com.thinkproject.ged.auth.AuthService_Subclass.authenticate$$superforward1(Unknown Source)
-	at br.com.thinkproject.ged.auth.AuthService_Subclass$$function$$11.apply(Unknown Source)
-	at io.quarkus.arc.impl.AroundInvokeInvocationContext.proceed(AroundInvokeInvocationContext.java:54)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorBase.invokeInCallerTx(TransactionalInterceptorBase.java:303)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorRequired.doIntercept(TransactionalInterceptorRequired.java:40)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorBase.intercept(TransactionalInterceptorBase.java:58)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorRequired.intercept(TransactionalInterceptorRequired.java:32)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorRequired_Bean.intercept(Unknown Source)
-	at io.quarkus.arc.impl.InterceptorInvocation.invoke(InterceptorInvocation.java:42)
-	at io.quarkus.arc.impl.AroundInvokeInvocationContext.perform(AroundInvokeInvocationContext.java:41)
-	at io.quarkus.arc.impl.InvocationContexts.performAroundInvoke(InvocationContexts.java:33)
-	at br.com.thinkproject.ged.auth.AuthService_Subclass.authenticate(Unknown Source)
-	at br.com.thinkproject.ged.auth.AuthService_ClientProxy.authenticate(Unknown Source)
-	at br.com.thinkproject.ged.auth.AuthResource.login(AuthResource.java:29)
-	at br.com.thinkproject.ged.auth.AuthResource_Subclass.login$$superforward1(Unknown Source)
-	at br.com.thinkproject.ged.auth.AuthResource_Subclass$$function$$12.apply(Unknown Source)
-	at io.quarkus.arc.impl.AroundInvokeInvocationContext.proceed(AroundInvokeInvocationContext.java:54)
-	at io.quarkus.hibernate.validator.runtime.interceptor.AbstractMethodValidationInterceptor.validateMethodInvocation(AbstractMethodValidationInterceptor.java:71)
-	at io.quarkus.hibernate.validator.runtime.jaxrs.JaxrsEndPointValidationInterceptor.validateMethodInvocation(JaxrsEndPointValidationInterceptor.java:35)
-	at io.quarkus.hibernate.validator.runtime.jaxrs.JaxrsEndPointValidationInterceptor_Bean.intercept(Unknown Source)
-	at io.quarkus.arc.impl.InterceptorInvocation.invoke(InterceptorInvocation.java:42)
-	at io.quarkus.arc.impl.AroundInvokeInvocationContext.proceed(AroundInvokeInvocationContext.java:50)
-	at io.quarkus.security.runtime.interceptor.SecurityHandler.handle(SecurityHandler.java:47)
-	at io.quarkus.security.runtime.interceptor.PermitAllInterceptor.intercept(PermitAllInterceptor.java:23)
-	at io.quarkus.security.runtime.interceptor.PermitAllInterceptor_Bean.intercept(Unknown Source)
-	at io.quarkus.arc.impl.InterceptorInvocation.invoke(InterceptorInvocation.java:42)
-	at io.quarkus.arc.impl.AroundInvokeInvocationContext.proceed(AroundInvokeInvocationContext.java:50)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorBase.invokeInOurTx(TransactionalInterceptorBase.java:133)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorBase.invokeInOurTx(TransactionalInterceptorBase.java:104)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorRequired.doIntercept(TransactionalInterceptorRequired.java:38)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorBase.intercept(TransactionalInterceptorBase.java:58)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorRequired.intercept(TransactionalInterceptorRequired.java:32)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorRequired_Bean.intercept(Unknown Source)
-	at io.quarkus.arc.impl.InterceptorInvocation.invoke(InterceptorInvocation.java:42)
-	at io.quarkus.arc.impl.AroundInvokeInvocationContext.perform(AroundInvokeInvocationContext.java:41)
-	at io.quarkus.arc.impl.InvocationContexts.performAroundInvoke(InvocationContexts.java:33)
-	at br.com.thinkproject.ged.auth.AuthResource_Subclass.login(Unknown Source)
-	at br.com.thinkproject.ged.auth.AuthResource_ClientProxy.login(Unknown Source)
-	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
-	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+2023-01-20 14:13:35,642 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [org.fly.cor.int.dat.bas.BaseDatabaseType] (Quarkus Main Thread) Database: jdbc:postgresql://localhost:5432/sistemaGED (PostgreSQL 13.2)
+2023-01-20 14:13:35,657 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [org.fly.cor.int.com.DbValidate] (Quarkus Main Thread) Successfully validated 2 migrations (execution time 00:00.009s)
+2023-01-20 14:13:35,700 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [org.fly.cor.int.com.DbMigrate] (Quarkus Main Thread) Current version of schema "public": 2023.01.18.15.03.00
+2023-01-20 14:13:35,701 desktop-9uho24c sistemaged-dev.jar[11764] WARN  [org.fly.cor.int.com.DbMigrate] (Quarkus Main Thread) outOfOrder mode is active. Migration of schema "public" may not be reproducible.
+2023-01-20 14:13:35,702 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [org.fly.cor.int.com.DbMigrate] (Quarkus Main Thread) Schema "public" is up to date. No migration necessary.
+2023-01-20 14:13:35,754 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [io.qua.sch.run.SimpleScheduler] (Quarkus Main Thread) No scheduled business methods found - Simple scheduler will not be started
+2023-01-20 14:13:35,759 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [io.quarkus] (Quarkus Main Thread) sistemaged 0.0.0.1 on JVM (powered by Quarkus 2.15.0.Final) started in 0.945s. Listening on: http://localhost:8080
+2023-01-20 14:13:35,761 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [io.quarkus] (Quarkus Main Thread) Profile dev activated. Live Coding activated.
+2023-01-20 14:13:35,762 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [io.quarkus] (Quarkus Main Thread) Installed features: [agroal, amazon-s3, cdi, flyway, hibernate-orm, hibernate-validator, jdbc-postgresql, mailer, narayana-jta, qute, reactive-routes, resteasy, resteasy-jackson, resteasy-mutiny, scheduler, security, smallrye-context-propagation, smallrye-jwt, smallrye-openapi, swagger-ui, vertx]
+2023-01-20 14:13:35,763 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [io.qua.dep.dev.RuntimeUpdatesProcessor] (vert.x-worker-thread-0) Live reload total time: 5.085s 
+2023-01-20 14:13:35,764 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [io.qua.dep.dev.RuntimeUpdatesProcessor] (vert.x-worker-thread-0) Live reload took more than 4 seconds, you may want to enable instrumentation based reload (quarkus.live-reload.instrumentation=true). This allows small changes to take effect without restarting Quarkus.
+2023-01-20 14:13:35,803 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:13:50,417 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/2 from IP 127.0.0.1:58996
+2023-01-20 14:13:50,464 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/70e82d09-7589-4027-91a5-eecfa6f52d03.jpg from IP 127.0.0.1:58996
+2023-01-20 14:13:53,083 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:13:54,531 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:13:58,785 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request PUT /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:13:59,617 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:14:04,821 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:14:04,856 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/1b51e746-7049-429c-be04-deb895a66d2e.jpg from IP 127.0.0.1:58996
+2023-01-20 14:15:45,768 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:15:45,938 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/1b51e746-7049-429c-be04-deb895a66d2e.jpg from IP 127.0.0.1:58996
+2023-01-20 14:15:47,316 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request PUT /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:15:47,663 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:15:50,646 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:15:50,681 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/839fe7aa-9070-4c20-815e-e6d4b873ae28. from IP 127.0.0.1:58996
+2023-01-20 14:15:51,871 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request PUT /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:15:52,174 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:15:53,826 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:15:53,907 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/5dcac52d-906e-4175-ad71-dd4ca4d31826. from IP 127.0.0.1:58996
+2023-01-20 14:16:00,904 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:16:14,864 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/2 from IP 127.0.0.1:58996
+2023-01-20 14:16:14,902 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/70e82d09-7589-4027-91a5-eecfa6f52d03.jpg from IP 127.0.0.1:58996
+2023-01-20 14:16:34,153 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:17:50,873 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:17:53,587 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:17:53,634 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/5dcac52d-906e-4175-ad71-dd4ca4d31826. from IP 127.0.0.1:58996
+2023-01-20 14:18:06,817 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:18:06,908 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/5dcac52d-906e-4175-ad71-dd4ca4d31826. from IP 127.0.0.1:58996
+2023-01-20 14:20:08,611 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:20:08,693 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/5dcac52d-906e-4175-ad71-dd4ca4d31826. from IP 127.0.0.1:58996
+2023-01-20 14:20:25,673 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:20:25,779 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/5dcac52d-906e-4175-ad71-dd4ca4d31826. from IP 127.0.0.1:58996
+2023-01-20 14:20:47,197 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:20:47,297 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/5dcac52d-906e-4175-ad71-dd4ca4d31826. from IP 127.0.0.1:58996
+2023-01-20 14:20:56,582 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:20:56,639 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/5dcac52d-906e-4175-ad71-dd4ca4d31826. from IP 127.0.0.1:58996
+2023-01-20 14:21:02,810 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:21:02,954 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/5dcac52d-906e-4175-ad71-dd4ca4d31826. from IP 127.0.0.1:58996
+2023-01-20 14:21:18,780 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:21:18,869 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/5dcac52d-906e-4175-ad71-dd4ca4d31826. from IP 127.0.0.1:58996
+2023-01-20 14:21:47,914 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:21:47,979 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/5dcac52d-906e-4175-ad71-dd4ca4d31826. from IP 127.0.0.1:58996
+2023-01-20 14:21:51,202 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:21:52,424 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/2 from IP 127.0.0.1:58996
+2023-01-20 14:21:52,463 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/70e82d09-7589-4027-91a5-eecfa6f52d03.jpg from IP 127.0.0.1:58996
+2023-01-20 14:21:55,268 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:21:56,313 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:21:56,362 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/5dcac52d-906e-4175-ad71-dd4ca4d31826. from IP 127.0.0.1:58996
+2023-01-20 14:22:14,806 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:22:14,883 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/5dcac52d-906e-4175-ad71-dd4ca4d31826. from IP 127.0.0.1:58996
+2023-01-20 14:22:34,562 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:22:34,623 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/5dcac52d-906e-4175-ad71-dd4ca4d31826.jpg from IP 127.0.0.1:58996
+2023-01-20 14:22:35,053 desktop-9uho24c sistemaged-dev.jar[11764] ERROR [br.com.thi.ged.inf.jax.exm.RuntimeExceptionMapper] (executor-thread-0) Não foi possível realizar a operação!: software.amazon.awssdk.services.s3.model.NoSuchKeyException: null (Service: S3, Status Code: 404, Request ID: tx00000000000004a3bd2d6-0063cacdda-53d73b0b-nyc3c)
+	at software.amazon.awssdk.core.internal.http.CombinedResponseHandler.handleErrorResponse(CombinedResponseHandler.java:125)
+	at software.amazon.awssdk.core.internal.http.CombinedResponseHandler.handleResponse(CombinedResponseHandler.java:82)
+	at software.amazon.awssdk.core.internal.http.CombinedResponseHandler.handle(CombinedResponseHandler.java:60)
+	at software.amazon.awssdk.core.internal.http.CombinedResponseHandler.handle(CombinedResponseHandler.java:41)
+	at software.amazon.awssdk.core.internal.http.pipeline.stages.HandleResponseStage.execute(HandleResponseStage.java:40)
+	at software.amazon.awssdk.core.internal.http.pipeline.stages.HandleResponseStage.execute(HandleResponseStage.java:30)
+	at software.amazon.awssdk.core.internal.http.pipeline.RequestPipelineBuilder$ComposingRequestPipelineStage.execute(RequestPipelineBuilder.java:206)
+	at software.amazon.awssdk.core.internal.http.pipeline.stages.ApiCallAttemptTimeoutTrackingStage.execute(ApiCallAttemptTimeoutTrackingStage.java:73)
+	at software.amazon.awssdk.core.internal.http.pipeline.stages.ApiCallAttemptTimeoutTrackingStage.execute(ApiCallAttemptTimeoutTrackingStage.java:42)
+	at software.amazon.awssdk.core.internal.http.pipeline.stages.TimeoutExceptionHandlingStage.execute(TimeoutExceptionHandlingStage.java:78)
+	at software.amazon.awssdk.core.internal.http.pipeline.stages.TimeoutExceptionHandlingStage.execute(TimeoutExceptionHandlingStage.java:40)
+	at software.amazon.awssdk.core.internal.http.pipeline.stages.ApiCallAttemptMetricCollectionStage.execute(ApiCallAttemptMetricCollectionStage.java:50)
+	at software.amazon.awssdk.core.internal.http.pipeline.stages.ApiCallAttemptMetricCollectionStage.execute(ApiCallAttemptMetricCollectionStage.java:36)
+	at software.amazon.awssdk.core.internal.http.pipeline.stages.RetryableStage.execute(RetryableStage.java:81)
+	at software.amazon.awssdk.core.internal.http.pipeline.stages.RetryableStage.execute(RetryableStage.java:36)
+	at software.amazon.awssdk.core.internal.http.pipeline.RequestPipelineBuilder$ComposingRequestPipelineStage.execute(RequestPipelineBuilder.java:206)
+	at software.amazon.awssdk.core.internal.http.StreamManagingStage.execute(StreamManagingStage.java:56)
+	at software.amazon.awssdk.core.internal.http.StreamManagingStage.execute(StreamManagingStage.java:36)
+	at software.amazon.awssdk.core.internal.http.pipeline.stages.ApiCallTimeoutTrackingStage.executeWithTimer(ApiCallTimeoutTrackingStage.java:80)
+	at software.amazon.awssdk.core.internal.http.pipeline.stages.ApiCallTimeoutTrackingStage.execute(ApiCallTimeoutTrackingStage.java:60)
+	at software.amazon.awssdk.core.internal.http.pipeline.stages.ApiCallTimeoutTrackingStage.execute(ApiCallTimeoutTrackingStage.java:42)
+	at software.amazon.awssdk.core.internal.http.pipeline.stages.ApiCallMetricCollectionStage.execute(ApiCallMetricCollectionStage.java:48)
+	at software.amazon.awssdk.core.internal.http.pipeline.stages.ApiCallMetricCollectionStage.execute(ApiCallMetricCollectionStage.java:31)
+	at software.amazon.awssdk.core.internal.http.pipeline.RequestPipelineBuilder$ComposingRequestPipelineStage.execute(RequestPipelineBuilder.java:206)
+	at software.amazon.awssdk.core.internal.http.pipeline.RequestPipelineBuilder$ComposingRequestPipelineStage.execute(RequestPipelineBuilder.java:206)
+	at software.amazon.awssdk.core.internal.http.pipeline.stages.ExecutionFailureExceptionReportingStage.execute(ExecutionFailureExceptionReportingStage.java:37)
+	at software.amazon.awssdk.core.internal.http.pipeline.stages.ExecutionFailureExceptionReportingStage.execute(ExecutionFailureExceptionReportingStage.java:26)
+	at software.amazon.awssdk.core.internal.http.AmazonSyncHttpClient$RequestExecutionBuilderImpl.execute(AmazonSyncHttpClient.java:193)
+	at software.amazon.awssdk.core.internal.handler.BaseSyncClientHandler.invoke(BaseSyncClientHandler.java:103)
+	at software.amazon.awssdk.core.internal.handler.BaseSyncClientHandler.doExecute(BaseSyncClientHandler.java:171)
+	at software.amazon.awssdk.core.internal.handler.BaseSyncClientHandler.lambda$execute$0(BaseSyncClientHandler.java:68)
+	at software.amazon.awssdk.core.internal.handler.BaseSyncClientHandler.measureApiCallSuccess(BaseSyncClientHandler.java:179)
+	at software.amazon.awssdk.core.internal.handler.BaseSyncClientHandler.execute(BaseSyncClientHandler.java:62)
+	at software.amazon.awssdk.core.client.handler.SdkSyncClientHandler.execute(SdkSyncClientHandler.java:52)
+	at software.amazon.awssdk.awscore.client.handler.AwsSyncClientHandler.execute(AwsSyncClientHandler.java:63)
+	at software.amazon.awssdk.services.s3.DefaultS3Client.getObject(DefaultS3Client.java:4483)
+	at software.amazon.awssdk.services.s3.S3ClientProducer_ProducerMethod_client_c3e44358d8bba829ee2f6ae63d6f9ef0b4609f3a_ClientProxy.getObject(Unknown Source)
+	at br.com.thinkproject.ged.infra.storage.S3SyncClientResource.downloadFile(S3SyncClientResource.java:59)
+	at jdk.internal.reflect.GeneratedMethodAccessor204.invoke(Unknown Source)
 	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
 	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
 	at org.jboss.resteasy.core.MethodInjectorImpl.invoke(MethodInjectorImpl.java:170)
@@ -81,8 +130,194 @@
 	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
 	at java.base/java.lang.Thread.run(Thread.java:834)
 
-2023-01-17 21:12:55,129 desktop-9uho24c sistemaged-dev.jar[19476] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request POST /auth/login from IP 127.0.0.1:56841
-2023-01-17 21:12:55,165 desktop-9uho24c sistemaged-dev.jar[19476] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request POST /auth/login from IP 127.0.0.1:56841
-2023-01-17 21:14:13,106 desktop-9uho24c sistemaged-dev.jar[19476] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request POST /auth/login from IP 127.0.0.1:56964
-2023-01-17 21:14:14,591 desktop-9uho24c sistemaged-dev.jar[19476] INFO  [io.qua.dep.dev.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Restarting quarkus due to changes in AuthResource.class, AuthService.class.
-2023-01-17 21:14:14,600 desktop-9uho24c sistemaged-dev.jar[19476] INFO  [io.quarkus] (Quarkus Main Thread) sistemaged stopped in 0.007s
+2023-01-20 14:22:50,345 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:22:51,517 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/2 from IP 127.0.0.1:58996
+2023-01-20 14:22:51,556 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/70e82d09-7589-4027-91a5-eecfa6f52d03.jpg from IP 127.0.0.1:58996
+2023-01-20 14:22:58,064 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:22:59,623 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:22:59,659 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/5dcac52d-906e-4175-ad71-dd4ca4d31826.jpg from IP 127.0.0.1:58996
+2023-01-20 14:23:00,199 desktop-9uho24c sistemaged-dev.jar[11764] ERROR [br.com.thi.ged.inf.jax.exm.RuntimeExceptionMapper] (executor-thread-0) Não foi possível realizar a operação!: software.amazon.awssdk.services.s3.model.NoSuchKeyException: null (Service: S3, Status Code: 404, Request ID: tx00000000000008bada8ca-0063cacdf3-51c0e0d0-nyc3c)
+	at software.amazon.awssdk.core.internal.http.CombinedResponseHandler.handleErrorResponse(CombinedResponseHandler.java:125)
+	at software.amazon.awssdk.core.internal.http.CombinedResponseHandler.handleResponse(CombinedResponseHandler.java:82)
+	at software.amazon.awssdk.core.internal.http.CombinedResponseHandler.handle(CombinedResponseHandler.java:60)
+	at software.amazon.awssdk.core.internal.http.CombinedResponseHandler.handle(CombinedResponseHandler.java:41)
+	at software.amazon.awssdk.core.internal.http.pipeline.stages.HandleResponseStage.execute(HandleResponseStage.java:40)
+	at software.amazon.awssdk.core.internal.http.pipeline.stages.HandleResponseStage.execute(HandleResponseStage.java:30)
+	at software.amazon.awssdk.core.internal.http.pipeline.RequestPipelineBuilder$ComposingRequestPipelineStage.execute(RequestPipelineBuilder.java:206)
+	at software.amazon.awssdk.core.internal.http.pipeline.stages.ApiCallAttemptTimeoutTrackingStage.execute(ApiCallAttemptTimeoutTrackingStage.java:73)
+	at software.amazon.awssdk.core.internal.http.pipeline.stages.ApiCallAttemptTimeoutTrackingStage.execute(ApiCallAttemptTimeoutTrackingStage.java:42)
+	at software.amazon.awssdk.core.internal.http.pipeline.stages.TimeoutExceptionHandlingStage.execute(TimeoutExceptionHandlingStage.java:78)
+	at software.amazon.awssdk.core.internal.http.pipeline.stages.TimeoutExceptionHandlingStage.execute(TimeoutExceptionHandlingStage.java:40)
+	at software.amazon.awssdk.core.internal.http.pipeline.stages.ApiCallAttemptMetricCollectionStage.execute(ApiCallAttemptMetricCollectionStage.java:50)
+	at software.amazon.awssdk.core.internal.http.pipeline.stages.ApiCallAttemptMetricCollectionStage.execute(ApiCallAttemptMetricCollectionStage.java:36)
+	at software.amazon.awssdk.core.internal.http.pipeline.stages.RetryableStage.execute(RetryableStage.java:81)
+	at software.amazon.awssdk.core.internal.http.pipeline.stages.RetryableStage.execute(RetryableStage.java:36)
+	at software.amazon.awssdk.core.internal.http.pipeline.RequestPipelineBuilder$ComposingRequestPipelineStage.execute(RequestPipelineBuilder.java:206)
+	at software.amazon.awssdk.core.internal.http.StreamManagingStage.execute(StreamManagingStage.java:56)
+	at software.amazon.awssdk.core.internal.http.StreamManagingStage.execute(StreamManagingStage.java:36)
+	at software.amazon.awssdk.core.internal.http.pipeline.stages.ApiCallTimeoutTrackingStage.executeWithTimer(ApiCallTimeoutTrackingStage.java:80)
+	at software.amazon.awssdk.core.internal.http.pipeline.stages.ApiCallTimeoutTrackingStage.execute(ApiCallTimeoutTrackingStage.java:60)
+	at software.amazon.awssdk.core.internal.http.pipeline.stages.ApiCallTimeoutTrackingStage.execute(ApiCallTimeoutTrackingStage.java:42)
+	at software.amazon.awssdk.core.internal.http.pipeline.stages.ApiCallMetricCollectionStage.execute(ApiCallMetricCollectionStage.java:48)
+	at software.amazon.awssdk.core.internal.http.pipeline.stages.ApiCallMetricCollectionStage.execute(ApiCallMetricCollectionStage.java:31)
+	at software.amazon.awssdk.core.internal.http.pipeline.RequestPipelineBuilder$ComposingRequestPipelineStage.execute(RequestPipelineBuilder.java:206)
+	at software.amazon.awssdk.core.internal.http.pipeline.RequestPipelineBuilder$ComposingRequestPipelineStage.execute(RequestPipelineBuilder.java:206)
+	at software.amazon.awssdk.core.internal.http.pipeline.stages.ExecutionFailureExceptionReportingStage.execute(ExecutionFailureExceptionReportingStage.java:37)
+	at software.amazon.awssdk.core.internal.http.pipeline.stages.ExecutionFailureExceptionReportingStage.execute(ExecutionFailureExceptionReportingStage.java:26)
+	at software.amazon.awssdk.core.internal.http.AmazonSyncHttpClient$RequestExecutionBuilderImpl.execute(AmazonSyncHttpClient.java:193)
+	at software.amazon.awssdk.core.internal.handler.BaseSyncClientHandler.invoke(BaseSyncClientHandler.java:103)
+	at software.amazon.awssdk.core.internal.handler.BaseSyncClientHandler.doExecute(BaseSyncClientHandler.java:171)
+	at software.amazon.awssdk.core.internal.handler.BaseSyncClientHandler.lambda$execute$0(BaseSyncClientHandler.java:68)
+	at software.amazon.awssdk.core.internal.handler.BaseSyncClientHandler.measureApiCallSuccess(BaseSyncClientHandler.java:179)
+	at software.amazon.awssdk.core.internal.handler.BaseSyncClientHandler.execute(BaseSyncClientHandler.java:62)
+	at software.amazon.awssdk.core.client.handler.SdkSyncClientHandler.execute(SdkSyncClientHandler.java:52)
+	at software.amazon.awssdk.awscore.client.handler.AwsSyncClientHandler.execute(AwsSyncClientHandler.java:63)
+	at software.amazon.awssdk.services.s3.DefaultS3Client.getObject(DefaultS3Client.java:4483)
+	at software.amazon.awssdk.services.s3.S3ClientProducer_ProducerMethod_client_c3e44358d8bba829ee2f6ae63d6f9ef0b4609f3a_ClientProxy.getObject(Unknown Source)
+	at br.com.thinkproject.ged.infra.storage.S3SyncClientResource.downloadFile(S3SyncClientResource.java:59)
+	at jdk.internal.reflect.GeneratedMethodAccessor204.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.jboss.resteasy.core.MethodInjectorImpl.invoke(MethodInjectorImpl.java:170)
+	at org.jboss.resteasy.core.MethodInjectorImpl.invoke(MethodInjectorImpl.java:130)
+	at org.jboss.resteasy.core.ResourceMethodInvoker.internalInvokeOnTarget(ResourceMethodInvoker.java:660)
+	at org.jboss.resteasy.core.ResourceMethodInvoker.invokeOnTargetAfterFilter(ResourceMethodInvoker.java:524)
+	at org.jboss.resteasy.core.ResourceMethodInvoker.lambda$invokeOnTarget$2(ResourceMethodInvoker.java:474)
+	at org.jboss.resteasy.core.interception.jaxrs.PreMatchContainerRequestContext.filter(PreMatchContainerRequestContext.java:364)
+	at org.jboss.resteasy.core.ResourceMethodInvoker.invokeOnTarget(ResourceMethodInvoker.java:476)
+	at org.jboss.resteasy.core.ResourceMethodInvoker.invoke(ResourceMethodInvoker.java:434)
+	at org.jboss.resteasy.core.ResourceMethodInvoker.invoke(ResourceMethodInvoker.java:408)
+	at org.jboss.resteasy.core.ResourceMethodInvoker.invoke(ResourceMethodInvoker.java:69)
+	at org.jboss.resteasy.core.SynchronousDispatcher.invoke(SynchronousDispatcher.java:492)
+	at org.jboss.resteasy.core.SynchronousDispatcher.lambda$invoke$4(SynchronousDispatcher.java:261)
+	at org.jboss.resteasy.core.SynchronousDispatcher.lambda$preprocess$0(SynchronousDispatcher.java:161)
+	at org.jboss.resteasy.core.interception.jaxrs.PreMatchContainerRequestContext.filter(PreMatchContainerRequestContext.java:364)
+	at org.jboss.resteasy.core.SynchronousDispatcher.preprocess(SynchronousDispatcher.java:164)
+	at org.jboss.resteasy.core.SynchronousDispatcher.invoke(SynchronousDispatcher.java:247)
+	at io.quarkus.resteasy.runtime.standalone.RequestDispatcher.service(RequestDispatcher.java:82)
+	at io.quarkus.resteasy.runtime.standalone.VertxRequestHandler.dispatch(VertxRequestHandler.java:147)
+	at io.quarkus.resteasy.runtime.standalone.VertxRequestHandler$1.run(VertxRequestHandler.java:93)
+	at io.quarkus.vertx.core.runtime.VertxCoreRecorder$14.runWith(VertxCoreRecorder.java:576)
+	at org.jboss.threads.EnhancedQueueExecutor$Task.run(EnhancedQueueExecutor.java:2449)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1478)
+	at org.jboss.threads.DelegatingRunnable.run(DelegatingRunnable.java:29)
+	at org.jboss.threads.ThreadLocalResettingRunnable.run(ThreadLocalResettingRunnable.java:29)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:834)
+
+2023-01-20 14:23:30,074 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:23:30,145 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/70e82d09-7589-4027-91a5-eecfa6f52d03.jpg from IP 127.0.0.1:58996
+2023-01-20 14:23:34,927 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:23:36,958 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:23:36,990 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/70e82d09-7589-4027-91a5-eecfa6f52d03.jpg from IP 127.0.0.1:58996
+2023-01-20 14:24:42,692 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:24:42,774 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/70e82d09-7589-4027-91a5-eecfa6f52d03.jpg from IP 127.0.0.1:58996
+2023-01-20 14:25:06,543 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:25:06,629 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/70e82d09-7589-4027-91a5-eecfa6f52d03.jpg from IP 127.0.0.1:58996
+2023-01-20 14:25:12,749 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:25:12,819 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/70e82d09-7589-4027-91a5-eecfa6f52d03.jpg from IP 127.0.0.1:58996
+2023-01-20 14:25:17,570 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:25:18,406 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/2 from IP 127.0.0.1:58996
+2023-01-20 14:25:18,441 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/70e82d09-7589-4027-91a5-eecfa6f52d03.jpg from IP 127.0.0.1:58996
+2023-01-20 14:25:29,394 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:25:30,443 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:25:30,487 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/70e82d09-7589-4027-91a5-eecfa6f52d03.jpg from IP 127.0.0.1:58996
+2023-01-20 14:25:34,045 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:25:35,093 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:25:35,140 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/70e82d09-7589-4027-91a5-eecfa6f52d03.jpg from IP 127.0.0.1:58996
+2023-01-20 14:25:37,324 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:25:38,744 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:25:38,782 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/70e82d09-7589-4027-91a5-eecfa6f52d03.jpg from IP 127.0.0.1:58996
+2023-01-20 14:25:40,797 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:25:41,730 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:25:41,760 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/70e82d09-7589-4027-91a5-eecfa6f52d03.jpg from IP 127.0.0.1:58996
+2023-01-20 14:25:45,132 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:25:46,015 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:25:46,045 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/70e82d09-7589-4027-91a5-eecfa6f52d03.jpg from IP 127.0.0.1:58996
+2023-01-20 14:25:47,822 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:25:48,642 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:25:48,671 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/70e82d09-7589-4027-91a5-eecfa6f52d03.jpg from IP 127.0.0.1:58996
+2023-01-20 14:25:56,631 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:25:57,504 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:25:57,535 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/70e82d09-7589-4027-91a5-eecfa6f52d03.jpg from IP 127.0.0.1:58996
+2023-01-20 14:26:00,029 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:26:00,953 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/2 from IP 127.0.0.1:58996
+2023-01-20 14:26:00,980 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/70e82d09-7589-4027-91a5-eecfa6f52d03.jpg from IP 127.0.0.1:58996
+2023-01-20 14:26:02,123 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:26:03,165 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/2 from IP 127.0.0.1:58996
+2023-01-20 14:26:03,203 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/70e82d09-7589-4027-91a5-eecfa6f52d03.jpg from IP 127.0.0.1:58996
+2023-01-20 14:26:22,169 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/2 from IP 127.0.0.1:58996
+2023-01-20 14:26:22,223 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/70e82d09-7589-4027-91a5-eecfa6f52d03.jpg from IP 127.0.0.1:58996
+2023-01-20 14:28:35,543 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/2 from IP 127.0.0.1:58996
+2023-01-20 14:28:35,694 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/70e82d09-7589-4027-91a5-eecfa6f52d03.jpg from IP 127.0.0.1:58996
+2023-01-20 14:28:45,682 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:29:41,680 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:29:42,774 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/2 from IP 127.0.0.1:58996
+2023-01-20 14:29:42,825 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/70e82d09-7589-4027-91a5-eecfa6f52d03.jpg from IP 127.0.0.1:58996
+2023-01-20 14:29:48,291 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request PUT /client/2 from IP 127.0.0.1:58996
+2023-01-20 14:29:48,610 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:29:50,585 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/2 from IP 127.0.0.1:58996
+2023-01-20 14:29:50,615 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/cb5bce05-9934-43a8-89b4-0541aec7a3cd.jpg from IP 127.0.0.1:58996
+2023-01-20 14:30:20,322 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:30:24,191 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:30:26,602 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:30:30,932 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:30:34,977 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:30:42,192 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:30:43,802 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:30:45,900 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:30:47,773 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:30:49,102 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:30:51,050 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:30:57,719 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:31:04,816 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:31:56,171 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request DELETE /client/2 from IP 127.0.0.1:58996
+2023-01-20 14:31:56,197 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:31:57,915 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:32:00,271 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:32:28,332 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:32:28,362 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/70e82d09-7589-4027-91a5-eecfa6f52d03.jpg from IP 127.0.0.1:58996
+2023-01-20 14:32:35,473 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request PUT /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:32:36,220 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:32:38,017 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:32:38,046 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/d726728a-d84a-4d7a-80c4-7f619d649d7f. from IP 127.0.0.1:58996
+2023-01-20 14:32:40,446 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request PUT /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:32:40,763 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:32:42,041 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:32:42,075 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/536a865e-5c80-4ad7-aea6-375f12d35f18. from IP 127.0.0.1:58996
+2023-01-20 14:32:45,343 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:32:46,394 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:32:46,430 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/536a865e-5c80-4ad7-aea6-375f12d35f18. from IP 127.0.0.1:58996
+2023-01-20 14:33:08,489 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:33:10,937 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:33:10,966 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/70e82d09-7589-4027-91a5-eecfa6f52d03.jpg from IP 127.0.0.1:58996
+2023-01-20 14:33:12,789 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:33:14,317 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:33:14,344 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/70e82d09-7589-4027-91a5-eecfa6f52d03.jpg from IP 127.0.0.1:58996
+2023-01-20 14:33:18,680 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:33:19,361 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:33:19,389 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/70e82d09-7589-4027-91a5-eecfa6f52d03.jpg from IP 127.0.0.1:58996
+2023-01-20 14:33:21,700 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:33:22,916 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:33:22,949 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/70e82d09-7589-4027-91a5-eecfa6f52d03.jpg from IP 127.0.0.1:58996
+2023-01-20 14:33:24,930 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:33:25,788 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:33:25,816 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/70e82d09-7589-4027-91a5-eecfa6f52d03.jpg from IP 127.0.0.1:58996
+2023-01-20 14:33:29,945 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:33:30,771 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:33:30,798 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/70e82d09-7589-4027-91a5-eecfa6f52d03.jpg from IP 127.0.0.1:58996
+2023-01-20 14:33:32,413 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:33:33,444 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:33:33,479 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/70e82d09-7589-4027-91a5-eecfa6f52d03.jpg from IP 127.0.0.1:58996
+2023-01-20 14:33:36,392 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:33:37,159 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:33:37,186 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/70e82d09-7589-4027-91a5-eecfa6f52d03.jpg from IP 127.0.0.1:58996
+2023-01-20 14:33:52,277 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:33:53,302 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:33:53,335 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/70e82d09-7589-4027-91a5-eecfa6f52d03.jpg from IP 127.0.0.1:58996
+2023-01-20 14:33:55,695 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request PUT /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:33:56,033 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/paginated from IP 127.0.0.1:58996
+2023-01-20 14:34:10,797 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/1 from IP 127.0.0.1:58996
+2023-01-20 14:34:10,824 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/70e82d09-7589-4027-91a5-eecfa6f52d03.jpg from IP 127.0.0.1:58996
+2023-01-20 14:35:18,098 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [io.qua.dep.dev.RuntimeUpdatesProcessor] (vert.x-worker-thread-0) Restarting quarkus due to changes in ClientService.class.
+2023-01-20 14:35:18,117 desktop-9uho24c sistemaged-dev.jar[11764] INFO  [io.quarkus] (Quarkus Main Thread) sistemaged stopped in 0.018s
