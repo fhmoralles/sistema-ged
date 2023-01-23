@@ -2,8 +2,8 @@ package br.com.thinkproject.ged.infra.persistence.repository;
 
 import br.com.thinkproject.ged.auth.CurrentUser;
 import br.com.thinkproject.ged.infra.persistence.query.Queries;
-import br.com.thinkproject.ged.user.Role;
-import br.com.thinkproject.ged.user.Usuario;
+import br.com.thinkproject.ged.user.User;
+import br.com.thinkproject.ged.user.UserType;
 import com.querydsl.core.types.EntityPath;
 import com.querydsl.core.types.dsl.StringPath;
 import com.querydsl.jpa.impl.JPAQuery;
@@ -15,7 +15,7 @@ public abstract class CrudEntityRepository<T extends BaseEntity<T>> extends Abst
 
     @Inject
     @CurrentUser
-    Usuario user;
+    User user;
 
     private final Class<T> type;
     private final EntityPath<T> entityPath;
@@ -54,8 +54,8 @@ public abstract class CrudEntityRepository<T extends BaseEntity<T>> extends Abst
         return entityManager;
     }
 
-    public Role getRoleUser() {
-        return user.getRole();
+    public UserType getRoleUser() {
+        return user.getType();
     }
 
     public JPAQuery<T> searchQuery(String search, StringPath... paths) {

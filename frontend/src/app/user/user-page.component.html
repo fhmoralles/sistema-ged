@@ -1,0 +1,85 @@
+<app-page-header
+  [title]="'Usuário'"
+  [pretitle]="'Listagem'"
+>
+</app-page-header>
+
+<app-crud-table
+  [fields]="[
+    { label: '#', key: 'id' },
+    { label: 'Nome', key: 'name' },
+    { label: 'Tipo', template: type },
+    { label: 'Situação', template: status },
+    { label: 'Ultimo Login', template: lastLogin }
+  ]"
+  [items]="users"
+  [pageIndex]="pageIndex"
+  [pageTotal]="pageTotal"
+  [formatItemFn]="formatItemFn"
+  [deleteFn]="deleteFn"
+  (list)="list()"
+  (edit)="edit($event)"
+  (rowClick)="handleRowClick($event)"
+  (pageIndexChange)="pageIndexChange($event)"
+  (pageSizeChange)="pageSizeChange($event)"
+  [loading]="loading"
+  [showSearch]="false"
+  [showDeleteBtn]="true"
+  [showEditBtn]="true"
+  [showActions]="true"
+  [showPagination]="false"
+  [frontPagination]="false"
+  [filters]="filtersTemplate"
+>
+  <ng-template #filtersTemplate>
+    <form nz-form nzLayout="vertical">
+      <div class="row">
+        <div class="col-12 col-xl-8">
+          <nz-form-item>
+            <nz-form-label>Nome / Login</nz-form-label>
+            <input
+              nz-input
+              type="text"
+              [(ngModel)]="search"
+              [ngModelOptions]="{ standalone: true }"
+            />
+          </nz-form-item>
+        </div>
+
+        <div class="col-12 col-xl-2" style="margin-top: 30px;">
+          <nz-form-item>
+            <button nz-button nzType="primary" (click)="list()">
+              Pesquisar
+            </button>
+          </nz-form-item>
+        </div>
+        <div class="col-12 col-xl-2" style="margin-top: 30px;">
+          <nz-form-item>
+            <button nz-button class="btn-secondary" (click)="create()">
+              Novo
+            </button>
+          </nz-form-item>
+        </div>
+      </div>
+
+    </form>
+  </ng-template>
+
+  <ng-template #type let-data>
+    <span *ngIf="data.type == 'ADMIN'">ADMINISTRADOR</span>
+    <span *ngIf="data.type == 'CLIENT'">CLIENTE</span>
+    <span *ngIf="data.type == 'TECHNICAL'">TÉCNICO</span>
+  </ng-template>
+
+  <ng-template #status let-data>
+    <nz-tag nzColor="green" *ngIf="data.active">Ativo</nz-tag>
+    <nz-tag nzColor="gray" *ngIf="!data.active">Inativo</nz-tag>
+  </ng-template>
+
+  <ng-template #lastLogin let-data>
+    <span *ngIf="data.lastLogin">{{data.lastLogin | date: "dd/MM/yyyy HH:mm:ss"}}</span>
+    <span *ngIf="!data.lastLogin">Usuário ainda não fez o login</span>
+  </ng-template>
+
+
+</app-crud-table>

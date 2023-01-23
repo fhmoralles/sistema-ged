@@ -52,6 +52,12 @@ public class ClientResource {
         return clientService.filterPagination(filters);
     }
 
+    @GET
+    @Path("/active")
+    public List<ClientFullDTO> listActive(@BeanParam @Valid ClientFilter filters) {
+        return ClientFullDTO.ofEntities(clientService.filterActive(filters));
+    }
+
     @POST
     @Consumes("multipart/form-data")
     public ClientFullDTO create(MultipartFormData formData) {
@@ -78,7 +84,6 @@ public class ClientResource {
     public void delete(@PathParam("id") long userId) {
         clientService.delete(userId);
     }
-
 
     private ByteArrayFile extractedImageFile(String imagemPath, MultipartFormData formData) {
         if (imagemPath != null && formData.hasKey(imagemPath)) {

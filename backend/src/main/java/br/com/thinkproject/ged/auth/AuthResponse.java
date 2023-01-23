@@ -1,6 +1,6 @@
 package br.com.thinkproject.ged.auth;
 
-import br.com.thinkproject.ged.user.Usuario;
+import br.com.thinkproject.ged.user.User;
 import lombok.Getter;
 
 @Getter
@@ -11,10 +11,10 @@ public class AuthResponse {
     private final String role;
     private final String token;
 
-    public AuthResponse(Usuario usuario, String token) {
-        this.id = usuario.getId();
-        this.email = usuario.getEmail();
-        this.role = usuario.getRole().toString();
+    public AuthResponse(User user, String token) {
+        this.id = user.getId();
+        this.email = user.getEmail();
+        this.role = user.getType().toString();
         this.token = token;
     }
 

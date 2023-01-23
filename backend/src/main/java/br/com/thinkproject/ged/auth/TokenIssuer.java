@@ -1,7 +1,7 @@
 package br.com.thinkproject.ged.auth;
 
 import br.com.thinkproject.ged.infra.exceptions.BusinessException;
-import br.com.thinkproject.ged.user.Usuario;
+import br.com.thinkproject.ged.user.User;
 import io.smallrye.jwt.auth.principal.JWTParser;
 import io.smallrye.jwt.auth.principal.ParseException;
 import io.smallrye.jwt.build.Jwt;
@@ -29,17 +29,17 @@ public class TokenIssuer {
     @ConfigProperty(name = "mp.jwt.verify.issuer")
     String issuer;
 
-    public String issueForLogin(Usuario usuario, Boolean keepConnected) {
+    public String issueForLogin(User usuario, Boolean keepConnected) {
         JwtClaimsBuilder claimsBuilder = baseJwt(usuario.getEmail());
         Duration duration = keepConnected ? LOGIN_TOKEN_LONG_DURATION : LOGIN_TOKEN_DURATION;
         return generateToken(claimsBuilder, duration);
     }
 
-    public String issueForPasswordReset(Usuario usuario) {
+    public String issueForPasswordReset(User usuario) {
         return generateToken(usuario.getEmail(), RESET_PASSWORD_TOKEN_DURATION);
     }
 
-    public String issueForFormResultFill(Usuario usuario) {
+    public String issueForFormResultFill(User usuario) {
         return generateToken(usuario.getEmail(), FORM_RESULT_FILL_DURATION);
     }
 

@@ -3,7 +3,7 @@ import { BehaviorSubject, Observable } from 'rxjs';
 import { tap } from 'rxjs/operators';
 import { ApiService } from '../shared/services/api.service';
 
-enum Role {
+enum Type {
   ADMINISTRADOR = 'ADMINISTRADOR'
 }
 
@@ -11,7 +11,7 @@ export interface AuthenticatedUser {
   id: number;
   email: string;
   token: string;
-  role: Role;
+  type: Type;
 }
 
 @Injectable({
@@ -92,12 +92,12 @@ export class AuthService {
     return this.apiService.post('auth/password-reset-request', payload);
   }
 
-  roleIsIn(roles: Role[]) {
-    return roles.includes(this.currentUser!.role);
+  typeIsIn(types: Type[]) {
+    return types.includes(this.currentUser!.type);
   }
 
   public get isAdmin(): boolean {
-    return this.currentUser?.role === Role.ADMINISTRADOR;
+    return this.currentUser?.type === Type.ADMINISTRADOR;
   }
 
 }

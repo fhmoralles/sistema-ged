@@ -1,7 +1,7 @@
 package br.com.thinkproject.ged.auth;
 
-import br.com.thinkproject.ged.user.Usuario;
-import br.com.thinkproject.ged.user.UsuarioService;
+import br.com.thinkproject.ged.user.User;
+import br.com.thinkproject.ged.user.UserService;
 import javax.enterprise.context.RequestScoped;
 import javax.inject.Inject;
 import org.eclipse.microprofile.jwt.JsonWebToken;
@@ -13,14 +13,14 @@ public class CurrentUserProducer {
     JsonWebToken jwt;
 
     @Inject
-    UsuarioService usuarioService;
+    UserService userService;
 
     //@Produces
     @RequestScoped
     @CurrentUser
-    public Usuario currentUser() {
+    public User currentUser() {
         String email = jwt.getSubject();
-        return usuarioService.findByEmail(email).orElseThrow();
+        return userService.findByEmail(email).orElseThrow();
     }
 
 }

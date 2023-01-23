@@ -1,16 +1,13 @@
 package br.com.thinkproject.ged.client;
 
 import br.com.thinkproject.ged.infra.exceptions.BusinessException;
-import br.com.thinkproject.ged.infra.jaxrs.upload.ByteArrayFile;
 import br.com.thinkproject.ged.infra.storage.StorageService;
 import br.com.thinkproject.ged.infra.util.PaginationDTO;
-import java.io.ByteArrayInputStream;
 import java.util.List;
+import java.util.stream.Collectors;
 import javax.enterprise.context.ApplicationScoped;
 import javax.inject.Inject;
 import javax.transaction.Transactional;
-import software.amazon.awssdk.core.sync.RequestBody;
-import software.amazon.awssdk.services.s3.model.PutObjectResponse;
 
 @ApplicationScoped
 @Transactional
@@ -33,6 +30,12 @@ public class ClientService {
 
     public PaginationDTO<ClientFullDTO> filterPagination(ClientFilter filters) {
         return clientRepository.filterPagination(filters);
+    }
+
+    public List<Client> filterActive(ClientFilter filters) {
+        var clients = clientRepository.filter(filters);
+        return clients.stream()
+            .filter(client -> client.getActive()).collect(Collectors.toList());
     }
 
     public Client create(ClientParams params) {

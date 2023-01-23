@@ -11,7 +11,7 @@ export class DashboardLayoutComponent implements OnInit {
 
   menuDashboard = { name: 'Dashboard', link: '/dashboard', icon: 'dashboard', children: null };
   menuClient = { name: 'Cliente', link: '/clientes', icon: 'idcard', children: null };
-  //menuUser = { name: 'USER', link: '/user', icon: 'user', children: null };
+  menuUser = { name: 'Usuário', link: '/usuarios', icon: 'user', children: null };
 
   isCollapsed = false;
   isAdmin = false;
@@ -50,7 +50,8 @@ export class DashboardLayoutComponent implements OnInit {
   get menus() {
     return [
       this.menuDashboard,
-      this.menuClient
+      this.menuClient,
+      this.menuUser
     ];
   }
 

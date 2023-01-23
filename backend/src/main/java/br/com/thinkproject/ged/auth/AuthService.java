@@ -1,8 +1,8 @@
 package br.com.thinkproject.ged.auth;
 
 import br.com.thinkproject.ged.infra.mail.EmailService;
-import br.com.thinkproject.ged.user.Usuario;
-import br.com.thinkproject.ged.user.UsuarioService;
+import br.com.thinkproject.ged.user.User;
+import br.com.thinkproject.ged.user.UserService;
 import io.quarkus.security.UnauthorizedException;
 import javax.enterprise.context.ApplicationScoped;
 import javax.inject.Inject;
@@ -13,7 +13,7 @@ import javax.transaction.Transactional;
 public class AuthService {
 
     @Inject
-    UsuarioService usuarioService;
+    UserService userService;
 
     @Inject
     TokenIssuer tokenIssuer;
@@ -23,28 +23,30 @@ public class AuthService {
 
     @Inject
     @CurrentUser
-    Usuario usuarioLogado;
+    User usuarioLogado;
 
     public AuthResponse authenticateWithToken(String token) {
         String email = tokenIssuer.validateAndGetSubjectEmail(token);
-        Usuario usuario = usuarioService.findByEmailOrThrow(email);
+        User usuario = userService.findByEmailOrThrow(email);
         String newToken = tokenIssuer.issueForLogin(usuario, false);
         return new AuthResponse(usuario, newToken);
     }
 
     public AuthResponse authenticate(String email, String password, Boolean keepConnected) {
 
-        Usuario user = usuarioService.findByEmail(email)
+        User user = userService.findByEmail(email)
             .filter(u -> u.passwordMatches(password))
-            //.filter(Usuario::getActive)
+            .filter(User::getActive)
             .orElseThrow(() -> new UnauthorizedException("Usuário Inválido!"));
 
         String token = tokenIssuer.issueForLogin(user, keepConnected);
+
+        userService.updateLastLoginToNow(user);
         return new AuthResponse(user, token);
     }
 
     public void requestPasswordReset(String login) {
-        Usuario user = usuarioService.findByEmailOrThrow(login);
+        User user = userService.findByEmailOrThrow(login);
         // user.verificarAtivo();
         String token = tokenIssuer.issueForPasswordReset(user);
         emailService.sendPasswordRequestEmail(user.getEmail(), token);
@@ -52,7 +54,7 @@ public class AuthService {
 
     public AuthResponse updatePassword(String token, String novaSenha) {
         String email = tokenIssuer.validateAndGetSubjectEmail(token);
-        Usuario user = usuarioService.updateSenha(email, novaSenha);
+        User user = userService.updateSenha(email, novaSenha);
 
         return authenticate(user.getEmail(), novaSenha, false);
     }

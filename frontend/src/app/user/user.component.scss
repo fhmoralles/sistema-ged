@@ -1,0 +1,28 @@
+
+.linha {
+  width: 100%;
+  display: flex;
+  flex-flow: row wrap;
+}
+
+.coluna-1 {
+  width: 48%;
+  margin-left: 15px;
+}
+
+.coluna-2 {
+  width: 11%;
+  text-align: center;
+}
+
+.strength-text {
+  font-size: 13px;
+  clear: both;
+  min-height: 24px;
+  line-height: 1.5;
+  transition: color 0.3s cubic-bezier(0.215, 0.61, 0.355, 1);
+  padding-top: 0px;
+  text-align: center;
+}
+
+

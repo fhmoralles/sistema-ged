@@ -1,0 +1,245 @@
+<form nz-form nzLayout="vertical" [formGroup]="form">
+      <div class="row">
+            <div class="col-md-12 col-lg-6">
+              <nz-form-item>
+                <nz-form-label>Nome</nz-form-label>
+                <nz-form-control>
+                  <input
+                    type="text"
+                    minlength="1"
+                    maxlength="255"
+                    nz-input
+                    formControlName="name"
+                  />
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+
+            <div class="col-md-12 col-lg-6">
+              <nz-form-item>
+                <nz-form-label>E-mail</nz-form-label>
+                <nz-form-control>
+                  <input
+                    type="text"
+                    minlength="1"
+                    maxlength="100"
+                    nz-input
+                    formControlName="email"
+                  />
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+          </div>
+
+            <div class="row">
+            <div class="col-md-12 col-lg-6">
+              <nz-form-item>
+                <nz-form-label>Perfil</nz-form-label>
+                <nz-form-control>
+                  <nz-select
+                    formControlName="type"
+                    (ngModelChange)="handleSelectTipo()"
+                    nzShowSearch
+                    [nzOptions]="types"
+                  >
+                  </nz-select>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+            <div class="col-md-12 col-lg-6">
+              <nz-form-item>
+                <nz-form-label>Situação</nz-form-label>
+                <nz-form-control>
+                  <nz-radio-group
+                    formControlName="active"
+                    nzButtonStyle="solid"
+                  >
+                    <label nz-radio-button nzValue="true">Ativo</label>
+                    <label nz-radio-button nzValue="false">Inativo</label>
+                  </nz-radio-group>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+          </div>
+
+          <div class="row">
+            <div
+              class="col-md-12 col-lg-12"
+              *ngIf="this.form.get('type')?.value == 'TECHNICAL'"
+            >
+              <nz-form-item>
+                <nz-form-label>Clientes</nz-form-label>
+                <nz-form-control>
+                  <nz-select
+                    nzMode="multiple"
+                    nzShowSearch
+                    nzAllowClear
+                    [nzOptions]="clients"
+                    formControlName="clients"
+                    [nzDisabled]="isViewing"
+                  ></nz-select>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+
+            <div
+              class="col-md-12 col-lg-12"
+              *ngIf="this.form.get('type')?.value == 'CLIENT'"
+            >
+              <nz-form-item>
+                <nz-form-label>Cliente</nz-form-label>
+                <nz-form-control>
+                  <nz-select
+                    nzShowSearch
+                    nzAllowClear
+                    [nzOptions]="clients"
+                    formControlName="clientId"
+                  ></nz-select>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+          </div>
+
+      <div class="row">
+        <div class="col-md-12 col-lg-6">
+          <nz-form-item>
+            <nz-form-label>Senha</nz-form-label>
+            <nz-form-control>
+              <nz-input-group [nzSuffix]="suffixTemplate">
+                <input
+                  (ngModelChange)="handlePasswordChange()"
+                  [type]="!passwordVisible ? 'text' : 'password'"
+                  maxlength="100"
+                  nz-input
+                  formControlName="password"
+                />
+              </nz-input-group>
+            </nz-form-control>
+            <span
+              *ngIf="progressColor == '#FF0000'"
+              class="strength-text"
+              style="color: #e63757"
+            >
+              Senha Fraca
+            </span>
+
+            <span
+              *ngIf="progressColor == '#2C7BE5'"
+              class="strength-text"
+              style="color: #2c7be5"
+            >
+              Senha Média
+            </span>
+
+            <span
+              *ngIf="progressColor == '#0FFF50'"
+              class="strength-text"
+              style="color: #0fff50"
+            >
+              Senha Forte
+            </span>
+            <nz-progress
+              *ngIf="passwordValue"
+              nz-tooltip="Mensagem de progresso da senha"
+              [nzPercent]="100"
+              [nzShowInfo]="false"
+              [nzStrokeWidth]="5"
+              [nzStrokeColor]="getProgressColorByPasswordStrength()"
+            ></nz-progress>
+          </nz-form-item>
+        </div>
+        <ng-template #suffixTemplate>
+          <i
+            nz-icon
+            [nzType]="!passwordVisible ? 'eye-invisible' : 'eye'"
+            (click)="passwordVisible = !passwordVisible"
+          ></i>
+        </ng-template>
+
+        <div class="col-md-12 col-lg-6">
+          <nz-form-item>
+            <nz-form-label>Confirma</nz-form-label>
+            <nz-form-control>
+              <nz-input-group [nzSuffix]="suffixTemplate2">
+                <input
+                  [type]="
+                    !passwordVisibleConfirm ? 'text' : 'password'
+                  "
+                  minlength="1"
+                  maxlength="100"
+                  nz-input
+                  formControlName="passwordConfirmation"
+                />
+              </nz-input-group>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <ng-template #suffixTemplate2>
+          <i
+            nz-icon
+            [nzType]="
+              !passwordVisibleConfirm ? 'eye-invisible' : 'eye'
+            "
+            (click)="passwordVisibleConfirm = !passwordVisibleConfirm"
+          ></i>
+        </ng-template>
+      </div>
+
+      <div class="row">
+        <div class="col-md-12 col-lg-6">
+          <nz-form-item>
+            <nz-form-label>Ultimo login</nz-form-label>
+            <nz-form-control>
+              <span *ngIf="this.form.get('lastLogin')?.value">{{this.form.get("lastLogin")?.value
+                 | date: "dd/MM/yyyy HH:mm:ss"}}</span>
+              <span *ngIf="!this.form.get('lastLogin')?.value">Usuário ainda não fez o login</span>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+
+      <div class="row" *ngIf="user != null">
+        <div class="col-md-3 col-lg-3">
+          <nz-form-item style="font-size: 12px">
+            <b>Criado Em:</b>
+            <nz-form-control>
+              {{ user.createdAt | date: "dd/MM/yyyy HH:mm:ss" }}
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div class="col-md-3 col-lg-3">
+          <nz-form-item style="font-size: 12px">
+            <b>Criado Por:</b>
+            <nz-form-control>
+              {{ user.createdBy }}
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div class="col-md-3 col-lg-3">
+          <nz-form-item style="font-size: 12px">
+            <b>Atualizado Em:</b>
+            <nz-form-control>
+              {{ user.updatedAt | date: "dd/MM/yyyy HH:mm:ss" }}
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div class="col-md-3 col-lg-3">
+          <nz-form-item style="font-size: 12px">
+            <b>Atualizado Por:</b>
+            <nz-form-control>
+              {{ user.updatedBy }}
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+  
+  <app-form-footer
+    [loading]="loading"
+    [objectId]="user?.id"
+    [view]="isViewing"
+    className="User"
+    (goBack)="handleGoBack()"
+    (previousOrNext)="handlePreviousOrNext($event)"
+    (buttonSubmitEmit)="submit($event)"
+  ></app-form-footer>
+</form>
