@@ -66,6 +66,7 @@ import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
 import { FileUploadComponent } from './file-upload/file-upload.component';
 import { ImageUploadComponent } from './image-upload/image-upload.component';
 import { NgxSummernoteModule } from 'ngx-summernote';
+import { NzTreeViewModule } from 'ng-zorro-antd/tree-view';
 
 const publicComponents = [
   DashboardLayoutComponent,
@@ -122,7 +123,8 @@ const publicModules = [
   CalendarModule,
   NzAffixModule,
   NzCarouselModule,
-  NgxSummernoteModule
+  NgxSummernoteModule,
+  NzTreeViewModule
 ];
 
 const ngZorroConfig: NzConfig = {

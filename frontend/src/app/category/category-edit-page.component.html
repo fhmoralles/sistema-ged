@@ -1,0 +1,9 @@
+<app-page-header
+  title="Categoria"
+  pretitle="{{ isEditing ? 'Editar' : 'Visualizar'}}"
+  subtitle="Indentificador #{{ category?.id }}"
+></app-page-header>
+
+<nz-card class="form-card" [nzLoading]="loading">
+  <app-category-form *ngIf="category != null" [category]="category"></app-category-form>
+</nz-card>

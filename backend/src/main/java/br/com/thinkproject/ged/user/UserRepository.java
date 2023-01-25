@@ -3,7 +3,6 @@ package br.com.thinkproject.ged.user;
 import br.com.thinkproject.ged.infra.persistence.query.Queries;
 import br.com.thinkproject.ged.infra.persistence.repository.CrudEntityRepository;
 import br.com.thinkproject.ged.infra.util.PaginationDTO;
-import br.com.thinkproject.ged.user.client.UserClient;
 import com.querydsl.jpa.impl.JPAQuery;
 import java.util.List;
 import java.util.Optional;
@@ -46,7 +45,4 @@ public class UserRepository extends CrudEntityRepository<User> {
             Queries.optional(USER.id::ne, user.getId()));
     }
 
-//    public List<User> filterByUser(Long userId) {
-//        return listWhere(USER_CLIENT.userId.eq(userId));
-//    }
 }

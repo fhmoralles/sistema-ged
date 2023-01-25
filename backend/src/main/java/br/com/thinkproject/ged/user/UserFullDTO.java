@@ -1,15 +1,10 @@
 package br.com.thinkproject.ged.user;
 
 import br.com.thinkproject.ged.client.Client;
-import br.com.thinkproject.ged.infra.persistence.converters.StringTrimConverter;
-import br.com.thinkproject.ged.user.client.UserClient;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
-import javax.persistence.*;
-import javax.validation.constraints.NotBlank;
-import javax.validation.constraints.NotNull;
 import lombok.Getter;
 
 @Getter

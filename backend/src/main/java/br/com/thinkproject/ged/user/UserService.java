@@ -2,12 +2,9 @@ package br.com.thinkproject.ged.user;
 
 import br.com.thinkproject.ged.auth.CurrentUser;
 import br.com.thinkproject.ged.client.Client;
-import br.com.thinkproject.ged.client.ClientFilter;
-import br.com.thinkproject.ged.client.ClientFullDTO;
 import br.com.thinkproject.ged.client.ClientService;
 import br.com.thinkproject.ged.infra.exceptions.BusinessException;
 import br.com.thinkproject.ged.infra.util.PaginationDTO;
-import br.com.thinkproject.ged.user.client.UserClient;
 import br.com.thinkproject.ged.user.client.UserClientService;
 import java.time.LocalDateTime;
 import java.util.List;
