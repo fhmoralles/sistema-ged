@@ -11,8 +11,8 @@ public class CategoryDTO {
     private String name;
     private String type;
     private Long categoryHierarchyId;
-
     private List<CategoryDTO> children;
+
     public CategoryDTO(Category category) {
         this.id = category.getId();
         this.name = category.getName();
@@ -23,7 +23,7 @@ public class CategoryDTO {
         }
 
         if (!category.getCategoriesChilds().isEmpty()) {
-           this.children = ofEntities(category.getCategoriesChilds());
+            this.children = ofEntities(category.getCategoriesChilds());
         }
     }
 

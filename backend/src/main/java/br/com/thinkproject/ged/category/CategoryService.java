@@ -14,6 +14,7 @@ public class CategoryService {
     CategoryRepository categoryRepository;
 
     Integer countLevel = 1;
+    Integer numTres = 3;
 
     public Category findByIdOrThrow(long categoryId) {
         return categoryRepository.findByIdOptional(categoryId)
@@ -65,14 +66,14 @@ public class CategoryService {
         countLevel(categoryHierarchy);
 
         System.out.println(countLevel);
-        if (countLevel > 3) {
+        if (countLevel > numTres) {
             throw new BusinessException("Já chegou no limite dos níveis dessa herança!");
         }
     }
 
     public void countLevel(Category categoryHierarchy) {
         if (categoryHierarchy.getCategoryHierarchy() != null) {
-           countLevel += 1;
+            countLevel += 1;
             this.countLevel(categoryHierarchy.getCategoryHierarchy());
         }
     }
@@ -81,7 +82,7 @@ public class CategoryService {
     public void delete(long categoryId) {
         Category category = findByIdOrThrow(categoryId);
 
-        for (Category categoryChild: category.getCategoriesChilds()) {
+        for (Category categoryChild : category.getCategoriesChilds()) {
             delete(categoryChild.getId());
         }
 
