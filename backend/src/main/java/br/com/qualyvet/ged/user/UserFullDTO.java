@@ -1,8 +1,6 @@
 package br.com.qualyvet.ged.user;
 
-import br.com.qualyvet.ged.client.Client;
 import br.com.qualyvet.ged.client.ClientBasicDTO;
-
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;

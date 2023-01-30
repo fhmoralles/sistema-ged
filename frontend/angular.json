@@ -24,8 +24,7 @@
         "@schematics/angular:interceptor": {
           "skipTests": true
         },
-        "@schematics/angular:module": {
-        },
+        "@schematics/angular:module": {},
         "@schematics/angular:pipe": {
           "skipTests": true
         },
@@ -150,11 +149,23 @@
           "options": {
             "browserTarget": "formsmanagement-frontend:build"
           }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "src/**/*.ts",
+              "src/**/*.html"
+            ]
+          }
         }
       }
     }
   },
   "cli": {
-    "analytics": "5774e28d-5b9c-4b32-9608-0444a2dd7db1"
+    "analytics": "5774e28d-5b9c-4b32-9608-0444a2dd7db1",
+    "schematicCollections": [
+      "@angular-eslint/schematics"
+    ]
   }
 }

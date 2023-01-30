@@ -1,0 +1,4 @@
+/backend/*.bat
+/backend/*.log
+/frontend/*.bat
+/frontend/.eslintrc.json
