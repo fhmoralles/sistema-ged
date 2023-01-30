@@ -1,0 +1,38 @@
+package br.com.qualyvet.ged.category;
+
+import java.util.List;
+import java.util.stream.Collectors;
+import lombok.Getter;
+
+@Getter
+public class CategoryDTO {
+
+    public Long id;
+    private String name;
+    private String type;
+    private Long categoryHierarchyId;
+    private List<CategoryDTO> children;
+
+    public CategoryDTO(Category category) {
+        this.id = category.getId();
+        this.name = category.getName();
+        this.type = category.getType().toString();
+
+        if (category.getCategoryHierarchy() != null) {
+            this.categoryHierarchyId = category.getCategoryHierarchy().getId();
+        }
+
+        if (!category.getCategoriesChilds().isEmpty()) {
+            this.children = ofEntities(category.getCategoriesChilds());
+        }
+    }
+
+    public static CategoryDTO ofEntity(Category category) {
+        return new CategoryDTO(category);
+    }
+
+    public static List<CategoryDTO> ofEntities(List<Category> categorys) {
+        return categorys.stream().map(CategoryDTO::new).collect(Collectors.toList());
+    }
+
+}

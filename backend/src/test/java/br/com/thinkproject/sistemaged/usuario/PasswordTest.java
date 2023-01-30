@@ -5,8 +5,10 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import br.com.thinkproject.ged.infra.exceptions.BusinessException;
-import br.com.thinkproject.ged.user.Password;
+
+import br.com.qualyvet.ged.infra.exceptions.BusinessException;
+import br.com.qualyvet.ged.user.Password;
+
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
