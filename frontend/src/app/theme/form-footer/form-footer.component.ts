@@ -18,7 +18,6 @@ export class FormFooterComponent implements OnInit {
   @Input() objectId = -1;
   @Input() className: string;
   @Input() fromModal = false;
-  @Input() view = false;
   @Output() buttonSubmitEmit = new EventEmitter();
   @Output() buttonCloneEmit = new EventEmitter();
   @Output() goBack = new EventEmitter();
@@ -26,11 +25,8 @@ export class FormFooterComponent implements OnInit {
   nameNavigate = '';
 
   constructor(
-    private location: Location,
     private identificationService: IdentificationService,
-    private message: NzMessageService,
-    private router: Router,
-    private authService: AuthService
+    private message: NzMessageService
     ) {
     }
 

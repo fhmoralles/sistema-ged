@@ -7,8 +7,7 @@ import { ClientEditPageComponent } from './client-edit-page.component';
 const routes: Routes = [
   { path: '', component: ClientPageComponent },
   { path: 'new', component: ClientCreatePageComponent },
-  { path: ':id', component: ClientEditPageComponent },
-  { path: 'view/:id', component: ClientEditPageComponent }
+  { path: ':id', component: ClientEditPageComponent }
 ];
 
 @NgModule({

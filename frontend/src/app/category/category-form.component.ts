@@ -23,8 +23,8 @@ export class CategoryFormComponent extends CheckPermissoesFormComponent implemen
   categoriesHierarchy: any[] = [];
 
   types = [
-    { label: 'Default', value: CategoryType.DEFAULT },
-    { label: 'Library', value: CategoryType.LIBRARY }
+    { label: 'Padrão', value: CategoryType.DEFAULT },
+    { label: 'Biblioteca', value: CategoryType.LIBRARY }
   ];
 
   constructor(
@@ -57,18 +57,15 @@ export class CategoryFormComponent extends CheckPermissoesFormComponent implemen
   listCategoriesHierarchy() {
     const filters: CategoryFilter = {
       search: "",
-      type: this.form.value.type || undefined
+      type: this.form.value.type || this.category?.type || undefined
     };
 
     this.loading = true;
-    this.categoryService.list(filters)
+    this.categoryService.listSelectTree(filters)
       .pipe(untilComponentDestroyed(this))
       .subscribe(
         (categories) => {
-          this.categoriesHierarchy = categories
-          .filter(c => this.category?.id != null ? (c.id != this.category?.id) : true)
-          .map(category => ({ label: category.name, value: category.id }));;
-          
+          this.categoriesHierarchy = categories;
           this.loading = false;
         },
         () => {
@@ -81,16 +78,15 @@ export class CategoryFormComponent extends CheckPermissoesFormComponent implemen
     this.form = this.fb.group({
       name: [null, [Validators.required]],
       type: [this.categorySelected ? this.categorySelected.type : null, [Validators.required]],
-      categoryHierarchyId: [this.categorySelected ? 
-        (this.categorySelected.type !== CategoryType.LIBRARY ? this.categorySelected.id: null) : null, []],
+      categoryHierarchyId: [this.categorySelected ? this.categorySelected.id : null, []],
     });
   }
 
   buildEditForm() {
     this.form = this.fb.group({
-      name: [{ value: this.category?.name, disabled: this.isViewing }, [Validators.required]],
-      type: [{ value: this.category?.type, disabled: 'true' }, [Validators.required]],
-      categoryHierarchyId: [{ value: this.category?.categoryHierarchyId, disabled: 'true' }, []],
+      name: [this.category?.name, [Validators.required]],
+      type: [{value: this.category?.type, disabled: true}, [Validators.required]],
+      categoryHierarchyId: [this.category?.categoryHierarchyId, []],
     });
 
     //
@@ -99,10 +95,6 @@ export class CategoryFormComponent extends CheckPermissoesFormComponent implemen
 
   get isCreating() {
     return this.category === null;
-  }
-
-  get isViewing() {
-    return this.category != null && this.router.url.indexOf('view') !== -1;
   }
 
   get successMessage() {
@@ -140,19 +132,12 @@ export class CategoryFormComponent extends CheckPermissoesFormComponent implemen
 
   handlePreviousOrNext(categoryId: number) {
     this.get(categoryId);
-    if (this.isViewing) {
-      this.router.navigate(['categorias', 'view', categoryId]);
-    } else {
-      this.router.navigate(['categorias', categoryId]);
-    }
+    this.router.navigate(['categorias', categoryId]);
   }
 
   handleSelectTipo() {
-    //  this.handleSelectCompany();
-    
-    
+    //  this.handleSelectCompany(); 
   }
-
 
   get(categoryId: number) {
     this.loading = true;
@@ -163,11 +148,6 @@ export class CategoryFormComponent extends CheckPermissoesFormComponent implemen
           this.loading = false;
           this.category = category;
           this.buildEditForm();
-          if (this.isViewing) {
-            for (const control of Object.values(this.form.controls)) {
-              control.disable();
-            }
-          }
         },
         (e) => {
           this.loading = false;

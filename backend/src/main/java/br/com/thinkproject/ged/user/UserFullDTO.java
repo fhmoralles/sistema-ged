@@ -28,7 +28,6 @@ public class UserFullDTO {
         this.name = user.getName();
         this.type = user.getType().toString();
         this.email = user.getEmail();
-        this.client = user.getClient();
 
         if (user.getClients() != null) {
             this.clients = user.getClients()

@@ -1,5 +1,6 @@
 package br.com.thinkproject.ged.client;
 
+import br.com.thinkproject.ged.infra.persistence.query.Queries;
 import br.com.thinkproject.ged.infra.persistence.repository.CrudEntityRepository;
 import br.com.thinkproject.ged.infra.util.PaginationDTO;
 import com.querydsl.jpa.impl.JPAQuery;
@@ -33,6 +34,11 @@ public class ClientRepository extends CrudEntityRepository<Client> {
         List<Client> clients = query.fetch();
         List<ClientBasicDTO> clientDTOs = ClientBasicDTO.ofEntities(clients);
         return new PaginationDTO<>(filters.getPageIndex(), filters.getPageSize(), total, clientDTOs);
+    }
+
+    public boolean existsUserWithCpfCnpj(Client client, String email) {
+        return existsWhere(CLIENT.cnpjCpf.equalsIgnoreCase(email),
+            Queries.optional(CLIENT.id::ne, client.getId()));
     }
 
 }

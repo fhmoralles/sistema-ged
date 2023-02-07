@@ -23,6 +23,7 @@ public class CategoryDTO {
         }
 
         if (!category.getCategoriesChilds().isEmpty()) {
+            category.getCategoriesChilds().sort(Category::compareTo);
             this.children = ofEntities(category.getCategoriesChilds());
         }
     }

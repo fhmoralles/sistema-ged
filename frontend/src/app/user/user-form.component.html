@@ -65,7 +65,7 @@
           <div class="row">
             <div
               class="col-md-12 col-lg-12"
-              *ngIf="this.form.get('type')?.value == 'TECHNICAL'"
+              *ngIf="this.form.get('type')?.value == 'TECHNICAL' || this.form.get('type')?.value == 'CLIENT'"
             >
               <nz-form-item>
                 <nz-form-label>Clientes</nz-form-label>
@@ -76,24 +76,6 @@
                     nzAllowClear
                     [nzOptions]="clients"
                     formControlName="clients"
-                    [nzDisabled]="isViewing"
-                  ></nz-select>
-                </nz-form-control>
-              </nz-form-item>
-            </div>
-
-            <div
-              class="col-md-12 col-lg-12"
-              *ngIf="this.form.get('type')?.value == 'CLIENT'"
-            >
-              <nz-form-item>
-                <nz-form-label>Cliente</nz-form-label>
-                <nz-form-control>
-                  <nz-select
-                    nzShowSearch
-                    nzAllowClear
-                    [nzOptions]="clients"
-                    formControlName="clientId"
                   ></nz-select>
                 </nz-form-control>
               </nz-form-item>
@@ -107,7 +89,6 @@
             <nz-form-control>
               <nz-input-group [nzSuffix]="suffixTemplate">
                 <input
-                  (ngModelChange)="handlePasswordChange()"
                   [type]="!passwordVisible ? 'text' : 'password'"
                   maxlength="100"
                   nz-input
@@ -115,37 +96,6 @@
                 />
               </nz-input-group>
             </nz-form-control>
-            <span
-              *ngIf="progressColor == '#FF0000'"
-              class="strength-text"
-              style="color: #e63757"
-            >
-              Senha Fraca
-            </span>
-
-            <span
-              *ngIf="progressColor == '#2C7BE5'"
-              class="strength-text"
-              style="color: #2c7be5"
-            >
-              Senha Média
-            </span>
-
-            <span
-              *ngIf="progressColor == '#0FFF50'"
-              class="strength-text"
-              style="color: #0fff50"
-            >
-              Senha Forte
-            </span>
-            <nz-progress
-              *ngIf="passwordValue"
-              nz-tooltip="Mensagem de progresso da senha"
-              [nzPercent]="100"
-              [nzShowInfo]="false"
-              [nzStrokeWidth]="5"
-              [nzStrokeColor]="getProgressColorByPasswordStrength()"
-            ></nz-progress>
           </nz-form-item>
         </div>
         <ng-template #suffixTemplate>
@@ -236,7 +186,6 @@
   <app-form-footer
     [loading]="loading"
     [objectId]="user?.id"
-    [view]="isViewing"
     className="User"
     (goBack)="handleGoBack()"
     (previousOrNext)="handlePreviousOrNext($event)"

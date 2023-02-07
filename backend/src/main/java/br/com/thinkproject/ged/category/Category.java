@@ -57,12 +57,13 @@ public class Category implements BaseEntity<Category>, Comparable<Category> {
         this.categoryHierarchy = categoryHierarchy;
     }
 
-    public void update(String name) {
+    public void update(String name, Category categoryHierarchy) {
         this.name = name;
+        this.categoryHierarchy = categoryHierarchy;
     }
 
     @Override
     public int compareTo(Category o) {
-        return 0;
+        return this.name.compareTo(o.getName());
     }
 }
