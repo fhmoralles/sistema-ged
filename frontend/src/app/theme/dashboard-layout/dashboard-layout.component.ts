@@ -13,6 +13,7 @@ export class DashboardLayoutComponent implements OnInit {
   menuClient = { name: 'Cliente', link: '/clientes', icon: 'idcard', children: null };
   menuUser = { name: 'Usuário', link: '/usuarios', icon: 'user', children: null };
   menuCategory = { name: 'Categoria', link: '/categorias', icon: 'group', children: null };
+  menuDocument = { name: 'Documento', link: '/documentos', icon: 'group', children: null };
 
   isCollapsed = false;
   isAdmin = false;
@@ -53,7 +54,8 @@ export class DashboardLayoutComponent implements OnInit {
       this.menuDashboard,
       this.menuClient,
       this.menuUser,
-      this.menuCategory
+      this.menuCategory,
+      this.menuDocument
     ];
   }
 

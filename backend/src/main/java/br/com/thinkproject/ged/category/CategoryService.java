@@ -18,7 +18,7 @@ public class CategoryService {
 
     public Category findByIdOrThrow(long categoryId) {
         return categoryRepository.findByIdOptional(categoryId)
-            .orElseThrow(() -> new BusinessException("Usuário não encontrado"));
+            .orElseThrow(() -> new BusinessException("Categoria não encontrado"));
     }
 
     public List<Category> filter(CategoryFilter filters) {
@@ -88,6 +88,10 @@ public class CategoryService {
     @Transactional(value = Transactional.TxType.REQUIRES_NEW)
     public void delete(long categoryId) {
         Category category = findByIdOrThrow(categoryId);
+
+        if (!category.getDocuments().isEmpty()) {
+            throw new BusinessException("Existe documento com essa categoria!");
+        }
 
         for (Category categoryChild : category.getCategoriesChilds()) {
             delete(categoryChild.getId());

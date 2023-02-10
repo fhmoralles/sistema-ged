@@ -1,5 +1,6 @@
 package br.com.thinkproject.ged.category;
 
+import br.com.thinkproject.ged.document.Document;
 import br.com.thinkproject.ged.infra.persistence.repository.BaseEntity;
 import java.util.ArrayList;
 import java.util.List;
@@ -45,6 +46,10 @@ public class Category implements BaseEntity<Category>, Comparable<Category> {
     @OneToMany(fetch = FetchType.LAZY)
     @JoinColumn(name = "category_hierarchy")
     private List<Category> categoriesChilds = new ArrayList<>();
+
+    @OneToMany(fetch = FetchType.LAZY)
+    @JoinColumn(name = "category_id")
+    private List<Document> documents = new ArrayList<>();
 
     @Deprecated
     protected Category() {

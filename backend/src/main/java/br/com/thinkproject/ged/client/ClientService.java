@@ -21,7 +21,7 @@ public class ClientService {
 
     public Client findByIdOrThrow(long clientId) {
         return clientRepository.findByIdOptional(clientId)
-            .orElseThrow(() -> new BusinessException("Usuário não encontrado"));
+            .orElseThrow(() -> new BusinessException("Cliente não encontrado"));
     }
 
     public List<Client> filter(ClientFilter filters) {

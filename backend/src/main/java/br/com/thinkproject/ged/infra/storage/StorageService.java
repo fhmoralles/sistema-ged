@@ -1,5 +1,6 @@
 package br.com.thinkproject.ged.infra.storage;
 
+import br.com.thinkproject.ged.infra.exceptions.BusinessException;
 import br.com.thinkproject.ged.infra.jaxrs.upload.ByteArrayFile;
 import java.io.ByteArrayInputStream;
 import java.io.File;
@@ -21,8 +22,9 @@ import software.amazon.awssdk.services.s3.model.PutObjectResponse;
 @ApplicationScoped
 public class StorageService {
 
-    private static final int MENUS_UM = -1;
-    private static final String BARRA = "/";
+    private static final int MINUS_ONE = -1;
+    private static final String BAR = "/";
+    private static final String FULL_STOP = ".";
 
     @ConfigProperty(name = "bucket.name")
     String bucketName;
@@ -50,7 +52,7 @@ public class StorageService {
     public PutObjectRequest buildPutRequest(String fileName) {
         return PutObjectRequest.builder()
                 .bucket(bucketName)
-                .key(folderName + BARRA + enviromentName + BARRA + fileName)
+                .key(folderName + BAR + enviromentName + BAR + fileName)
                 .contentType("multipart/form-data")
                 .build();
     }
@@ -72,10 +74,10 @@ public class StorageService {
         return uuid + "." + getFileExtension(file.getFileName());
     }
 
-    private String getFileExtension(String fileName) {
-        int lastIndexOf = fileName.lastIndexOf(".");
+    public String getFileExtension(String fileName) {
+        int lastIndexOf = fileName.lastIndexOf(FULL_STOP);
 
-        if (lastIndexOf == MENUS_UM) {
+        if (lastIndexOf == MINUS_ONE) {
             return "";
         }
 
@@ -84,6 +86,24 @@ public class StorageService {
         }
 
         return fileName.substring(lastIndexOf + 1);
+    }
+
+    public String getFileNameExceptExtension(String fileName) {
+        int lastIndexOf = fileName.lastIndexOf(FULL_STOP);
+
+        if (lastIndexOf == MINUS_ONE) {
+            return "";
+        }
+
+        if (lastIndexOf + 1 == fileName.length()) {
+            return "";
+        }
+
+        return fileName.substring(0, lastIndexOf);
+    }
+
+    public String generateFileName(ByteArrayFile file) {
+        return UUID.randomUUID() + FULL_STOP + getFileExtension(file.getFileName());
     }
 
     /*
@@ -138,6 +158,22 @@ public class StorageService {
             */
         }
 
+    }
+
+    public String saveFile(ByteArrayFile file, String filename) {
+
+        String fileName = filename;
+        PutObjectResponse putResponse = s3
+            .putObject(
+                this
+                    .buildPutRequest(fileName),
+                RequestBody.fromFile(this.uploadToTemp(new ByteArrayInputStream(file.getBytes()))));
+        if (putResponse != null) {
+            System.out.println(putResponse);
+            return fileName;
+        } else {
+            throw new BusinessException("Não foi possível salvar o arquivo!");
+        }
     }
 
 }

@@ -1,0 +1,146 @@
+<form nz-form nzLayout="vertical" [formGroup]="form">
+  <div class="row">
+    <div class="col-md-12 col-lg-8">
+      <nz-form-item>
+        <nz-form-label>Nome</nz-form-label>
+        <nz-form-control>
+          <input type="text" minlength="1" maxlength="255" nz-input formControlName="name" />
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+    <div class="col-md-12 col-lg-4">
+      <nz-form-item>
+        <nz-form-label>Categoria</nz-form-label>
+        <nz-form-control>
+          <nz-tree-select [nzExpandedKeys]="true" [nzNodes]="categories" nzShowSearch
+            nzPlaceHolder="Selecione a categoria" formControlName="categoryId"
+            (ngModelChange)="changingSelectCategory()"></nz-tree-select>
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-12 col-lg-5">
+      <nz-form-item>
+        <nz-form-label>Revisão</nz-form-label>
+        <nz-form-control>
+          <input type="text" minlength="1" maxlength="20" nz-input formControlName="revision" />
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+
+    <div class="col-md-12 col-lg-3" style="justify-content: center; display: flex;">
+      <nz-form-item>
+        <nz-form-label></nz-form-label>
+        <nz-form-control>
+          <span style="font-size: large;">Comentários:</span>&nbsp;&nbsp;
+          <label nz-checkbox formControlName="comments"></label>
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+
+    <div class="col-md-12 col-lg-4">
+      <nz-form-item>
+        <nz-form-label>Clientes</nz-form-label>
+        <nz-form-control>
+          <nz-select nzShowSearch nzAllowClear [nzOptions]="clients" formControlName="clientId"></nz-select>
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-12 col-lg-12">
+      <nz-form-item>
+        <nz-form-label>Descrição</nz-form-label>
+        <nz-form-control>
+          <div id="alertMessage" [ngxSummernote]="configPt" formControlName="description"></div>
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+  </div>
+
+  <div class="row" *ngIf="document != null">
+    <div class="col-md-3 col-lg-3">
+      <nz-form-item style="font-size: 12px">
+        <b>Criado Em:</b>
+        <nz-form-control>
+          {{ document.createdAt | date: "dd/MM/yyyy HH:mm:ss" }}
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+    <div class="col-md-3 col-lg-3">
+      <nz-form-item style="font-size: 12px">
+        <b>Criado Por:</b>
+        <nz-form-control>
+          {{ document.createdBy }}
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+    <div class="col-md-3 col-lg-3">
+      <nz-form-item style="font-size: 12px">
+        <b>Atualizado Em:</b>
+        <nz-form-control>
+          {{ document.updatedAt | date: "dd/MM/yyyy HH:mm:ss" }}
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+    <div class="col-md-3 col-lg-3">
+      <nz-form-item style="font-size: 12px">
+        <b>Atualizado Por:</b>
+        <nz-form-control>
+          {{ document.updatedBy }}
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+  </div>
+
+
+  <nz-divider nzText="Arquivos"></nz-divider>
+
+  <div class="row">
+    <div class="col-md-12 col-lg-12" style="display: flex; justify-content: center;">
+      <app-file-upload (fileChange)="fileImageChange($event)" [styleSelect]="true">
+      </app-file-upload>
+    </div>
+  </div>
+
+  <div style=" width: 100%;
+  display: flex;
+  flex-flow: row wrap;
+  margin-top: 20px;">
+    <div style="width: 12%;" *ngFor="let file of fileList">
+
+      <app-file-upload *ngIf="isImage(file.objectKey)" [initialImageUrl]="file.objectKey" [showUploadList]="false">
+      </app-file-upload>
+
+      <img *ngIf="isDoc(file.objectKey)" src="../../assets/images/doc.png" style="width: 100px; margin-bottom: 10px;" />
+      <img *ngIf="isPdf(file.objectKey)" src="../../assets/images/pdf.png" style="width: 100px" />
+      <img *ngIf="isExcel(file.objectKey)" src="../../assets/images/excel.png" style="width: 100px" />
+      <img *ngIf="isFile(file.objectKey)" src="../../assets/images/file.png" style="width: 100px; margin-bottom: 10px;" />
+      <span *ngIf="!isImage(file.objectKey)"><br></span>
+      
+      <span>{{file.name.substring(0, 15)}}<br></span>
+      
+      <button type="button" nz-button (click)="downLoadFile(file)" class="m-1" nzSize="small" nz-tooltip
+        nzTooltipTitle="Download">
+        <span nz-icon nzType="download" nzTheme="outline"></span>
+      </button>
+      <button nzType="link" nzSize="small" nz-button style="
+                  background-color: #e63757;
+                  border-color: #e63757;
+                  color: white;
+                " class="m-1" (click)="deleteFile(file)" nzDanger nz-tooltip nzTooltipTitle="Remover">
+        <span nz-icon nzType="delete" nzTheme="outline"></span>
+      </button>
+
+    </div>
+    <div style="width: 100%; text-align: center;" *ngIf="!fileList[0]">
+      <span style="font-size: 25px;">Nenhum arquivo adicionado</span>
+    </div>
+  </div>
+
+  <app-form-footer [loading]="loading" [objectId]="document?.id" className="Document" (goBack)="handleGoBack()"
+    (previousOrNext)="handlePreviousOrNext($event)" (buttonSubmitEmit)="submit($event)"></app-form-footer>
+</form>

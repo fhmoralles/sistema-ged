@@ -25,6 +25,7 @@ const routes: Routes = [
       { path: 'clientes', loadChildren: () => import('./client/client.module').then(m => m.ClientModule) },
       { path: 'usuarios', loadChildren: () => import('./user/user.module').then(m => m.UserModule) },
       { path: 'categorias', loadChildren: () => import('./category/category.module').then(m => m.CategoryModule) },
+      { path: 'documentos', loadChildren: () => import('./document/document.module').then(m => m.DocumentModule) },
     ]
   },
   { path: '**', redirectTo: '' },

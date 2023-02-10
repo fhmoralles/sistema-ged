@@ -2,7 +2,7 @@ import { AfterViewInit, ChangeDetectorRef, Component, Input, OnInit, ViewChild }
 import { FormBuilder, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NzMessageService } from 'ng-zorro-antd/message';
-import { CategoryType, CategoryDTO, CategoryService, CategoryFilter } from './category.service';
+import { CategoryType, CategoryDTO, CategoryService, CategoryFilter, CategorySelectTreeDTO } from './category.service';
 import { CheckPermissoesFormComponent } from '../shared/utils/check-permissoes-form-component.service';
 import { AuthService } from '../auth/auth.service';
 import { Location } from '@angular/common';
@@ -20,7 +20,7 @@ export class CategoryFormComponent extends CheckPermissoesFormComponent implemen
   @Input() categorySelected: CategoryDTO | null = null;
 
   companies: any[] = [];
-  categoriesHierarchy: any[] = [];
+  categoriesHierarchy: CategorySelectTreeDTO[] = [];
 
   types = [
     { label: 'Padrão', value: CategoryType.DEFAULT },
@@ -51,9 +51,9 @@ export class CategoryFormComponent extends CheckPermissoesFormComponent implemen
   }
 
   ngAfterViewInit(): void {
-   
+
   }
-  
+
   listCategoriesHierarchy() {
     const filters: CategoryFilter = {
       search: "",
@@ -66,26 +66,40 @@ export class CategoryFormComponent extends CheckPermissoesFormComponent implemen
       .subscribe(
         (categories) => {
           this.categoriesHierarchy = categories;
+          this.disableCategoriesWithDocument(this.categoriesHierarchy);
           this.loading = false;
         },
         () => {
           this.loading = false;
         }
       );
-}
+  }
+
+  disableCategoriesWithDocument(categories: CategorySelectTreeDTO[]) {
+    categories.forEach(category => {
+      if (category?.children) {
+        if (category?.documents) {
+          category.disabled = true;
+        }
+        this.disableCategoriesWithDocument(category.children);
+      } else if (category?.documents) {
+        category.disabled = true;
+      }
+    });
+  }
 
   buildCreateForm() {
     this.form = this.fb.group({
       name: [null, [Validators.required]],
       type: [this.categorySelected ? this.categorySelected.type : null, [Validators.required]],
-      categoryHierarchyId: [this.categorySelected ? this.categorySelected.id : null, []],
+      categoryHierarchyId: [this.categorySelected && !this.categorySelected.documents ? this.categorySelected.id : null, []],
     });
   }
 
   buildEditForm() {
     this.form = this.fb.group({
       name: [this.category?.name, [Validators.required]],
-      type: [{value: this.category?.type, disabled: true}, [Validators.required]],
+      type: [{ value: this.category?.type, disabled: true }, [Validators.required]],
       categoryHierarchyId: [this.category?.categoryHierarchyId, []],
     });
 

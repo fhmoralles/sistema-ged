@@ -1,89 +1,17 @@
-2023-02-07 09:38:03,506 desktop-9uho24c sistemaged-dev.jar[15168] INFO  [org.fly.cor.int.dat.bas.BaseDatabaseType] (Quarkus Main Thread) Database: jdbc:postgresql://localhost:5432/sistemaGED (PostgreSQL 13.2)
-2023-02-07 09:38:03,528 desktop-9uho24c sistemaged-dev.jar[15168] INFO  [org.fly.cor.int.com.DbValidate] (Quarkus Main Thread) Successfully validated 5 migrations (execution time 00:00.014s)
-2023-02-07 09:38:03,573 desktop-9uho24c sistemaged-dev.jar[15168] INFO  [org.fly.cor.int.com.DbMigrate] (Quarkus Main Thread) Current version of schema "public": 2023.02.06.15.35.22
-2023-02-07 09:38:03,574 desktop-9uho24c sistemaged-dev.jar[15168] WARN  [org.fly.cor.int.com.DbMigrate] (Quarkus Main Thread) outOfOrder mode is active. Migration of schema "public" may not be reproducible.
-2023-02-07 09:38:03,576 desktop-9uho24c sistemaged-dev.jar[15168] INFO  [org.fly.cor.int.com.DbMigrate] (Quarkus Main Thread) Schema "public" is up to date. No migration necessary.
-2023-02-07 09:38:03,645 desktop-9uho24c sistemaged-dev.jar[15168] INFO  [io.qua.sch.run.SimpleScheduler] (Quarkus Main Thread) No scheduled business methods found - Simple scheduler will not be started
-2023-02-07 09:38:03,650 desktop-9uho24c sistemaged-dev.jar[15168] INFO  [io.quarkus] (Quarkus Main Thread) sistemaged 0.0.0.1 on JVM (powered by Quarkus 2.15.0.Final) started in 0.937s. Listening on: http://localhost:8080
-2023-02-07 09:38:03,651 desktop-9uho24c sistemaged-dev.jar[15168] INFO  [io.quarkus] (Quarkus Main Thread) Profile dev activated. Live Coding activated.
-2023-02-07 09:38:03,652 desktop-9uho24c sistemaged-dev.jar[15168] INFO  [io.quarkus] (Quarkus Main Thread) Installed features: [agroal, amazon-s3, cdi, flyway, hibernate-orm, hibernate-validator, jdbc-postgresql, mailer, narayana-jta, qute, reactive-routes, resteasy, resteasy-jackson, resteasy-mutiny, scheduler, security, smallrye-context-propagation, smallrye-jwt, smallrye-openapi, swagger-ui, vertx]
-2023-02-07 09:38:03,653 desktop-9uho24c sistemaged-dev.jar[15168] INFO  [io.qua.dep.dev.RuntimeUpdatesProcessor] (vert.x-worker-thread-0) Live reload total time: 3.478s 
-2023-02-07 09:38:03,697 desktop-9uho24c sistemaged-dev.jar[15168] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /category/first/level from IP 127.0.0.1:51534
-2023-02-07 09:38:06,010 desktop-9uho24c sistemaged-dev.jar[15168] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /category/select/tree from IP 127.0.0.1:51534
-2023-02-07 09:38:06,016 desktop-9uho24c sistemaged-dev.jar[15168] ERROR [br.com.thi.ged.inf.jax.exm.RuntimeExceptionMapper] (executor-thread-0) Não foi possível realizar a operação!: java.lang.NullPointerException
-	at br.com.thinkproject.ged.category.CategoryRepository.filterAndCategoryHierarchyIsNull(CategoryRepository.java:20)
-	at br.com.thinkproject.ged.category.CategoryRepository_Subclass.filterAndCategoryHierarchyIsNull$$superforward1(Unknown Source)
-	at br.com.thinkproject.ged.category.CategoryRepository_Subclass$$function$$55.apply(Unknown Source)
-	at io.quarkus.arc.impl.AroundInvokeInvocationContext.proceed(AroundInvokeInvocationContext.java:54)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorBase.invokeInCallerTx(TransactionalInterceptorBase.java:303)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorRequired.doIntercept(TransactionalInterceptorRequired.java:40)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorBase.intercept(TransactionalInterceptorBase.java:58)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorRequired.intercept(TransactionalInterceptorRequired.java:32)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorRequired_Bean.intercept(Unknown Source)
-	at io.quarkus.arc.impl.InterceptorInvocation.invoke(InterceptorInvocation.java:42)
-	at io.quarkus.arc.impl.AroundInvokeInvocationContext.perform(AroundInvokeInvocationContext.java:41)
-	at io.quarkus.arc.impl.InvocationContexts.performAroundInvoke(InvocationContexts.java:33)
-	at br.com.thinkproject.ged.category.CategoryRepository_Subclass.filterAndCategoryHierarchyIsNull(Unknown Source)
-	at br.com.thinkproject.ged.category.CategoryRepository_ClientProxy.filterAndCategoryHierarchyIsNull(Unknown Source)
-	at br.com.thinkproject.ged.category.CategoryService.filterFirstLevel(CategoryService.java:29)
-	at br.com.thinkproject.ged.category.CategoryService_Subclass.filterFirstLevel$$superforward1(Unknown Source)
-	at br.com.thinkproject.ged.category.CategoryService_Subclass$$function$$15.apply(Unknown Source)
-	at io.quarkus.arc.impl.AroundInvokeInvocationContext.proceed(AroundInvokeInvocationContext.java:54)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorBase.invokeInCallerTx(TransactionalInterceptorBase.java:303)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorRequired.doIntercept(TransactionalInterceptorRequired.java:40)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorBase.intercept(TransactionalInterceptorBase.java:58)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorRequired.intercept(TransactionalInterceptorRequired.java:32)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorRequired_Bean.intercept(Unknown Source)
-	at io.quarkus.arc.impl.InterceptorInvocation.invoke(InterceptorInvocation.java:42)
-	at io.quarkus.arc.impl.AroundInvokeInvocationContext.perform(AroundInvokeInvocationContext.java:41)
-	at io.quarkus.arc.impl.InvocationContexts.performAroundInvoke(InvocationContexts.java:33)
-	at br.com.thinkproject.ged.category.CategoryService_Subclass.filterFirstLevel(Unknown Source)
-	at br.com.thinkproject.ged.category.CategoryService_ClientProxy.filterFirstLevel(Unknown Source)
-	at br.com.thinkproject.ged.category.CategoryResource.listSelectTree(CategoryResource.java:56)
-	at br.com.thinkproject.ged.category.CategoryResource_Subclass.listSelectTree$$superforward1(Unknown Source)
-	at br.com.thinkproject.ged.category.CategoryResource_Subclass$$function$$12.apply(Unknown Source)
-	at io.quarkus.arc.impl.AroundInvokeInvocationContext.proceed(AroundInvokeInvocationContext.java:54)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorBase.invokeInOurTx(TransactionalInterceptorBase.java:133)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorBase.invokeInOurTx(TransactionalInterceptorBase.java:104)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorRequired.doIntercept(TransactionalInterceptorRequired.java:38)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorBase.intercept(TransactionalInterceptorBase.java:58)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorRequired.intercept(TransactionalInterceptorRequired.java:32)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorRequired_Bean.intercept(Unknown Source)
-	at io.quarkus.arc.impl.InterceptorInvocation.invoke(InterceptorInvocation.java:42)
-	at io.quarkus.arc.impl.AroundInvokeInvocationContext.perform(AroundInvokeInvocationContext.java:41)
-	at io.quarkus.arc.impl.InvocationContexts.performAroundInvoke(InvocationContexts.java:33)
-	at br.com.thinkproject.ged.category.CategoryResource_Subclass.listSelectTree(Unknown Source)
-	at br.com.thinkproject.ged.category.CategoryResource_ClientProxy.listSelectTree(Unknown Source)
-	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
-	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
-	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
-	at org.jboss.resteasy.core.MethodInjectorImpl.invoke(MethodInjectorImpl.java:170)
-	at org.jboss.resteasy.core.MethodInjectorImpl.invoke(MethodInjectorImpl.java:130)
-	at org.jboss.resteasy.core.ResourceMethodInvoker.internalInvokeOnTarget(ResourceMethodInvoker.java:660)
-	at org.jboss.resteasy.core.ResourceMethodInvoker.invokeOnTargetAfterFilter(ResourceMethodInvoker.java:524)
-	at org.jboss.resteasy.core.ResourceMethodInvoker.lambda$invokeOnTarget$2(ResourceMethodInvoker.java:474)
-	at org.jboss.resteasy.core.interception.jaxrs.PreMatchContainerRequestContext.filter(PreMatchContainerRequestContext.java:364)
-	at org.jboss.resteasy.core.ResourceMethodInvoker.invokeOnTarget(ResourceMethodInvoker.java:476)
-	at org.jboss.resteasy.core.ResourceMethodInvoker.invoke(ResourceMethodInvoker.java:434)
-	at org.jboss.resteasy.core.ResourceMethodInvoker.invoke(ResourceMethodInvoker.java:408)
-	at org.jboss.resteasy.core.ResourceMethodInvoker.invoke(ResourceMethodInvoker.java:69)
-	at org.jboss.resteasy.core.SynchronousDispatcher.invoke(SynchronousDispatcher.java:492)
-	at org.jboss.resteasy.core.SynchronousDispatcher.lambda$invoke$4(SynchronousDispatcher.java:261)
-	at org.jboss.resteasy.core.SynchronousDispatcher.lambda$preprocess$0(SynchronousDispatcher.java:161)
-	at org.jboss.resteasy.core.interception.jaxrs.PreMatchContainerRequestContext.filter(PreMatchContainerRequestContext.java:364)
-	at org.jboss.resteasy.core.SynchronousDispatcher.preprocess(SynchronousDispatcher.java:164)
-	at org.jboss.resteasy.core.SynchronousDispatcher.invoke(SynchronousDispatcher.java:247)
-	at io.quarkus.resteasy.runtime.standalone.RequestDispatcher.service(RequestDispatcher.java:82)
-	at io.quarkus.resteasy.runtime.standalone.VertxRequestHandler.dispatch(VertxRequestHandler.java:147)
-	at io.quarkus.resteasy.runtime.standalone.VertxRequestHandler$1.run(VertxRequestHandler.java:93)
-	at io.quarkus.vertx.core.runtime.VertxCoreRecorder$14.runWith(VertxCoreRecorder.java:576)
-	at org.jboss.threads.EnhancedQueueExecutor$Task.run(EnhancedQueueExecutor.java:2449)
-	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1478)
-	at org.jboss.threads.DelegatingRunnable.run(DelegatingRunnable.java:29)
-	at org.jboss.threads.ThreadLocalResettingRunnable.run(ThreadLocalResettingRunnable.java:29)
-	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
-	at java.base/java.lang.Thread.run(Thread.java:834)
-
-2023-02-07 09:38:43,009 desktop-9uho24c sistemaged-dev.jar[15168] INFO  [io.qua.dep.dev.RuntimeUpdatesProcessor] (vert.x-worker-thread-0) Restarting quarkus due to changes in CategoryResource.class.
-2023-02-07 09:38:43,034 desktop-9uho24c sistemaged-dev.jar[15168] INFO  [io.quarkus] (Quarkus Main Thread) sistemaged stopped in 0.023s
+2023-02-10 14:10:54,431 desktop-9uho24c sistemaged-dev.jar[22540] INFO  [org.fly.cor.int.dat.bas.BaseDatabaseType] (Quarkus Main Thread) Database: jdbc:postgresql://localhost:5432/sistemaGED (PostgreSQL 13.2)
+2023-02-10 14:10:54,445 desktop-9uho24c sistemaged-dev.jar[22540] INFO  [org.fly.cor.int.com.DbValidate] (Quarkus Main Thread) Successfully validated 7 migrations (execution time 00:00.009s)
+2023-02-10 14:10:54,488 desktop-9uho24c sistemaged-dev.jar[22540] INFO  [org.fly.cor.int.com.DbMigrate] (Quarkus Main Thread) Current version of schema "public": 2023.02.07.10.24.54
+2023-02-10 14:10:54,489 desktop-9uho24c sistemaged-dev.jar[22540] WARN  [org.fly.cor.int.com.DbMigrate] (Quarkus Main Thread) outOfOrder mode is active. Migration of schema "public" may not be reproducible.
+2023-02-10 14:10:54,491 desktop-9uho24c sistemaged-dev.jar[22540] INFO  [org.fly.cor.int.com.DbMigrate] (Quarkus Main Thread) Schema "public" is up to date. No migration necessary.
+2023-02-10 14:10:54,541 desktop-9uho24c sistemaged-dev.jar[22540] INFO  [io.qua.sch.run.SimpleScheduler] (Quarkus Main Thread) No scheduled business methods found - Simple scheduler will not be started
+2023-02-10 14:10:54,545 desktop-9uho24c sistemaged-dev.jar[22540] INFO  [io.quarkus] (Quarkus Main Thread) sistemaged 0.0.0.1 on JVM (powered by Quarkus 2.15.0.Final) started in 0.784s. Listening on: http://localhost:8080
+2023-02-10 14:10:54,546 desktop-9uho24c sistemaged-dev.jar[22540] INFO  [io.quarkus] (Quarkus Main Thread) Profile dev activated. Live Coding activated.
+2023-02-10 14:10:54,547 desktop-9uho24c sistemaged-dev.jar[22540] INFO  [io.quarkus] (Quarkus Main Thread) Installed features: [agroal, amazon-s3, cdi, flyway, hibernate-orm, hibernate-validator, jdbc-postgresql, mailer, narayana-jta, qute, reactive-routes, resteasy, resteasy-jackson, resteasy-mutiny, scheduler, security, smallrye-context-propagation, smallrye-jwt, smallrye-openapi, swagger-ui, vertx]
+2023-02-10 14:10:54,548 desktop-9uho24c sistemaged-dev.jar[22540] INFO  [io.qua.dep.dev.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Live reload total time: 1.347s 
+2023-02-10 14:10:54,561 desktop-9uho24c sistemaged-dev.jar[22540] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/3 from IP 127.0.0.1:58337
+2023-02-10 14:10:54,661 desktop-9uho24c sistemaged-dev.jar[22540] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/active from IP 127.0.0.1:58337
+2023-02-10 14:10:54,686 desktop-9uho24c sistemaged-dev.jar[22540] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /category/select/tree from IP 127.0.0.1:58337
+2023-02-10 14:10:59,546 desktop-9uho24c sistemaged-dev.jar[22540] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request PUT /document/3 from IP 127.0.0.1:58337
+2023-02-10 14:10:59,620 desktop-9uho24c sistemaged-dev.jar[22540] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:58337
+2023-02-10 14:11:21,751 desktop-9uho24c sistemaged-dev.jar[22540] INFO  [io.qua.dep.dev.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Restarting quarkus due to changes in DocumentService.class.
+2023-02-10 14:11:21,760 desktop-9uho24c sistemaged-dev.jar[22540] INFO  [io.quarkus] (Quarkus Main Thread) sistemaged stopped in 0.008s
