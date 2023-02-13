@@ -15,6 +15,8 @@ public class CategoryDTO {
     private List<CategoryDTO> children;
     private List<DocumentBasicDTO> documents;
 
+    private String directoryHierarchy = "";
+
     public CategoryDTO(Category category) {
         this.id = category.getId();
         this.name = category.getName();
@@ -32,6 +34,16 @@ public class CategoryDTO {
         if (!category.getDocuments().isEmpty()) {
             this.documents = DocumentBasicDTO.
                 ofEntities(category.getDocuments());
+        }
+
+        this.buildDirectoryHierarchy(category);
+        System.out.println(this.directoryHierarchy);
+    }
+
+    public void buildDirectoryHierarchy(Category category) {
+        directoryHierarchy = String.format("%s/" + directoryHierarchy, category.getName());
+        if (category.getCategoryHierarchy() != null) {
+            this.buildDirectoryHierarchy(category.getCategoryHierarchy());
         }
     }
 

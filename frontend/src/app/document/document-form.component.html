@@ -116,13 +116,18 @@
       </app-file-upload>
 
       <img *ngIf="isDoc(file.objectKey)" src="../../assets/images/doc.png" style="width: 100px; margin-bottom: 10px;" />
-      <img *ngIf="isPdf(file.objectKey)" src="../../assets/images/pdf.png" style="width: 100px" />
-      <img *ngIf="isExcel(file.objectKey)" src="../../assets/images/excel.png" style="width: 100px" />
-      <img *ngIf="isFile(file.objectKey)" src="../../assets/images/file.png" style="width: 100px; margin-bottom: 10px;" />
+      <img *ngIf="isPdf(file.objectKey)" src="../../assets/images/pdf.png" style="width: 100px; margin-bottom: 10px;" />
+      <img *ngIf="isExcel(file.objectKey)" src="../../assets/images/excel.png"
+        style="width: 100px; margin-bottom: 10px;" />
+      <img *ngIf="isFile(file.objectKey)" src="../../assets/images/file.png"
+        style="width: 100px; margin-bottom: 10px;" />
+      <img *ngIf="isVideo(file.objectKey)" src="../../assets/images/video.png"
+        style="width: 100px; margin-bottom: 10px;" />
+
       <span *ngIf="!isImage(file.objectKey)"><br></span>
-      
+
       <span>{{file.name.substring(0, 15)}}<br></span>
-      
+
       <button type="button" nz-button (click)="downLoadFile(file)" class="m-1" nzSize="small" nz-tooltip
         nzTooltipTitle="Download">
         <span nz-icon nzType="download" nzTheme="outline"></span>

@@ -260,7 +260,12 @@ export class DocumentFormComponent extends CheckPermissoesFormComponent implemen
   }
 
   isImage(url: any) {
-    return url.indexOf('.jpg') >= 0 || url.indexOf('.png') >= 0 || url.indexOf('.jpeg') >= 0;
+    return url.indexOf('.jpg') >= 0 || url.indexOf('.png') >= 0 || url.indexOf('.PNG') >= 0
+     || url.indexOf('.jpeg') >= 0;
+  }
+
+  isVideo(url: any) {
+    return url.indexOf('.mp4') >= 0;
   }
 
   isPdf(url: any) {
@@ -276,7 +281,7 @@ export class DocumentFormComponent extends CheckPermissoesFormComponent implemen
   }
 
   isFile(url: any) {
-    return !this.isImage(url) && !this.isPdf(url) && !this.isDoc(url) && !this.isExcel(url);
+    return !this.isImage(url) && !this.isPdf(url) && !this.isDoc(url) && !this.isExcel(url) && !this.isVideo(url);
   }
 
 }

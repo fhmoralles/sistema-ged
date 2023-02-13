@@ -53,8 +53,7 @@ export interface DocumentFileParams {
 
 export interface DocumentFilter extends PaginationFilter {
   search?: string;
-  companyId?: number;
-  customerId?: number;
+  categoryId?: number;
 }
 
 @Injectable({

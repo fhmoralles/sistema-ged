@@ -12,4 +12,6 @@ public class DocumentFilter extends PaginationFilter {
     @QueryParam("search")
     private String search;
 
+    @QueryParam("categoryId")
+    private Long categoryId;
 }

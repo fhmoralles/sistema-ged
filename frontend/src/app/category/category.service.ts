@@ -16,6 +16,7 @@ export interface CategoryDTO {
   categoryHierarchyId: number;
   children: CategoryDTO[];
   documents: DocumentBasicDTO[];
+  directoryHierarchy: String;
 }
 
 export interface CategorySelectTreeDTO {

@@ -1,135 +1,15 @@
-2023-02-10 14:09:14,451 desktop-9uho24c sistemaged-dev.jar[22540] INFO  [org.fly.cor.int.dat.bas.BaseDatabaseType] (Quarkus Main Thread) Database: jdbc:postgresql://localhost:5432/sistemaGED (PostgreSQL 13.2)
-2023-02-10 14:09:14,466 desktop-9uho24c sistemaged-dev.jar[22540] INFO  [org.fly.cor.int.com.DbValidate] (Quarkus Main Thread) Successfully validated 7 migrations (execution time 00:00.010s)
-2023-02-10 14:09:14,506 desktop-9uho24c sistemaged-dev.jar[22540] INFO  [org.fly.cor.int.com.DbMigrate] (Quarkus Main Thread) Current version of schema "public": 2023.02.07.10.24.54
-2023-02-10 14:09:14,507 desktop-9uho24c sistemaged-dev.jar[22540] WARN  [org.fly.cor.int.com.DbMigrate] (Quarkus Main Thread) outOfOrder mode is active. Migration of schema "public" may not be reproducible.
-2023-02-10 14:09:14,508 desktop-9uho24c sistemaged-dev.jar[22540] INFO  [org.fly.cor.int.com.DbMigrate] (Quarkus Main Thread) Schema "public" is up to date. No migration necessary.
-2023-02-10 14:09:14,557 desktop-9uho24c sistemaged-dev.jar[22540] INFO  [io.qua.sch.run.SimpleScheduler] (Quarkus Main Thread) No scheduled business methods found - Simple scheduler will not be started
-2023-02-10 14:09:14,561 desktop-9uho24c sistemaged-dev.jar[22540] INFO  [io.quarkus] (Quarkus Main Thread) sistemaged 0.0.0.1 on JVM (powered by Quarkus 2.15.0.Final) started in 0.868s. Listening on: http://localhost:8080
-2023-02-10 14:09:14,562 desktop-9uho24c sistemaged-dev.jar[22540] INFO  [io.quarkus] (Quarkus Main Thread) Profile dev activated. Live Coding activated.
-2023-02-10 14:09:14,563 desktop-9uho24c sistemaged-dev.jar[22540] INFO  [io.quarkus] (Quarkus Main Thread) Installed features: [agroal, amazon-s3, cdi, flyway, hibernate-orm, hibernate-validator, jdbc-postgresql, mailer, narayana-jta, qute, reactive-routes, resteasy, resteasy-jackson, resteasy-mutiny, scheduler, security, smallrye-context-propagation, smallrye-jwt, smallrye-openapi, swagger-ui, vertx]
-2023-02-10 14:09:14,563 desktop-9uho24c sistemaged-dev.jar[22540] INFO  [io.qua.dep.dev.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Live reload total time: 1.446s 
-2023-02-10 14:09:14,577 desktop-9uho24c sistemaged-dev.jar[22540] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/3 from IP 127.0.0.1:58337
-2023-02-10 14:09:14,695 desktop-9uho24c sistemaged-dev.jar[22540] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/active from IP 127.0.0.1:58337
-2023-02-10 14:09:14,711 desktop-9uho24c sistemaged-dev.jar[22540] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /category/select/tree from IP 127.0.0.1:58337
-2023-02-10 14:09:16,209 desktop-9uho24c sistemaged-dev.jar[22540] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request PUT /document/3 from IP 127.0.0.1:58337
-2023-02-10 14:09:16,243 desktop-9uho24c sistemaged-dev.jar[22540] ERROR [br.com.thi.ged.inf.jax.exm.RuntimeExceptionMapper] (executor-thread-0) Não foi possível realizar a operação!: com.querydsl.core.NonUniqueResultException: javax.persistence.NonUniqueResultException: query did not return a unique result: 2
-	at com.querydsl.jpa.impl.AbstractJPAQuery.fetchOne(AbstractJPAQuery.java:331)
-	at br.com.thinkproject.ged.infra.persistence.repository.ReadEntityRepository.findOneWhere(ReadEntityRepository.java:90)
-	at br.com.thinkproject.ged.document.file.DocumentFileRepository_Subclass.findOneWhere$$superforward1(Unknown Source)
-	at br.com.thinkproject.ged.document.file.DocumentFileRepository_Subclass$$function$$390.apply(Unknown Source)
-	at io.quarkus.arc.impl.AroundInvokeInvocationContext.proceed(AroundInvokeInvocationContext.java:54)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorBase.invokeInCallerTx(TransactionalInterceptorBase.java:303)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorRequired.doIntercept(TransactionalInterceptorRequired.java:40)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorBase.intercept(TransactionalInterceptorBase.java:58)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorRequired.intercept(TransactionalInterceptorRequired.java:32)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorRequired_Bean.intercept(Unknown Source)
-	at io.quarkus.arc.impl.InterceptorInvocation.invoke(InterceptorInvocation.java:42)
-	at io.quarkus.arc.impl.AroundInvokeInvocationContext.perform(AroundInvokeInvocationContext.java:41)
-	at io.quarkus.arc.impl.InvocationContexts.performAroundInvoke(InvocationContexts.java:33)
-	at br.com.thinkproject.ged.document.file.DocumentFileRepository_Subclass.findOneWhere(Unknown Source)
-	at br.com.thinkproject.ged.document.file.DocumentFileRepository.filterByDocumentAndFile(DocumentFileRepository.java:23)
-	at br.com.thinkproject.ged.document.file.DocumentFileRepository_Subclass.filterByDocumentAndFile$$superforward1(Unknown Source)
-	at br.com.thinkproject.ged.document.file.DocumentFileRepository_Subclass$$function$$396.apply(Unknown Source)
-	at io.quarkus.arc.impl.AroundInvokeInvocationContext.proceed(AroundInvokeInvocationContext.java:54)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorBase.invokeInCallerTx(TransactionalInterceptorBase.java:303)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorRequired.doIntercept(TransactionalInterceptorRequired.java:40)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorBase.intercept(TransactionalInterceptorBase.java:58)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorRequired.intercept(TransactionalInterceptorRequired.java:32)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorRequired_Bean.intercept(Unknown Source)
-	at io.quarkus.arc.impl.InterceptorInvocation.invoke(InterceptorInvocation.java:42)
-	at io.quarkus.arc.impl.AroundInvokeInvocationContext.perform(AroundInvokeInvocationContext.java:41)
-	at io.quarkus.arc.impl.InvocationContexts.performAroundInvoke(InvocationContexts.java:33)
-	at br.com.thinkproject.ged.document.file.DocumentFileRepository_Subclass.filterByDocumentAndFile(Unknown Source)
-	at br.com.thinkproject.ged.document.file.DocumentFileRepository_ClientProxy.filterByDocumentAndFile(Unknown Source)
-	at br.com.thinkproject.ged.document.file.DocumentFileService.createOrUpdate(DocumentFileService.java:39)
-	at br.com.thinkproject.ged.document.file.DocumentFileService_Subclass.createOrUpdate$$superforward1(Unknown Source)
-	at br.com.thinkproject.ged.document.file.DocumentFileService_Subclass$$function$$98.apply(Unknown Source)
-	at io.quarkus.arc.impl.AroundInvokeInvocationContext.proceed(AroundInvokeInvocationContext.java:54)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorBase.invokeInCallerTx(TransactionalInterceptorBase.java:303)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorRequired.doIntercept(TransactionalInterceptorRequired.java:40)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorBase.intercept(TransactionalInterceptorBase.java:58)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorRequired.intercept(TransactionalInterceptorRequired.java:32)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorRequired_Bean.intercept(Unknown Source)
-	at io.quarkus.arc.impl.InterceptorInvocation.invoke(InterceptorInvocation.java:42)
-	at io.quarkus.arc.impl.AroundInvokeInvocationContext.perform(AroundInvokeInvocationContext.java:41)
-	at io.quarkus.arc.impl.InvocationContexts.performAroundInvoke(InvocationContexts.java:33)
-	at br.com.thinkproject.ged.document.file.DocumentFileService_Subclass.createOrUpdate(Unknown Source)
-	at br.com.thinkproject.ged.document.file.DocumentFileService_ClientProxy.createOrUpdate(Unknown Source)
-	at br.com.thinkproject.ged.document.DocumentService.lambda$extractedUpdateReferences$2(DocumentService.java:136)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
-	at br.com.thinkproject.ged.document.DocumentService.extractedUpdateReferences(DocumentService.java:136)
-	at br.com.thinkproject.ged.document.DocumentService.update(DocumentService.java:112)
-	at br.com.thinkproject.ged.document.DocumentService_Subclass.update$$superforward1(Unknown Source)
-	at br.com.thinkproject.ged.document.DocumentService_Subclass$$function$$112.apply(Unknown Source)
-	at io.quarkus.arc.impl.AroundInvokeInvocationContext.proceed(AroundInvokeInvocationContext.java:54)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorBase.invokeInCallerTx(TransactionalInterceptorBase.java:303)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorRequired.doIntercept(TransactionalInterceptorRequired.java:40)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorBase.intercept(TransactionalInterceptorBase.java:58)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorRequired.intercept(TransactionalInterceptorRequired.java:32)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorRequired_Bean.intercept(Unknown Source)
-	at io.quarkus.arc.impl.InterceptorInvocation.invoke(InterceptorInvocation.java:42)
-	at io.quarkus.arc.impl.AroundInvokeInvocationContext.perform(AroundInvokeInvocationContext.java:41)
-	at io.quarkus.arc.impl.InvocationContexts.performAroundInvoke(InvocationContexts.java:33)
-	at br.com.thinkproject.ged.document.DocumentService_Subclass.update(Unknown Source)
-	at br.com.thinkproject.ged.document.DocumentService_ClientProxy.update(Unknown Source)
-	at br.com.thinkproject.ged.document.DocumentResource.update(DocumentResource.java:62)
-	at br.com.thinkproject.ged.document.DocumentResource_Subclass.update$$superforward1(Unknown Source)
-	at br.com.thinkproject.ged.document.DocumentResource_Subclass$$function$$75.apply(Unknown Source)
-	at io.quarkus.arc.impl.AroundInvokeInvocationContext.proceed(AroundInvokeInvocationContext.java:54)
-	at io.quarkus.hibernate.validator.runtime.interceptor.AbstractMethodValidationInterceptor.validateMethodInvocation(AbstractMethodValidationInterceptor.java:71)
-	at io.quarkus.hibernate.validator.runtime.jaxrs.JaxrsEndPointValidationInterceptor.validateMethodInvocation(JaxrsEndPointValidationInterceptor.java:35)
-	at io.quarkus.hibernate.validator.runtime.jaxrs.JaxrsEndPointValidationInterceptor_Bean.intercept(Unknown Source)
-	at io.quarkus.arc.impl.InterceptorInvocation.invoke(InterceptorInvocation.java:42)
-	at io.quarkus.arc.impl.AroundInvokeInvocationContext.proceed(AroundInvokeInvocationContext.java:50)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorBase.invokeInOurTx(TransactionalInterceptorBase.java:133)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorBase.invokeInOurTx(TransactionalInterceptorBase.java:104)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorRequired.doIntercept(TransactionalInterceptorRequired.java:38)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorBase.intercept(TransactionalInterceptorBase.java:58)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorRequired.intercept(TransactionalInterceptorRequired.java:32)
-	at io.quarkus.narayana.jta.runtime.interceptor.TransactionalInterceptorRequired_Bean.intercept(Unknown Source)
-	at io.quarkus.arc.impl.InterceptorInvocation.invoke(InterceptorInvocation.java:42)
-	at io.quarkus.arc.impl.AroundInvokeInvocationContext.perform(AroundInvokeInvocationContext.java:41)
-	at io.quarkus.arc.impl.InvocationContexts.performAroundInvoke(InvocationContexts.java:33)
-	at br.com.thinkproject.ged.document.DocumentResource_Subclass.update(Unknown Source)
-	at br.com.thinkproject.ged.document.DocumentResource_ClientProxy.update(Unknown Source)
-	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
-	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
-	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
-	at org.jboss.resteasy.core.MethodInjectorImpl.invoke(MethodInjectorImpl.java:170)
-	at org.jboss.resteasy.core.MethodInjectorImpl.invoke(MethodInjectorImpl.java:130)
-	at org.jboss.resteasy.core.ResourceMethodInvoker.internalInvokeOnTarget(ResourceMethodInvoker.java:660)
-	at org.jboss.resteasy.core.ResourceMethodInvoker.invokeOnTargetAfterFilter(ResourceMethodInvoker.java:524)
-	at org.jboss.resteasy.core.ResourceMethodInvoker.lambda$invokeOnTarget$2(ResourceMethodInvoker.java:474)
-	at org.jboss.resteasy.core.interception.jaxrs.PreMatchContainerRequestContext.filter(PreMatchContainerRequestContext.java:364)
-	at org.jboss.resteasy.core.ResourceMethodInvoker.invokeOnTarget(ResourceMethodInvoker.java:476)
-	at org.jboss.resteasy.core.ResourceMethodInvoker.invoke(ResourceMethodInvoker.java:434)
-	at org.jboss.resteasy.core.ResourceMethodInvoker.invoke(ResourceMethodInvoker.java:408)
-	at org.jboss.resteasy.core.ResourceMethodInvoker.invoke(ResourceMethodInvoker.java:69)
-	at org.jboss.resteasy.core.SynchronousDispatcher.invoke(SynchronousDispatcher.java:492)
-	at org.jboss.resteasy.core.SynchronousDispatcher.lambda$invoke$4(SynchronousDispatcher.java:261)
-	at org.jboss.resteasy.core.SynchronousDispatcher.lambda$preprocess$0(SynchronousDispatcher.java:161)
-	at org.jboss.resteasy.core.interception.jaxrs.PreMatchContainerRequestContext.filter(PreMatchContainerRequestContext.java:364)
-	at org.jboss.resteasy.core.SynchronousDispatcher.preprocess(SynchronousDispatcher.java:164)
-	at org.jboss.resteasy.core.SynchronousDispatcher.invoke(SynchronousDispatcher.java:247)
-	at io.quarkus.resteasy.runtime.standalone.RequestDispatcher.service(RequestDispatcher.java:82)
-	at io.quarkus.resteasy.runtime.standalone.VertxRequestHandler.dispatch(VertxRequestHandler.java:147)
-	at io.quarkus.resteasy.runtime.standalone.VertxRequestHandler$1.run(VertxRequestHandler.java:93)
-	at io.quarkus.vertx.core.runtime.VertxCoreRecorder$14.runWith(VertxCoreRecorder.java:576)
-	at org.jboss.threads.EnhancedQueueExecutor$Task.run(EnhancedQueueExecutor.java:2449)
-	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1478)
-	at org.jboss.threads.DelegatingRunnable.run(DelegatingRunnable.java:29)
-	at org.jboss.threads.ThreadLocalResettingRunnable.run(ThreadLocalResettingRunnable.java:29)
-	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
-	at java.base/java.lang.Thread.run(Thread.java:834)
-Caused by: javax.persistence.NonUniqueResultException: query did not return a unique result: 2
-	at org.hibernate.internal.ExceptionConverterImpl.convert(ExceptionConverterImpl.java:128)
-	at org.hibernate.query.internal.AbstractProducedQuery.getSingleResult(AbstractProducedQuery.java:1672)
-	at com.querydsl.jpa.impl.AbstractJPAQuery.getSingleResult(AbstractJPAQuery.java:214)
-	at com.querydsl.jpa.impl.AbstractJPAQuery.fetchOne(AbstractJPAQuery.java:326)
-	... 108 more
-
-2023-02-10 14:09:22,687 desktop-9uho24c sistemaged-dev.jar[22540] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request PUT /document/3 from IP 127.0.0.1:58337
-2023-02-10 14:09:22,739 desktop-9uho24c sistemaged-dev.jar[22540] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:58337
-2023-02-10 14:10:53,745 desktop-9uho24c sistemaged-dev.jar[22540] INFO  [io.qua.dep.dev.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Restarting quarkus due to changes in DocumentService.class.
-2023-02-10 14:10:53,755 desktop-9uho24c sistemaged-dev.jar[22540] INFO  [io.quarkus] (Quarkus Main Thread) sistemaged stopped in 0.008s
+2023-02-10 15:43:46,326 desktop-9uho24c sistemaged-dev.jar[22540] INFO  [org.fly.cor.int.dat.bas.BaseDatabaseType] (Quarkus Main Thread) Database: jdbc:postgresql://localhost:5432/sistemaGED (PostgreSQL 13.2)
+2023-02-10 15:43:46,340 desktop-9uho24c sistemaged-dev.jar[22540] INFO  [org.fly.cor.int.com.DbValidate] (Quarkus Main Thread) Successfully validated 7 migrations (execution time 00:00.010s)
+2023-02-10 15:43:46,382 desktop-9uho24c sistemaged-dev.jar[22540] INFO  [org.fly.cor.int.com.DbMigrate] (Quarkus Main Thread) Current version of schema "public": 2023.02.07.10.24.54
+2023-02-10 15:43:46,383 desktop-9uho24c sistemaged-dev.jar[22540] WARN  [org.fly.cor.int.com.DbMigrate] (Quarkus Main Thread) outOfOrder mode is active. Migration of schema "public" may not be reproducible.
+2023-02-10 15:43:46,385 desktop-9uho24c sistemaged-dev.jar[22540] INFO  [org.fly.cor.int.com.DbMigrate] (Quarkus Main Thread) Schema "public" is up to date. No migration necessary.
+2023-02-10 15:43:46,431 desktop-9uho24c sistemaged-dev.jar[22540] INFO  [io.qua.sch.run.SimpleScheduler] (Quarkus Main Thread) No scheduled business methods found - Simple scheduler will not be started
+2023-02-10 15:43:46,435 desktop-9uho24c sistemaged-dev.jar[22540] INFO  [io.quarkus] (Quarkus Main Thread) sistemaged 0.0.0.1 on JVM (powered by Quarkus 2.15.0.Final) started in 0.753s. Listening on: http://localhost:8080
+2023-02-10 15:43:46,436 desktop-9uho24c sistemaged-dev.jar[22540] INFO  [io.quarkus] (Quarkus Main Thread) Profile dev activated. Live Coding activated.
+2023-02-10 15:43:46,436 desktop-9uho24c sistemaged-dev.jar[22540] INFO  [io.quarkus] (Quarkus Main Thread) Installed features: [agroal, amazon-s3, cdi, flyway, hibernate-orm, hibernate-validator, jdbc-postgresql, mailer, narayana-jta, qute, reactive-routes, resteasy, resteasy-jackson, resteasy-mutiny, scheduler, security, smallrye-context-propagation, smallrye-jwt, smallrye-openapi, swagger-ui, vertx]
+2023-02-10 15:43:46,437 desktop-9uho24c sistemaged-dev.jar[22540] INFO  [io.qua.dep.dev.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Live reload total time: 1.395s 
+2023-02-10 15:43:46,450 desktop-9uho24c sistemaged-dev.jar[22540] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /category/36 from IP 127.0.0.1:59042
+2023-02-10 15:43:46,549 desktop-9uho24c sistemaged-dev.jar[22540] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /category/select/tree from IP 127.0.0.1:59042
+2023-02-10 15:43:46,565 desktop-9uho24c sistemaged-dev.jar[22540] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:59042
+2023-02-10 15:44:30,864 desktop-9uho24c sistemaged-dev.jar[22540] INFO  [io.qua.dep.dev.RuntimeUpdatesProcessor] (vert.x-worker-thread-1) Restarting quarkus due to changes in CategoryDTO.class.
+2023-02-10 15:44:30,873 desktop-9uho24c sistemaged-dev.jar[22540] INFO  [io.quarkus] (Quarkus Main Thread) sistemaged stopped in 0.008s

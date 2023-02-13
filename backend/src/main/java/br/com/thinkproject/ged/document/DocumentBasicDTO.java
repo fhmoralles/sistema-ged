@@ -12,7 +12,7 @@ public class DocumentBasicDTO {
     private String category;
     private String client;
     private String createdBy;
-    private String updateBy;
+    private String updatedBy;
 
     public DocumentBasicDTO(Document document) {
         this.id = document.getId();
@@ -24,7 +24,7 @@ public class DocumentBasicDTO {
         this.createdBy = document.getCreatedBy().getName();
 
         if (document.getUpdatedBy() != null) {
-            this.updateBy = document.getUpdatedBy().getName();
+            this.updatedBy = document.getUpdatedBy().getName();
         }
 
     }

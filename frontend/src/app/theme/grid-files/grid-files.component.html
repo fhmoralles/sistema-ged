@@ -1,0 +1,29 @@
+<nz-spin [nzSpinning]="loading">
+  <nz-card nzTitle="Arquivos" style="width: 100%;">
+    <div nz-card-grid style="width: 25%; max-height: 100%; text-align: center"
+      *ngFor="let file of files" (click)="downLoadFile(file)">
+      <app-file-upload *ngIf="isImage(file.objectKey)" [initialImageUrl]="file.objectKey" [showUploadList]="false"
+        [showButton]="false">
+      </app-file-upload>
+
+      <img *ngIf="isDoc(file.objectKey)" src="../../assets/images/doc.png"
+        style="width: 100px; margin-bottom: 10px;" />
+
+      <img *ngIf="isPdf(file.objectKey)" src="../../assets/images/pdf.png"
+        style="width: 100px; margin-bottom: 10px;" />
+
+      <img *ngIf="isExcel(file.objectKey)" src="../../assets/images/excel.png"
+        style="width: 100px; margin-bottom: 10px;" />
+
+      <img *ngIf="isFile(file.objectKey)" src="../../assets/images/file.png"
+        style="width: 100px; margin-bottom: 10px;" />
+
+      <img *ngIf="isVideo(file.objectKey)" src="../../assets/images/video.png"
+        style="width: 100px; margin-bottom: 10px;" />
+
+      <span *ngIf="!isImage(file.objectKey)"><br></span>
+
+      <span>{{file.name.substring(0, 22)}}<br></span>
+    </div>
+  </nz-card>
+</nz-spin>
