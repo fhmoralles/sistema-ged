@@ -17,7 +17,6 @@ export interface UserFullDTO {
   type: Type;
   email: string;
   clients: number[];
-  client: Client;
   active: boolean;
   contact: string;
   lastLogin: Date;
@@ -43,6 +42,7 @@ export interface UserParams {
 
 export interface UserFilter extends PaginationFilter {
   search?: string;
+  userType?: Type;
   companyId?: number;
   customerId?: number;
 }

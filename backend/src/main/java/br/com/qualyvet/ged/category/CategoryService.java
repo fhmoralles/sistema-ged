@@ -55,8 +55,15 @@ public class CategoryService {
     public Category update(long categoryId, CategoryParams params) {
 
         Category category = findByIdOrThrow(categoryId);
+        Category categoryHierarchy = null;
+        if (params.getCategoryHierarchyId() != null) {
+            categoryHierarchy = findByIdOrThrow(params.getCategoryHierarchyId());
+            validateLevelMoreThanFour(categoryHierarchy);
+        }
+
         category.update(
-            params.getName()
+            params.getName(),
+            categoryHierarchy
         );
         return categoryRepository.persist(category);
     }

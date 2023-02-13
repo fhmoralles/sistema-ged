@@ -21,6 +21,7 @@ public class UserRepository extends CrudEntityRepository<User> {
 
     public List<User> filter(UserFilter filters) {
         return searchQuery(filters.getSearch(), USER.name, USER.email)
+            .where(Queries.optional(USER.type::eq, filters.getUserType()))
             .orderBy(USER.id.asc())
             .fetch();
     }
@@ -28,7 +29,8 @@ public class UserRepository extends CrudEntityRepository<User> {
     public PaginationDTO<UserBasicDTO> filterPagination(UserFilter filters) {
 
         JPAQuery query = searchQuery(filters.getSearch(), USER.name,
-            USER.email).orderBy(USER.id.asc());
+            USER.email).where(Queries.optional(USER.type::eq, filters.getUserType()))
+            .orderBy(USER.id.asc());
 
         long total = query.fetchCount();
         List<User> users = query.fetch();

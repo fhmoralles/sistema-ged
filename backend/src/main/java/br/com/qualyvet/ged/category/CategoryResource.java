@@ -45,9 +45,16 @@ public class CategoryResource {
 
     @GET
     @Path("/first/level")
-    public List<CategoryDTO> filterFirstLevel(@BeanParam @Valid CategoryFilter filters) {
+    public List<CategoryDTO> listFirstLevel(@BeanParam @Valid CategoryFilter filters) {
         var categorys = categoryService.filterFirstLevel(filters);
         return CategoryDTO.ofEntities(categorys);
+    }
+
+    @GET
+    @Path("/select/tree")
+    public List<CategorySelectTreeDTO> listSelectTree(@BeanParam @Valid CategoryFilter filters) {
+        var categorys = categoryService.filterFirstLevel(filters);
+        return CategorySelectTreeDTO.ofEntities(categorys);
     }
 
     @POST

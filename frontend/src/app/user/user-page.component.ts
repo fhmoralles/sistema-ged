@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { untilComponentDestroyed } from '@w11k/ngx-componentdestroyed';
 import { Router } from '@angular/router';
 import { NzMessageService } from 'ng-zorro-antd/message';
-import { UserBasicDTO, UserFullDTO, UserFilter, UserService } from './user.service';
+import { UserBasicDTO, UserFullDTO, UserFilter, UserService, Type } from './user.service';
 import { CheckPermissoesPageComponent } from '../shared/utils/check-permissoes-page-component.service';
 import { Location } from '@angular/common';
 import { AuthService } from '../auth/auth.service';
@@ -21,6 +21,7 @@ export class UserPageComponent extends CheckPermissoesPageComponent implements O
   clients: any[] = [];
 
   search: string;
+  userType: Type;
   companyId: number | undefined;
   clientId: number | undefined;
 
@@ -30,13 +31,18 @@ export class UserPageComponent extends CheckPermissoesPageComponent implements O
 
   loading = false;
 
+  types = [
+    { label: 'Admin', value: Type.ADMIN },
+    { label: 'Cliente', value: Type.CLIENT },
+    { label: 'Técnico', value: Type.TECHNICAL }
+  ];
+
   constructor(
     private userService: UserService,
     protected message: NzMessageService,
     protected router: Router,
     protected location: Location,
-    protected authService: AuthService,
-    private clientService: ClientService
+    protected authService: AuthService
   ) {
     super();
   }
@@ -50,6 +56,7 @@ export class UserPageComponent extends CheckPermissoesPageComponent implements O
   list() {
       const filters: UserFilter = {
         search: this.search,
+        userType: this.userType,
         pageIndex: this.pageIndex,
         pageSize: this.pageSize
       };
@@ -75,10 +82,6 @@ export class UserPageComponent extends CheckPermissoesPageComponent implements O
 
   edit(user: UserFullDTO) {
     this.router.navigate(['usuarios', user.id]);
-  }
-
-  handleRowClick(user: UserFullDTO) {
-    this.router.navigate(['usuarios', 'view', user.id]);
   }
 
   deleteFn = (user: UserFullDTO) => this.userService.delete(user.id);

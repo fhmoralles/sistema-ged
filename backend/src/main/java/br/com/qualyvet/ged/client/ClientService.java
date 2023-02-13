@@ -47,6 +47,7 @@ public class ClientService {
             params.getPhone(), params.getCellphone(), params.getActive()
         );
 
+        validateUniqueCpfCnpj(client, params.getCnpjCpf());
         if (params.getImageFile() != null) {
             client.setImage(storageService
                 .createImageFile(params.getImageFile()));
@@ -59,9 +60,16 @@ public class ClientService {
         return clientRepository.persist(client);
     }
 
+    private void validateUniqueCpfCnpj(Client client, String cpfCnpj) {
+        if (clientRepository.existsUserWithCpfCnpj(client, cpfCnpj)) {
+            throw new BusinessException("Já existe uma empresa com o CPF/CNPJ: %s", cpfCnpj);
+        }
+    }
+
     public Client update(long clientId, ClientParams params) {
 
         Client client = findByIdOrThrow(clientId);
+        validateUniqueCpfCnpj(client, params.getCnpjCpf());
 
         client.update(
             params.getSocialName(), params.getTradeName(), params.getClientType(), params.getCnpjCpf(),

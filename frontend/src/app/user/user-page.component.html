@@ -19,7 +19,6 @@
   [deleteFn]="deleteFn"
   (list)="list()"
   (edit)="edit($event)"
-  (rowClick)="handleRowClick($event)"
   (pageIndexChange)="pageIndexChange($event)"
   (pageSizeChange)="pageSizeChange($event)"
   [loading]="loading"
@@ -34,7 +33,7 @@
   <ng-template #filtersTemplate>
     <form nz-form nzLayout="vertical">
       <div class="row">
-        <div class="col-12 col-xl-8">
+        <div class="col-12 col-xl-5">
           <nz-form-item>
             <nz-form-label>Nome / Login</nz-form-label>
             <input
@@ -45,6 +44,23 @@
             />
           </nz-form-item>
         </div>
+
+        <div class="col-12 col-xl-3">
+          <nz-form-item>
+            <nz-form-label>Perfil</nz-form-label>
+            <nz-form-control>
+              <nz-select
+                [(ngModel)]="userType"
+                nzShowSearch
+                [nzOptions]="types"
+                nzAllowClear 
+                [ngModelOptions]="{ standalone: true }"
+              >
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+
 
         <div class="col-12 col-xl-2" style="margin-top: 30px;">
           <nz-form-item>

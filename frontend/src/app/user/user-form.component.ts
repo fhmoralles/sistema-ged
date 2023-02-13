@@ -63,7 +63,6 @@ export class UserFormComponent extends CheckPermissoesFormComponent implements O
     super.ngOnInit();
     if (this.isCreating) {
       this.buildCreateForm();
-      this.setRandomPassword();
     } else {
       this.buildEditForm();
     }
@@ -94,7 +93,7 @@ export class UserFormComponent extends CheckPermissoesFormComponent implements O
       name: [null, [Validators.required]],
       type: [null, [Validators.required]],
       email: [null, [Validators.required, Validators.email]],
-      password: [, [Validators.required, Validators.minLength(1)]],
+      password: [, [Validators.required, Validators.minLength(8)]],
       passwordConfirmation: [null, [Validators.required, passwordConfirmationValidation('password')]],
       active: ['true', [Validators.required]],
       clients: [[]],
@@ -104,78 +103,22 @@ export class UserFormComponent extends CheckPermissoesFormComponent implements O
 
   buildEditForm() {
     this.form = this.fb.group({
-      name: [{ value: this.user?.name, disabled: this.isViewing }, [Validators.required]],
-      type: [{ value: this.user?.type, disabled: this.isViewing }, [Validators.required]],
-      email: [{ value: this.user?.email, disabled: this.isViewing }, [Validators.required, Validators.email]],
-      password: [{ value: null, disabled: this.isViewing }, []],
-      passwordConfirmation: [{ value: null, disabled: this.isViewing }, [passwordConfirmationValidation('password')]],
-      active: [{ value: this.user?.active ? 'true' : 'false', disabled: this.isViewing }, [Validators.required]],
-      lastLogin: [{ value: this.user?.lastLogin, disabled: this.isViewing }],
-      clients: [{ value: this.user?.clients, disabled: false }, []],
-      clientId: [{ value: this.user?.client?.id, disabled: this.isViewing }, []],
+      name: [this.user?.name, [Validators.required]],
+      type: [this.user?.type, [Validators.required]],
+      email: [this.user?.email, [Validators.required, Validators.email]],
+      password: [null, []],
+      passwordConfirmation: [null, [passwordConfirmationValidation('password')]],
+      active: [this.user?.active ? 'true' : 'false', [Validators.required]],
+      lastLogin: [this.user?.lastLogin],
+      clients: [this.user?.clients, []],
     });
 
     //
     this.cdr.detectChanges();
   }
 
-  setRandomPassword() {
-    const randomPassword = this.passwordGeneratorService.generateRandomPasswordByLength(8);
-
-    this.form.controls.password.setValue(randomPassword);
-    this.form.controls.passwordConfirmation.setValue(randomPassword);
-  }
-
-  setPasswordProgressBarColor(color: string) {
-    this.passwordProgressBarColor = color;
-  }
-
-  handlePasswordChange() {
-    const regexStrongPassword = /(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*\W)/;
-    const regexWeakPassword = /(?=.*\d)(?=.*?[A-Z]).{6,}/;
-    const passwordStrongEnough = regexStrongPassword.test(this.form.value.password);
-    const passwordWeak = regexWeakPassword.test(this.form.value.password);
-
-    if (passwordStrongEnough && !this.form.controls.password.hasError('minlength')) {
-      this.setPasswordProgressBarColor('#0FFF50');
-      return;
-    }
-
-    if (!passwordWeak || this.form.controls.password.hasError('minlength')) {
-      this.setPasswordProgressBarColor('#FF0000');
-      return;
-    }
-
-    this.setPasswordProgressBarColor('#2C7BE5');
-  }
-
-  get passwordValue() {
-    return this.form.value.password != null;
-  }
-
-  get progressColor() {
-    return this.passwordProgressBarColor;
-  }
-
-  getProgressColorByPasswordStrength() {
-    switch (this.passwordProgressBarColor) {
-      case '#FF0000':
-        return '#FF0000';
-      case '#0FFF50':
-        return '#0FFF50';
-      case '#2C7BE5':
-        return '#2C7BE5';
-    }
-
-    return '';
-  }
-
   get isCreating() {
     return this.user === null;
-  }
-
-  get isViewing() {
-    return this.user != null && this.router.url.indexOf('view') !== -1;
   }
 
   get successMessage() {
@@ -213,11 +156,7 @@ export class UserFormComponent extends CheckPermissoesFormComponent implements O
 
   handlePreviousOrNext(userId: number) {
     this.get(userId);
-    if (this.isViewing) {
-      this.router.navigate(['usuarios', 'view', userId]);
-    } else {
-      this.router.navigate(['usuarios', userId]);
-    }
+    this.router.navigate(['usuarios', userId]);
   }
 
   // handleSelectCompany() {
@@ -291,11 +230,6 @@ export class UserFormComponent extends CheckPermissoesFormComponent implements O
           this.loading = false;
           this.user = user;
           this.buildEditForm();
-          if (this.isViewing) {
-            for (const control of Object.values(this.form.controls)) {
-              control.disable();
-            }
-          }
         },
         (e) => {
           this.loading = false;

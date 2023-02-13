@@ -16,7 +16,8 @@ public class EmailService {
 
     public void sendPasswordRequestEmail(String email, String token) {
         String title = "Recuperação de Senha”";
-        String content = "";
+        String content = emailContentService.createEmailPasswordContent(token);
+
         this.sendEmail(email, title, content);
     }
 

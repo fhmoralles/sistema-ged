@@ -30,10 +30,6 @@ public class UserFullDTO {
         this.type = user.getType();
         this.email = user.getEmail();
 
-        if (user.getClient() != null) {
-            this.client = ClientBasicDTO.ofEntity(user.getClient());
-        }
-
         if (user.getClients() != null) {
             this.clients = user.getClients()
                 .stream().map(c -> c.getClient().getId()).collect(Collectors.toList());
