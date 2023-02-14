@@ -75,7 +75,9 @@ import {
   QuestionOutline,
   GroupOutline,
   SolutionOutline,
-  FlagOutline
+  FlagOutline,
+  FolderOutline,
+  ArrowLeftOutline
 } from '@ant-design/icons-angular/icons';
 
 const icons = [
@@ -152,7 +154,9 @@ const icons = [
   QuestionOutline,
   GroupOutline,
   SolutionOutline,
-  FlagOutline
+  FlagOutline,
+  FolderOutline,
+  ArrowLeftOutline
 ];
 
 @NgModule({

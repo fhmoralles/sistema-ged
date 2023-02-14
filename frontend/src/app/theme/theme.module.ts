@@ -69,6 +69,7 @@ import { NgxSummernoteModule } from 'ngx-summernote';
 import { NzTreeViewModule } from 'ng-zorro-antd/tree-view';
 import { NzTreeSelectModule } from 'ng-zorro-antd/tree-select';
 import { GridFilesComponent } from './grid-files/grid-files.component';
+import { NzBadgeModule } from 'ng-zorro-antd/badge';
 
 const publicComponents = [
   DashboardLayoutComponent,
@@ -82,7 +83,7 @@ const publicComponents = [
   DocumentUploadComponent,
   FileUploadComponent,
   ImageUploadComponent,
-  GridFilesComponent
+  GridFilesComponent,
 ];
 
 const publicModules = [
@@ -128,7 +129,8 @@ const publicModules = [
   NzCarouselModule,
   NgxSummernoteModule,
   NzTreeViewModule,
-  NzTreeSelectModule
+  NzTreeSelectModule,
+  NzBadgeModule
 ];
 
 const ngZorroConfig: NzConfig = {
