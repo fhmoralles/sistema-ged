@@ -110,6 +110,7 @@ export class LibraryPageComponent extends CheckPermissoesPageComponent implement
       const filters: DocumentFilter = {
         search: this.search,
         categoryId: this.categorySelected?.id,
+        onlyWithoutClient: true,
         pageIndex: this.pageIndexDocument,
         pageSize: this.pageSizeDocument
       };
@@ -146,4 +147,11 @@ export class LibraryPageComponent extends CheckPermissoesPageComponent implement
         );
   }
 
+  countDocuments(documents: DocumentFullDTO[]) {
+    if (documents) {
+        return documents.filter(d => !d.client).length;
+    } else {
+      return 0;
+    }
+}
 }

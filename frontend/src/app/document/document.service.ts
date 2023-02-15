@@ -31,7 +31,7 @@ export interface DocumentBasicDTO {
   id: number;
   name: string;
   category: string;
-  client: string;
+  client: Client;
   createBy: string;
   updateBy: string;
 }
@@ -54,6 +54,8 @@ export interface DocumentFileParams {
 export interface DocumentFilter extends PaginationFilter {
   search?: string;
   categoryId?: number;
+  clientsId?: number[];
+  onlyWithoutClient?: Boolean;
 }
 
 @Injectable({

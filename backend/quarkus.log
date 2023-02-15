@@ -1,314 +1,84 @@
-2023-02-14 15:42:30,432 desktop-9uho24c sistemaged-dev.jar[17920] ERROR [io.qua.ver.htt.run.QuarkusErrorHandler] (vert.x-eventloop-thread-0) HTTP Request to %s failed, error id: %s [Error Occurred After Shutdown]: java.util.concurrent.RejectedExecutionException
-	at org.jboss.threads.RejectingExecutor.execute(RejectingExecutor.java:38)
-	at org.jboss.threads.EnhancedQueueExecutor.rejectShutdown(EnhancedQueueExecutor.java:2076)
-	at org.jboss.threads.EnhancedQueueExecutor.execute(EnhancedQueueExecutor.java:793)
-	at io.quarkus.resteasy.runtime.standalone.VertxRequestHandler.handle(VertxRequestHandler.java:89)
-	at io.quarkus.resteasy.runtime.standalone.VertxRequestHandler.handle(VertxRequestHandler.java:44)
-	at io.vertx.ext.web.impl.RouteState.handleContext(RouteState.java:1284)
-	at io.vertx.ext.web.impl.RoutingContextImplBase.iterateNext(RoutingContextImplBase.java:177)
-	at io.vertx.ext.web.impl.RoutingContextImpl.next(RoutingContextImpl.java:141)
-	at io.quarkus.vertx.http.runtime.StaticResourcesRecorder$2.handle(StaticResourcesRecorder.java:84)
-	at io.quarkus.vertx.http.runtime.StaticResourcesRecorder$2.handle(StaticResourcesRecorder.java:71)
-	at io.vertx.ext.web.impl.RouteState.handleContext(RouteState.java:1284)
-	at io.vertx.ext.web.impl.RoutingContextImplBase.iterateNext(RoutingContextImplBase.java:140)
-	at io.vertx.ext.web.impl.RoutingContextImpl.next(RoutingContextImpl.java:141)
-	at io.vertx.ext.web.handler.impl.StaticHandlerImpl.lambda$sendStatic$1(StaticHandlerImpl.java:290)
-	at io.vertx.core.impl.future.FutureImpl$3.onSuccess(FutureImpl.java:141)
-	at io.vertx.core.impl.future.FutureBase.lambda$emitSuccess$0(FutureBase.java:54)
-	at io.netty.util.concurrent.AbstractEventExecutor.runTask(AbstractEventExecutor.java:174)
-	at io.netty.util.concurrent.AbstractEventExecutor.safeExecute(AbstractEventExecutor.java:167)
-	at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasks(SingleThreadEventExecutor.java:470)
-	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:569)
-	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:997)
-	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
-	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
-	at java.base/java.lang.Thread.run(Thread.java:834)
-	Suppressed: java.util.concurrent.RejectedExecutionException: Executor is being shut down
-		at org.jboss.threads.EnhancedQueueExecutor.rejectShutdown(EnhancedQueueExecutor.java:2078)
-		... 22 more
-
-2023-02-14 15:42:30,553 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [org.fly.cor.int.dat.bas.BaseDatabaseType] (Quarkus Main Thread) Database: jdbc:postgresql://localhost:5432/sistemaGED (PostgreSQL 13.2)
-2023-02-14 15:42:30,571 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [org.fly.cor.int.com.DbValidate] (Quarkus Main Thread) Successfully validated 7 migrations (execution time 00:00.012s)
-2023-02-14 15:42:30,613 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [org.fly.cor.int.com.DbMigrate] (Quarkus Main Thread) Current version of schema "public": 2023.02.07.10.24.54
-2023-02-14 15:42:30,614 desktop-9uho24c sistemaged-dev.jar[17920] WARN  [org.fly.cor.int.com.DbMigrate] (Quarkus Main Thread) outOfOrder mode is active. Migration of schema "public" may not be reproducible.
-2023-02-14 15:42:30,615 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [org.fly.cor.int.com.DbMigrate] (Quarkus Main Thread) Schema "public" is up to date. No migration necessary.
-2023-02-14 15:42:30,664 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [io.qua.sch.run.SimpleScheduler] (Quarkus Main Thread) No scheduled business methods found - Simple scheduler will not be started
-2023-02-14 15:42:30,669 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [io.quarkus] (Quarkus Main Thread) sistemaged 0.0.0.1 on JVM (powered by Quarkus 2.15.0.Final) started in 0.841s. Listening on: http://localhost:8080
-2023-02-14 15:42:30,669 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [io.quarkus] (Quarkus Main Thread) Profile dev activated. Live Coding activated.
-2023-02-14 15:42:30,670 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [io.quarkus] (Quarkus Main Thread) Installed features: [agroal, amazon-s3, cdi, flyway, hibernate-orm, hibernate-validator, jdbc-postgresql, mailer, narayana-jta, qute, reactive-routes, resteasy, resteasy-jackson, resteasy-mutiny, scheduler, security, smallrye-context-propagation, smallrye-jwt, smallrye-openapi, swagger-ui, vertx]
-2023-02-14 15:42:30,672 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [io.qua.dep.dev.RuntimeUpdatesProcessor] (vert.x-worker-thread-0) Live reload total time: 1.372s 
-2023-02-14 15:42:31,207 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:64427
-2023-02-14 15:42:32,014 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /category/first/level from IP 127.0.0.1:64427
-2023-02-14 15:42:34,122 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /category/first/level from IP 127.0.0.1:64427
-2023-02-14 15:42:35,248 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:64427
-2023-02-14 15:42:37,314 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:64427
-2023-02-14 15:42:40,955 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:64427
-2023-02-14 15:42:43,273 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:64427
-2023-02-14 15:42:44,217 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:64427
-2023-02-14 15:42:44,926 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:64427
-2023-02-14 15:42:46,407 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:64427
-2023-02-14 15:42:48,048 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:64427
-2023-02-14 15:43:37,633 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /category/first/level from IP 127.0.0.1:64427
-2023-02-14 15:43:40,858 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /category/first/level from IP 127.0.0.1:64427
-2023-02-14 15:43:41,726 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:64427
-2023-02-14 15:43:50,288 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /category/first/level from IP 127.0.0.1:64427
-2023-02-14 15:43:51,918 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:64427
-2023-02-14 15:43:54,175 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:64427
-2023-02-14 15:43:54,970 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:64427
-2023-02-14 15:43:55,160 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:64427
-2023-02-14 15:43:55,353 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:64427
-2023-02-14 15:43:56,187 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:64427
-2023-02-14 15:43:56,347 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:64427
-2023-02-14 15:43:56,493 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:64427
-2023-02-14 15:43:57,529 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:64427
-2023-02-14 15:43:57,654 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:64427
-2023-02-14 15:43:57,875 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:64427
-2023-02-14 15:43:57,891 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:64427
-2023-02-14 15:43:58,125 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:64427
-2023-02-14 15:43:58,263 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:64427
-2023-02-14 15:43:58,456 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:64427
-2023-02-14 15:43:58,606 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:64427
-2023-02-14 15:43:58,771 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:64427
-2023-02-14 15:43:59,288 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:64427
-2023-02-14 15:43:59,826 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:64427
-2023-02-14 15:44:00,715 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:64427
-2023-02-14 15:44:00,865 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:64427
-2023-02-14 15:44:01,375 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:64427
-2023-02-14 15:44:01,649 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:64427
-2023-02-14 15:44:02,295 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:64427
-2023-02-14 15:44:02,877 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:64427
-2023-02-14 15:44:03,563 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:64427
-2023-02-14 15:44:04,517 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:64427
-2023-02-14 15:44:13,462 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/1 from IP 127.0.0.1:64427
-2023-02-14 15:44:13,489 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/37fe66e4-9370-4191-b5a2-0684a9ac0ee8.jpg from IP 127.0.0.1:64427
-2023-02-14 15:44:18,191 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/37fe66e4-9370-4191-b5a2-0684a9ac0ee8.jpg from IP 127.0.0.1:64891
-2023-02-14 15:44:18,210 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /document/1 from IP 127.0.0.1:64427
-2023-02-14 15:44:18,226 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /s3/download/37fe66e4-9370-4191-b5a2-0684a9ac0ee8.jpg from IP 127.0.0.1:64427
-2023-02-14 15:44:21,530 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /document/paginated from IP 127.0.0.1:64427
-2023-02-14 15:44:21,935 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /category/first/level from IP 127.0.0.1:64427
-2023-02-14 15:44:24,456 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /document/paginated from IP 127.0.0.1:64427
-2023-02-14 15:44:33,080 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /category/first/level from IP 127.0.0.1:64427
-2023-02-14 15:44:35,464 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /document/paginated from IP 127.0.0.1:64427
-2023-02-14 15:45:33,471 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /document/2 from IP 127.0.0.1:64427
-2023-02-14 15:45:37,509 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /category/first/level from IP 127.0.0.1:64427
-2023-02-14 15:46:25,926 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /category/first/level from IP 127.0.0.1:64427
-2023-02-14 15:46:31,698 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /document/paginated from IP 127.0.0.1:64427
-2023-02-14 15:46:36,833 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /category/first/level from IP 127.0.0.1:64427
-2023-02-14 15:46:41,763 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /document/paginated from IP 127.0.0.1:64427
-2023-02-14 15:46:45,307 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /category/first/level from IP 127.0.0.1:64427
-2023-02-14 15:46:46,939 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /category/first/level from IP 127.0.0.1:64427
-2023-02-14 15:46:48,150 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /category/first/level from IP 127.0.0.1:64427
-2023-02-14 15:46:49,536 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /document/paginated from IP 127.0.0.1:64427
-2023-02-14 15:46:54,784 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /document/paginated from IP 127.0.0.1:64427
-2023-02-14 15:46:56,495 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /document/1 from IP 127.0.0.1:64427
-2023-02-14 15:46:56,529 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /s3/download/37fe66e4-9370-4191-b5a2-0684a9ac0ee8.jpg from IP 127.0.0.1:64427
-2023-02-14 15:46:59,279 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /category/first/level from IP 127.0.0.1:64427
-2023-02-14 15:47:01,533 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /document/paginated from IP 127.0.0.1:64427
-2023-02-14 15:47:02,759 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /category/first/level from IP 127.0.0.1:64427
-2023-02-14 15:47:05,822 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /document/paginated from IP 127.0.0.1:64427
-2023-02-14 15:47:07,136 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /document/3 from IP 127.0.0.1:64427
-2023-02-14 15:47:07,145 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /s3/download/37fe66e4-9370-4191-b5a2-0684a9ac0ee8.jpg from IP 127.0.0.1:64891
-2023-02-14 15:47:07,172 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /s3/download/7638cb7d-4543-42f3-b849-9cacccc57565.PNG from IP 127.0.0.1:64427
-2023-02-14 15:47:13,059 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /s3/download/7638cb7d-4543-42f3-b849-9cacccc57565.PNG from IP 127.0.0.1:64427
-2023-02-14 15:47:13,077 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/3 from IP 127.0.0.1:64891
-2023-02-14 15:47:13,096 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /s3/download/7638cb7d-4543-42f3-b849-9cacccc57565.PNG from IP 127.0.0.1:64891
-2023-02-14 15:49:34,693 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:64891
-2023-02-14 15:49:35,022 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /category/first/level from IP 127.0.0.1:64891
-2023-02-14 15:49:38,669 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:64891
-2023-02-14 15:49:51,444 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /category/first/level from IP 127.0.0.1:64891
-2023-02-14 15:49:55,856 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /category/first/level from IP 127.0.0.1:64891
-2023-02-14 15:49:58,304 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:64891
-2023-02-14 15:50:00,489 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /category/first/level from IP 127.0.0.1:64891
-2023-02-14 15:50:02,130 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:64891
-2023-02-14 15:50:02,990 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /category/first/level from IP 127.0.0.1:64891
-2023-02-14 15:55:48,326 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65394
-2023-02-14 15:55:48,732 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /category/first/level from IP 127.0.0.1:65394
-2023-02-14 15:55:51,364 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /category/first/level from IP 127.0.0.1:65394
-2023-02-14 15:55:52,558 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65394
-2023-02-14 15:55:57,116 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65394
-2023-02-14 15:56:04,056 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /category/select/tree from IP 127.0.0.1:65395
-2023-02-14 15:56:04,084 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /client/active from IP 127.0.0.1:65394
-2023-02-14 15:56:47,335 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /category/23 from IP 127.0.0.1:65394
-2023-02-14 15:57:13,552 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request POST /sysfile from IP 127.0.0.1:65394
-2023-02-14 15:57:17,180 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request POST /document from IP 127.0.0.1:65394
-2023-02-14 15:57:17,261 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65394
-2023-02-14 15:57:19,687 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /category/first/level from IP 127.0.0.1:65394
-2023-02-14 15:57:23,413 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65394
-2023-02-14 15:57:25,762 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/4 from IP 127.0.0.1:65394
-2023-02-14 15:57:29,722 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65394
-2023-02-14 15:57:30,126 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65394
-2023-02-14 15:57:30,255 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65394
-2023-02-14 15:57:30,323 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65394
-2023-02-14 15:57:30,540 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65394
-2023-02-14 15:57:30,650 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65394
-2023-02-14 15:57:30,720 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65394
-2023-02-14 15:57:30,874 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65394
-2023-02-14 15:57:30,979 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65394
-2023-02-14 15:57:31,233 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65394
-2023-02-14 15:57:31,827 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65394
-2023-02-14 15:57:33,055 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65394
-2023-02-14 15:57:33,174 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65394
-2023-02-14 15:57:33,760 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65394
-2023-02-14 15:57:34,385 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65394
-2023-02-14 15:57:34,897 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65394
-2023-02-14 15:57:37,471 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/1 from IP 127.0.0.1:65394
-2023-02-14 15:57:37,492 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /s3/download/37fe66e4-9370-4191-b5a2-0684a9ac0ee8.jpg from IP 127.0.0.1:65394
-2023-02-14 15:57:39,436 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/4 from IP 127.0.0.1:65394
-2023-02-14 15:57:39,478 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /s3/download/37fe66e4-9370-4191-b5a2-0684a9ac0ee8.jpg from IP 127.0.0.1:65395
-2023-02-14 15:57:41,136 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /s3/download/4daff6a5-da2e-42a2-894c-2d444d634662.mp4 from IP 127.0.0.1:65395
-2023-02-14 15:58:11,450 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65395
-2023-02-14 15:58:13,137 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65395
-2023-02-14 15:58:15,098 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65395
-2023-02-14 15:58:16,430 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65395
-2023-02-14 15:58:18,742 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /category/first/level from IP 127.0.0.1:65395
-2023-02-14 15:58:20,918 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65395
-2023-02-14 15:58:28,772 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/2 from IP 127.0.0.1:65395
-2023-02-14 15:58:34,781 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65395
-2023-02-14 15:58:47,351 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65395
-2023-02-14 15:58:48,446 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65395
-2023-02-14 15:58:54,148 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65395
-2023-02-14 15:58:56,661 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65395
-2023-02-14 15:58:59,204 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65395
-2023-02-14 15:59:12,308 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65395
-2023-02-14 15:59:15,434 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /category/first/level from IP 127.0.0.1:65395
-2023-02-14 15:59:19,302 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65395
-2023-02-14 15:59:20,377 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /category/first/level from IP 127.0.0.1:65395
-2023-02-14 15:59:22,208 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /category/first/level from IP 127.0.0.1:65395
-2023-02-14 16:00:42,438 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /category/first/level from IP 127.0.0.1:65395
-2023-02-14 16:01:04,154 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65395
-2023-02-14 16:01:05,126 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/2 from IP 127.0.0.1:65395
-2023-02-14 16:01:52,401 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /category/first/level from IP 127.0.0.1:65395
-2023-02-14 16:01:54,347 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65395
-2023-02-14 16:01:56,411 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/4 from IP 127.0.0.1:65395
-2023-02-14 16:02:07,445 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65395
-2023-02-14 16:02:08,917 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65395
-2023-02-14 16:02:09,691 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65395
-2023-02-14 16:02:10,292 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65395
-2023-02-14 16:02:10,982 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65395
-2023-02-14 16:02:11,708 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65395
-2023-02-14 16:02:14,886 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65395
-2023-02-14 16:02:17,681 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65395
-2023-02-14 16:02:21,865 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65395
-2023-02-14 16:02:25,243 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65395
-2023-02-14 16:02:26,131 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65395
-2023-02-14 16:02:26,947 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65395
-2023-02-14 16:02:27,489 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65395
-2023-02-14 16:02:27,960 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65395
-2023-02-14 16:02:28,652 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65395
-2023-02-14 16:02:30,737 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65395
-2023-02-14 16:02:35,142 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65395
-2023-02-14 16:02:35,307 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65395
-2023-02-14 16:02:35,515 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65395
-2023-02-14 16:02:35,837 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65395
-2023-02-14 16:02:36,863 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65395
-2023-02-14 16:02:37,026 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65395
-2023-02-14 16:02:37,238 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65395
-2023-02-14 16:02:37,383 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65395
-2023-02-14 16:02:37,555 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65395
-2023-02-14 16:02:37,741 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65395
-2023-02-14 16:02:39,387 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65395
-2023-02-14 16:02:39,601 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65395
-2023-02-14 16:02:45,483 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65395
-2023-02-14 16:02:45,833 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65395
-2023-02-14 16:02:50,259 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:65395
-2023-02-14 16:02:59,786 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /category/first/level from IP 127.0.0.1:65395
-2023-02-14 16:03:01,968 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /category/first/level from IP 127.0.0.1:65395
-2023-02-14 16:03:05,224 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /category/first/level from IP 127.0.0.1:65395
-2023-02-14 16:03:05,531 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /category/first/level from IP 127.0.0.1:65395
-2023-02-14 16:03:19,352 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /category/first/level from IP 127.0.0.1:65395
-2023-02-14 16:03:40,896 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /category/first/level from IP 127.0.0.1:65395
-2023-02-14 16:11:31,114 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /category/first/level from IP 127.0.0.1:49720
-2023-02-14 16:11:35,652 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /category/first/level from IP 127.0.0.1:49720
-2023-02-14 16:11:38,027 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /category/first/level from IP 127.0.0.1:49720
-2023-02-14 16:11:38,927 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:49720
-2023-02-14 16:11:40,045 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/1 from IP 127.0.0.1:49720
-2023-02-14 16:11:40,070 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /s3/download/37fe66e4-9370-4191-b5a2-0684a9ac0ee8.jpg from IP 127.0.0.1:49720
-2023-02-14 16:12:00,851 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /s3/download/37fe66e4-9370-4191-b5a2-0684a9ac0ee8.jpg from IP 127.0.0.1:49722
-2023-02-14 16:12:00,875 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-3) Request GET /document/paginated from IP 127.0.0.1:49720
-2023-02-14 16:13:29,791 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /category/first/level from IP 127.0.0.1:49722
-2023-02-14 16:14:21,519 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /category/first/level from IP 127.0.0.1:49722
-2023-02-14 16:14:29,754 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /category/first/level from IP 127.0.0.1:49722
-2023-02-14 16:14:33,754 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:49722
-2023-02-14 16:14:35,217 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/2 from IP 127.0.0.1:49722
-2023-02-14 16:14:36,943 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:49722
-2023-02-14 16:14:38,148 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/2 from IP 127.0.0.1:49722
-2023-02-14 16:14:38,815 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:49722
-2023-02-14 16:14:39,689 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:49722
-2023-02-14 16:14:41,361 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/2 from IP 127.0.0.1:49722
-2023-02-14 16:14:42,623 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:49722
-2023-02-14 16:14:43,850 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/2 from IP 127.0.0.1:49722
-2023-02-14 16:14:44,862 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:49722
-2023-02-14 16:14:48,729 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/2 from IP 127.0.0.1:49722
-2023-02-14 16:14:58,247 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /category/first/level from IP 127.0.0.1:49722
-2023-02-14 16:15:00,492 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:49722
-2023-02-14 16:15:02,406 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/2 from IP 127.0.0.1:49722
-2023-02-14 16:15:23,230 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /category/first/level from IP 127.0.0.1:49722
-2023-02-14 16:15:24,773 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:49722
-2023-02-14 16:15:25,811 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/2 from IP 127.0.0.1:49722
-2023-02-14 16:16:16,077 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /category/first/level from IP 127.0.0.1:49722
-2023-02-14 16:16:17,632 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:49722
-2023-02-14 16:16:19,017 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/2 from IP 127.0.0.1:49722
-2023-02-14 16:16:50,849 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /category/first/level from IP 127.0.0.1:49722
-2023-02-14 16:16:52,558 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:49722
-2023-02-14 16:16:53,970 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/2 from IP 127.0.0.1:49722
-2023-02-14 16:16:58,352 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:49722
-2023-02-14 16:16:59,333 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/2 from IP 127.0.0.1:49722
-2023-02-14 16:17:22,624 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /category/first/level from IP 127.0.0.1:49722
-2023-02-14 16:17:24,234 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:49722
-2023-02-14 16:17:25,337 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/2 from IP 127.0.0.1:49722
-2023-02-14 16:17:29,881 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /category/first/level from IP 127.0.0.1:49722
-2023-02-14 16:17:30,966 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:49722
-2023-02-14 16:17:32,283 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/2 from IP 127.0.0.1:49722
-2023-02-14 16:17:38,048 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /category/first/level from IP 127.0.0.1:49722
-2023-02-14 16:17:39,642 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:49722
-2023-02-14 16:17:40,725 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/2 from IP 127.0.0.1:49722
-2023-02-14 16:17:49,829 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /category/first/level from IP 127.0.0.1:49722
-2023-02-14 16:17:52,656 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:49722
-2023-02-14 16:17:53,653 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/3 from IP 127.0.0.1:49722
-2023-02-14 16:17:53,679 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /s3/download/7638cb7d-4543-42f3-b849-9cacccc57565.PNG from IP 127.0.0.1:49722
-2023-02-14 16:17:57,130 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /s3/download/08bf0f6f-dec0-41f4-9364-d3c622a71eb3.mp4 from IP 127.0.0.1:49722
-2023-02-14 16:18:09,721 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:49722
-2023-02-14 16:18:10,919 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/3 from IP 127.0.0.1:49722
-2023-02-14 16:18:10,942 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /s3/download/7638cb7d-4543-42f3-b849-9cacccc57565.PNG from IP 127.0.0.1:49722
-2023-02-14 16:18:11,970 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:49722
-2023-02-14 16:18:13,100 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/3 from IP 127.0.0.1:49722
-2023-02-14 16:18:13,122 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /s3/download/7638cb7d-4543-42f3-b849-9cacccc57565.PNG from IP 127.0.0.1:49722
-2023-02-14 16:18:15,084 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:49722
-2023-02-14 16:18:17,512 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/3 from IP 127.0.0.1:49722
-2023-02-14 16:18:17,534 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /s3/download/7638cb7d-4543-42f3-b849-9cacccc57565.PNG from IP 127.0.0.1:49722
-2023-02-14 16:19:43,070 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /category/first/level from IP 127.0.0.1:49722
-2023-02-14 16:19:44,757 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:49722
-2023-02-14 16:19:45,796 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/2 from IP 127.0.0.1:49722
-2023-02-14 16:19:53,170 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:49722
-2023-02-14 16:19:59,137 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/2 from IP 127.0.0.1:49722
-2023-02-14 16:20:01,544 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:49722
-2023-02-14 16:20:05,505 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:49722
-2023-02-14 16:20:08,195 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /category/first/level from IP 127.0.0.1:49722
-2023-02-14 16:20:09,573 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:49722
-2023-02-14 16:20:10,766 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/4 from IP 127.0.0.1:49722
-2023-02-14 16:20:12,155 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:49722
-2023-02-14 16:20:13,131 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/1 from IP 127.0.0.1:49722
-2023-02-14 16:20:13,155 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /s3/download/37fe66e4-9370-4191-b5a2-0684a9ac0ee8.jpg from IP 127.0.0.1:49722
-2023-02-14 16:20:16,871 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:49722
-2023-02-14 16:20:18,265 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/1 from IP 127.0.0.1:49722
-2023-02-14 16:20:18,284 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /s3/download/37fe66e4-9370-4191-b5a2-0684a9ac0ee8.jpg from IP 127.0.0.1:49722
-2023-02-14 16:20:20,421 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:49722
-2023-02-14 16:20:23,371 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/4 from IP 127.0.0.1:49722
-2023-02-14 16:20:25,496 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /s3/download/4daff6a5-da2e-42a2-894c-2d444d634662.mp4 from IP 127.0.0.1:49722
-2023-02-14 16:20:29,710 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:49722
-2023-02-14 16:21:07,392 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:49722
-2023-02-14 16:21:08,948 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/4 from IP 127.0.0.1:49722
-2023-02-14 16:21:10,824 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:49722
-2023-02-14 16:21:11,502 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/1 from IP 127.0.0.1:49722
-2023-02-14 16:21:11,522 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /s3/download/37fe66e4-9370-4191-b5a2-0684a9ac0ee8.jpg from IP 127.0.0.1:49722
-2023-02-14 16:21:12,536 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:49722
-2023-02-14 16:21:13,370 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/4 from IP 127.0.0.1:49722
-2023-02-14 16:27:33,591 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:59663
-2023-02-14 16:27:35,984 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /category/first/level from IP 127.0.0.1:59663
-2023-02-14 16:27:38,688 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /category/first/level from IP 127.0.0.1:59663
-2023-02-14 16:27:40,108 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:59663
-2023-02-14 16:27:42,399 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/1 from IP 127.0.0.1:59663
-2023-02-14 16:27:42,428 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /s3/download/37fe66e4-9370-4191-b5a2-0684a9ac0ee8.jpg from IP 127.0.0.1:59663
-2023-02-14 16:27:44,487 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/paginated from IP 127.0.0.1:59663
-2023-02-14 16:27:45,388 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /document/4 from IP 127.0.0.1:59663
-2023-02-14 16:27:46,515 desktop-9uho24c sistemaged-dev.jar[17920] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /s3/download/4daff6a5-da2e-42a2-894c-2d444d634662.mp4 from IP 127.0.0.1:59663
+2023-02-15 16:53:40,491 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [org.fly.cor.int.dat.bas.BaseDatabaseType] (Quarkus Main Thread) Database: jdbc:postgresql://localhost:5432/sistemaGED (PostgreSQL 13.2)
+2023-02-15 16:53:40,507 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [org.fly.cor.int.com.DbValidate] (Quarkus Main Thread) Successfully validated 7 migrations (execution time 00:00.011s)
+2023-02-15 16:53:40,553 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [org.fly.cor.int.com.DbMigrate] (Quarkus Main Thread) Current version of schema "public": 2023.02.07.10.24.54
+2023-02-15 16:53:40,554 desktop-9uho24c sistemaged-dev.jar[10096] WARN  [org.fly.cor.int.com.DbMigrate] (Quarkus Main Thread) outOfOrder mode is active. Migration of schema "public" may not be reproducible.
+2023-02-15 16:53:40,555 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [org.fly.cor.int.com.DbMigrate] (Quarkus Main Thread) Schema "public" is up to date. No migration necessary.
+2023-02-15 16:53:40,609 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [io.qua.sch.run.SimpleScheduler] (Quarkus Main Thread) No scheduled business methods found - Simple scheduler will not be started
+2023-02-15 16:53:40,614 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [io.quarkus] (Quarkus Main Thread) sistemaged 0.0.0.1 on JVM (powered by Quarkus 2.15.0.Final) started in 0.849s. Listening on: http://localhost:8080
+2023-02-15 16:53:40,620 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [io.quarkus] (Quarkus Main Thread) Profile dev activated. Live Coding activated.
+2023-02-15 16:53:40,621 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [io.quarkus] (Quarkus Main Thread) Installed features: [agroal, amazon-s3, cdi, flyway, hibernate-orm, hibernate-validator, jdbc-postgresql, mailer, narayana-jta, qute, reactive-routes, resteasy, resteasy-jackson, resteasy-mutiny, scheduler, security, smallrye-context-propagation, smallrye-jwt, smallrye-openapi, swagger-ui, vertx]
+2023-02-15 16:53:40,623 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [io.qua.dep.dev.RuntimeUpdatesProcessor] (vert.x-worker-thread-0) Live reload total time: 1.523s 
+2023-02-15 16:53:40,645 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:55502
+2023-02-15 16:54:21,406 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /category/first/level from IP 127.0.0.1:55502
+2023-02-15 16:54:21,827 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:55502
+2023-02-15 16:55:11,342 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /category/first/level from IP 127.0.0.1:55502
+2023-02-15 16:55:11,467 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:55502
+2023-02-15 16:55:20,016 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /category/first/level from IP 127.0.0.1:55502
+2023-02-15 16:55:20,671 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:55502
+2023-02-15 16:55:31,743 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /category/first/level from IP 127.0.0.1:55502
+2023-02-15 16:55:32,412 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:55502
+2023-02-15 16:55:53,217 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /category/first/level from IP 127.0.0.1:55502
+2023-02-15 16:55:53,683 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:55502
+2023-02-15 16:55:55,594 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /category/first/level from IP 127.0.0.1:55502
+2023-02-15 16:56:29,485 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /category/first/level from IP 127.0.0.1:55502
+2023-02-15 16:56:30,144 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /category/first/level from IP 127.0.0.1:55502
+2023-02-15 16:56:32,440 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:55502
+2023-02-15 16:56:43,172 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:55502
+2023-02-15 16:56:45,046 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/3 from IP 127.0.0.1:55502
+2023-02-15 16:56:45,246 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/7638cb7d-4543-42f3-b849-9cacccc57565.PNG from IP 127.0.0.1:55502
+2023-02-15 16:56:45,523 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /client/active from IP 127.0.0.1:51256
+2023-02-15 16:56:45,527 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /category/select/tree from IP 127.0.0.1:51257
+2023-02-15 16:56:49,021 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request PUT /document/3 from IP 127.0.0.1:55502
+2023-02-15 16:56:49,122 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:55502
+2023-02-15 16:56:50,193 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /category/first/level from IP 127.0.0.1:55502
+2023-02-15 16:56:52,976 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:55502
+2023-02-15 16:57:00,120 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /category/first/level from IP 127.0.0.1:55502
+2023-02-15 16:57:01,500 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:55502
+2023-02-15 16:57:03,799 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/3 from IP 127.0.0.1:55502
+2023-02-15 16:57:03,885 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /s3/download/7638cb7d-4543-42f3-b849-9cacccc57565.PNG from IP 127.0.0.1:55502
+2023-02-15 16:57:03,899 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /category/select/tree from IP 127.0.0.1:51257
+2023-02-15 16:57:03,899 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-2) Request GET /client/active from IP 127.0.0.1:51256
+2023-02-15 16:57:11,372 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request PUT /document/3 from IP 127.0.0.1:55502
+2023-02-15 16:57:11,440 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:55502
+2023-02-15 16:57:14,273 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /category/first/level from IP 127.0.0.1:55502
+2023-02-15 16:57:16,668 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:55502
+2023-02-15 16:57:17,417 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /category/first/level from IP 127.0.0.1:55502
+2023-02-15 16:57:20,177 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:55502
+2023-02-15 16:57:23,374 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/2 from IP 127.0.0.1:55502
+2023-02-15 16:57:23,467 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /client/active from IP 127.0.0.1:55502
+2023-02-15 16:57:23,468 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /category/select/tree from IP 127.0.0.1:51257
+2023-02-15 16:57:30,076 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request PUT /document/2 from IP 127.0.0.1:51257
+2023-02-15 16:57:30,140 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /document/paginated from IP 127.0.0.1:51257
+2023-02-15 16:57:31,178 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /category/first/level from IP 127.0.0.1:51257
+2023-02-15 16:57:32,152 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /category/first/level from IP 127.0.0.1:51257
+2023-02-15 16:57:33,939 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /document/paginated from IP 127.0.0.1:51257
+2023-02-15 16:57:36,314 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /document/paginated from IP 127.0.0.1:51257
+2023-02-15 16:57:40,590 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /document/paginated from IP 127.0.0.1:51257
+2023-02-15 16:57:43,142 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /document/paginated from IP 127.0.0.1:51257
+2023-02-15 16:57:44,989 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /document/paginated from IP 127.0.0.1:51257
+2023-02-15 16:57:57,185 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /document/paginated from IP 127.0.0.1:51257
+2023-02-15 16:57:57,806 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /category/first/level from IP 127.0.0.1:51257
+2023-02-15 16:58:49,539 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /category/first/level from IP 127.0.0.1:51257
+2023-02-15 16:58:49,675 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /document/paginated from IP 127.0.0.1:51257
+2023-02-15 16:58:56,213 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /category/first/level from IP 127.0.0.1:51257
+2023-02-15 16:58:57,207 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /document/paginated from IP 127.0.0.1:51257
+2023-02-15 16:59:16,140 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /category/first/level from IP 127.0.0.1:51257
+2023-02-15 16:59:16,872 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /document/paginated from IP 127.0.0.1:51257
+2023-02-15 16:59:18,640 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /category/first/level from IP 127.0.0.1:51257
+2023-02-15 16:59:18,967 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /category/first/level from IP 127.0.0.1:51257
+2023-02-15 16:59:22,603 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /category/first/level from IP 127.0.0.1:51257
+2023-02-15 16:59:23,679 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /category/first/level from IP 127.0.0.1:51257
+2023-02-15 16:59:24,778 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /document/paginated from IP 127.0.0.1:51257
+2023-02-15 16:59:28,766 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /category/first/level from IP 127.0.0.1:51257
+2023-02-15 16:59:30,119 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /document/paginated from IP 127.0.0.1:51257
+2023-02-15 16:59:33,517 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /document/paginated from IP 127.0.0.1:51257
+2023-02-15 16:59:34,389 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /document/paginated from IP 127.0.0.1:51257
+2023-02-15 16:59:45,574 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /category/first/level from IP 127.0.0.1:51257
+2023-02-15 16:59:45,681 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /document/paginated from IP 127.0.0.1:51257
+2023-02-15 16:59:46,272 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /category/first/level from IP 127.0.0.1:51257
+2023-02-15 16:59:47,870 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /document/paginated from IP 127.0.0.1:51257
+2023-02-15 16:59:48,477 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /category/first/level from IP 127.0.0.1:51257
+2023-02-15 16:59:50,006 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /document/paginated from IP 127.0.0.1:51257
+2023-02-15 16:59:51,031 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /category/first/level from IP 127.0.0.1:51257
+2023-02-15 16:59:53,891 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /document/paginated from IP 127.0.0.1:51257
+2023-02-15 16:59:56,689 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-1) Request GET /category/first/level from IP 127.0.0.1:51257

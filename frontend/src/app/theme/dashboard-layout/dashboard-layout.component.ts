@@ -14,7 +14,8 @@ export class DashboardLayoutComponent implements OnInit {
   menuUser = { name: 'Usuário', link: '/usuarios', icon: 'user', children: null };
   menuCategory = { name: 'Categoria', link: '/categorias', icon: 'group', children: null };
   menuDocument = { name: 'Documento', link: '/documentos', icon: 'group', children: null };
-  menuLibrary= { name: 'Biblioteca', link: '/biblioteca', icon: 'book', children: null };
+  menuLibrary = { name: this.authService.menuLibraryName, link: '/biblioteca', icon: 'book', children: null };
+  menuDocumentsClient = { name: this.authService.menuDocumentsClientName, link: '/documentos-cliente', icon: 'book', children: null };
 
   isCollapsed = false;
   isAdmin = false;
@@ -31,6 +32,7 @@ export class DashboardLayoutComponent implements OnInit {
   ngOnInit(): void {
     this.menusView = this.menus;
     this.currentUser = this.authService.currentUser;
+    console.log(this.authService.menuLibraryName)
   }
 
   logout(): void {
@@ -57,7 +59,8 @@ export class DashboardLayoutComponent implements OnInit {
       this.menuUser,
       this.menuCategory,
       this.menuDocument,
-      this.menuLibrary
+      this.menuLibrary,
+      this.menuDocumentsClient
     ];
   }
 

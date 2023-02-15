@@ -12,6 +12,14 @@ export interface AuthenticatedUser {
   email: string;
   token: string;
   type: Type;
+  clientsId?: number[];
+}
+
+export interface LoginParams {
+  login: string;
+  password: string;
+  library: string;
+  document: string;
 }
 
 @Injectable({
@@ -37,6 +45,14 @@ export class AuthService {
     return this.currentUserSubject.value;
   }
 
+  public get menuLibraryName(): string | null {
+    return localStorage.getItem("library");
+  }
+
+  public get menuDocumentsClientName(): string | null {
+    return localStorage.getItem("document-client");
+  }
+
   private getCurrentUserFromLocalStorage(): any {
     const json = localStorage.getItem(this.currentUserLocalStorageKey);
     return json != null ? JSON.parse(json) : null;
@@ -57,18 +73,14 @@ export class AuthService {
       );
   }
 
-  public login(login: string, password: string): Observable<AuthenticatedUser> {
-
-    const payload = {
-      login,
-      password,
-    };
-
-    return this.apiService.post<AuthenticatedUser>('auth/login', payload)
+  public login(params: LoginParams): Observable<AuthenticatedUser> {
+    return this.apiService.post<AuthenticatedUser>('auth/login', params)
       .pipe(
         tap(user => {
           this.saveUserToLocalStorage(user);
           this.currentUserSubject.next(user);
+          localStorage.setItem("library", params.library ? params.library : "Biblioteca");
+          localStorage.setItem("document-client", params.document ? params.document : "Documentos");
         })
       );
   }

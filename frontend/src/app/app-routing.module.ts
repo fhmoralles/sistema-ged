@@ -27,6 +27,7 @@ const routes: Routes = [
       { path: 'categorias', loadChildren: () => import('./category/category.module').then(m => m.CategoryModule) },
       { path: 'documentos', loadChildren: () => import('./document/document.module').then(m => m.DocumentModule) },
       { path: 'biblioteca', loadChildren: () => import('./library/library.module').then(m => m.LibraryModule) },
+      { path: 'documentos-cliente', loadChildren: () => import('./documents-client/documents-client.module').then(m => m.DocumentsClientModule) },
     ]
   },
   { path: '**', redirectTo: '' },

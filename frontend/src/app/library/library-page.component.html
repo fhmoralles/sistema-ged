@@ -23,7 +23,7 @@
 
   <div *ngFor="let category of categories" style="margin-top: 10px;">
     <div nz-card-grid class="grid-style" (click)="openCategory(category)">
-      <nz-badge [nzCount]="category?.documents?.length" [nzOffset]="[15, 5]" [nzStyle]="{ backgroundColor: '#52c41a' }">
+      <nz-badge [nzCount]="countDocuments(category?.documents)" [nzOffset]="[15, 5]" [nzStyle]="{ backgroundColor: '#52c41a' }">
         <span nz-icon nzType="folder" nzTheme="outline" style="font-size: 25px; margin-right: 10px;"></span>
         {{category.name}}
       </nz-badge>
