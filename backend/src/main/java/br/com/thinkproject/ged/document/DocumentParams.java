@@ -1,6 +1,5 @@
 package br.com.thinkproject.ged.document;
 
-import br.com.thinkproject.ged.document.file.DocumentFileParams;
 import java.util.ArrayList;
 import java.util.List;
 import javax.validation.constraints.NotBlank;
@@ -24,8 +23,5 @@ public class DocumentParams {
     @NotBlank
     private String description;
 
-//    private List<DocumentFileParams> files = new ArrayList<>();
-
     private List<Long> sysFilesId = new ArrayList<>();
-
 }

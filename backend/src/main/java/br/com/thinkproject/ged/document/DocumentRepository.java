@@ -3,7 +3,6 @@ package br.com.thinkproject.ged.document;
 import br.com.thinkproject.ged.infra.persistence.query.Queries;
 import br.com.thinkproject.ged.infra.persistence.repository.CrudEntityRepository;
 import br.com.thinkproject.ged.infra.util.PaginationDTO;
-import com.querydsl.core.types.dsl.StringPath;
 import com.querydsl.jpa.impl.JPAQuery;
 import java.util.List;
 import javax.enterprise.context.ApplicationScoped;
@@ -28,16 +27,16 @@ public class DocumentRepository extends CrudEntityRepository<Document> {
 
     public PaginationDTO<DocumentBasicDTO> filterPagination(DocumentFilter filters) {
         if (filters.getClientsId().isEmpty()) {
-             filters.setClientsId(null);
+            filters.setClientsId(null);
         }
 
         JPAQuery query = searchQuery(filters.getSearch(), DOCUMENT.name, DOCUMENT.category.name,
             DOCUMENT.createdBy.name)
             .where(Queries.optional(DOCUMENT.category.id::eq, filters.getCategoryId()))
             .where(filters.getOnlyWithoutClient() != null
-                && filters.getOnlyWithoutClient() == true? DOCUMENT.client.isNull() : null)
+                && filters.getOnlyWithoutClient() == true ? DOCUMENT.client.isNull() : null)
             .where(filters.getOnlyWithoutClient() != null
-                && filters.getOnlyWithoutClient() == false? DOCUMENT.client.isNotNull() : null)
+                && filters.getOnlyWithoutClient() == false ? DOCUMENT.client.isNotNull() : null)
             .where(Queries.optional(DOCUMENT.client.id::in, filters.getClientsId()))
             .orderBy(DOCUMENT.id.asc());
 

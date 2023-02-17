@@ -26,8 +26,8 @@ public class CategorySelectTreeDTO {
         }
 
         if (!category.getDocuments().isEmpty()) {
-            this.documents = DocumentBasicDTO.
-                ofEntities(category.getDocuments());
+            this.documents = DocumentBasicDTO
+                .ofEntities(category.getDocuments());
         }
     }
 

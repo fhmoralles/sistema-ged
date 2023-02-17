@@ -6,7 +6,7 @@ import { DocumentsClientRoutingModule } from './documents-client-routing.module'
 
 @NgModule({
   declarations: [
-    DocumentsClientPageComponent,
+    DocumentsClientPageComponent
   ],
   imports: [
     SharedModule,

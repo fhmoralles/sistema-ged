@@ -1,7 +1,6 @@
 package br.com.thinkproject.ged.sysfile;
 
 import br.com.thinkproject.ged.auth.CurrentUser;
-import br.com.thinkproject.ged.document.file.DocumentFile;
 import br.com.thinkproject.ged.infra.exceptions.BusinessException;
 import br.com.thinkproject.ged.infra.jaxrs.upload.ByteArrayFile;
 import br.com.thinkproject.ged.infra.jaxrs.upload.MultipartFormData;
@@ -31,6 +30,9 @@ public class SysFileService {
     @CurrentUser
     User user;
 
+    Integer num1024 = 1024;
+    Integer num150 = 150;
+
     public SysFile findByIdOrThrow(long companyId) {
         return sysFileRepository.findByIdOptional(companyId)
             .orElseThrow(() -> new BusinessException("Arquivo não encontrado"));
@@ -57,9 +59,9 @@ public class SysFileService {
         String nameSysFile = getNameSysFile(file, name);
 
         long fileSize = file.getBytes().length;
-        long mbTotal = fileSize / (1024 * 1024);
-        System.out.println(mbTotal);
-        if (mbTotal > 150) {
+        long mbTotal = fileSize / (num1024 * num1024);
+
+        if (mbTotal > num150) {
             throw new BusinessException("Atingiu o limite de 150mb em arquivos!");
         }
 

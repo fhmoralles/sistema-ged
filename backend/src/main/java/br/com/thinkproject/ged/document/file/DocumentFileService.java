@@ -1,11 +1,8 @@
 package br.com.thinkproject.ged.document.file;
 
-import br.com.thinkproject.ged.auth.CurrentUser;
 import br.com.thinkproject.ged.infra.exceptions.BusinessException;
 import br.com.thinkproject.ged.sysfile.SysFile;
 import br.com.thinkproject.ged.sysfile.SysFileService;
-import br.com.thinkproject.ged.user.User;
-import br.com.thinkproject.ged.user.UserRepository;
 import java.util.List;
 import javax.enterprise.context.ApplicationScoped;
 import javax.inject.Inject;
@@ -52,7 +49,6 @@ public class DocumentFileService {
 
         return documentFileRepository.persist(documentFile);
     }
-
 
     public DocumentFile update(DocumentFile documentFile, Long sysFileId) {
 

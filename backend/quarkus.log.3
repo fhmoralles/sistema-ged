@@ -1,17 +1,74 @@
-2023-02-15 16:27:17,807 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [org.fly.cor.int.dat.bas.BaseDatabaseType] (Quarkus Main Thread) Database: jdbc:postgresql://localhost:5432/sistemaGED (PostgreSQL 13.2)
-2023-02-15 16:27:17,822 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [org.fly.cor.int.com.DbValidate] (Quarkus Main Thread) Successfully validated 7 migrations (execution time 00:00.010s)
-2023-02-15 16:27:17,862 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [org.fly.cor.int.com.DbMigrate] (Quarkus Main Thread) Current version of schema "public": 2023.02.07.10.24.54
-2023-02-15 16:27:17,863 desktop-9uho24c sistemaged-dev.jar[10096] WARN  [org.fly.cor.int.com.DbMigrate] (Quarkus Main Thread) outOfOrder mode is active. Migration of schema "public" may not be reproducible.
-2023-02-15 16:27:17,864 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [org.fly.cor.int.com.DbMigrate] (Quarkus Main Thread) Schema "public" is up to date. No migration necessary.
-2023-02-15 16:27:17,914 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [io.qua.sch.run.SimpleScheduler] (Quarkus Main Thread) No scheduled business methods found - Simple scheduler will not be started
-2023-02-15 16:27:17,918 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [io.quarkus] (Quarkus Main Thread) sistemaged 0.0.0.1 on JVM (powered by Quarkus 2.15.0.Final) started in 0.912s. Listening on: http://localhost:8080
-2023-02-15 16:27:17,919 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [io.quarkus] (Quarkus Main Thread) Profile dev activated. Live Coding activated.
-2023-02-15 16:27:17,919 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [io.quarkus] (Quarkus Main Thread) Installed features: [agroal, amazon-s3, cdi, flyway, hibernate-orm, hibernate-validator, jdbc-postgresql, mailer, narayana-jta, qute, reactive-routes, resteasy, resteasy-jackson, resteasy-mutiny, scheduler, security, smallrye-context-propagation, smallrye-jwt, smallrye-openapi, swagger-ui, vertx]
-2023-02-15 16:27:17,920 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [io.qua.dep.dev.RuntimeUpdatesProcessor] (vert.x-worker-thread-0) Live reload total time: 1.434s 
-2023-02-15 16:27:17,934 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-0) Request GET /document/paginated from IP 127.0.0.1:59178
-2023-02-15 16:28:05,871 desktop-9uho24c sistemaged-dev.jar[10096] WARN  [io.qua.dep.dev.JavaCompilationProvider] (vert.x-worker-thread-0) C:\Users\User\Desktop\ThinkProject\Projeto_sistema-ged\sistema-ged\backend\src\main\java\br\com\thinkproject\ged\document\DocumentRepository.java uses or overrides a deprecated API., line -1 in C:\Users\User\Desktop\ThinkProject\Projeto_sistema-ged\sistema-ged\backend\src\main\java\br\com\thinkproject\ged\document\DocumentRepository.java
-2023-02-15 16:28:05,887 desktop-9uho24c sistemaged-dev.jar[10096] WARN  [io.qua.dep.dev.JavaCompilationProvider] (vert.x-worker-thread-0) Recompile with -Xlint:deprecation for details., line -1 in C:\Users\User\Desktop\ThinkProject\Projeto_sistema-ged\sistema-ged\backend\src\main\java\br\com\thinkproject\ged\document\DocumentRepository.java
-2023-02-15 16:28:05,888 desktop-9uho24c sistemaged-dev.jar[10096] WARN  [io.qua.dep.dev.JavaCompilationProvider] (vert.x-worker-thread-0) C:\Users\User\Desktop\ThinkProject\Projeto_sistema-ged\sistema-ged\backend\src\main\java\br\com\thinkproject\ged\document\DocumentRepository.java uses unchecked or unsafe operations., line -1 in C:\Users\User\Desktop\ThinkProject\Projeto_sistema-ged\sistema-ged\backend\src\main\java\br\com\thinkproject\ged\document\DocumentRepository.java
-2023-02-15 16:28:05,890 desktop-9uho24c sistemaged-dev.jar[10096] WARN  [io.qua.dep.dev.JavaCompilationProvider] (vert.x-worker-thread-0) Recompile with -Xlint:unchecked for details., line -1 in C:\Users\User\Desktop\ThinkProject\Projeto_sistema-ged\sistema-ged\backend\src\main\java\br\com\thinkproject\ged\document\DocumentRepository.java
-2023-02-15 16:28:05,926 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [io.qua.dep.dev.RuntimeUpdatesProcessor] (vert.x-worker-thread-0) Restarting quarkus due to changes in DocumentRepository.class, DocumentFilter.class.
-2023-02-15 16:28:05,937 desktop-9uho24c sistemaged-dev.jar[10096] INFO  [io.quarkus] (Quarkus Main Thread) sistemaged stopped in 0.009s
+2023-02-17 15:30:56,206 desktop-9uho24c sistemaged-dev.jar[19784] INFO  [org.fly.cor.int.dat.bas.BaseDatabaseType] (Quarkus Main Thread) Database: jdbc:postgresql://localhost:5432/sistemaGED (PostgreSQL 13.2)
+2023-02-17 15:30:56,230 desktop-9uho24c sistemaged-dev.jar[19784] ERROR [io.qua.run.Application] (Quarkus Main Thread) Failed to start application (with profile dev): org.flywaydb.core.api.exception.FlywayValidateException: Validate failed: Migrations have failed validation
+Migration checksum mismatch for migration version 2023.02.16.13.27.24
+-> Applied to database : -911192101
+-> Resolved locally    : 912336782
+Either revert the changes to the migration, or run repair to update the schema history.
+Need more flexibility with validation rules? Learn more: https://rd.gt/3AbJUZE
+	at org.flywaydb.core.Flyway.lambda$migrate$0(Flyway.java:134)
+	at org.flywaydb.core.FlywayExecutor.execute(FlywayExecutor.java:204)
+	at org.flywaydb.core.Flyway.migrate(Flyway.java:128)
+	at io.quarkus.flyway.runtime.FlywayRecorder.doStartActions(FlywayRecorder.java:82)
+	at io.quarkus.deployment.steps.FlywayProcessor$startActions1770701860.deploy_0(Unknown Source)
+	at io.quarkus.deployment.steps.FlywayProcessor$startActions1770701860.deploy(Unknown Source)
+	at io.quarkus.runner.ApplicationImpl.doStart(Unknown Source)
+	at io.quarkus.runtime.Application.start(Application.java:101)
+	at io.quarkus.runtime.ApplicationLifecycleManager.run(ApplicationLifecycleManager.java:109)
+	at io.quarkus.runtime.Quarkus.run(Quarkus.java:71)
+	at io.quarkus.runtime.Quarkus.run(Quarkus.java:44)
+	at io.quarkus.runtime.Quarkus.run(Quarkus.java:124)
+	at io.quarkus.runner.GeneratedMain.main(Unknown Source)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at io.quarkus.runner.bootstrap.StartupActionImpl$1.run(StartupActionImpl.java:104)
+	at java.base/java.lang.Thread.run(Thread.java:834)
+
+2023-02-17 15:30:56,234 desktop-9uho24c sistemaged-dev.jar[19784] ERROR [io.qua.dep.dev.IsolatedDevModeMain] (vert.x-worker-thread-0) Failed to start quarkus: io.quarkus.dev.appstate.ApplicationStartException: java.lang.RuntimeException: Failed to start quarkus
+	at io.quarkus.dev.appstate.ApplicationStateNotification.waitForApplicationStart(ApplicationStateNotification.java:58)
+	at io.quarkus.runner.bootstrap.StartupActionImpl.runMainClass(StartupActionImpl.java:123)
+	at io.quarkus.deployment.dev.IsolatedDevModeMain.restartApp(IsolatedDevModeMain.java:222)
+	at io.quarkus.deployment.dev.IsolatedDevModeMain.restartCallback(IsolatedDevModeMain.java:203)
+	at io.quarkus.deployment.dev.RuntimeUpdatesProcessor.doScan(RuntimeUpdatesProcessor.java:537)
+	at io.quarkus.deployment.dev.RuntimeUpdatesProcessor.doScan(RuntimeUpdatesProcessor.java:437)
+	at io.quarkus.vertx.http.runtime.devmode.VertxHttpHotReplacementSetup$4.handle(VertxHttpHotReplacementSetup.java:152)
+	at io.quarkus.vertx.http.runtime.devmode.VertxHttpHotReplacementSetup$4.handle(VertxHttpHotReplacementSetup.java:139)
+	at io.vertx.core.impl.ContextBase.lambda$null$0(ContextBase.java:137)
+	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:264)
+	at io.vertx.core.impl.ContextBase.lambda$executeBlocking$1(ContextBase.java:135)
+	at org.jboss.threads.ContextHandler$1.runWith(ContextHandler.java:18)
+	at org.jboss.threads.EnhancedQueueExecutor$Task.run(EnhancedQueueExecutor.java:2449)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1478)
+	at org.jboss.threads.DelegatingRunnable.run(DelegatingRunnable.java:29)
+	at org.jboss.threads.ThreadLocalResettingRunnable.run(ThreadLocalResettingRunnable.java:29)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:834)
+Caused by: java.lang.RuntimeException: Failed to start quarkus
+	at io.quarkus.runner.ApplicationImpl.doStart(Unknown Source)
+	at io.quarkus.runtime.Application.start(Application.java:101)
+	at io.quarkus.runtime.ApplicationLifecycleManager.run(ApplicationLifecycleManager.java:109)
+	at io.quarkus.runtime.Quarkus.run(Quarkus.java:71)
+	at io.quarkus.runtime.Quarkus.run(Quarkus.java:44)
+	at io.quarkus.runtime.Quarkus.run(Quarkus.java:124)
+	at io.quarkus.runner.GeneratedMain.main(Unknown Source)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at io.quarkus.runner.bootstrap.StartupActionImpl$1.run(StartupActionImpl.java:104)
+	... 1 more
+Caused by: org.flywaydb.core.api.exception.FlywayValidateException: Validate failed: Migrations have failed validation
+Migration checksum mismatch for migration version 2023.02.16.13.27.24
+-> Applied to database : -911192101
+-> Resolved locally    : 912336782
+Either revert the changes to the migration, or run repair to update the schema history.
+Need more flexibility with validation rules? Learn more: https://rd.gt/3AbJUZE
+	at org.flywaydb.core.Flyway.lambda$migrate$0(Flyway.java:134)
+	at org.flywaydb.core.FlywayExecutor.execute(FlywayExecutor.java:204)
+	at org.flywaydb.core.Flyway.migrate(Flyway.java:128)
+	at io.quarkus.flyway.runtime.FlywayRecorder.doStartActions(FlywayRecorder.java:82)
+	at io.quarkus.deployment.steps.FlywayProcessor$startActions1770701860.deploy_0(Unknown Source)
+	at io.quarkus.deployment.steps.FlywayProcessor$startActions1770701860.deploy(Unknown Source)
+	... 13 more
+

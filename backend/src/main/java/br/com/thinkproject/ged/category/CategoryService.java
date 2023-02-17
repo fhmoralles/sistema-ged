@@ -14,7 +14,7 @@ public class CategoryService {
     CategoryRepository categoryRepository;
 
     Integer countLevel = 1;
-    Integer numTres = 3;
+    Integer num3 = 3;
 
     public Category findByIdOrThrow(long categoryId) {
         return categoryRepository.findByIdOptional(categoryId)
@@ -72,8 +72,7 @@ public class CategoryService {
         countLevel = 1;
         countLevel(categoryHierarchy);
 
-        System.out.println(countLevel);
-        if (countLevel > numTres) {
+        if (countLevel > num3) {
             throw new BusinessException("Já chegou no limite dos níveis dessa herança!");
         }
     }

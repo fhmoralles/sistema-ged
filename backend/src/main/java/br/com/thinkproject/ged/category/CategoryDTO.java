@@ -32,8 +32,8 @@ public class CategoryDTO {
         }
 
         if (!category.getDocuments().isEmpty()) {
-            this.documents = DocumentBasicDTO.
-                ofEntities(category.getDocuments());
+            this.documents = DocumentBasicDTO
+                .ofEntities(category.getDocuments());
         }
 
         this.buildDirectoryHierarchy(category);

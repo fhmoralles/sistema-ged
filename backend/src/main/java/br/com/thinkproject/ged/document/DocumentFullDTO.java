@@ -2,7 +2,6 @@ package br.com.thinkproject.ged.document;
 
 import br.com.thinkproject.ged.category.CategoryDTO;
 import br.com.thinkproject.ged.client.ClientFullDTO;
-import br.com.thinkproject.ged.document.file.DocumentFileParams;
 import br.com.thinkproject.ged.sysfile.SysFileDTO;
 import java.time.LocalDateTime;
 import java.util.ArrayList;

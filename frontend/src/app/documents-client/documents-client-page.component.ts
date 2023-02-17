@@ -107,7 +107,6 @@ export class DocumentsClientPageComponent extends CheckPermissoesPageComponent i
   listDocuments() {
     this.documents = null;
     this.documentSelect = null;
-    console.log(this.authService.currentUser?.clientsId)
     if (this.categorySelected && this.categorySelected.documents) {
       const filters: DocumentFilter = {
         search: this.search,

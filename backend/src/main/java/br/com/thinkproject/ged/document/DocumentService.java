@@ -9,7 +9,6 @@ import br.com.thinkproject.ged.document.file.DocumentFile;
 import br.com.thinkproject.ged.document.file.DocumentFileService;
 import br.com.thinkproject.ged.infra.exceptions.BusinessException;
 import br.com.thinkproject.ged.infra.util.PaginationDTO;
-import br.com.thinkproject.ged.sysfile.SysFile;
 import br.com.thinkproject.ged.sysfile.SysFileService;
 import br.com.thinkproject.ged.user.User;
 import br.com.thinkproject.ged.user.UserService;
@@ -45,6 +44,9 @@ public class DocumentService {
     @CurrentUser
     User user;
 
+    Integer num1024 = 1024;
+    Integer num150 = 150;
+
     public Document findByIdOrThrow(long documentId) {
         return documentRepository.findByIdOptional(documentId)
             .orElseThrow(() -> new BusinessException("Usuário não encontrado"));
@@ -60,7 +62,6 @@ public class DocumentService {
 
     public Document create(DocumentParams params) {
 
-        System.out.println(this.user.getId());
         User userLogged = userService.findByIdOrThrow(this.user.getId());
         Category category = categoryService.findByIdOrThrow(params.getCategoryId());
 
@@ -116,15 +117,15 @@ public class DocumentService {
 
     private void extractedUpdateReferences(DocumentParams params, Document document) {
 
-         Long mbTotal = sysFileService.fetchTotalSizeOfFiles(params.getSysFilesId()) / (1024 * 1024);
+        Long mbTotal = sysFileService.fetchTotalSizeOfFiles(params.getSysFilesId()) / (num1024 * num1024);
 
-         if (mbTotal > 150) {
+        if (mbTotal > num150) {
             throw new BusinessException("Atingiu o limite de 150mb em arquivos!");
         }
 
         for (DocumentFile documentFile : document.getFiles()) {
             if (params.getSysFilesId().stream()
-                .filter(fId -> fId == documentFile.getFile().getId())
+                .filter(fileId -> fileId == documentFile.getFile().getId())
                 .collect(Collectors.toList()).isEmpty()) {
                 documentFileService.delete(documentFile.getId());
             }
