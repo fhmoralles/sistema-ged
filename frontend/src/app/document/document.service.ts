@@ -1,0 +1,90 @@
+import { Injectable } from '@angular/core';
+import { ApiService } from '../shared/services/api.service';
+import { Observable } from 'rxjs';
+import { PaginationDTO, PaginationFilter } from '../theme/crud-table/crud-table.component';
+import { CategoryDTO } from '../category/category.service';
+import { SysFileDTO } from '../shared/services/sys-file.service';
+import { Client } from '../client/client.service';
+
+export enum Type {
+  ADMIN = 'ADMIN',
+  CLIENT = 'CLIENT',
+  TECHNICAL = 'TECHNICAL'
+}
+
+export interface DocumentFullDTO {
+  id: number;
+  name: string;
+  description: string;
+  revision: string;
+  category: CategoryDTO;
+  client: Client;
+  comments: Boolean;
+  files: SysFileDTO[];
+  createdBy: string;
+  createdAt: Date;
+  updatedBy: string;
+  updatedAt: Date;
+}
+
+export interface DocumentBasicDTO {
+  id: number;
+  name: string;
+  category: string;
+  client: string;
+  createBy: string;
+  updateBy: string;
+}
+
+export interface DocumentParams {
+  name: string;
+  description: string;
+  revision: string;
+  category: CategoryDTO;
+  client: Client;
+  comments: Boolean;
+  sysFilesId: number[];
+}
+
+export interface DocumentFileParams {
+  id: number;
+  file: SysFileDTO;
+}
+
+export interface DocumentFilter extends PaginationFilter {
+  search?: string;
+  categoryId?: number;
+}
+
+@Injectable({
+  providedIn: 'root'
+})
+export class DocumentService {
+
+  constructor(private apiService: ApiService) { }
+
+  public list(filters: DocumentFilter = {}): Observable<DocumentBasicDTO[]> {
+    return this.apiService.get<DocumentBasicDTO[]>('document', filters);
+  }
+
+  public listPagination(filters: DocumentFilter): Observable<PaginationDTO> {
+    return this.apiService.get<PaginationDTO>('document/paginated', filters);
+  }
+
+  public get(documentId: number): Observable<DocumentFullDTO> {
+    return this.apiService.get<DocumentFullDTO>(`document/${documentId}`);
+  }
+
+  public create(params: DocumentParams): Observable<DocumentFullDTO> {
+    return this.apiService.post<DocumentFullDTO>(`document`, params);
+  }
+
+  public update(documentId: number, params: DocumentParams): Observable<DocumentFullDTO> {
+    return this.apiService.put<DocumentFullDTO>(`document/${documentId}`, params);
+  }
+
+  public delete(documentId: number) {
+    return this.apiService.delete(`document/${documentId}`);
+  }
+
+}

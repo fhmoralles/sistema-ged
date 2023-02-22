@@ -1,5 +1,6 @@
 package br.com.qualyvet.ged.category;
 
+import br.com.qualyvet.ged.document.DocumentBasicDTO;
 import java.util.List;
 import java.util.stream.Collectors;
 import lombok.Getter;
@@ -11,6 +12,10 @@ public class CategorySelectTreeDTO {
     private String title;
     private List<CategorySelectTreeDTO> children;
 
+    private Boolean disabled = false;
+
+    private List<DocumentBasicDTO> documents;
+
     public CategorySelectTreeDTO(Category category) {
         this.key = category.getId();
         this.title = category.getName();
@@ -18,6 +23,11 @@ public class CategorySelectTreeDTO {
         if (!category.getCategoriesChilds().isEmpty()) {
             category.getCategoriesChilds().sort(Category::compareTo);
             this.children = ofEntities(category.getCategoriesChilds());
+        }
+
+        if (!category.getDocuments().isEmpty()) {
+            this.documents = DocumentBasicDTO
+                    .ofEntities(category.getDocuments());
         }
     }
 
