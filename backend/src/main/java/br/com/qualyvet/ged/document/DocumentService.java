@@ -44,6 +44,9 @@ public class DocumentService {
     @CurrentUser
     User user;
     
+    Integer num1024 = 1024;
+    Integer num150 = 150;
+
     public Document findByIdOrThrow(long documentId) {
         return documentRepository.findByIdOptional(documentId)
             .orElseThrow(() -> new BusinessException("Usuário não encontrado"));
@@ -59,7 +62,6 @@ public class DocumentService {
 
     public Document create(DocumentParams params) {
 
-        System.out.println(this.user.getId());
         User userLogged = userService.findByIdOrThrow(this.user.getId());
         Category category = categoryService.findByIdOrThrow(params.getCategoryId());
 

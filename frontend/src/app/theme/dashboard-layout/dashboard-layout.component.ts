@@ -32,7 +32,6 @@ export class DashboardLayoutComponent implements OnInit {
   ngOnInit(): void {
     this.menusView = this.menus;
     this.currentUser = this.authService.currentUser;
-    console.log(this.authService.menuLibraryName)
   }
 
   logout(): void {

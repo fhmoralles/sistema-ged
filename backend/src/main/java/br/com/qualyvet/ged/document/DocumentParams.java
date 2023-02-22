@@ -24,5 +24,4 @@ public class DocumentParams {
     private String description;
 
     private List<Long> sysFilesId = new ArrayList<>();
-
 }

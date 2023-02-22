@@ -58,7 +58,7 @@ public class SysFileService {
 
         long fileSize = file.getBytes().length;
         long mbTotal = fileSize / (I_1024 * I_1024);
-        System.out.println(mbTotal);
+
         if (mbTotal > I_150) {
             throw new BusinessException("Atingiu o limite de 150mb em arquivos!");
         }

@@ -32,12 +32,12 @@
 </span>
 
 <div *ngIf="!loading &&
- !categories && !documents" style="text-align: center;
+ !categories && 1 > documents?.length" style="text-align: center;
  font-size: 30px; opacity: 0.5; margin-top: 100px;">
   Sem pastas ou documentos.
 </div>
 
-<div *ngIf="!categories && categorySelected?.documents" style="margin-top: 10px;">
+<div *ngIf="!categories && documents?.length > 0" style="margin-top: 10px;">
   <div *ngIf="!documentSelect">
     <nz-divider nzText="Documentos"></nz-divider>
     <nz-table #table nzShowSizeChanger nzSize="small" [nzSimple]="true" [nzData]="documents" [nzLoading]="loading"
@@ -96,6 +96,8 @@
     </nz-descriptions>
 
     <app-grid-files [files]="documentSelect?.files"></app-grid-files>
+    <br>
+    <app-document-comment [document]="documentSelect" *ngIf="documentSelect?.comments"></app-document-comment>
   </div>
 
 </div>

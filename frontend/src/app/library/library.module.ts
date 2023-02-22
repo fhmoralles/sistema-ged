@@ -6,7 +6,7 @@ import { LibraryRoutingModule } from './library-routing.module';
 
 @NgModule({
   declarations: [
-    LibraryPageComponent,
+    LibraryPageComponent
   ],
   imports: [
     SharedModule,
