@@ -1,0 +1,9 @@
+<app-page-header
+  title="Documento"
+  pretitle="Editar"
+  subtitle="Indentificador #{{ document?.id }}"
+></app-page-header>
+
+<nz-card class="form-card" [nzLoading]="loading">
+  <app-document-form *ngIf="document != null" [document]="document"></app-document-form>
+</nz-card>

@@ -68,6 +68,7 @@ import { ImageUploadComponent } from './image-upload/image-upload.component';
 import { NgxSummernoteModule } from 'ngx-summernote';
 import { NzTreeViewModule } from 'ng-zorro-antd/tree-view';
 import { NzTreeSelectModule } from 'ng-zorro-antd/tree-select';
+import { GridFilesComponent } from './grid-files/grid-files.component';
 
 const publicComponents = [
   DashboardLayoutComponent,
@@ -80,7 +81,8 @@ const publicComponents = [
   ActiveStatusTagComponent,
   DocumentUploadComponent,
   FileUploadComponent,
-  ImageUploadComponent
+  ImageUploadComponent,
+  GridFilesComponent
 ];
 
 const publicModules = [
