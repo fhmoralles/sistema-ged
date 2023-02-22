@@ -1,0 +1,87 @@
+<app-page-header
+  [title]="'Cliente'"
+  [pretitle]="'Listagem'"
+>
+  <!-- <div slot="right" *ngIf="canCreate()">
+    <button nz-button nzType="primary" (click)="create()">
+      <i nz-icon nzType="plus"></i>
+      {{ getLanguageTokenValue("NEW_PRODUCT_TYPE") }}
+    </button>
+  </div> -->
+</app-page-header>
+
+<app-crud-table
+  [fields]="[
+    { label: '#', key: 'id' },
+    { label: 'Nome', template: name },
+    { label: 'CNPJ/CPF', template: cnpjCpf },
+    { label: 'Inspeção', key: 'inspectionInfo' },
+    { label: 'Situação', template: status }
+  ]"
+  [items]="clients"
+  [pageIndex]="pageIndex"
+  [pageTotal]="pageTotal"
+  [formatItemFn]="formatItemFn"
+  [deleteFn]="deleteFn"
+  (list)="list()"
+  (edit)="edit($event)"
+  (rowClick)="handleRowClick($event)"
+  (pageIndexChange)="pageIndexChange($event)"
+  (pageSizeChange)="pageSizeChange($event)"
+  [loading]="loading"
+  [showSearch]="false"
+  [showDeleteBtn]="true"
+  [showEditBtn]="true"
+  [showActions]="true"
+  [showPagination]="false"
+  [frontPagination]="false"
+  [filters]="filtersTemplate"
+>
+  <ng-template #filtersTemplate>
+    <form nz-form nzLayout="vertical">
+      <div class="row">
+        <div class="col-12 col-xl-8">
+          <nz-form-item>
+            <nz-form-label>Razão/Fantasia/Inspeção</nz-form-label>
+            <input
+              nz-input
+              type="text"
+              [(ngModel)]="search"
+              [ngModelOptions]="{ standalone: true }"
+            />
+          </nz-form-item>
+        </div>
+
+        <div class="col-6 col-xl-2" style="margin-top: 30px">
+          <nz-form-item>
+            <button nz-button nzType="primary" (click)="list()">
+              Pesquisar
+            </button>
+          </nz-form-item>
+        </div>
+        <div class="col-6 col-xl-2" style="margin-top: 30px">
+          <nz-form-item>
+            <button nz-button class="btn-secondary" (click)="create()">
+              Novo
+            </button>
+          </nz-form-item>
+        </div>
+      </div>
+    </form>
+  </ng-template>
+
+  <ng-template #name let-data>
+    <span style="font-size: 16px;">{{data.socialName}}</span><br>
+    <span style="font-size: 12px;">({{data.tradeName}})</span>
+  </ng-template>
+
+  <ng-template #status let-data>
+    <nz-tag nzColor="green" *ngIf="data.active">Ativo</nz-tag>
+    <nz-tag nzColor="red" *ngIf="!data.active">Inativo</nz-tag>
+  </ng-template>
+
+  <ng-template #cnpjCpf let-data>
+    <span *ngIf="data.cnpjCpf.length === 14">{{data.cnpjCpf | cnpj}}</span>    
+    <span *ngIf="data.cnpjCpf.length === 11">{{data.cnpjCpf | cpf}}</span>
+  </ng-template>
+</app-crud-table>

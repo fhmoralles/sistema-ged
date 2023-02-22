@@ -1,0 +1,81 @@
+import { Injectable } from '@angular/core';
+import { ApiService } from '../shared/services/api.service';
+import { Observable } from 'rxjs';
+import { Client } from '../client/client.service';
+import { SysFileDTO } from '../shared/services/sys-file.service';
+import { PaginationDTO, PaginationFilter } from '../theme/crud-table/crud-table.component';
+
+export enum Type {
+  ADMIN = 'ADMIN',
+  CLIENT = 'CLIENT',
+  TECHNICAL = 'TECHNICAL'
+}
+
+export interface UserFullDTO {
+  id: number;
+  name: string;
+  type: Type;
+  email: string;
+  clients: number[];
+  client: Client;
+  active: boolean;
+  contact: string;
+  lastLogin: Date;
+  createdBy: string;
+  createdAt: Date;
+  updatedBy: string;
+  updatedAt: Date;
+}
+
+export interface UserBasicDTO {
+  id: number;
+  type: Type;
+  name: string;
+  active: boolean;
+}
+
+export interface UserParams {
+  type: Type;
+  name: string;
+  active: boolean;
+  contact: string;
+}
+
+export interface UserFilter extends PaginationFilter {
+  search?: string;
+  companyId?: number;
+  customerId?: number;
+}
+
+@Injectable({
+  providedIn: 'root'
+})
+export class UserService {
+
+  constructor(private apiService: ApiService) { }
+
+  public list(filters: UserFilter = {}): Observable<UserBasicDTO[]> {
+    return this.apiService.get<UserBasicDTO[]>('user', filters);
+  }
+
+  public listPagination(filters: UserFilter): Observable<PaginationDTO> {
+    return this.apiService.get<PaginationDTO>('user/paginated', filters);
+  }
+
+  public get(userId: number): Observable<UserFullDTO> {
+    return this.apiService.get<UserFullDTO>(`user/${userId}`);
+  }
+
+  public create(params: UserParams): Observable<UserFullDTO> {
+    return this.apiService.post<UserFullDTO>(`user`, params);
+  }
+
+  public update(userId: number, params: UserParams): Observable<UserFullDTO> {
+    return this.apiService.put<UserFullDTO>(`user/${userId}`, params);
+  }
+
+  public delete(userId: number) {
+    return this.apiService.delete(`user/${userId}`);
+  }
+
+}

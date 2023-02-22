@@ -1,0 +1,12 @@
+<app-page-header
+  title="Cliente"
+  pretitle="{{isEditing ? 'Editar' : 'Visualizar'}}"
+  subtitle="Indentificador #{{ client?.id }}"
+></app-page-header>
+
+<nz-card class="form-card" [nzLoading]="loading">
+  <app-client-form
+    *ngIf="client != null"
+    [client]="client"
+  ></app-client-form>
+</nz-card>

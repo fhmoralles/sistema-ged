@@ -1,0 +1,75 @@
+<app-page-header [title]="'Categoria'" [pretitle]="'Listagem'">
+</app-page-header>
+
+<form nz-form nzLayout="vertical">
+  <div class="row">
+    <div class="col-12 col-xl-8">
+      <nz-form-item>
+        <nz-form-label>Nome</nz-form-label>
+        <input nz-input type="text" [(ngModel)]="search" [ngModelOptions]="{ standalone: true }" />
+      </nz-form-item>
+    </div>
+
+    <div class="col-12 col-xl-2" style="margin-top: 30px;">
+      <nz-form-item>
+        <button nz-button nzType="primary" (click)="list()">
+          Pesquisar
+        </button>
+      </nz-form-item>
+    </div>
+    <div class="col-12 col-xl-2" style="margin-top: 30px;">
+      <nz-form-item>
+        <button nz-button class="btn-secondary" (click)="create()">
+          Novo
+        </button>
+      </nz-form-item>
+    </div>
+  </div>
+</form>
+
+<br>
+
+<nz-divider nzText="{{categorySelected ? categorySelected?.name : ''}}"></nz-divider>
+
+<nz-tree-view [nzTreeControl]="treeControl" [nzDataSource]="dataSource">
+  <nz-tree-node *nzTreeNodeDef="let node" nzTreeNodePadding>
+    <nz-tree-node-toggle nzTreeNodeNoopToggle></nz-tree-node-toggle>
+    <nz-tree-node-option [nzDisabled]="node.disabled" [nzSelected]="selectListSelection.isSelected(node)"
+      (nzClick)="selectCategoria(node)">
+      <span style="font-size: 18px;"> {{ node.name }}
+        <ng-container [ngTemplateOutlet]="actions" [ngTemplateOutletContext]="{$implicit: node}">
+        </ng-container>
+      </span>
+    </nz-tree-node-option>
+  </nz-tree-node>
+
+  <nz-tree-node *nzTreeNodeDef="let node; when: hasChild" nzTreeNodePadding>
+    <nz-tree-node-toggle>
+      <span nz-icon nzType="caret-down" nzTreeNodeToggleRotateIcon></span>
+    </nz-tree-node-toggle>
+    <nz-tree-node-option [nzDisabled]="node.disabled" [nzSelected]="selectListSelection.isSelected(node)"
+      (nzClick)="selectCategoria(node)">
+
+      <span style="font-size: 18px;"> {{ node.name }}
+        <ng-container [ngTemplateOutlet]="actions" [ngTemplateOutletContext]="{$implicit: node}">
+        </ng-container>
+      </span>
+
+    </nz-tree-node-option>
+  </nz-tree-node>
+</nz-tree-view>
+
+
+<ng-template #actions let-node>
+  <span *ngIf="categorySelected && categorySelected?.id === node.id">
+    <button nz-button class="m-1" style="background-color: orange; color: white; font-weight: bold; border: none;"
+      nzSize="small" nz-tooltip nzTooltipTitle="Editar" nzType="default" (click)="edit(categorySelected.id)">
+      <i nz-icon nzType="edit"></i>
+    </button>
+
+    <button nz-button nzDanger style="background-color: #e63757; border-color: #e63757; color: white;" class="m-1"
+      nzSize="small" nz-tooltip nzTooltipTitle="Deletar" nzType="default" (click)="delete(categorySelected)">
+      <i nz-icon nzType="delete"></i>
+    </button>
+  </span>
+</ng-template>

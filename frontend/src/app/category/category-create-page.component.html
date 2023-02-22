@@ -1,0 +1,9 @@
+<app-page-header
+  title="Categoria"
+  pretitle="Novo"
+></app-page-header>
+
+<nz-card class="form-card">
+  <app-category-form *ngIf="!this.categorySelectedId" ></app-category-form>
+  <app-category-form *ngIf="this.categorySelected" [categorySelected]="categorySelected"></app-category-form>
+</nz-card>

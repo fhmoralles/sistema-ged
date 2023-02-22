@@ -1,0 +1,121 @@
+<nz-layout class="app-layout">
+  <nz-sider
+    class="menu-sidebar"
+    nzCollapsible
+    nzWidth="256px"
+    nzBreakpoint="md"
+    [(nzCollapsed)]="isCollapsed"
+    [nzTrigger]="null"
+  >
+    <div class="menu-sidebar-children">
+      <div class="sidebar-logo">
+        <a class="text-center" routerLink="/">
+          Sistema GED
+          <!-- <img src="assets/images/small_logo.png" *ngIf="!isCollapsed">
+          <img src="assets/images/title-icon-180x180-removebg-preview.png" *ngIf="isCollapsed"> -->
+          <!--
+          <h2 *ngIf="!isCollapsed" class="text-white">MemorialMed Saúde</h2>
+          <h2 *ngIf="isCollapsed" class="text-white"></h2>
+          -->
+        </a>
+      </div>
+
+      <ul
+        nz-menu
+        nzTheme="dark"
+        nzMode="inline"
+        style="color: #6e84a3"
+        [nzInlineCollapsed]="isCollapsed"
+      >
+        <ng-container
+          *ngTemplateOutlet="
+            menuTemplate;
+            context: { $implicit: menusView }
+          "
+        ></ng-container>
+        <ng-template #menuTemplate let-menusView>
+          <ng-container *ngFor="let menu of menusView">
+            <li
+              *ngIf="!menu.children"
+              nz-menu-item
+              nzMatchRouter
+              nz-tooltip
+              nzTooltipPlacement="right"
+              [nzTooltipTitle]="''"
+            >
+              <a [routerLink]="[menu.link]">
+                <i nz-icon [nzType]="menu.icon"></i>
+                <span>{{menu.name}}</span>
+              </a>
+            </li>
+
+            <li
+              *ngIf="menu.children"
+              [nzIcon]="menu.icon"
+              nz-submenu
+              style="color: #6e84a3;"
+              [nzTitle]="menu.name"
+            >
+              <ul class="ml-3">
+                <ng-container
+                  *ngTemplateOutlet="
+                    menuTemplate;
+                    context: { $implicit: menu.children }
+                  "
+                ></ng-container>
+              </ul>
+            </li>
+          </ng-container>
+        </ng-template>
+      </ul>
+
+      <!-- <div class="mt-auto"></div> -->
+
+      <div class="sidebar-user-info">
+        <span
+          class="sidebar-collapse-trigger"
+          (click)="isCollapsed = !isCollapsed"
+        >
+          <i
+            class="trigger"
+            nz-icon
+            [nzType]="isCollapsed ? 'right' : 'left'"
+          ></i>
+        </span>
+
+        <div>
+          <a nz-dropdown [nzDropdownMenu]="menu">
+            <nz-avatar nz-dropdown nzIcon="user"> </nz-avatar>
+            &nbsp;&nbsp;
+          </a>
+          <nz-dropdown-menu #menu="nzDropdownMenu">
+            <ul nz-menu nzSelectable>
+              <li class="px-3 py-2 border-bottom">
+                <div>
+                  <a (click)="accountConfiguration()">
+                    {{ currentUser?.name }}
+                    &nbsp;&nbsp;
+                    <i nz-icon nzType="setting" nzTheme="outline"></i>
+                  </a>
+                </div>
+                <span class="text-muted">{{ currentUser?.email }}</span
+                ><br />
+                <span style="font-size: smaller">{{ currentUser?.role }}</span>
+              </li>
+
+              <li nz-menu-item (click)="logout()">
+                <i nz-icon nzType="logout"></i> Sair
+              </li>
+            </ul>
+          </nz-dropdown-menu>
+        </div>
+      </div>
+    </div>
+  </nz-sider>
+
+  <nz-layout>
+    <nz-content>
+      <router-outlet></router-outlet>
+    </nz-content>
+  </nz-layout>
+</nz-layout>

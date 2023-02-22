@@ -1,0 +1,40 @@
+<form nz-form nzLayout="vertical" [formGroup]="form">
+  <div class="row">
+    <div class="col-md-12 col-lg-6">
+      <nz-form-item>
+        <nz-form-label>Nome</nz-form-label>
+        <nz-form-control>
+          <input type="text" minlength="1" maxlength="255" nz-input formControlName="name" />
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+
+    <div class="col-md-12 col-lg-6">
+      <nz-form-item>
+        <nz-form-label>Tipo</nz-form-label>
+        <nz-form-control>
+          <nz-select formControlName="type" (ngModelChange)="handleSelectTipo()" nzShowSearch [nzOptions]="types" (ngModelChange)="changingSelectType()">
+          </nz-select>
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-12 col-lg-12">
+      <nz-form-item>
+        <nz-form-label>Pai</nz-form-label>
+        <nz-form-control>
+          <nz-select nzShowSearch nzAllowClear [nzOptions]="categoriesHierarchy"
+            formControlName="categoryHierarchyId" [nzDisabled]="form.value.type === 'LIBRARY'"></nz-select>
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+  </div>
+
+
+
+  <app-form-footer [loading]="loading" [objectId]="category?.id" [view]="isViewing" className="User"
+    (goBack)="handleGoBack()" (previousOrNext)="handlePreviousOrNext($event)"
+    (buttonSubmitEmit)="submit($event)"></app-form-footer>
+</form>

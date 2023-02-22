@@ -1,0 +1,45 @@
+import { NgModule } from '@angular/core';
+import { PreloadAllModules, RouterModule, Routes } from '@angular/router';
+import { DashboardLayoutComponent } from './theme/dashboard-layout/dashboard-layout.component';
+import { NotLoggedInGuard } from './auth/not-logged-in.guard';
+import { AuthGuard } from './auth/auth.guard';
+
+const routes: Routes = [
+  {
+    path: 'login',
+    canActivate: [NotLoggedInGuard],
+    loadChildren: () => import('./login/login.module').then(m => m.LoginModule)
+  },
+  {
+    path: 'password-reset',
+    canActivate: [NotLoggedInGuard],
+    loadChildren: () => import('./password-reset/password-reset.module').then(m => m.PasswordResetModule)
+  },
+  {
+    path: '',
+    component: DashboardLayoutComponent,
+    canActivate: [AuthGuard],
+    children: [
+      { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+      { path: 'dashboard', loadChildren: () => import('./dashboard/dashboard.module').then(m => m.DashboardModule) },
+      { path: 'clientes', loadChildren: () => import('./client/client.module').then(m => m.ClientModule) },
+      { path: 'usuarios', loadChildren: () => import('./user/user.module').then(m => m.UserModule) },
+      { path: 'categorias', loadChildren: () => import('./category/category.module').then(m => m.CategoryModule) },
+    ]
+  },
+  { path: '**', redirectTo: '' },
+];
+
+@NgModule({
+  imports: [
+    RouterModule.forRoot(
+      routes,
+      {
+    preloadingStrategy: PreloadAllModules,
+    scrollPositionRestoration: 'top'
+}
+    )
+  ],
+  exports: [RouterModule]
+})
+export class AppRoutingModule { }

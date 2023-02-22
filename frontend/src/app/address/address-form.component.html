@@ -1,0 +1,89 @@
+<form
+  nz-form
+  nzLayout="vertical"
+  [formGroup]="form"
+>
+  <nz-spin [nzSpinning]="loading">
+    <div class="row">
+      <div class="col-6">
+        <nz-form-item>
+          <nz-form-label>CEP</nz-form-label>
+          <nz-form-control>
+            <input
+              type="text"
+              nz-input
+              formControlName="cep"
+              [mask]="cepMask"
+              (blur)="searchAddress()"
+            />
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col">
+        <nz-form-item>
+          <nz-form-label>Estado</nz-form-label>
+          <nz-form-control>
+            <nz-select
+              formControlName="state"
+              nzShowSearch
+              [nzOptions]="states"
+            >
+            </nz-select>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+
+      <div class="col">
+        <nz-form-item>
+          <nz-form-label>Cidade</nz-form-label>
+          <nz-form-control>
+            <input type="text" minlength="0" maxlength="200" nz-input formControlName="city" />
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-9">
+        <nz-form-item>
+          <nz-form-label>Endereço</nz-form-label>
+          <nz-form-control >
+            <input type="text" minlength="200" maxlength="200" nz-input formControlName="address" />
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+
+      <div class="col-3">
+        <nz-form-item>
+          <nz-form-label>Número</nz-form-label>
+          <nz-form-control >
+            <input type="text" minlength="0" maxlength="10" nz-input formControlName="number"  />
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col">
+        <nz-form-item>
+          <nz-form-label>Bairro</nz-form-label>
+          <nz-form-control>
+            <input type="text" minlength="0" maxlength="200" nz-input formControlName="neighborhood" />
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+
+      <div class="col">
+        <nz-form-item>
+          <nz-form-label>Complemento</nz-form-label>
+          <nz-form-control>
+            <input type="text" minlength="0" maxlength="200" nz-input formControlName="complement" />
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+    </div>
+  </nz-spin>
+</form>

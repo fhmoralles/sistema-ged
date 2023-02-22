@@ -1,0 +1,178 @@
+<nz-card [nzTitle]="showHeader ? cardTitle : null" class="card-table">
+  <ng-template #cardTitle>
+    <form class="d-flex" (ngSubmit)="emitList()">
+      <div *ngIf="showSearch" class="flex-fill">
+        <nz-input-group [nzPrefix]="prefixIconSearch" class="input-group-flush">
+          <input
+            type="text"
+            nz-input
+            name="searchInput"
+            [(ngModel)]="search"
+          />
+          <!-- [placeholder]="searchInputPlaceholder" -->
+        </nz-input-group>
+
+        <ng-template #prefixIconSearch>
+          <i nz-icon nzType="search"></i>
+        </ng-template>
+      </div>
+
+      <div *ngIf="filters != null && showFilters" class="flex-fill">
+        <ng-container [ngTemplateOutlet]="filters"></ng-container>
+      </div>
+
+      <button
+        type="button"
+        *ngIf="extraFilters != null"
+        class="mr-2"
+        nz-button
+        nz-popover
+        nzPopoverTitle="Filtros Extras"
+        nzPopoverPlacement="bottomRight"
+        nzPopoverTrigger="click"
+        [nzPopoverContent]="filterPopoverTemplate"
+      >
+        <i nz-icon nzType="control"></i>
+        Filtros
+      </button>
+
+      <ng-template #filterPopoverTemplate>
+        <div class="mb-4">
+          <ng-container [ngTemplateOutlet]="extraFilters"></ng-container>
+        </div>
+
+        <button
+          nz-button
+          nzType="primary"
+          nzBlock
+          (click)="emitList()"
+        >
+          Aplicar Filtro
+        </button>
+      </ng-template>
+    </form>
+  </ng-template>
+
+  <ng-template #totalItemsTemplate let-total>
+    {{ total }} registros
+  </ng-template>
+
+  <nz-table
+    #table
+    nzShowSizeChanger
+    nzSize="small"
+    [nzSimple]="true"
+    [nzData]="_items"
+    [nzLoading]="loading"
+    [nzPageSizeOptions]="[10, 20, 50, 100]"
+    [nzShowTotal]="totalItemsTemplate"
+    [nzShowPagination]="showPagination"
+    [nzFrontPagination]="frontPagination"
+  >
+    <thead>
+      <tr>
+        <th *ngFor="let field of fields">
+          <span style="color: #000;">{{ field.label }}</span>
+        </th>
+        <th *ngIf="showActions" style="width: 10%; color: #000;">Ações</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let data of table.data" [ngClass]="data.cssClass" >
+        <td *ngFor="let field of fields" (click)="emitRowClick(data)">
+          <ng-container
+            *ngIf="field.template != null"
+            [ngTemplateOutlet]="field.template"
+            [ngTemplateOutletContext]="{$implicit: data}"
+          >
+          </ng-container>
+
+          <ng-container *ngIf="field.template == null">
+            {{ data[field.key] }}
+          </ng-container>
+        </td>
+
+        <td class="td-actions" *ngIf="showActions">
+          <ng-container
+            [ngTemplateOutlet]="extraActions"
+            [ngTemplateOutletContext]="{$implicit: data}"
+          >
+          </ng-container>
+
+          <button
+            *ngIf="shouldShowView(data)"
+            nz-button
+            class="btn-secondary"
+            nzSize="small"
+            nz-tooltip
+            [nzTooltipTitle]="viewBtnText == null ? 'Visualizar' : null"
+            [nzType]="viewBtnType"
+            (click)="emitView(data)"
+          >
+            <i *ngIf="showViewBtnIcon" nz-icon nzType="eye"></i>
+            <ng-container *ngIf="viewBtnText != null">
+              {{ viewBtnText }}
+            </ng-container>
+          </button>
+
+          <button
+            *ngIf="shouldShowEdit(data)"
+            nz-button
+            class="m-1"
+            style="background-color: orange; color: white; font-weight: bold; border: none;"
+            nzSize="small"
+            nz-tooltip
+            [nzTooltipTitle]="editBtnText == null ? 'Editar': null"
+            [nzType]="editBtnType"
+            (click)="emitEdit(data)"
+          >
+            <i *ngIf="showEditBtnIcon" nz-icon nzType="edit"></i>
+            <ng-container *ngIf="editBtnText != null">
+              {{ editBtnText }}
+            </ng-container>
+          </button>
+
+          <button
+            *ngIf="shouldShowDelete(data)"
+            nz-button
+            nzDanger
+            style="background-color: #e63757; border-color: #e63757; color: white;"
+            class="m-1"
+            nzSize="small"
+            nz-tooltip
+            [nzTooltipTitle]="deleteBtnText == null ? 'Remover': null"
+            [nzType]="deleteBtnType"
+            (click)="delete(data); canEmitRowClick = false;"
+          >
+            <i *ngIf="showDeleteBtnIcon" nz-icon nzType="delete"></i>
+            <ng-container *ngIf="deleteBtnText != null">
+              {{ deleteBtnText }}
+            </ng-container>
+          </button>
+        </td>
+
+      </tr>
+
+    </tbody>
+  </nz-table>
+
+  <div class="text-right" style="margin: 10px;" *ngIf="showNzPagination">
+    <!--
+    [nzPageIndex]="pageIndex" 
+    [nzPageSize]="pageSize" 
+    [nzShowTotal]="rangeTemplate" 
+    -->
+    <nz-pagination 
+      [nzPageIndex]="pageIndex"
+      [nzTotal]="pageTotal" 
+      [nzShowTotal]="rangeTemplate" 
+      (nzPageIndexChange)="emitPageIndexChange($event)"
+      (nzPageSizeChange)="emitPageSizeChange($event)"
+      nzShowSizeChanger>
+    </nz-pagination>
+    <ng-template #rangeTemplate let-range="range" let-total> 
+      {{ range[0] }}-{{ range[1] }} de {{ total }} Registros
+    </ng-template>
+  </div>
+</nz-card>

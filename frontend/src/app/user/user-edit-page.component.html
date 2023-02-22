@@ -1,0 +1,9 @@
+<app-page-header
+  title="Usuário"
+  pretitle="{{ isEditing ? 'Editar' : 'Visualizar'}}"
+  subtitle="Indentificador #{{ user?.id }}"
+></app-page-header>
+
+<nz-card class="form-card" [nzLoading]="loading">
+  <app-user-form *ngIf="user != null" [user]="user"></app-user-form>
+</nz-card>

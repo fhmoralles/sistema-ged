@@ -1,0 +1,61 @@
+import { Injectable } from '@angular/core';
+import { ApiService } from '../shared/services/api.service';
+import { Observable } from 'rxjs';
+import { PaginationFilter } from '../theme/crud-table/crud-table.component';
+
+export enum CategoryType {
+  DEFAULT = 'DEFAULT',
+  LIBRARY = 'LIBRARY'
+}
+
+export interface CategoryDTO {
+  id: number;
+  name: string;
+  type: CategoryType;
+  categoryHierarchyId: number;
+  children: CategoryDTO[];
+}
+
+export interface CategoryParams {
+  name: string;
+  type: CategoryType;
+  categoryHierarchyId: number;
+}
+
+export interface CategoryFilter extends PaginationFilter {
+  search?: string;
+  type?: string;
+}
+
+@Injectable({
+  providedIn: 'root'
+})
+export class CategoryService {
+
+  constructor(private apiService: ApiService) { }
+
+  public list(filters: CategoryFilter = {}): Observable<CategoryDTO[]> {
+    return this.apiService.get<CategoryDTO[]>('category', filters);
+  }
+
+  public listFirstLevel(filters: CategoryFilter = {}): Observable<CategoryDTO[]> {
+    return this.apiService.get<CategoryDTO[]>('category/first/level', filters);
+  }
+
+  public get(categoryId: number): Observable<CategoryDTO> {
+    return this.apiService.get<CategoryDTO>(`category/${categoryId}`);
+  }
+
+  public create(params: CategoryParams): Observable<CategoryDTO> {
+    return this.apiService.post<CategoryDTO>(`category`, params);
+  }
+
+  public update(categoryId: number, params: CategoryParams): Observable<CategoryDTO> {
+    return this.apiService.put<CategoryDTO>(`category/${categoryId}`, params);
+  }
+
+  public delete(categoryId: number) {
+    return this.apiService.delete(`category/${categoryId}`);
+  }
+
+}
