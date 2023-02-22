@@ -6,7 +6,6 @@ import { CategoryDTO, CategoryFilter, CategoryService } from './category.service
 import { CheckPermissoesPageComponent } from '../shared/utils/check-permissoes-page-component.service';
 import { Location } from '@angular/common';
 import { AuthService } from '../auth/auth.service';
-import { ClientService } from '../client/client.service';
 import { SelectionModel } from '@angular/cdk/collections';
 import { FlatTreeControl } from '@angular/cdk/tree';
 import { NzTreeFlatDataSource, NzTreeFlattener } from 'ng-zorro-antd/tree-view';

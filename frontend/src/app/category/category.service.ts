@@ -16,6 +16,12 @@ export interface CategoryDTO {
   children: CategoryDTO[];
 }
 
+export interface CategorySelectTreeDTO {
+  key: number;
+  title: string;
+  children: CategoryDTO[];
+}
+
 export interface CategoryParams {
   name: string;
   type: CategoryType;
@@ -40,6 +46,10 @@ export class CategoryService {
 
   public listFirstLevel(filters: CategoryFilter = {}): Observable<CategoryDTO[]> {
     return this.apiService.get<CategoryDTO[]>('category/first/level', filters);
+  }
+
+  public listSelectTree(filters: CategoryFilter = {}): Observable<CategorySelectTreeDTO[]> {
+    return this.apiService.get<CategorySelectTreeDTO[]>('category/select/tree', filters);
   }
 
   public get(categoryId: number): Observable<CategoryDTO> {

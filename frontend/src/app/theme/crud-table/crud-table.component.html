@@ -80,7 +80,7 @@
 
     <tbody>
       <tr *ngFor="let data of table.data" [ngClass]="data.cssClass" >
-        <td *ngFor="let field of fields" (click)="emitRowClick(data)">
+        <td *ngFor="let field of fields">
           <ng-container
             *ngIf="field.template != null"
             [ngTemplateOutlet]="field.template"

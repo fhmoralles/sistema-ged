@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "formsmanagement-frontend": {
+    "sistemaged-frontend": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -24,8 +24,7 @@
         "@schematics/angular:interceptor": {
           "skipTests": true
         },
-        "@schematics/angular:module": {
-        },
+        "@schematics/angular:module": {},
         "@schematics/angular:pipe": {
           "skipTests": true
         },
@@ -40,7 +39,7 @@
         "build": {
           "builder": "@angular-devkit/build-angular:browser",
           "options": {
-            "outputPath": "dist/formsmanagement-frontend",
+            "outputPath": "dist/sistemaged-frontend",
             "index": "src/index.html",
             "main": "src/main.ts",
             "polyfills": "src/polyfills.ts",
@@ -134,27 +133,39 @@
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
           "options": {
-            "browserTarget": "formsmanagement-frontend:build"
+            "browserTarget": "sistemaged-frontend:build"
           },
           "configurations": {
             "hml": {
-              "browserTarget": "formsmanagement-frontend:build:hml"
+              "browserTarget": "sistemaged-frontend:build:hml"
             },
             "production": {
-              "browserTarget": "formsmanagement-frontend:build:production"
+              "browserTarget": "sistemaged-frontend:build:production"
             }
           }
         },
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "formsmanagement-frontend:build"
+            "browserTarget": "sistemaged-frontend:build"
+          }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "src/**/*.ts",
+              "src/**/*.html"
+            ]
           }
         }
       }
     }
   },
   "cli": {
-    "analytics": "5774e28d-5b9c-4b32-9608-0444a2dd7db1"
+    "analytics": "5774e28d-5b9c-4b32-9608-0444a2dd7db1",
+    "schematicCollections": [
+      "@angular-eslint/schematics"
+    ]
   }
 }

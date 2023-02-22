@@ -54,7 +54,7 @@ export class ClientFormComponent extends CheckPermissoesFormComponent implements
       tradeName: [null, [Validators.required]],
       clientType: [null, [Validators.required]],
       cnpjCpf: ['', [Validators.required]],
-      inspectionInfo: [null],
+      inspectionInfo: ['', [Validators.required]],
       cep: [null],
       address: [null],
       number: [null],
@@ -71,31 +71,27 @@ export class ClientFormComponent extends CheckPermissoesFormComponent implements
 
   buildEditForm() {
     this.form = this.fb.group({
-      socialName: [{ value: this.client?.socialName, disabled: this.isViewing }, [Validators.required]],
-      tradeName: [{ value: this.client?.tradeName, disabled: this.isViewing }, [Validators.required]],
-      clientType: [{ value: this.client?.clientType, disabled: this.isViewing }, [Validators.required]],
-      cnpjCpf: [{ value: this.client?.cnpjCpf, disabled: this.isViewing }, [Validators.required]],
-      inspectionInfo: [{ value: this.client?.inspectionInfo, disabled: this.isViewing }],
-      cep: [{ value: this.client?.cep, disabled: this.isViewing }],
-      address: [{ value: this.client?.address, disabled: this.isViewing }],
-      number: [{ value: this.client?.number, disabled: this.isViewing }],
-      neighborhood: [{ value: this.client?.neighborhood, disabled: this.isViewing }],
-      city: [{ value: this.client?.city, disabled: this.isViewing }],
-      state: [{ value: this.client?.state, disabled: this.isViewing }],
-      complement: [{ value: this.client?.complement, disabled: this.isViewing }],
-      phone: [{ value: this.client?.phone, disabled: this.isViewing }],
-      cellphone: [{ value: this.client?.cellphone, disabled: this.isViewing }],
-      image: [{ value: null, disabled: this.isViewing }],
-      active: [{ value: this.client?.active ? 'true' : 'false', disabled: this.isViewing }, [Validators.required]]
+      socialName: [this.client?.socialName, [Validators.required]],
+      tradeName: [this.client?.tradeName, [Validators.required]],
+      clientType: [this.client?.clientType, [Validators.required]],
+      cnpjCpf: [this.client?.cnpjCpf, [Validators.required]],
+      inspectionInfo: [this.client?.inspectionInfo, [Validators.required]],
+      cep: [this.client?.cep],
+      address: [this.client?.address ],
+      number: [this.client?.number],
+      neighborhood: [this.client?.neighborhood],
+      city: [this.client?.city],
+      state: [this.client?.state],
+      complement: [this.client?.complement],
+      phone: [this.client?.phone],
+      cellphone: [this.client?.cellphone],
+      image: [null],
+      active: [this.client?.active ? 'true' : 'false', [Validators.required]]
     });
   }
 
   get isCreating() {
     return this.client == null;
-  }
-
-  get isViewing() {
-    return this.router.url.indexOf('view') !== -1;
   }
 
   get successMessage() {
@@ -151,11 +147,7 @@ export class ClientFormComponent extends CheckPermissoesFormComponent implements
 
   handlePreviousOrNext(clientId: number) {
     this.get(clientId);
-    if (this.isViewing) {
-      this.router.navigate(['clientes', 'view', clientId]);
-    } else {
-      this.router.navigate(['clientes', clientId]);
-    }
+    this.router.navigate(['clientes', clientId]);
   }
 
   get(clientId: number) {
@@ -167,11 +159,7 @@ export class ClientFormComponent extends CheckPermissoesFormComponent implements
           this.loading = false;
           this.client = client;
           this.buildEditForm();
-          if (this.isViewing) {
-            for (const control of Object.values(this.form.controls)) {
-              control.disable();
-            }
-          }
+
         },
         (e) => {
           this.loading = false;

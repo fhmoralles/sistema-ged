@@ -8,8 +8,7 @@ const routes: Routes = [
   { path: '', component: CategoryPageComponent },
   { path: 'new', component: CategoryCreatePageComponent },
   { path: 'new/:id', component: CategoryCreatePageComponent },
-  { path: ':id', component: CategoryEditPageComponent },
-  { path: 'view/:id', component: CategoryEditPageComponent }
+  { path: ':id', component: CategoryEditPageComponent }
 ];
 
 @NgModule({

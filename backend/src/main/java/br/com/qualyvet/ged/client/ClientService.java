@@ -1,0 +1,94 @@
+package br.com.qualyvet.ged.client;
+
+import br.com.qualyvet.ged.infra.exceptions.BusinessException;
+import br.com.qualyvet.ged.infra.storage.StorageService;
+import br.com.qualyvet.ged.infra.util.PaginationDTO;
+import java.util.List;
+import java.util.stream.Collectors;
+import javax.enterprise.context.ApplicationScoped;
+import javax.inject.Inject;
+import javax.transaction.Transactional;
+
+@ApplicationScoped
+@Transactional
+public class ClientService {
+
+    @Inject
+    ClientRepository clientRepository;
+
+    @Inject
+    StorageService storageService;
+
+    public Client findByIdOrThrow(long clientId) {
+        return clientRepository.findByIdOptional(clientId)
+            .orElseThrow(() -> new BusinessException("Usuário não encontrado"));
+    }
+
+    public List<Client> filter(ClientFilter filters) {
+        return clientRepository.filter(filters);
+    }
+
+    public PaginationDTO<ClientFullDTO> filterPagination(ClientFilter filters) {
+        return clientRepository.filterPagination(filters);
+    }
+
+    public List<Client> filterActive(ClientFilter filters) {
+        var clients = clientRepository.filter(filters);
+        return clients.stream()
+            .filter(client -> client.getActive()).collect(Collectors.toList());
+    }
+
+    public Client create(ClientParams params) {
+
+        Client client = new Client(
+            params.getSocialName(), params.getTradeName(), params.getClientType(), params.getCnpjCpf(),
+            params.getInspectionInfo(), params.getCep(), params.getAddress(), params.getNumber(),
+            params.getNeighborhood(), params.getCity(), params.getState(), params.getComplement(),
+            params.getPhone(), params.getCellphone(), params.getActive()
+        );
+
+        validateUniqueCpfCnpj(client, params.getCnpjCpf());
+        if (params.getImageFile() != null) {
+            client.setImage(storageService
+                .createImageFile(params.getImageFile()));
+        }
+
+        return clientRepository.persist(client);
+    }
+
+    public Client persist(Client client) {
+        return clientRepository.persist(client);
+    }
+
+    private void validateUniqueCpfCnpj(Client client, String cpfCnpj) {
+        if (clientRepository.existsUserWithCpfCnpj(client, cpfCnpj)) {
+            throw new BusinessException("Já existe uma empresa com o CPF/CNPJ: %s", cpfCnpj);
+        }
+    }
+
+    public Client update(long clientId, ClientParams params) {
+
+        Client client = findByIdOrThrow(clientId);
+        validateUniqueCpfCnpj(client, params.getCnpjCpf());
+
+        client.update(
+            params.getSocialName(), params.getTradeName(), params.getClientType(), params.getCnpjCpf(),
+            params.getInspectionInfo(), params.getCep(), params.getAddress(), params.getNumber(),
+            params.getNeighborhood(), params.getCity(), params.getState(), params.getComplement(),
+            params.getPhone(), params.getCellphone(), params.getActive()
+        );
+
+        if (params.getImageFile() != null) {
+            client.setImage(storageService
+                .createImageFile(params.getImageFile()));
+        }
+
+        return clientRepository.persist(client);
+    }
+
+    public void delete(long clientId) {
+        Client client = findByIdOrThrow(clientId);
+        clientRepository.delete(client);
+    }
+
+}
