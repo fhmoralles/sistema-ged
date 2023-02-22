@@ -1,5 +1,6 @@
 package br.com.qualyvet.ged.document;
 
+import br.com.qualyvet.ged.client.ClientBasicDTO;
 import java.util.List;
 import java.util.stream.Collectors;
 import lombok.Getter;
@@ -10,7 +11,7 @@ public class DocumentBasicDTO {
     public Long id;
     private String name;
     private String category;
-    private String client;
+    private ClientBasicDTO client;
     private String createdBy;
     private String updatedBy;
 
@@ -19,7 +20,7 @@ public class DocumentBasicDTO {
         this.name = document.getName();
         this.category = document.getCategory().getName();
         if (document.getClient() != null) {
-            this.client = document.getClient().getSocialName();
+            this.client = new ClientBasicDTO(document.getClient());
         }
         this.createdBy = document.getCreatedBy().getName();
 

@@ -37,7 +37,6 @@ public class CategoryDTO {
         }
 
         this.buildDirectoryHierarchy(category);
-        System.out.println(this.directoryHierarchy);
     }
 
     public void buildDirectoryHierarchy(Category category) {

@@ -26,10 +26,18 @@ public class DocumentRepository extends CrudEntityRepository<Document> {
     }
 
     public PaginationDTO<DocumentBasicDTO> filterPagination(DocumentFilter filters) {
+        if (filters.getClientsId().isEmpty()) {
+            filters.setClientsId(null);
+        }
 
         JPAQuery query = searchQuery(filters.getSearch(), DOCUMENT.name, DOCUMENT.category.name,
-            DOCUMENT.client.socialName, DOCUMENT.createdBy.name, DOCUMENT.updatedBy.name)
+            DOCUMENT.createdBy.name)
             .where(Queries.optional(DOCUMENT.category.id::eq, filters.getCategoryId()))
+            .where(filters.getOnlyWithoutClient() != null
+                && filters.getOnlyWithoutClient() == true ? DOCUMENT.client.isNull() : null)
+            .where(filters.getOnlyWithoutClient() != null
+                && filters.getOnlyWithoutClient() == false ? DOCUMENT.client.isNotNull() : null)
+            .where(Queries.optional(DOCUMENT.client.id::in, filters.getClientsId()))
             .orderBy(DOCUMENT.id.asc());
 
         long total = query.fetchCount();
