@@ -214,3 +214,5 @@
 2023-02-17 16:01:53,921 desktop-9uho24c sistemaged-dev.jar[21216] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-4) Request GET /category/first/level from IP 127.0.0.1:55349
 2023-02-17 16:01:55,153 desktop-9uho24c sistemaged-dev.jar[21216] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-4) Request GET /document/paginated from IP 127.0.0.1:55349
 2023-02-17 16:01:57,346 desktop-9uho24c sistemaged-dev.jar[21216] INFO  [br.com.thi.ged.inf.LoggingFilter] (executor-thread-4) Request GET /category/first/level from IP 127.0.0.1:55349
+2023-02-17 16:58:46,159 desktop-9uho24c sistemaged-dev.jar[21216] WARNING [org.aes.rea.ter.imp.AbstractWindowsTerminal] (Shutdown thread) Failed to write out.
+2023-02-17 16:58:46,158 desktop-9uho24c sistemaged-dev.jar[21216] INFO  [io.quarkus] (Shutdown thread) sistemaged stopped in 0.034s
