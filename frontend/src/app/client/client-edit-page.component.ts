@@ -47,9 +47,5 @@ export class ClientEditPageComponent extends OnDestroyMixin implements OnInit {
         }
       );
   }
-
-  get isEditing() {
-    return this.router.url.indexOf('view') === -1;
-  }
-
+  
 }

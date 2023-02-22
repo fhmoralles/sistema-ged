@@ -67,6 +67,7 @@ import { FileUploadComponent } from './file-upload/file-upload.component';
 import { ImageUploadComponent } from './image-upload/image-upload.component';
 import { NgxSummernoteModule } from 'ngx-summernote';
 import { NzTreeViewModule } from 'ng-zorro-antd/tree-view';
+import { NzTreeSelectModule } from 'ng-zorro-antd/tree-select';
 
 const publicComponents = [
   DashboardLayoutComponent,
@@ -124,7 +125,8 @@ const publicModules = [
   NzAffixModule,
   NzCarouselModule,
   NgxSummernoteModule,
-  NzTreeViewModule
+  NzTreeViewModule,
+  NzTreeSelectModule
 ];
 
 const ngZorroConfig: NzConfig = {

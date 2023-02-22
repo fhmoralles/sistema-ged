@@ -12,4 +12,7 @@ public class UserFilter extends PaginationFilter {
     @QueryParam("search")
     private String search;
 
+    @QueryParam("userType")
+    private UserType userType;
+
 }

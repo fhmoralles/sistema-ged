@@ -25,16 +25,23 @@
       <nz-form-item>
         <nz-form-label>Pai</nz-form-label>
         <nz-form-control>
-          <nz-select nzShowSearch nzAllowClear [nzOptions]="categoriesHierarchy"
-            formControlName="categoryHierarchyId" [nzDisabled]="form.value.type === 'LIBRARY'"></nz-select>
-        </nz-form-control>
+            <nz-tree-select
+            [nzExpandedKeys]="true"
+            [nzNodes]="categoriesHierarchy"
+            nzShowSearch
+            nzPlaceHolder="Selecione o pai"
+            formControlName="categoryHierarchyId"
+            [nzDisabled]="!this.form.value.type && !this.category?.type"
+          ></nz-tree-select>
+
+          </nz-form-control>
       </nz-form-item>
     </div>
   </div>
 
 
 
-  <app-form-footer [loading]="loading" [objectId]="category?.id" [view]="isViewing" className="User"
+  <app-form-footer [loading]="loading" [objectId]="category?.id" className="User"
     (goBack)="handleGoBack()" (previousOrNext)="handlePreviousOrNext($event)"
     (buttonSubmitEmit)="submit($event)"></app-form-footer>
 </form>

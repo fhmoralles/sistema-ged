@@ -1,6 +1,5 @@
 package br.com.qualyvet.ged.user;
 
-import br.com.qualyvet.ged.client.Client;
 import br.com.qualyvet.ged.infra.persistence.converters.StringTrimConverter;
 import br.com.qualyvet.ged.infra.persistence.repository.BaseEntity;
 import br.com.qualyvet.ged.user.client.UserClient;
@@ -23,6 +22,7 @@ import javax.persistence.Table;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 import lombok.Data;
+import org.apache.commons.lang3.StringUtils;
 
 @Entity
 @Table(name = "\"user\"")
@@ -50,10 +50,6 @@ public class User implements BaseEntity<User>, Comparable<User> {
 
     @Column(name = "password", nullable = false)
     private String password;
-
-    @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "client_id", nullable = true)
-    private Client client;
 
     @OneToMany(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id")
@@ -98,7 +94,9 @@ public class User implements BaseEntity<User>, Comparable<User> {
     public void update(String name, UserType type, String email, String password, User updatedBy, Boolean active) {
         this.name = name;
         this.email = email;
-        this.password = generateHash(password);
+        if (StringUtils.isNotBlank(password)) {
+            this.password = generateHash(password);
+        }
         this.type = type;
         this.updatedBy = updatedBy;
         this.updatedAt = LocalDateTime.now();

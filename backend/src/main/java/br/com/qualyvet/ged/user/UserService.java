@@ -1,8 +1,6 @@
 package br.com.qualyvet.ged.user;
 
 import br.com.qualyvet.ged.auth.CurrentUser;
-import br.com.qualyvet.ged.client.Client;
-import br.com.qualyvet.ged.client.ClientService;
 import br.com.qualyvet.ged.infra.exceptions.BusinessException;
 import br.com.qualyvet.ged.infra.util.PaginationDTO;
 import br.com.qualyvet.ged.user.client.UserClientService;
@@ -22,9 +20,6 @@ public class UserService {
 
     @Inject
     UserClientService userClientService;
-
-    @Inject
-    ClientService clientService;
 
     @Inject
     @CurrentUser
@@ -101,11 +96,6 @@ public class UserService {
 
         if (params.getClients() != null) {
             params.getClients().forEach(customerId -> userClientService.create(user.getId(), customerId));
-        }
-
-        if (params.getClientId() != null) {
-            Client client = clientService.findByIdOrThrow(params.getClientId());
-            user.setClient(client);
         }
     }
 

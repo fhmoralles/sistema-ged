@@ -19,14 +19,15 @@ public class CategoryRepository extends CrudEntityRepository<Category> {
     public List<Category> filterAndCategoryHierarchyIsNull(CategoryFilter filters) {
         return searchQuery(filters.getSearch(), CATEGORY.name)
             .where(CATEGORY.categoryHierarchy.isNull())
-            .orderBy(CATEGORY.id.asc())
+            .where(Queries.optional(CATEGORY.type::eq, filters.getType()))
+            .orderBy(CATEGORY.name.asc())
             .fetch();
     }
 
     public List<Category> filter(CategoryFilter filters) {
         return searchQuery(filters.getSearch(), CATEGORY.name)
             .where(Queries.optional(CATEGORY.type::eq, filters.getType()))
-            .orderBy(CATEGORY.id.asc())
+            .orderBy(CATEGORY.name.asc())
             .fetch();
     }
 

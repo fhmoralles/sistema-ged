@@ -15,18 +15,18 @@
       Proximo
     </button> -->
 
-    <button *ngIf="clone && !view" type="button" nz-button class="btn-copy" (click)="buttonCloneEmit.emit()">
+    <button *ngIf="clone" type="button" nz-button class="btn-copy" (click)="buttonCloneEmit.emit()">
       Clonar
     </button>
 
-      <button *ngIf="!disabledSave && !view" type="button" nz-button class="btn-submit-continue" (click)="emitSubmitContinue(true)">
+      <button *ngIf="!disabledSave" type="button" nz-button class="btn-submit-continue" (click)="emitSubmitContinue(true)">
         Salvar e continuar
       </button>
-      <button *ngIf="disabledSave && !view" [disabled]="disabledSave" type="button" nz-button (click)="emitSubmitContinue(true)">
+      <button *ngIf="disabledSave" [disabled]="disabledSave" type="button" nz-button (click)="emitSubmitContinue(true)">
         Salvar e continuar
       </button>
 
-      <button *ngIf="!view" [disabled]="disabledSave" nz-button nzType="primary" type="button" [nzLoading]="loading" (click)="emitSubmitContinue(false)">
+      <button [disabled]="disabledSave" nz-button nzType="primary" type="button" [nzLoading]="loading" (click)="emitSubmitContinue(false)">
         Salvar
       </button>
   </div>

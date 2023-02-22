@@ -72,7 +72,6 @@ export class CrudTableComponent<T> extends OnDestroyMixin implements OnInit, OnC
   @Output() view = new EventEmitter();
   @Output() searchChange = new EventEmitter();
 
-  @Output() rowClick = new EventEmitter();
   canEmitRowClick = true;
 
   expandSet = new Set<number>();
@@ -231,12 +230,6 @@ export class CrudTableComponent<T> extends OnDestroyMixin implements OnInit, OnC
 
   emitPageSizeChange(pageSize: number) {
     this.pageSizeChange.emit(pageSize);
-  }
-
-  emitRowClick(data: T) {
-    if (this.canEmitRowClick) {
-      this.rowClick.emit(data);
-    }
   }
 
 }
