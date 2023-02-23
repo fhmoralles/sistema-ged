@@ -51,7 +51,7 @@
     { label: '#', key: 'id' },
     { label: 'Nome', key: 'name' },
     { label: 'Categoria', key: 'category' },
-    { label: 'Cliente', key: 'client' },
+    { label: 'Cliente', template: client },
     { label: 'Criado Por', key: 'createdBy' },
     { label: 'Atualizado Por', key: 'updatedBy' },
     { label: 'Arquivos', template: openModalFiles }
@@ -79,6 +79,10 @@
             </div>
           </div>
         </form>
+      </ng-template>
+
+      <ng-template #client let-data>
+        {{data.client?.socialName}}
       </ng-template>
 
       <ng-template #openModalFiles let-data>

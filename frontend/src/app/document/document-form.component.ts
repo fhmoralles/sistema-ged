@@ -229,10 +229,9 @@ export class DocumentFormComponent extends CheckPermissoesFormComponent implemen
         sysFile => {
           this.loading = false;
           this.fileList.push(sysFile);
-          console.log(this.fileList)
-          //this.files = this.files.filter(f => f.file.id !== sysFileParams.file.id);
         },
         (e) => {
+          this.loading = false;
           this.message.error(e.message);
         }
       );
