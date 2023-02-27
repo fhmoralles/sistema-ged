@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { ApiService } from '../shared/services/api.service';
 import { Observable } from 'rxjs';
 import { PaginationFilter } from '../theme/crud-table/crud-table.component';
+import { DocumentBasicDTO } from '../document/document.service';
 
 export enum CategoryType {
   DEFAULT = 'DEFAULT',
@@ -14,12 +15,16 @@ export interface CategoryDTO {
   type: CategoryType;
   categoryHierarchyId: number;
   children: CategoryDTO[];
+  documents: DocumentBasicDTO[];
+  directoryHierarchy: String;
 }
 
 export interface CategorySelectTreeDTO {
   key: number;
   title: string;
-  children: CategoryDTO[];
+  disabled: Boolean;
+  children: CategorySelectTreeDTO[];
+  documents: DocumentBasicDTO[];
 }
 
 export interface CategoryParams {

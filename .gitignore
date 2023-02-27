@@ -1,4 +1,6 @@
 /backend/*.bat
+/backend/*.log*
 /backend/*.log
 /frontend/*.bat
 /frontend/.eslintrc.json
+/frontend/.angular

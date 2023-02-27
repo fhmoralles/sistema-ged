@@ -37,6 +37,24 @@
               </nz-form-control>
             </nz-form-item>
 
+            <nz-form-item>
+              <nz-form-label nzFor="library">Biblioteca</nz-form-label>
+              <nz-form-control>
+                <nz-input-group nzPrefixIcon="library">
+                  <input type="text" nz-input formControlName="library" />
+                </nz-input-group>
+              </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+              <nz-form-label nzFor="document">Documentos</nz-form-label>
+              <nz-form-control>
+                <nz-input-group nzPrefixIcon="document">
+                  <input type="text" nz-input formControlName="document" />
+                </nz-input-group>
+              </nz-form-control>
+            </nz-form-item>
+
             <ng-template #suffixTemplate>
               <i
                 nz-icon
@@ -118,7 +136,7 @@
         </nz-card>
 
         <div class="text-muted text-center mt-2">
-          <small>Versão: 0.0.0.2</small>
+          <small>Version: 0.0.0.2</small>
         </div>
       </div>
     </div>

@@ -1,5 +1,6 @@
 package br.com.qualyvet.ged.category;
 
+import br.com.qualyvet.ged.document.DocumentBasicDTO;
 import java.util.List;
 import java.util.stream.Collectors;
 import lombok.Getter;
@@ -12,6 +13,9 @@ public class CategoryDTO {
     private String type;
     private Long categoryHierarchyId;
     private List<CategoryDTO> children;
+    private List<DocumentBasicDTO> documents;
+
+    private String directoryHierarchy = "";
 
     public CategoryDTO(Category category) {
         this.id = category.getId();
@@ -25,6 +29,20 @@ public class CategoryDTO {
         if (!category.getCategoriesChilds().isEmpty()) {
             category.getCategoriesChilds().sort(Category::compareTo);
             this.children = ofEntities(category.getCategoriesChilds());
+        }
+
+        if (!category.getDocuments().isEmpty()) {
+            this.documents = DocumentBasicDTO
+                    .ofEntities(category.getDocuments());
+        }
+
+        this.buildDirectoryHierarchy(category);
+    }
+
+    public void buildDirectoryHierarchy(Category category) {
+        directoryHierarchy = String.format("%s/" + directoryHierarchy, category.getName());
+        if (category.getCategoryHierarchy() != null) {
+            this.buildDirectoryHierarchy(category.getCategoryHierarchy());
         }
     }
 

@@ -42,7 +42,9 @@ import { NzProgressModule } from 'ng-zorro-antd/progress';
 import { NzSwitchModule } from 'ng-zorro-antd/switch';
 import { NzAffixModule } from 'ng-zorro-antd/affix';
 import { NzCarouselModule } from 'ng-zorro-antd/carousel';
-
+import { NzCommentModule } from 'ng-zorro-antd/comment';
+import { NzListModule } from 'ng-zorro-antd/list';
+import { NzBadgeModule } from 'ng-zorro-antd/badge';
 
 // Others
 import { QuillConfig, QuillModule } from 'ngx-quill';
@@ -68,6 +70,9 @@ import { ImageUploadComponent } from './image-upload/image-upload.component';
 import { NgxSummernoteModule } from 'ngx-summernote';
 import { NzTreeViewModule } from 'ng-zorro-antd/tree-view';
 import { NzTreeSelectModule } from 'ng-zorro-antd/tree-select';
+import { GridFilesComponent } from './grid-files/grid-files.component';
+import { DocumentCommentComponent } from '../document/document-comment/document-comment.component';
+
 
 const publicComponents = [
   DashboardLayoutComponent,
@@ -80,7 +85,9 @@ const publicComponents = [
   ActiveStatusTagComponent,
   DocumentUploadComponent,
   FileUploadComponent,
-  ImageUploadComponent
+  ImageUploadComponent,
+  GridFilesComponent,
+  DocumentCommentComponent
 ];
 
 const publicModules = [
@@ -126,7 +133,10 @@ const publicModules = [
   NzCarouselModule,
   NgxSummernoteModule,
   NzTreeViewModule,
-  NzTreeSelectModule
+  NzTreeSelectModule,
+  NzBadgeModule,
+  NzCommentModule,
+  NzListModule
 ];
 
 const ngZorroConfig: NzConfig = {

@@ -1,0 +1,72 @@
+<app-page-header
+  [title]="'Documentos'"
+  [pretitle]="'Listagem'"
+>
+</app-page-header>
+
+<app-crud-table
+  [fields]="[
+    { label: '#', key: 'id' },
+    { label: 'Nome', key: 'name' },
+    { label: 'Categoria', key: 'category' },
+    { label: 'Cliente', template: client },
+    { label: 'Criado Por', key: 'createdBy' },
+    { label: 'Atualizado Por', key: 'updatedBy' }
+  ]"
+  [items]="documents"
+  [pageIndex]="pageIndex"
+  [pageTotal]="pageTotal"
+  [formatItemFn]="formatItemFn"
+  [deleteFn]="deleteFn"
+  (list)="list()"
+  (edit)="edit($event)"
+  (pageIndexChange)="pageIndexChange($event)"
+  (pageSizeChange)="pageSizeChange($event)"
+  [loading]="loading"
+  [showSearch]="false"
+  [showDeleteBtn]="true"
+  [showEditBtn]="true"
+  [showActions]="true"
+  [showPagination]="false"
+  [frontPagination]="false"
+  [filters]="filtersTemplate"
+>
+  <ng-template #filtersTemplate>
+    <form nz-form nzLayout="vertical">
+      <div class="row">
+        <div class="col-12 col-xl-8">
+          <nz-form-item>
+            <nz-form-label>Nome / Categoria / Cliente / Usuário</nz-form-label>
+            <input
+              nz-input
+              type="text"
+              [(ngModel)]="search"
+              [ngModelOptions]="{ standalone: true }"
+            />
+          </nz-form-item>
+        </div>
+
+        <div class="col-12 col-xl-2" style="margin-top: 30px;">
+          <nz-form-item>
+            <button nz-button nzType="primary" (click)="list()">
+              Pesquisar
+            </button>
+          </nz-form-item>
+        </div>
+        <div class="col-12 col-xl-2" style="margin-top: 30px;">
+          <nz-form-item>
+            <button nz-button class="btn-secondary" (click)="create()">
+              Novo
+            </button>
+          </nz-form-item>
+        </div>
+      </div>
+
+    </form>
+  </ng-template>
+
+
+  <ng-template #client let-data>
+    {{data?.client?.socialName}}
+  </ng-template>
+</app-crud-table>

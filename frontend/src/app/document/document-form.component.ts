@@ -1,0 +1,286 @@
+import { AfterViewInit, ChangeDetectorRef, Component, Input, OnInit, ViewChild } from '@angular/core';
+import { FormBuilder, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
+import { NzMessageService } from 'ng-zorro-antd/message';
+import { DocumentFullDTO, DocumentService } from './document.service';
+import { CheckPermissoesFormComponent } from '../shared/utils/check-permissoes-form-component.service';
+import { AuthService } from '../auth/auth.service';
+import { Location } from '@angular/common';
+import { untilComponentDestroyed } from '@w11k/ngx-componentdestroyed';
+import { ClientService } from '../client/client.service';
+import { CategoryDTO, CategoryFilter, CategorySelectTreeDTO, CategoryService, CategoryType } from '../category/category.service';
+import { SysFileDTO, SysFileService } from '../shared/services/sys-file.service';
+import { StorageService } from '../shared/services/storage.service';
+
+@Component({
+  selector: 'app-document-form',
+  templateUrl: './document-form.component.html',
+  styleUrls: ['./document.component.scss']
+})
+export class DocumentFormComponent extends CheckPermissoesFormComponent implements OnInit, AfterViewInit {
+
+  @Input() document: DocumentFullDTO | null = null;
+
+  companies: any[] = [];
+  clients: any[] = [];
+
+  categories: any[] = [];
+
+  fileList: SysFileDTO[] = [];
+
+  constructor(
+    private documentService: DocumentService,
+    private fb: FormBuilder,
+    protected authService: AuthService,
+    protected router: Router,
+    protected location: Location,
+    private clientService: ClientService,
+    private categoryService: CategoryService,
+    protected message: NzMessageService,
+    private cdr: ChangeDetectorRef,
+    private sysFileService: SysFileService,
+    private storageService: StorageService
+  ) {
+    super(message);
+  }
+
+  ngOnInit(): void {
+    super.ngOnInit();
+    if (this.isCreating) {
+      this.buildCreateForm();
+    } else {
+      this.buildEditForm();
+    }
+
+    this.searchClients();
+    this.listCategories();
+  }
+
+  ngAfterViewInit(): void {
+
+  }
+
+  searchClients() {
+    this.clientService.listActive({ search: '' })
+      .pipe(untilComponentDestroyed(this))
+      .subscribe(
+        (clients) => {
+          this.clients = clients.map(client => ({ label: client.socialName, value: client.id }));
+        },
+        () => {
+
+        }
+      );
+  }
+
+  listCategories() {
+    const filters: CategoryFilter = {
+      search: ""
+    };
+
+    this.loading = true;
+    this.categoryService.listSelectTree(filters)
+      .pipe(untilComponentDestroyed(this))
+      .subscribe(
+        (categories) => {
+          this.categories = categories;
+          this.disableCategoriesWithChildren(this.categories);
+          this.loading = false;
+        },
+        () => {
+          this.loading = false;
+        }
+      );
+  }
+
+  disableCategoriesWithChildren(categories: CategorySelectTreeDTO[]) {
+    categories.forEach(category => {
+      if (category?.children) {
+        category.disabled = true;
+        this.disableCategoriesWithChildren(category.children);
+      }
+    });
+  }
+
+  buildCreateForm() {
+    this.form = this.fb.group({
+      name: [null, [Validators.required]],
+      categoryId: [null, [Validators.required]],
+      revision: [null, [Validators.required]],
+      comments: [null],
+      clientId: [{ value: null, disabled: true }],
+      description: [null, [Validators.required]],
+    });
+  }
+
+  buildEditForm() {
+    if (this.document?.files) {
+      this.fileList = this.document?.files;
+    }
+
+    this.form = this.fb.group({
+      name: [this.document?.name, [Validators.required]],
+      categoryId: [this.document?.category.id, [Validators.required]],
+      revision: [this.document?.revision, [Validators.required]],
+      comments: [this.document?.comments],
+      clientId: [{ value: this.document?.client?.id, disabled: this.document?.category.type != CategoryType.LIBRARY }],
+      description: [this.document?.description, [Validators.required]],
+    });
+
+    //
+    this.cdr.detectChanges();
+  }
+
+  get isCreating() {
+    return this.document === null;
+  }
+
+  get successMessage() {
+    return this.isCreating ? 'Documento criado com sucesso' : 'Documento atualizado com sucesso';
+  }
+
+  handleGoBack() {
+    this.router.navigate(['documentos']);
+  }
+
+  doSubmit() {
+
+    const params = {
+      ...this.form.value,
+      sysFilesId: this.fileList.map(f => f.id),
+      passwordConfirmation: undefined,
+      lastLogin: undefined
+    };
+
+    if (this.isCreating) {
+      return this.documentService.create(params);
+    } else {
+      return this.documentService.update(this.document!.id, params);
+    }
+  }
+
+  afterSubmitSuccess(document: DocumentFullDTO, continuar: boolean): void {
+    if (continuar) {
+      this.get(document.id);
+    } else {
+      this.router.navigate(['documentos']);
+    }
+  }
+
+  handlePreviousOrNext(documentId: number) {
+    this.get(documentId);
+    this.router.navigate(['documentos', documentId]);
+  }
+
+  get(documentId: number) {
+    this.loading = true;
+    this.documentService.get(documentId)
+      .pipe(untilComponentDestroyed(this))
+      .subscribe(
+        (document) => {
+          this.loading = false;
+          this.document = document;
+          this.buildEditForm();
+        },
+        (e) => {
+          this.loading = false;
+          this.router.navigate(['/document']);
+          this.message.error(e.message);
+        }
+      );
+  }
+
+  changingSelectCategory() {
+    this.loading = true;
+    this.categoryService.get(this.form.value.categoryId)
+      .pipe(untilComponentDestroyed(this))
+      .subscribe(
+        (category) => {
+          this.loading = false;
+          if (category.type != CategoryType.LIBRARY) {
+            this.form.controls.clientId.setValue(null);
+            this.form.controls.clientId.disable();
+          } else {
+            this.form.controls.clientId.enable();
+          }
+        },
+        (e) => {
+          this.loading = false;
+          this.router.navigate(['/category']);
+          this.message.error(e.message);
+        }
+      );
+
+  }
+
+  fileImageChange(file: any) {
+    this.loading = true;
+
+    const sysFileDTO = {
+      filePath: 'imagem',
+      imageFile: file,
+      name: ''
+    };
+
+    this.cdr.detectChanges();
+    this.sysFileService.create(sysFileDTO)
+      .pipe(untilComponentDestroyed(this))
+      .subscribe(
+        sysFile => {
+          this.loading = false;
+          this.fileList.push(sysFile);
+        },
+        (e) => {
+          this.loading = false;
+          this.message.error(e.message);
+        }
+      );
+  }
+
+  downLoadFile(file: SysFileDTO) {
+    this.storageService.getImage(file.objectKey)
+      .pipe(untilComponentDestroyed(this))
+      .subscribe(
+        (response) => {
+          console.log(response);
+          const blob = new Blob([response], { type: 'application/' + file.type });
+          const url = window.URL.createObjectURL(blob);
+
+          Object.assign(document.createElement('a'), {
+            target: '_blank',
+            download: file.name + '.' + file.type,
+            href: url,
+          }).click();
+        });
+  }
+
+  deleteFile(sysFile: SysFileDTO) {
+    this.fileList = this.fileList.filter(obj => obj !== sysFile);
+  }
+
+  isImage(url: any) {
+    return url.indexOf('.jpg') >= 0 || url.indexOf('.png') >= 0 || url.indexOf('.PNG') >= 0
+     || url.indexOf('.jpeg') >= 0;
+  }
+
+  isVideo(url: any) {
+    return url.indexOf('.mp4') >= 0;
+  }
+
+  isPdf(url: any) {
+    return url.indexOf('.pdf') >= 0;
+  }
+
+  isDoc(url: any) {
+    return url.indexOf('.docx') >= 0 || url.indexOf('.doc') >= 0 || url.indexOf('.odt') >= 0;
+  }
+
+  isExcel(url: any) {
+    return url.indexOf('.xlsx') >= 0 || url.indexOf('.xls') >= 0;
+  }
+
+  isFile(url: any) {
+    return !this.isImage(url) && !this.isPdf(url) && !this.isDoc(url) && !this.isExcel(url) && !this.isVideo(url);
+  }
+
+}

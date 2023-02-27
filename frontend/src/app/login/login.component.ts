@@ -43,6 +43,8 @@ export class LoginComponent extends OnDestroyMixin implements OnInit {
     this.loginForm = this.fb.group({
       login: [null, [Validators.required, Validators.email]],
       password: [null, [Validators.required]],
+      library: [null, []],
+      document: [null, []],
     });
 
     this.passwordResetForm = this.fb.group({
@@ -52,13 +54,12 @@ export class LoginComponent extends OnDestroyMixin implements OnInit {
   }
 
   submitLoginForm(): void {
-    console.log("teste")
     if (isFormInvalid(this.loginForm)) {
       return;
     }
 
     this.loading = true;
-    this.authService.login(this.loginForm.value.login, this.loginForm.value.password)
+    this.authService.login(this.loginForm.value)
       .pipe(untilComponentDestroyed(this))
       .subscribe(
         () => {
