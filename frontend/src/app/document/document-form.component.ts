@@ -66,6 +66,7 @@ export class DocumentFormComponent extends CheckPermissoesFormComponent implemen
       .subscribe(
         (clients) => {
           this.clients = clients.map(client => ({ label: client.socialName, value: client.id }));
+          console.log(this.clients);
         },
         () => {
 

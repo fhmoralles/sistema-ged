@@ -1,0 +1,1 @@
+ALTER TABLE "document" ALTER COLUMN description TYPE text USING description::text;

@@ -6,6 +6,8 @@ import javax.enterprise.context.ApplicationScoped;
 import javax.persistence.Query;
 import javax.transaction.Transactional;
 
+import org.apache.commons.lang3.StringUtils;
+
 @ApplicationScoped
 @Transactional
 public class SysFileRepository extends CrudEntityRepository<SysFile> {
@@ -21,10 +23,14 @@ public class SysFileRepository extends CrudEntityRepository<SysFile> {
                 .replace("[", "")
                 .replace("]", "");
 
-        String sql = "SELECT sum(sf.size) FROM SysFile sf" + 
-                " where sf.id in (" + sysFilesIdStr + ")";
-
-        Query q = entityManager.createQuery(sql, Long.class);
-        return (Long) q.getResultList().get(0);
+        if (sysFilesIdStr != null && !sysFilesIdStr.equals(StringUtils.EMPTY)) {
+            String sql = "SELECT sum(sf.size) FROM SysFile sf" + 
+                    " where sf.id in (" + sysFilesIdStr + ")";
+    
+            Query q = entityManager.createQuery(sql, Long.class);
+            return (Long) q.getResultList().get(0);
+        } else {
+            return 0L;
+        }
     }
 }

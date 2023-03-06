@@ -21,10 +21,12 @@ import javax.persistence.Table;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Entity
 @Table(name = "document")
 @Data
+@NoArgsConstructor
 public class Document implements BaseEntity<Document>, Comparable<Document> {
 
     @Id
@@ -74,11 +76,6 @@ public class Document implements BaseEntity<Document>, Comparable<Document> {
 
     @Column(name = "updated_At", nullable = true)
     private LocalDateTime updatedAt;
-
-    @Deprecated
-    protected Document() {
-        // Only for JPA
-    }
 
     public Document(String name, String description, String revision,
                     Category category, Client client, Boolean comments, User createdBy) {
