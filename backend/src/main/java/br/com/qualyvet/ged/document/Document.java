@@ -75,6 +75,9 @@ public class Document implements BaseEntity<Document>, Comparable<Document> {
     @Column(name = "updated_At", nullable = true)
     private LocalDateTime updatedAt;
 
+    @Column(name = "notified_at", nullable = true)
+    private LocalDateTime notifiedAt;
+
     @Deprecated
     protected Document() {
         // Only for JPA

@@ -2,6 +2,7 @@ package br.com.qualyvet.ged.document.file;
 
 import br.com.qualyvet.ged.infra.persistence.repository.BaseEntity;
 import br.com.qualyvet.ged.sysfile.SysFile;
+import java.time.LocalDateTime;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
@@ -32,6 +33,9 @@ public class DocumentFile implements BaseEntity<DocumentFile>, Comparable<Docume
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "file_id", nullable = false, updatable = false)
     private SysFile file;
+
+    @Column(name = "uploaded_at", nullable = true)
+    private LocalDateTime uploadedAt;
 
     public DocumentFile() {
     }
