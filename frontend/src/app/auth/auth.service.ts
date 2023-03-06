@@ -79,8 +79,6 @@ export class AuthService {
         tap(user => {
           this.saveUserToLocalStorage(user);
           this.currentUserSubject.next(user);
-          //localStorage.setItem("library", params.library ? params.library : "Biblioteca");
-          //localStorage.setItem("collection", params.collection ? params.collection : "Acervo");
         })
       );
   }
