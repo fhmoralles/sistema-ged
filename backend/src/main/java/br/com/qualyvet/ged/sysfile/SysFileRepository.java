@@ -5,7 +5,6 @@ import java.util.List;
 import javax.enterprise.context.ApplicationScoped;
 import javax.persistence.Query;
 import javax.transaction.Transactional;
-
 import org.apache.commons.lang3.StringUtils;
 
 @ApplicationScoped
