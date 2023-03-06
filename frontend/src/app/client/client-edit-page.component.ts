@@ -42,7 +42,7 @@ export class ClientEditPageComponent extends OnDestroyMixin implements OnInit {
         },
         (e) => {
           this.loading = false;
-          this.router.navigate(['/clientes']);
+          this.router.navigate(['/client']);
           this.message.error(e.message);
         }
       );

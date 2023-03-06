@@ -99,7 +99,7 @@ export class ClientFormComponent extends CheckPermissoesFormComponent implements
   }
 
   handleGoBack() {
-    this.router.navigate(['clientes']);
+    this.router.navigate(['client']);
   }
 
   submit(continuar = false) {
@@ -137,17 +137,15 @@ export class ClientFormComponent extends CheckPermissoesFormComponent implements
 
   afterSubmitSuccess(client: Client, continuar: boolean): void {
     if (continuar) {
-      // this.router.navigate(['clientes', client.id]);
-      // new Promise(resolve => setTimeout(resolve, 500)).then(() => window.location.reload());
       this.get(client.id);
     } else {
-      this.router.navigate(['clientes']);
+      this.router.navigate(['client']);
     }
   }
 
   handlePreviousOrNext(clientId: number) {
     this.get(clientId);
-    this.router.navigate(['clientes', clientId]);
+    this.router.navigate(['client', clientId]);
   }
 
   get(clientId: number) {
@@ -163,7 +161,7 @@ export class ClientFormComponent extends CheckPermissoesFormComponent implements
         },
         (e) => {
           this.loading = false;
-          this.router.navigate(['/clientes']);
+          this.router.navigate(['/client']);
           this.message.error(e.message);
         }
       );

@@ -5,7 +5,7 @@ import { PaginationFilter } from '../theme/crud-table/crud-table.component';
 import { DocumentBasicDTO } from '../document/document.service';
 
 export enum CategoryType {
-  DEFAULT = 'DEFAULT',
+  COLLECTION = 'COLLECTION',
   LIBRARY = 'LIBRARY'
 }
 

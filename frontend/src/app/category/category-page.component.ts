@@ -117,18 +117,14 @@ export class CategoryPageComponent extends CheckPermissoesPageComponent implemen
 
   create() {
     if (this.categorySelected) {
-      this.router.navigate(['categorias', 'new', this.categorySelected?.id]);
+      this.router.navigate(['category', 'new', this.categorySelected?.id]);
     } else {
-      this.router.navigate(['categorias', 'new']);
+      this.router.navigate(['category', 'new']);
     }
   }
 
   edit(categoryId: number) {
-    this.router.navigate(['categorias', categoryId]);
-  }
-
-  handleRowClick(category: CategoryDTO) {
-    this.router.navigate(['categorias', 'view', category.id]);
+    this.router.navigate(['category', categoryId]);
   }
 
   delete(category: FlatNode) {

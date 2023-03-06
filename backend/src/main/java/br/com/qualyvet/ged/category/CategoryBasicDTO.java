@@ -1,23 +1,22 @@
 package br.com.qualyvet.ged.category;
 
-import br.com.qualyvet.ged.document.DocumentBasicDTO;
 import java.util.List;
 import java.util.stream.Collectors;
 import lombok.Getter;
 
 @Getter
-public class CategoryDTO {
+public class CategoryBasicDTO {
 
     public Long id;
     private String name;
     private String type;
     private Long categoryHierarchyId;
-    private List<CategoryDTO> children;
-    private List<DocumentBasicDTO> documents;
+    //private List<CategoryBasicDTO> children;
+    //private List<DocumentBasicDTO> documents;
 
     private String directoryHierarchy = "";
 
-    public CategoryDTO(Category category) {
+    public CategoryBasicDTO(Category category) {
         this.id = category.getId();
         this.name = category.getName();
         this.type = category.getType().toString();
@@ -25,17 +24,12 @@ public class CategoryDTO {
         if (category.getCategoryHierarchy() != null) {
             this.categoryHierarchyId = category.getCategoryHierarchy().getId();
         }
-
+        /*
         if (!category.getCategoriesChilds().isEmpty()) {
             category.getCategoriesChilds().sort(Category::compareTo);
             this.children = ofEntities(category.getCategoriesChilds());
         }
-
-        if (!category.getDocuments().isEmpty()) {
-            this.documents = DocumentBasicDTO
-                    .ofEntities(category.getDocuments());
-        }
-
+        */
         this.buildDirectoryHierarchy(category);
     }
 
@@ -46,12 +40,12 @@ public class CategoryDTO {
         }
     }
 
-    public static CategoryDTO ofEntity(Category category) {
-        return new CategoryDTO(category);
+    public static CategoryBasicDTO ofEntity(Category category) {
+        return new CategoryBasicDTO(category);
     }
 
-    public static List<CategoryDTO> ofEntities(List<Category> categorys) {
-        return categorys.stream().map(CategoryDTO::new).collect(Collectors.toList());
+    public static List<CategoryBasicDTO> ofEntities(List<Category> categorys) {
+        return categorys.stream().map(CategoryBasicDTO::new).collect(Collectors.toList());
     }
 
 }

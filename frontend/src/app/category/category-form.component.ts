@@ -27,7 +27,7 @@ export class CategoryFormComponent extends CheckPermissoesFormComponent implemen
   categoriesHierarchy: CategorySelectTreeDTO[] = [];
 
   types = [
-    { label: 'Padrão', value: CategoryType.DEFAULT },
+    { label: 'Acervo', value: CategoryType.COLLECTION },
     { label: 'Biblioteca', value: CategoryType.LIBRARY }
   ];
 
@@ -48,8 +48,7 @@ export class CategoryFormComponent extends CheckPermissoesFormComponent implemen
     protected location: Location,
     protected message: NzMessageService,
     private cdr: ChangeDetectorRef,
-    private documentService: DocumentService,
-    private storageService: StorageService
+    private documentService: DocumentService
   ) {
     super(message);
   }
@@ -141,7 +140,7 @@ export class CategoryFormComponent extends CheckPermissoesFormComponent implemen
   }
 
   handleGoBack() {
-    this.router.navigate(['categorias']);
+    this.router.navigate(['category']);
   }
 
   doSubmit() {
@@ -161,17 +160,15 @@ export class CategoryFormComponent extends CheckPermissoesFormComponent implemen
 
   afterSubmitSuccess(category: CategoryDTO, continuar: boolean): void {
     if (continuar) {
-      // this.router.navigate(['categorias', category.id]);
-      // new Promise(resolve => setTimeout(resolve, 500)).then(() => window.location.reload());
       this.get(category.id);
     } else {
-      this.router.navigate(['categorias']);
+      this.router.navigate(['category']);
     }
   }
 
   handlePreviousOrNext(categoryId: number) {
     this.get(categoryId);
-    this.router.navigate(['categorias', categoryId]);
+    this.router.navigate(['category', categoryId]);
   }
 
   handleSelectTipo() {

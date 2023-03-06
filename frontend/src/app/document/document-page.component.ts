@@ -66,11 +66,11 @@ export class DocumentPageComponent extends CheckPermissoesPageComponent implemen
   }
 
   create() {
-    this.router.navigate(['documentos', 'new']);
+    this.router.navigate(['document', 'new']);
   }
 
   edit(document: DocumentFullDTO) {
-    this.router.navigate(['documentos', document.id]);
+    this.router.navigate(['document', document.id]);
   }
 
   deleteFn = (document: DocumentFullDTO) => this.documentService.delete(document.id);

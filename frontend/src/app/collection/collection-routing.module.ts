@@ -1,13 +1,13 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { DocumentsClientPageComponent } from './documents-client-page.component';
+import { CollectionPageComponent } from './collection-page.component';
 
 const routes: Routes = [
-  { path: '', component: DocumentsClientPageComponent }
+  { path: '', component: CollectionPageComponent }
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
   exports: [RouterModule]
 })
-export class DocumentsClientRoutingModule { }
+export class CollectionRoutingModule { }

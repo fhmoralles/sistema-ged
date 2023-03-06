@@ -1,6 +1,6 @@
 package br.com.qualyvet.ged.document;
 
-import br.com.qualyvet.ged.category.CategoryDTO;
+import br.com.qualyvet.ged.category.CategoryHierarchyBasicDTO;
 import br.com.qualyvet.ged.client.ClientFullDTO;
 import br.com.qualyvet.ged.sysfile.SysFileDTO;
 import java.time.LocalDateTime;
@@ -16,7 +16,7 @@ public class DocumentFullDTO {
     private String name;
     private String description;
     private String revision;
-    private CategoryDTO category;
+    private CategoryHierarchyBasicDTO category;
     private ClientFullDTO client;
     private Boolean comments;
     private List<SysFileDTO> files = new ArrayList<>();
@@ -30,7 +30,7 @@ public class DocumentFullDTO {
         this.name = document.getName();
         this.description = document.getDescription();
         this.revision = document.getRevision();
-        this.category = new CategoryDTO(document.getCategory());
+        this.category = new CategoryHierarchyBasicDTO(document.getCategory());
         this.comments = document.getComments();
 
         if (!document.getFiles().isEmpty()) {

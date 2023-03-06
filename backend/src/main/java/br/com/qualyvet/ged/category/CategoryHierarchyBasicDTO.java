@@ -1,0 +1,51 @@
+package br.com.qualyvet.ged.category;
+
+import java.util.List;
+import java.util.stream.Collectors;
+import lombok.Getter;
+
+@Getter
+public class CategoryHierarchyBasicDTO {
+
+    public Long id;
+    private String name;
+    private String type;
+    private Long categoryHierarchyId;
+    private List<CategoryHierarchyBasicDTO> children;
+    //private List<DocumentBasicDTO> documents;
+
+    private String directoryHierarchy = "";
+
+    public CategoryHierarchyBasicDTO(Category category) {
+        this.id = category.getId();
+        this.name = category.getName();
+        this.type = category.getType().toString();
+
+        if (category.getCategoryHierarchy() != null) {
+            this.categoryHierarchyId = category.getCategoryHierarchy().getId();
+        }
+
+        if (!category.getCategoriesChilds().isEmpty()) {
+            category.getCategoriesChilds().sort(Category::compareTo);
+            this.children = ofEntities(category.getCategoriesChilds());
+        }
+
+        this.buildDirectoryHierarchy(category);
+    }
+
+    public void buildDirectoryHierarchy(Category category) {
+        directoryHierarchy = String.format("%s/" + directoryHierarchy, category.getName());
+        if (category.getCategoryHierarchy() != null) {
+            this.buildDirectoryHierarchy(category.getCategoryHierarchy());
+        }
+    }
+
+    public static CategoryHierarchyBasicDTO ofEntity(Category category) {
+        return new CategoryHierarchyBasicDTO(category);
+    }
+
+    public static List<CategoryHierarchyBasicDTO> ofEntities(List<Category> categorys) {
+        return categorys.stream().map(CategoryHierarchyBasicDTO::new).collect(Collectors.toList());
+    }
+
+}

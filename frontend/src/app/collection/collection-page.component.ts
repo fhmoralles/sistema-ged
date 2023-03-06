@@ -10,11 +10,11 @@ import { Type } from '../user/user.service';
 ;
 
 @Component({
-  selector: 'app-documents-client-page',
-  templateUrl: './documents-client-page.component.html',
-  styleUrls: ['./documents-client.component.scss']
+  selector: 'app-collection-page',
+  templateUrl: './collection-page.component.html',
+  styleUrls: ['./collection.component.scss']
 })
-export class DocumentsClientPageComponent extends CheckPermissoesPageComponent implements OnInit {
+export class CollectionPageComponent extends CheckPermissoesPageComponent implements OnInit {
 
   categories: CategoryDTO[] = [];
   directoryCategories: CategoryDTO[] = [];
