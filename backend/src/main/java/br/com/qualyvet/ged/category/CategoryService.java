@@ -1,7 +1,13 @@
 package br.com.qualyvet.ged.category;
 
+import br.com.qualyvet.ged.auth.CurrentUser;
+import br.com.qualyvet.ged.document.Document;
 import br.com.qualyvet.ged.infra.exceptions.BusinessException;
+import br.com.qualyvet.ged.user.User;
+import br.com.qualyvet.ged.user.UserService;
+import br.com.qualyvet.ged.user.UserType;
 import java.util.List;
+import java.util.stream.Collectors;
 import javax.enterprise.context.ApplicationScoped;
 import javax.inject.Inject;
 import javax.transaction.Transactional;
@@ -16,6 +22,13 @@ public class CategoryService {
     Integer countLevel = 1;
     Integer num3 = 3;
 
+    @Inject
+    UserService userService;
+
+    @Inject
+    @CurrentUser
+    User user;
+
     public Category findByIdOrThrow(long categoryId) {
         return categoryRepository.findByIdOptional(categoryId)
             .orElseThrow(() -> new BusinessException("Categoria não encontrado"));
@@ -27,6 +40,84 @@ public class CategoryService {
 
     public List<Category> filterFirstLevel(CategoryFilter filters) {
         return categoryRepository.filterAndCategoryHierarchyIsNull(filters);
+    }
+
+    public List<Category> filterLibraryFirstLevel() {
+        return categoryRepository.filterAndCategoryHierarchyIsNull(new CategoryFilter(CategoryType.LIBRARY))
+            .stream().filter(c -> checkHasDocument(c)).collect(Collectors.toList());
+    }
+
+    public List<Category> filterLibraryChildren(Long categoryId) {
+        Category category = findByIdOrThrow(categoryId);
+        return category.getCategoriesChilds()
+            .stream().filter(c -> checkHasDocument(c)).collect(Collectors.toList());
+    }
+
+    public Boolean checkHasDocument(Category category) {
+        if (!category.getDocuments().isEmpty()) {
+            return true;
+        } else {
+            for (Category categoryChild : category.getCategoriesChilds()) {
+                if (checkHasDocument(categoryChild)) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    public List<Category> filterCollectionFirstLevel() {
+        User user = userService.findByIdOrThrow(this.user.getId());
+        List<Long> clientIds;
+
+        if (!user.getType().equals(UserType.ADMIN)) {
+            clientIds = user.getClients().stream().map(c -> c.getClient().getId())
+                .collect(Collectors.toList());
+        } else {
+            clientIds = null;
+        }
+
+        return categoryRepository.filterAndCategoryHierarchyIsNull(new CategoryFilter(CategoryType.COLLECTION))
+            .stream().filter(c -> checkHasDocumentWithClient(c, clientIds)).collect(Collectors.toList());
+    }
+
+    public List<Category> filterCollectionChildren(Long categoryId) {
+        Category category = findByIdOrThrow(categoryId);
+        User user = userService.findByIdOrThrow(this.user.getId());
+        List<Long> clientIds;
+
+        if (!user.getType().equals(UserType.ADMIN)) {
+            clientIds = user.getClients().stream().map(c -> c.getClient().getId())
+                .collect(Collectors.toList());
+        } else {
+            clientIds = null;
+        }
+
+        return category.getCategoriesChilds()
+            .stream().filter(c -> checkHasDocumentWithClient(c, clientIds)).collect(Collectors.toList());
+    }
+
+    public Boolean checkHasDocumentWithClient(Category category, List<Long> clientIds) {
+        List<Document> documentsClientList = category.getDocuments()
+            .stream()
+            .filter(d -> clientIds != null
+                ? d.getClient() != null
+                ? clientIds.contains(d.getClient().getId()) : false
+                : true)
+            .collect(Collectors.toList());
+
+        if (!documentsClientList.isEmpty()) {
+            return true;
+        } else {
+            for (Category categoryChild : category.getCategoriesChilds()) {
+                if (checkHasDocument(categoryChild)) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
     }
 
     public Category create(CategoryParams params) {

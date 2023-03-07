@@ -26,11 +26,6 @@ public class CategoryHierarchyFullDTO {
             this.categoryHierarchyId = category.getCategoryHierarchy().getId();
         }
 
-        if (!category.getCategoriesChilds().isEmpty()) {
-            category.getCategoriesChilds().sort(Category::compareTo);
-            this.children = ofEntities(category.getCategoriesChilds());
-        }
-
         if (!category.getDocuments().isEmpty()) {
             this.documents = DocumentBasicDTO
                     .ofEntities(category.getDocuments());

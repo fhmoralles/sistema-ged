@@ -49,21 +49,34 @@ public class CategoryResource {
         var categorys = categoryService.filterFirstLevel(filters);
         return CategoryHierarchyBasicDTO.ofEntities(categorys);
     }
-    /*
+
     @GET
     @Path("/library/first/level")
-    public List<CategoryDTO> listLibraryFirstLevel() {
-        var categorys = categoryService.filterFirstLevel(filters);
-        return CategoryDTO.ofEntities(categorys);
+    public List<CategoryBasicDTO> listLibraryFirstLevel() {
+        var categorys = categoryService.filterLibraryFirstLevel();
+        return CategoryBasicDTO.ofEntities(categorys);
     }
-    
+
     @GET
-    @Path("/collection/{clientId}/first/level")
-    public List<CategoryDTO> listCollectionFirstLevel() {
-        var categorys = categoryService.filterFirstLevel(filters);
-        return CategoryDTO.ofEntities(categorys);
+    @Path("/library/children/{id}")
+    public List<CategoryBasicDTO> listLibraryChildren(@PathParam("id") long categoryId) {
+        var categorys = categoryService.filterLibraryChildren(categoryId);
+        return CategoryBasicDTO.ofEntities(categorys);
     }
-    */
+
+    @GET
+    @Path("/collection/first/level")
+    public List<CategoryBasicDTO> listCollectionFirstLevel() {
+        var categorys = categoryService.filterCollectionFirstLevel();
+        return CategoryBasicDTO.ofEntities(categorys);
+    }
+
+    @GET
+    @Path("/collection/children/{id}")
+    public List<CategoryBasicDTO> listCollectionChildren(@PathParam("id") long categoryId) {
+        var categorys = categoryService.filterCollectionChildren(categoryId);
+        return CategoryBasicDTO.ofEntities(categorys);
+    }
 
     @GET
     @Path("/select/tree")

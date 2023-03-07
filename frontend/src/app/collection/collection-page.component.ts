@@ -51,7 +51,7 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
     };
 
     this.loading = true;
-    this.categoryService.listFirstLevel(filters)
+    this.categoryService.listCollectionFirstLevel()
       .pipe(untilComponentDestroyed(this))
       .subscribe(
         (categories) => {
@@ -76,20 +76,31 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
   }
 
   openCategory(category: CategoryDTO) {
-    this.categories = category.children;
-    this.categorySelected = category;
 
-    let indexCategory = this.directoryCategories.indexOf(category);
+    this.loading = true;
+    this.categoryService.listCollectionChildren(category.id)
+      .pipe(untilComponentDestroyed(this))
+      .subscribe(
+        (categories) => {
+          this.categories = categories;
+          this.categorySelected = category;
 
-    while (indexCategory >= 0) {
-      this.directoryCategories.splice(indexCategory, 1);
-      if (!this.directoryCategories[indexCategory]) {
-        indexCategory = -1;
-      }
-    }
+          let indexCategory = this.directoryCategories.indexOf(category);
 
-    this.directoryCategories.push(category);
-    this.listDocuments();
+          while (indexCategory >= 0) {
+            this.directoryCategories.splice(indexCategory, 1);
+            if (!this.directoryCategories[indexCategory]) {
+              indexCategory = -1;
+            }
+          }
+
+          this.directoryCategories.push(category);
+          this.listDocuments();
+        },
+        () => {
+          this.loading = false;
+        }
+      );
   }
 
   formatItemFnDocument = (document: DocumentFullDTO) => `Documento ${document.name}`;
@@ -107,7 +118,7 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
   listDocuments() {
     this.documents = null;
     this.documentSelect = null;
-    if (this.categorySelected && this.categorySelected.documents) {
+    if (this.categorySelected) {
       const filters: DocumentFilter = {
         search: this.search,
         categoryId: this.categorySelected?.id,
@@ -122,9 +133,12 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
         .pipe(untilComponentDestroyed(this))
         .subscribe(
           (pagination) => {
-            this.documents = pagination.rows;
+            if (pagination && pagination.rows.length > 0) {
+              this.documents = pagination.rows;
+              this.pageTotalDocument = pagination.pageTotal;
+            }
+
             this.loading = false;
-            this.pageTotalDocument = pagination.pageTotal;
           },
           () => {
             this.loading = false;
@@ -134,35 +148,35 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
   }
 
   openDocument(documentId: number) {
-      this.loading = true;
-      this.documentService.get(documentId)
-        .pipe(untilComponentDestroyed(this))
-        .subscribe(
-          (document) => {
-            this.loading = false;
-            this.documentSelect = document;
-          },
-          (e) => {
-            this.loading = false;
-            this.message.error(e.message);
-          }
-        );
+    this.loading = true;
+    this.documentService.get(documentId)
+      .pipe(untilComponentDestroyed(this))
+      .subscribe(
+        (document) => {
+          this.loading = false;
+          this.documentSelect = document;
+        },
+        (e) => {
+          this.loading = false;
+          this.message.error(e.message);
+        }
+      );
   }
 
   get clientsUser() {
     return this.authService.currentUser?.clientsId || []
   }
 
- countDocuments(documents: DocumentFullDTO[]) {
-      if (documents) {
-        if (this.clientsUser.length > 0) {
-          return documents.filter(d =>
-            this.clientsUser?.includes(d.client?.id)).length;
-        } else {
-          return documents.filter(d => d.client).length;
-        }
+  countDocuments(documents: DocumentFullDTO[]) {
+    if (documents) {
+      if (this.clientsUser.length > 0) {
+        return documents.filter(d =>
+          this.clientsUser?.includes(d.client?.id)).length;
       } else {
-        return 0;
+        return documents.filter(d => d.client).length;
       }
+    } else {
+      return 0;
+    }
   }
 }

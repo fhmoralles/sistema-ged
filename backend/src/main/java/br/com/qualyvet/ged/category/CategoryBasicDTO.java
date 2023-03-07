@@ -11,8 +11,6 @@ public class CategoryBasicDTO {
     private String name;
     private String type;
     private Long categoryHierarchyId;
-    //private List<CategoryBasicDTO> children;
-    //private List<DocumentBasicDTO> documents;
 
     private String directoryHierarchy = "";
 

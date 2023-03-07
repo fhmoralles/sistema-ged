@@ -53,6 +53,22 @@ export class CategoryService {
     return this.apiService.get<CategoryDTO[]>('category/first/level', filters);
   }
 
+  public listLibraryFirstLevel(): Observable<CategoryDTO[]> {
+    return this.apiService.get<CategoryDTO[]>('category/library/first/level');
+  }
+
+  public listLibraryChildren(categoryId: number): Observable<CategoryDTO[]> {
+    return this.apiService.get<CategoryDTO[]>(`category/library/children/${categoryId}`);
+  }
+
+  public listCollectionFirstLevel(): Observable<CategoryDTO[]> {
+    return this.apiService.get<CategoryDTO[]>('category/collection/first/level');
+  }
+
+  public listCollectionChildren(categoryId: number): Observable<CategoryDTO[]> {
+    return this.apiService.get<CategoryDTO[]>(`category/collection/children/${categoryId}`);
+  }
+
   public listSelectTree(filters: CategoryFilter = {}): Observable<CategorySelectTreeDTO[]> {
     return this.apiService.get<CategorySelectTreeDTO[]>('category/select/tree', filters);
   }

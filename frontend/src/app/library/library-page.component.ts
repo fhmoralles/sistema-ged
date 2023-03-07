@@ -45,12 +45,8 @@ export class LibraryPageComponent extends CheckPermissoesPageComponent implement
   }
 
   listCategories() {
-    const filters: CategoryFilter = {
-      search: this.search
-    };
-
     this.loading = true;
-    this.categoryService.listFirstLevel(filters)
+    this.categoryService.listLibraryFirstLevel()
       .pipe(untilComponentDestroyed(this))
       .subscribe(
         (categories) => {
@@ -75,20 +71,30 @@ export class LibraryPageComponent extends CheckPermissoesPageComponent implement
   }
 
   openCategory(category: CategoryDTO) {
-    this.categories = category.children;
-    this.categorySelected = category;
-
-    let indexCategory = this.directoryCategories.indexOf(category);
-
-    while (indexCategory >= 0) {
-      this.directoryCategories.splice(indexCategory, 1);
-      if (!this.directoryCategories[indexCategory]) {
-        indexCategory = -1;
-      }
-    }
-
-    this.directoryCategories.push(category);
-    this.listDocuments();
+    this.loading = true;
+    this.categoryService.listLibraryChildren(category.id)
+      .pipe(untilComponentDestroyed(this))
+      .subscribe(
+        (categories) => {
+          this.categories = categories;
+          this.categorySelected = category;
+      
+          let indexCategory = this.directoryCategories.indexOf(category);
+      
+          while (indexCategory >= 0) {
+            this.directoryCategories.splice(indexCategory, 1);
+            if (!this.directoryCategories[indexCategory]) {
+              indexCategory = -1;
+            }
+          }
+      
+          this.directoryCategories.push(category);
+          this.listDocuments();
+        },
+        () => {
+          this.loading = false;
+        }
+      );
   }
 
   formatItemFnDocument = (document: DocumentFullDTO) => `Documento ${document.name}`;
@@ -106,7 +112,7 @@ export class LibraryPageComponent extends CheckPermissoesPageComponent implement
   listDocuments() {
     this.documents = null;
     this.documentSelect = null;
-    if (this.categorySelected && this.categorySelected.documents) {
+    if (this.categorySelected) {
       const filters: DocumentFilter = {
         search: this.search,
         categoryId: this.categorySelected?.id,
@@ -120,9 +126,12 @@ export class LibraryPageComponent extends CheckPermissoesPageComponent implement
         .pipe(untilComponentDestroyed(this))
         .subscribe(
           (pagination) => {
-            this.documents = pagination.rows;
+            if (pagination && pagination.rows.length > 0) {
+                this.documents = pagination.rows;
+                this.pageTotalDocument = pagination.pageTotal;
+            }
+           
             this.loading = false;
-            this.pageTotalDocument = pagination.pageTotal;
           },
           () => {
             this.loading = false;

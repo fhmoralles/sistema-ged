@@ -23,7 +23,8 @@ public class AuthResponse {
         this.token = token;
 
         if (!user.getClients().isEmpty()) {
-            this.clientsId = user.getClients().stream().map(u -> u.getId())
+            this.clientsId = user.getClients().stream()
+                .map(c -> c.getClient().getId())
                 .collect(Collectors.toList());
         }
     }

@@ -15,4 +15,10 @@ public class CategoryFilter extends PaginationFilter {
     @QueryParam("type")
     private CategoryType type;
 
+    public CategoryFilter() {
+    }
+
+    public CategoryFilter(CategoryType type) {
+        this.type = type;
+    }
 }
