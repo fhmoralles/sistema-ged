@@ -10,7 +10,7 @@ public class CategoryHierarchyBasicDTO {
     public Long id;
     private String name;
     private String type;
-    private Long categoryHierarchyId;
+    private CategoryBasicDTO categoryHierarchy;
     private List<CategoryHierarchyBasicDTO> children;
     //private List<DocumentBasicDTO> documents;
 
@@ -22,7 +22,8 @@ public class CategoryHierarchyBasicDTO {
         this.type = category.getType().toString();
 
         if (category.getCategoryHierarchy() != null) {
-            this.categoryHierarchyId = category.getCategoryHierarchy().getId();
+            this.categoryHierarchy = new
+                CategoryBasicDTO(category.getCategoryHierarchy());
         }
 
         if (!category.getCategoriesChilds().isEmpty()) {

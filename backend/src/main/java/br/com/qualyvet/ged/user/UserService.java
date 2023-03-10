@@ -1,7 +1,6 @@
 package br.com.qualyvet.ged.user;
 
 import br.com.qualyvet.ged.auth.CurrentUser;
-import br.com.qualyvet.ged.document.Document;
 import br.com.qualyvet.ged.infra.exceptions.BusinessException;
 import br.com.qualyvet.ged.infra.util.PaginationDTO;
 import br.com.qualyvet.ged.user.client.UserClientService;

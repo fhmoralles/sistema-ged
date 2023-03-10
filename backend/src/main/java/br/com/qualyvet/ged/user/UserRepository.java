@@ -1,6 +1,5 @@
 package br.com.qualyvet.ged.user;
 
-import br.com.qualyvet.ged.document.Document;
 import br.com.qualyvet.ged.infra.persistence.query.Queries;
 import br.com.qualyvet.ged.infra.persistence.repository.CrudEntityRepository;
 import br.com.qualyvet.ged.infra.util.PaginationDTO;

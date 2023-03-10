@@ -1,10 +1,8 @@
 package br.com.qualyvet.ged.document;
 
-import br.com.qualyvet.ged.document.file.DocumentFile;
 import br.com.qualyvet.ged.infra.persistence.query.Queries;
 import br.com.qualyvet.ged.infra.persistence.repository.CrudEntityRepository;
 import br.com.qualyvet.ged.infra.util.PaginationDTO;
-import br.com.qualyvet.ged.user.User;
 import com.querydsl.jpa.impl.JPAQuery;
 import java.util.List;
 import javax.enterprise.context.ApplicationScoped;

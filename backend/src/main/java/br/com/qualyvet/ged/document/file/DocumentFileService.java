@@ -4,7 +4,6 @@ import br.com.qualyvet.ged.document.Document;
 import br.com.qualyvet.ged.infra.exceptions.BusinessException;
 import br.com.qualyvet.ged.sysfile.SysFile;
 import br.com.qualyvet.ged.sysfile.SysFileService;
-import br.com.qualyvet.ged.user.User;
 import java.time.LocalDateTime;
 import java.util.List;
 import javax.enterprise.context.ApplicationScoped;

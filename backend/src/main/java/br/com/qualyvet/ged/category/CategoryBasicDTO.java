@@ -10,7 +10,7 @@ public class CategoryBasicDTO {
     public Long id;
     private String name;
     private String type;
-    private Long categoryHierarchyId;
+    private CategoryBasicDTO categoryHierarchy;
 
     private String directoryHierarchy = "";
 
@@ -20,14 +20,10 @@ public class CategoryBasicDTO {
         this.type = category.getType().toString();
 
         if (category.getCategoryHierarchy() != null) {
-            this.categoryHierarchyId = category.getCategoryHierarchy().getId();
+            this.categoryHierarchy = new
+                CategoryBasicDTO(category.getCategoryHierarchy());
         }
-        /*
-        if (!category.getCategoriesChilds().isEmpty()) {
-            category.getCategoriesChilds().sort(Category::compareTo);
-            this.children = ofEntities(category.getCategoriesChilds());
-        }
-        */
+
         this.buildDirectoryHierarchy(category);
     }
 

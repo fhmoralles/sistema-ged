@@ -1,9 +1,7 @@
 package br.com.qualyvet.ged.document.file.notified;
 
-import br.com.qualyvet.ged.document.Document;
 import br.com.qualyvet.ged.document.file.DocumentFile;
 import br.com.qualyvet.ged.infra.exceptions.BusinessException;
-import br.com.qualyvet.ged.sysfile.SysFile;
 import br.com.qualyvet.ged.user.User;
 import javax.enterprise.context.ApplicationScoped;
 import javax.inject.Inject;
