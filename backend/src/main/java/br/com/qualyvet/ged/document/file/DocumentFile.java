@@ -1,8 +1,13 @@
 package br.com.qualyvet.ged.document.file;
 
+import br.com.qualyvet.ged.document.Document;
+import br.com.qualyvet.ged.document.file.clicked.DocumentFileClicked;
+import br.com.qualyvet.ged.document.file.notified.DocumentFileNotified;
 import br.com.qualyvet.ged.infra.persistence.repository.BaseEntity;
 import br.com.qualyvet.ged.sysfile.SysFile;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
@@ -11,6 +16,7 @@ import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
+import javax.persistence.OneToMany;
 import javax.persistence.Table;
 import javax.validation.constraints.NotNull;
 import lombok.Data;
@@ -26,8 +32,9 @@ public class DocumentFile implements BaseEntity<DocumentFile>, Comparable<Docume
     private Long id;
 
     @NotNull
-    @Column(name = "document_id", nullable = false, updatable = false)
-    private Long documentId;
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "document_id", nullable = false, updatable = false)
+    private Document document;
 
     @NotNull
     @ManyToOne(fetch = FetchType.EAGER)
@@ -37,11 +44,22 @@ public class DocumentFile implements BaseEntity<DocumentFile>, Comparable<Docume
     @Column(name = "uploaded_at", nullable = true)
     private LocalDateTime uploadedAt;
 
+    @Column(name = "notified_at", nullable = true)
+    private LocalDateTime notifiedAt;
+
+    @OneToMany(fetch = FetchType.LAZY)
+    @JoinColumn(name = "document_file_id")
+    private List<DocumentFileNotified> notifiedList = new ArrayList<>();
+
+    @OneToMany(fetch = FetchType.LAZY)
+    @JoinColumn(name = "document_file_id")
+    private List<DocumentFileClicked> clicksList = new ArrayList<>();
+
     public DocumentFile() {
     }
 
-    public DocumentFile(Long documentId, SysFile file) {
-        this.documentId = documentId;
+    public DocumentFile(Document document, SysFile file) {
+        this.document = document;
         this.file = file;
     }
 

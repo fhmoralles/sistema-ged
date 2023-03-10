@@ -1,4 +1,4 @@
-package br.com.qualyvet.ged.document.file.user;
+package br.com.qualyvet.ged.document.file.notified;
 
 import br.com.qualyvet.ged.infra.persistence.repository.BaseEntity;
 import java.time.LocalDateTime;
@@ -12,9 +12,9 @@ import javax.validation.constraints.NotNull;
 import lombok.Data;
 
 @Entity
-@Table(name = "document_file_user")
+@Table(name = "document_file_notified")
 @Data
-public class DocumentFileUser implements BaseEntity<DocumentFileUser>, Comparable<DocumentFileUser> {
+public class DocumentFileNotified implements BaseEntity<DocumentFileNotified>, Comparable<DocumentFileNotified> {
 
     @Id
     @Column(name = "id", nullable = false)
@@ -23,26 +23,26 @@ public class DocumentFileUser implements BaseEntity<DocumentFileUser>, Comparabl
 
     @NotNull
     @Column(name = "document_file_id", nullable = false, updatable = false)
-    private Long fileId;
+    private Long documentFileId;
 
     @NotNull
     @Column(name = "user_id", nullable = false, updatable = false)
     private Long userId;
 
-    @Column(name = "clicked_at", nullable = true)
-    private LocalDateTime clickedAt;
+    @Column(name = "notified_at", nullable = true)
+    private LocalDateTime notifiedAt;
 
-    public DocumentFileUser() {
+    public DocumentFileNotified() {
     }
 
-    public DocumentFileUser(Long documentFileId, Long userId) {
+    public DocumentFileNotified(Long documentFileId, Long userId) {
         this.documentFileId = documentFileId;
         this.userId = userId;
-        this.clickedAt = LocalDateTime.now();
+        this.notifiedAt = LocalDateTime.now();
     }
 
     @Override
-    public int compareTo(DocumentFileUser o) {
+    public int compareTo(DocumentFileNotified o) {
         return this.id.compareTo(o.id);
     }
 }

@@ -1,6 +1,7 @@
 package br.com.qualyvet.ged.user;
 
 import br.com.qualyvet.ged.auth.CurrentUser;
+import br.com.qualyvet.ged.document.Document;
 import br.com.qualyvet.ged.infra.exceptions.BusinessException;
 import br.com.qualyvet.ged.infra.util.PaginationDTO;
 import br.com.qualyvet.ged.user.client.UserClientService;
@@ -40,6 +41,10 @@ public class UserService {
 
     public List<User> filter(UserFilter filters) {
         return userRepository.filter(filters);
+    }
+
+    public List<User> filterByClient(Long clientId) {
+        return userRepository.filterByClient(clientId);
     }
 
     public PaginationDTO<UserBasicDTO> filterPagination(UserFilter filters) {

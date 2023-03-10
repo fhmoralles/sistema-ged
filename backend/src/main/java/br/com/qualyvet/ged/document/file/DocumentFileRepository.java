@@ -1,6 +1,8 @@
 package br.com.qualyvet.ged.document.file;
 
 import br.com.qualyvet.ged.infra.persistence.repository.CrudEntityRepository;
+import br.com.qualyvet.ged.user.User;
+import java.time.LocalDateTime;
 import java.util.List;
 import javax.enterprise.context.ApplicationScoped;
 import javax.transaction.Transactional;
@@ -16,10 +18,17 @@ public class DocumentFileRepository extends CrudEntityRepository<DocumentFile> {
     }
 
     public List<DocumentFile> filterByDocument(long documentId) {
-        return listWhere(DOCUMENT_FILE.documentId.eq(documentId));
+        return listWhere(DOCUMENT_FILE.document.id.eq(documentId));
     }
 
     public DocumentFile filterByDocumentAndFile(long documentId, long fileId) {
-        return findOneWhere(DOCUMENT_FILE.documentId.eq(documentId), DOCUMENT_FILE.file.id.eq(fileId));
+        return findOneWhere(DOCUMENT_FILE.document.id.eq(documentId), DOCUMENT_FILE.file.id.eq(fileId));
     }
+
+    public List<DocumentFile> filterByDocumentAndNotifiedNullAndUploadAfterCreated(long documentId, LocalDateTime createdAt) {
+        return listWhere(DOCUMENT_FILE.document.id.eq(documentId),
+            DOCUMENT_FILE.notifiedAt.isNull(),
+            DOCUMENT_FILE.uploadedAt.after(createdAt));
+    }
+
 }
