@@ -77,11 +77,11 @@ export class UserPageComponent extends CheckPermissoesPageComponent implements O
   }
 
   create() {
-    this.router.navigate(['usuarios', 'new']);
+    this.router.navigate(['user', 'new']);
   }
 
   edit(user: UserFullDTO) {
-    this.router.navigate(['usuarios', user.id]);
+    this.router.navigate(['user', user.id]);
   }
 
   deleteFn = (user: UserFullDTO) => this.userService.delete(user.id);

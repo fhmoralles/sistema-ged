@@ -17,7 +17,7 @@ public class CategoryRepository extends CrudEntityRepository<Category> {
     }
 
     public List<Category> filterAndCategoryHierarchyIsNull(CategoryFilter filters) {
-        return searchQuery(filters.getSearch(), CATEGORY.name)
+        return entityQuery()
             .where(CATEGORY.categoryHierarchy.isNull())
             .where(Queries.optional(CATEGORY.type::eq, filters.getType()))
             .orderBy(CATEGORY.name.asc())

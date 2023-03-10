@@ -18,7 +18,7 @@
 </div>
 
 <nz-divider></nz-divider>
-<span *ngIf="categories && !documents">
+<span *ngIf="categories?.length > 0 && documents?.length < 1">
   <h3> Pastas </h3>
 
   <div *ngFor="let category of categories" style="margin-top: 10px;">
@@ -35,12 +35,12 @@
 </span>
 
 <div *ngIf="!loading &&
- !categories && 1 > documents?.length " style="text-align: center;
+ categories?.length < 1 && documents?.length < 1 " style="text-align: center;
  font-size: 30px; opacity: 0.5; margin-top: 100px;">
   Sem pastas ou documentos.
 </div>
 
-<div *ngIf="!categories && documents?.length > 0" style="margin-top: 10px;">
+<div *ngIf="categories?.length < 1 && documents?.length > 0" style="margin-top: 10px;">
   <div *ngIf="!documentSelect">
     <nz-divider nzText="Documentos"></nz-divider>
     <nz-table #table nzShowSizeChanger nzSize="small" [nzSimple]="true" [nzData]="documents" [nzLoading]="loading"
@@ -89,14 +89,32 @@
       Voltar
     </button>
 
-    <nz-descriptions nzTitle="Documento" style="margin-top: 20px;">
+    <br><br>
+    <h2><b> Documento </b></h2>
+
+    <div class="row" style="margin-left: 20px;">
+      <div class="col-4">
+        <b>Nome:</b>&nbsp; {{documentSelect?.name}}
+      </div>
+      <div class="col-4">
+        <b>Descrição:</b>
+        <span [innerHTML]="documentSelect?.description"></span>
+      </div>
+      <div class="col-4">
+        <b>Comentários:</b>&nbsp;
+        <span *ngIf="documentSelect?.comments">Sim</span>
+        <span *ngIf="!documentSelect?.comments">Não</span>
+      </div>
+    </div>
+
+    <!-- <nz-descriptions nzTitle="Documento" style="margin-top: 20px;">
       <nz-descriptions-item nzTitle="Nome">{{documentSelect?.name}}</nz-descriptions-item>
       <nz-descriptions-item nzTitle="Descrição"><span
           [innerHTML]="documentSelect?.description"></span></nz-descriptions-item>
       <nz-descriptions-item nzTitle="Comentários">
         <span *ngIf="documentSelect?.comments">Sim</span>
         <span *ngIf="!documentSelect?.comments">Não</span></nz-descriptions-item>
-    </nz-descriptions>
+    </nz-descriptions> -->
 
     <app-grid-files [files]="documentSelect?.files"></app-grid-files>
     <br>

@@ -126,7 +126,7 @@ export class UserFormComponent extends CheckPermissoesFormComponent implements O
   }
 
   handleGoBack() {
-    this.router.navigate(['usuarios']);
+    this.router.navigate(['user']);
   }
 
   doSubmit() {
@@ -146,17 +146,15 @@ export class UserFormComponent extends CheckPermissoesFormComponent implements O
 
   afterSubmitSuccess(user: UserFullDTO, continuar: boolean): void {
     if (continuar) {
-      // this.router.navigate(['usuarios', user.id]);
-      // new Promise(resolve => setTimeout(resolve, 500)).then(() => window.location.reload());
       this.get(user.id);
     } else {
-      this.router.navigate(['usuarios']);
+      this.router.navigate(['user']);
     }
   }
 
   handlePreviousOrNext(userId: number) {
     this.get(userId);
-    this.router.navigate(['usuarios', userId]);
+    this.router.navigate(['user', userId]);
   }
 
   // handleSelectCompany() {

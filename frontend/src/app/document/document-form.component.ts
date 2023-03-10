@@ -66,6 +66,7 @@ export class DocumentFormComponent extends CheckPermissoesFormComponent implemen
       .subscribe(
         (clients) => {
           this.clients = clients.map(client => ({ label: client.socialName, value: client.id }));
+          console.log(this.clients);
         },
         () => {
 
@@ -123,7 +124,7 @@ export class DocumentFormComponent extends CheckPermissoesFormComponent implemen
       categoryId: [this.document?.category.id, [Validators.required]],
       revision: [this.document?.revision, [Validators.required]],
       comments: [this.document?.comments],
-      clientId: [{ value: this.document?.client?.id, disabled: this.document?.category.type != CategoryType.LIBRARY }],
+      clientId: [{ value: this.document?.client?.id, disabled: this.document?.category.type != CategoryType.COLLECTION }],
       description: [this.document?.description, [Validators.required]],
     });
 
@@ -140,7 +141,7 @@ export class DocumentFormComponent extends CheckPermissoesFormComponent implemen
   }
 
   handleGoBack() {
-    this.router.navigate(['documentos']);
+    this.router.navigate(['document']);
   }
 
   doSubmit() {
@@ -163,13 +164,13 @@ export class DocumentFormComponent extends CheckPermissoesFormComponent implemen
     if (continuar) {
       this.get(document.id);
     } else {
-      this.router.navigate(['documentos']);
+      this.router.navigate(['document']);
     }
   }
 
   handlePreviousOrNext(documentId: number) {
     this.get(documentId);
-    this.router.navigate(['documentos', documentId]);
+    this.router.navigate(['document', documentId]);
   }
 
   get(documentId: number) {
@@ -197,7 +198,7 @@ export class DocumentFormComponent extends CheckPermissoesFormComponent implemen
       .subscribe(
         (category) => {
           this.loading = false;
-          if (category.type != CategoryType.LIBRARY) {
+          if (category.type != CategoryType.COLLECTION) {
             this.form.controls.clientId.setValue(null);
             this.form.controls.clientId.disable();
           } else {

@@ -18,8 +18,8 @@ export interface AuthenticatedUser {
 export interface LoginParams {
   login: string;
   password: string;
-  library: string;
-  document: string;
+  //library: string;
+  //collection: string;
 }
 
 @Injectable({
@@ -49,8 +49,8 @@ export class AuthService {
     return localStorage.getItem("library");
   }
 
-  public get menuDocumentsClientName(): string | null {
-    return localStorage.getItem("document-client");
+  public get menuCollectionName(): string | null {
+    return localStorage.getItem("collection");
   }
 
   private getCurrentUserFromLocalStorage(): any {
@@ -79,8 +79,6 @@ export class AuthService {
         tap(user => {
           this.saveUserToLocalStorage(user);
           this.currentUserSubject.next(user);
-          localStorage.setItem("library", params.library ? params.library : "Biblioteca");
-          localStorage.setItem("document-client", params.document ? params.document : "Documentos");
         })
       );
   }

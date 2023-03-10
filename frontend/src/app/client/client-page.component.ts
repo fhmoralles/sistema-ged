@@ -63,15 +63,11 @@ export class ClientPageComponent extends CheckPermissoesPageComponent implements
   }
 
   create() {
-    this.router.navigate(['clientes', 'new']);
+    this.router.navigate(['client', 'new']);
   }
 
   edit(client: Client) {
-    this.router.navigate(['clientes', client.id]);
-  }
-
-  handleRowClick(client: Client) {
-    this.router.navigate(['clientes', 'view', client.id]);
+    this.router.navigate(['client', client.id]);
   }
 
   deleteFn = (client: Client) => this.clientService.delete(client.id);

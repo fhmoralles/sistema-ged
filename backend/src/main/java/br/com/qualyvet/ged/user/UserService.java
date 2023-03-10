@@ -54,7 +54,6 @@ public class UserService {
     public User create(UserParams params) {
 
         User userLogged = findByIdOrThrow(this.user.getId());
-        System.out.println(userLogged.getId());
 
         User user = new User(
             params.getName(),
@@ -99,6 +98,7 @@ public class UserService {
 
     private void extractedUpdateReferences(UserParams params, User user) {
 
+        userClientService.deleteByUser(user.getId());
         if (params.getClients() != null) {
             params.getClients().forEach(customerId -> userClientService.create(user.getId(), customerId));
         }
