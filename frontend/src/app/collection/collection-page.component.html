@@ -105,7 +105,7 @@
       </div>
 
     </div>
-    <app-grid-files [files]="documentSelect?.files"></app-grid-files>
+    <app-grid-files [document]="documentSelect"></app-grid-files>
     <br>
     <app-document-comment [document]="documentSelect" *ngIf="documentSelect?.comments"></app-document-comment>
   </div>

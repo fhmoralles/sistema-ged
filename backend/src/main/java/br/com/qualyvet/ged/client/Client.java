@@ -1,13 +1,19 @@
 package br.com.qualyvet.ged.client;
 
 import br.com.qualyvet.ged.infra.persistence.repository.BaseEntity;
+import br.com.qualyvet.ged.user.client.UserClient;
+import java.util.ArrayList;
+import java.util.List;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.EnumType;
 import javax.persistence.Enumerated;
+import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.OneToMany;
 import javax.persistence.Table;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
@@ -75,6 +81,10 @@ public class Client implements BaseEntity<Client>, Comparable<Client> {
     @NotNull
     @Column(name = "active", nullable = false)
     private Boolean active;
+
+    @OneToMany(fetch = FetchType.LAZY)
+    @JoinColumn(name = "client_id")
+    private List<UserClient> users = new ArrayList<>();
 
     @Deprecated
     protected Client() {

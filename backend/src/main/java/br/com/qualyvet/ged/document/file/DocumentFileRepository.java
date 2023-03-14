@@ -20,6 +20,10 @@ public class DocumentFileRepository extends CrudEntityRepository<DocumentFile> {
         return listWhere(DOCUMENT_FILE.document.id.eq(documentId));
     }
 
+    public List<DocumentFile> filterByNotNotified() {
+        return listWhere(DOCUMENT_FILE.notifiedAt.isNull(), DOCUMENT_FILE.document.client.isNotNull());
+    }
+
     public DocumentFile filterByDocumentAndFile(long documentId, long fileId) {
         return findOneWhere(DOCUMENT_FILE.document.id.eq(documentId), DOCUMENT_FILE.file.id.eq(fileId));
     }

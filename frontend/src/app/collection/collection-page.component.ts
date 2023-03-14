@@ -50,7 +50,6 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
     });
 
     if (documentId != null && documentId != "") {
-      console.log(documentId)
       this.openDocumentLink(documentId);
     } else {
       this.listCategories();
@@ -187,10 +186,16 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
       .subscribe(
         (document) => {
           this.loading = false;
-          this.createDirCategory(document.category);  
-          this.openCategory(document.category, false);
-          this.documentSelect = document;
-        },
+          if (this.authService.currentUser?.type === Type.ADMIN ||
+             this.authService.currentUser?.clientsId?.includes(document.client.id)) {
+            this.createDirCategory(document.category);  
+            this.openCategory(document.category, false);
+            this.documentSelect = document;  
+          } else {
+            this.message.error('Documento não pode ser acessado por esse usuário!');
+            this.router.navigate(['collection']);
+          }
+         },
         (e) => {
           this.loading = false;
           this.message.error(e.message);

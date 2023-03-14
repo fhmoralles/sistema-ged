@@ -49,7 +49,7 @@ public class DocumentService {
 
     public Document findByIdOrThrow(long documentId) {
         return documentRepository.findByIdOptional(documentId)
-            .orElseThrow(() -> new BusinessException("Usuário não encontrado"));
+            .orElseThrow(() -> new BusinessException("Documento não encontrado"));
     }
 
     public List<Document> filter(DocumentFilter filters) {

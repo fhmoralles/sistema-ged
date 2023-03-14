@@ -29,12 +29,11 @@ public class EmailService {
             mailer.send(Mail.withHtml(email, title, content));
         }
     }
+
     public void sendEmailWithSummaryOfAllFiles(String email, List<DocumentEmailParams> documentEmailParamsList) {
         String title = "Resumo de todos os arquivos";
         String content = emailContentService.createEmailWithSummaryOfAllFiles(documentEmailParamsList);
 
         this.sendEmail(email, title, content);
     }
-
-
 }

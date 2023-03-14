@@ -39,6 +39,10 @@ public class DocumentFileService {
         return documentFileRepository.filterByDocumentAndNotifiedNullAndUploadAfterCreated(documentId, createdAt);
     }
 
+    public List<DocumentFile> filterByNotNotified() {
+        return documentFileRepository.filterByNotNotified();
+    }
+
     public DocumentFile createOrUpdate(Document document, Long sysFileId) {
         DocumentFile documentFile = documentFileRepository.filterByDocumentAndFile(document.getId(), sysFileId);
 
@@ -54,7 +58,7 @@ public class DocumentFileService {
         SysFile file = fileService.findByIdOrThrow(sysFileId);
         DocumentFile documentFile = new DocumentFile(document, file);
 
-        return documentFileRepository.persist(documentFile);
+        return persist(documentFile);
     }
 
     public DocumentFile update(DocumentFile documentFile, Long sysFileId) {
@@ -62,6 +66,10 @@ public class DocumentFileService {
         SysFile file = fileService.findByIdOrThrow(sysFileId);
         documentFile.update(file);
 
+        return persist(documentFile);
+    }
+
+    public DocumentFile persist(DocumentFile documentFile) {
         return documentFileRepository.persist(documentFile);
     }
 

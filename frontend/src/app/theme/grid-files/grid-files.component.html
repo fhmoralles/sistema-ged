@@ -1,29 +1,33 @@
 <nz-spin [nzSpinning]="loading">
   <nz-card nzTitle="Arquivos" style="width: 100%;">
-    <div nz-card-grid style="width: 25%; max-height: 100%; text-align: center"
-      *ngFor="let file of files" (click)="downLoadFile(file)">
-      <app-file-upload *ngIf="isImage(file.objectKey)" [initialImageUrl]="file.objectKey" [showUploadList]="false"
-        [showButton]="false">
-      </app-file-upload>
 
-      <img *ngIf="isDoc(file.objectKey)" src="../../assets/images/doc.png"
-        style="width: 100px; margin-bottom: 10px;" />
+        <div nz-card-grid style="width: 25%; max-height: 100%; text-align: center; z-index: 10;" *ngFor="let documentfile of document.files"
+        (click)="downLoadFile(documentfile)">
+       
+        <nz-ribbon nzText="Novo" style="left: 25px; top: -30px" nzColor="yellow" *ngIf="checkIfFileWasClicked(documentfile.userClickIdList)"> </nz-ribbon>       
 
-      <img *ngIf="isPdf(file.objectKey)" src="../../assets/images/pdf.png"
-        style="width: 100px; margin-bottom: 10px;" />
+        <app-file-upload *ngIf="isImage(documentfile.file.objectKey)" [initialImageUrl]="documentfile.file.objectKey" [showUploadList]="false"
+          [showButton]="false">
+        </app-file-upload>
 
-      <img *ngIf="isExcel(file.objectKey)" src="../../assets/images/excel.png"
-        style="width: 100px; margin-bottom: 10px;" />
+        <img *ngIf="isDoc(documentfile.file.objectKey)" src="../../assets/images/doc.png"
+          style="width: 100px; margin-bottom: 10px;" />
 
-      <img *ngIf="isFile(file.objectKey)" src="../../assets/images/file.png"
-        style="width: 100px; margin-bottom: 10px;" />
+        <img *ngIf="isPdf(documentfile.file.objectKey)" src="../../assets/images/pdf.png"
+          style="width: 100px; margin-bottom: 10px;" />
 
-      <img *ngIf="isVideo(file.objectKey)" src="../../assets/images/video.png"
-        style="width: 100px; margin-bottom: 10px;" />
+        <img *ngIf="isExcel(documentfile.file.objectKey)" src="../../assets/images/excel.png"
+          style="width: 100px; margin-bottom: 10px;" />
 
-      <span *ngIf="!isImage(file.objectKey)"><br></span>
+        <img *ngIf="isFile(documentfile.file.objectKey)" src="../../assets/images/file.png"
+          style="width: 100px; margin-bottom: 10px;" />
 
-      <span>{{file.name.substring(0, 22)}}<br></span>
-    </div>
+        <img *ngIf="isVideo(documentfile.file.objectKey)" src="../../assets/images/video.png"
+          style="width: 100px; margin-bottom: 10px;" />
+
+        <span *ngIf="!isImage(documentfile.file.objectKey)"><br></span>
+
+        <span>{{documentfile.file.name.substring(0, 22)}}<br></span>
+      </div>
   </nz-card>
 </nz-spin>

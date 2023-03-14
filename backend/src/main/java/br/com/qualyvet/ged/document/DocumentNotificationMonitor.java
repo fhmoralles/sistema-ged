@@ -12,6 +12,7 @@ import br.com.qualyvet.ged.infra.mail.EmailService;
 import br.com.qualyvet.ged.user.User;
 import br.com.qualyvet.ged.user.UserService;
 import io.quarkus.scheduler.Scheduled;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -51,10 +52,9 @@ public class DocumentNotificationMonitor {
     @Inject
     EmailService emailService;
 
-    @Scheduled(every = "60s")
+    @Scheduled(cron = "0 */15 * ? * *")
     void notifyByEmailWithSummaryOfAllFiles() {
         List<Client> clients = clientService.filter(new ClientFilter());
-
         for (Client client : clients) {
             List<User> users = userService.filterByClient(client.getId());
             for (User user : users) {
@@ -72,29 +72,59 @@ public class DocumentNotificationMonitor {
 
                     if (!documentFiles.isEmpty()) {
                         String token = tokenIssuer.issueForLogin(user, true);
-                        String link = String.format("%s/collection?token=%s&documentId=%s", painelUrl, token, document.getId());
-
-                        System.out.println(categoryDTO.getDirectoryHierarchy() + document.getName());
-                        System.out.println(documentFiles.size() + " Arquivos");
-                        System.out.println(link + " link");
+                        String link = String.format("%s/collection?token=%s&documentId=%s",
+                            painelUrl, token, document.getId());
 
                         documentEmailParamsList.add(
                             new DocumentEmailParams(categoryDTO.getDirectoryHierarchy() +
                                 document.getName(), documentFiles.size(), link));
 
                         for (DocumentFile documentFile : documentFiles) {
-                            System.out.println(documentFile.getFile().getName());
                             documentFileNotifiedService.create(documentFile, user);
                         }
                     }
                 }
 
                 if (!documentEmailParamsList.isEmpty()) {
+                    LOG.info("Notificando arquivos para o email: " + user.getEmail());
                     emailService.sendEmailWithSummaryOfAllFiles(user.getEmail(), documentEmailParamsList);
                 }
             }
         }
+    }
 
+    @Scheduled(cron = "0 */15 * ? * *")
+    void markAsNotifiedFiles() {
+        List<DocumentFile> documentFiles = documentFileService.filterByNotNotified();
+
+        for (DocumentFile documentFile: documentFiles) {
+            if (!documentFile.getDocument().getClient().getUsers().isEmpty()
+                && !documentFile.getNotifiedList().isEmpty()) {
+
+                List<Long> usersNotified = documentFile.getNotifiedList()
+                    .stream().map(u -> u.getUserId()).collect(Collectors.toList());
+                List<Long> allUsersDocument = documentFile.getDocument().getClient()
+                    .getUsers().stream()
+                    .filter(uc -> uc.getUser().getCreatedAt().isBefore(documentFile.getUploadedAt()))
+                    .map(uc -> uc.getUser().getId()).collect(Collectors.toList());
+                Boolean allNotified = true;
+
+                for (Long userDocument: allUsersDocument) {
+                    if (!usersNotified.contains(userDocument)) {
+                        allNotified = false;
+                    }
+                }
+
+                if (allNotified) {
+                    documentFile.setNotifiedAt(LocalDateTime.now());
+                }
+
+            } else if (documentFile.getDocument().getClient().getUsers().isEmpty()) {
+                documentFile.setNotifiedAt(LocalDateTime.now());
+            }
+
+            documentFileService.persist(documentFile);
+        }
     }
 
 }

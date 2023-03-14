@@ -31,8 +31,7 @@ public class EmailContentService {
             "<th> Link </th>" +
             "</tr>" +
             createListSummary(documentEmailParamsList) +
-            "</table>"
-            ;
+            "</table>";
     }
 
     public String createListSummary(List<DocumentEmailParams> documentEmailParamsList) {
@@ -41,7 +40,7 @@ public class EmailContentService {
         for (DocumentEmailParams documentEmailParams : documentEmailParamsList) {
             strLetData += "<tr><td>" + documentEmailParams.getDirDocument() + "</td>";
             strLetData += "<td>" + documentEmailParams.getFilesAmount() + "</td>";
-            strLetData += "<td> <a href=\""+ documentEmailParams.getLink() +"\"> Acesso. </td></tr>";
+            strLetData += "<td> <a href=\"" + documentEmailParams.getLink() + "\"> Acesso. </td></tr>";
         }
 
         return strLetData;

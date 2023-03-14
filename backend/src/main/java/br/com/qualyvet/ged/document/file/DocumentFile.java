@@ -41,7 +41,7 @@ public class DocumentFile implements BaseEntity<DocumentFile>, Comparable<Docume
     @JoinColumn(name = "file_id", nullable = false, updatable = false)
     private SysFile file;
 
-    @Column(name = "uploaded_at", nullable = true)
+    @Column(name = "uploaded_at", nullable = false)
     private LocalDateTime uploadedAt;
 
     @Column(name = "notified_at", nullable = true)
@@ -61,6 +61,7 @@ public class DocumentFile implements BaseEntity<DocumentFile>, Comparable<Docume
     public DocumentFile(Document document, SysFile file) {
         this.document = document;
         this.file = file;
+        uploadedAt = LocalDateTime.now();
     }
 
     public DocumentFile update(SysFile file) {

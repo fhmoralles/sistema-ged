@@ -1,5 +1,6 @@
 package br.com.qualyvet.ged.document;
 
+import br.com.qualyvet.ged.document.file.clicked.DocumentFileClickedService;
 import br.com.qualyvet.ged.infra.util.PaginationDTO;
 import java.util.List;
 import javax.enterprise.context.RequestScoped;
@@ -30,6 +31,8 @@ public class DocumentResource {
 
     @Inject
     DocumentService documentService;
+    @Inject
+    DocumentFileClickedService documentFileClickedService;
 
     @GET
     @Path("/{id}")
@@ -67,6 +70,12 @@ public class DocumentResource {
     @Path("/{id}")
     public void delete(@PathParam("id") long documentId) {
         documentService.delete(documentId);
+    }
+
+    @POST
+    @Path("click/file/{id}")
+    public void createClickFile(@PathParam("id") long documentFileId) {
+        documentFileClickedService.create(documentFileId);
     }
 
 }
