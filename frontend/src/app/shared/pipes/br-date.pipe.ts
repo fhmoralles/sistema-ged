@@ -10,7 +10,6 @@ export class BrDatePipe implements PipeTransform {
     if (value == null) {
       return null;
     }
-
-    return formatDate(value, 'dd/MM/yyyy', 'pt');
+    return formatDate(value, 'dd/MM/yyyy', 'pt', 'utc');
   }
 }

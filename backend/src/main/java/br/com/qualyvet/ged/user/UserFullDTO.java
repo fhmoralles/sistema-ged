@@ -45,7 +45,6 @@ public class UserFullDTO {
             this.updatedBy = user.getUpdatedBy().getName();
         }
         this.updatedAt = user.getUpdatedAt();
-
         this.lastLogin = user.getLastLogin();
     }
 
