@@ -39,6 +39,10 @@ public class DocumentFileService {
         return documentFileRepository.filterByDocumentAndNotifiedNullAndUploadAfterCreated(documentId, createdAt);
     }
 
+    public List<DocumentFile> filterByDocumentAndNotClicked(Long documentId, LocalDateTime createdAt) {
+        return documentFileRepository.filterByDocumentAndNotClicked(documentId, createdAt);
+    }
+
     public List<DocumentFile> filterByNotNotified() {
         return documentFileRepository.filterByNotNotified();
     }

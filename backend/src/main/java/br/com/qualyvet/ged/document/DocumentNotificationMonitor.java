@@ -97,7 +97,7 @@ public class DocumentNotificationMonitor {
     void markAsNotifiedFiles() {
         List<DocumentFile> documentFiles = documentFileService.filterByNotNotified();
 
-        for (DocumentFile documentFile: documentFiles) {
+        for (DocumentFile documentFile : documentFiles) {
             if (!documentFile.getDocument().getClient().getUsers().isEmpty()
                 && !documentFile.getNotifiedList().isEmpty()) {
 
@@ -109,7 +109,7 @@ public class DocumentNotificationMonitor {
                     .map(uc -> uc.getUser().getId()).collect(Collectors.toList());
                 Boolean allNotified = true;
 
-                for (Long userDocument: allUsersDocument) {
+                for (Long userDocument : allUsersDocument) {
                     if (!usersNotified.contains(userDocument)) {
                         allNotified = false;
                     }
@@ -124,6 +124,39 @@ public class DocumentNotificationMonitor {
             }
 
             documentFileService.persist(documentFile);
+        }
+    }
+
+    @Scheduled(cron = "0 0 8 ? * *")
+    void notifyByEmailWithSummaryOfDocumentsThatHaveNotBeenViewed() {
+        List<Client> clients = clientService.filter(new ClientFilter());
+        for (Client client : clients) {
+            List<User> users = userService.filterByClient(client.getId());
+            for (User user : users) {
+                List<Document> documentsList = documentService.filterByClient(client.getId());
+                List<DocumentEmailParams> documentEmailParamsList = new ArrayList<>();
+
+                for (Document document : documentsList) {
+                    CategoryBasicDTO categoryDTO = new CategoryBasicDTO(document.getCategory());
+                    List<DocumentFile> documentFiles = documentFileService
+                        .filterByDocumentAndNotClicked(document.getId(), user.getCreatedAt());
+
+                    if (!documentFiles.isEmpty()) {
+                        String token = tokenIssuer.issueForLogin(user, true);
+                        String link = String.format("%s/collection?token=%s&documentId=%s",
+                            painelUrl, token, document.getId());
+
+                        documentEmailParamsList.add(
+                            new DocumentEmailParams(categoryDTO.getDirectoryHierarchy() +
+                                document.getName(), documentFiles.size(), link));
+                    }
+                }
+
+                if (!documentEmailParamsList.isEmpty()) {
+                    LOG.info("Notificando arquivos não visualizados para o email: " + user.getEmail());
+                    emailService.sendEmailWithSummaryOfAllFiles(user.getEmail(), documentEmailParamsList);
+                }
+            }
         }
     }
 

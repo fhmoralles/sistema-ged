@@ -35,4 +35,10 @@ public class DocumentFileRepository extends CrudEntityRepository<DocumentFile> {
             DOCUMENT_FILE.uploadedAt.after(createdAt));
     }
 
+    public List<DocumentFile> filterByDocumentAndNotClicked(long documentId, LocalDateTime createdAt) {
+        return listWhere(DOCUMENT_FILE.document.id.eq(documentId),
+            DOCUMENT_FILE.clicksList.isEmpty(),
+            DOCUMENT_FILE.uploadedAt.after(createdAt));
+    }
+
 }
