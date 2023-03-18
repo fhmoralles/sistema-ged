@@ -16,11 +16,11 @@ public class UserClientRepository extends CrudEntityRepository<UserClient> {
     }
 
     public List<UserClient> filterByUser(Long userId) {
-        return listWhere(USER_CLIENT.userId.eq(userId));
+        return listWhere(USER_CLIENT.user.id.eq(userId));
     }
 
     public UserClient filterByUserAndClient(long userId, long clientId) {
-        return findOneWhere(USER_CLIENT.userId.eq(userId), USER_CLIENT.client.id.eq(clientId));
+        return findOneWhere(USER_CLIENT.user.id.eq(userId), USER_CLIENT.client.id.eq(clientId));
     }
 
     public List<UserClient> filterByClient(Long clientId) {

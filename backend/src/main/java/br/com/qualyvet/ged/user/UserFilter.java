@@ -15,4 +15,12 @@ public class UserFilter extends PaginationFilter {
     @QueryParam("userType")
     private UserType userType;
 
+    private Long clientId;
+
+    public UserFilter() {
+    }
+
+    public UserFilter(Long clientId) {
+        this.clientId = clientId;
+    }
 }

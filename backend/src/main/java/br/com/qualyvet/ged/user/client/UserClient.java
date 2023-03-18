@@ -2,6 +2,7 @@ package br.com.qualyvet.ged.user.client;
 
 import br.com.qualyvet.ged.client.Client;
 import br.com.qualyvet.ged.infra.persistence.repository.BaseEntity;
+import br.com.qualyvet.ged.user.User;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
@@ -25,8 +26,9 @@ public class UserClient implements BaseEntity<UserClient> {
     private Long id;
 
     @NotNull
-    @Column(name = "user_id", nullable = false, updatable = false)
-    private Long userId;
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "user_id", nullable = false, updatable = false)
+    private User user;
 
     @NotNull
     @ManyToOne(fetch = FetchType.EAGER)
@@ -36,8 +38,8 @@ public class UserClient implements BaseEntity<UserClient> {
     public UserClient() {
     }
 
-    public UserClient(Long userId, Client client) {
-        this.userId = userId;
+    public UserClient(User user, Client client) {
+        this.user = user;
         this.client = client;
     }
 

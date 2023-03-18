@@ -20,7 +20,7 @@ export interface DocumentFullDTO {
   category: CategoryDTO;
   client: Client;
   comments: Boolean;
-  files: SysFileDTO[];
+  files: DocumentFileParams[];
   createdBy: string;
   createdAt: Date;
   updatedBy: string;
@@ -49,6 +49,7 @@ export interface DocumentParams {
 export interface DocumentFileParams {
   id: number;
   file: SysFileDTO;
+  userClickIdList: number[];
 }
 
 export interface DocumentFilter extends PaginationFilter {
@@ -89,4 +90,7 @@ export class DocumentService {
     return this.apiService.delete(`document/${documentId}`);
   }
 
+  public createClickFile(documentFileId: number) {
+    return this.apiService.post(`document/click/file/${documentFileId}`);
+  }
 }

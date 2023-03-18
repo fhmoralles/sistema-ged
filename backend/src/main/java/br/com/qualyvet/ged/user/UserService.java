@@ -42,6 +42,10 @@ public class UserService {
         return userRepository.filter(filters);
     }
 
+    public List<User> filterByClient(Long clientId) {
+        return userRepository.filterByClient(clientId);
+    }
+
     public PaginationDTO<UserBasicDTO> filterPagination(UserFilter filters) {
         return userRepository.filterPagination(filters);
     }

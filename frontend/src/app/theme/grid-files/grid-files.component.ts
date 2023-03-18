@@ -1,7 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { AuthService } from 'src/app/auth/auth.service';
+import { DocumentFileParams, DocumentFullDTO, DocumentService } from 'src/app/document/document.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
-import { SysFileDTO } from 'src/app/shared/services/sys-file.service';
-
 
 @Component({
   selector: 'app-grid-files',
@@ -10,36 +10,72 @@ import { SysFileDTO } from 'src/app/shared/services/sys-file.service';
 })
 export class GridFilesComponent implements OnInit {
 
-  @Input() files: SysFileDTO;
+  @Input() document: DocumentFullDTO;
 
   loading = false;
 
   constructor(
-    private storageService: StorageService
+    private storageService: StorageService,
+    private documentService: DocumentService,
+    private authService: AuthService
   ) {
   }
 
   ngOnInit(): void {
   }
 
-  downLoadFile(file: SysFileDTO) {
+  downLoadFile(documentFile: DocumentFileParams) {
     this.loading = true;
-    this.storageService.getImage(file.objectKey)
+    this.storageService.getImage(documentFile.file.objectKey)
       .pipe()
       .subscribe(
         (response) => {
           console.log(response);
-          const blob = new Blob([response], { type: 'application/' + file.type });
+          const blob = new Blob([response], { type: 'application/' + documentFile.file.type });
           const url = window.URL.createObjectURL(blob);
 
           Object.assign(document.createElement('a'), {
             target: '_blank',
-            download: file.name + '.' + file.type,
+            download: documentFile.file.name + '.' + documentFile.file.type,
             href: url,
           }).click();
 
+          this.createClickFile(documentFile.id)
           this.loading = false;
         });
+  }
+
+  createClickFile(documentFileId: number) {
+    this.loading = true;
+    this.documentService.createClickFile(documentFileId)
+      .pipe()
+      .subscribe(
+        () => {
+          this.getDocument(this.document.id);
+          this.loading = false;
+        });
+  }
+
+  checkIfFileWasClicked(userClickIdList: number[]) {
+    if (this.authService.currentUser) {
+      return !userClickIdList.includes(this.authService.currentUser?.id)
+    } else {
+      return true;
+    }
+  }
+
+  getDocument(documentId: number) {
+    this.loading = true;
+    this.documentService.get(documentId)
+      .subscribe(
+        (document) => {
+          this.loading = false;
+          this.document = document;
+        },
+        (e) => {
+          this.loading = false;
+        }
+      );
   }
 
   isImage(url: any) {

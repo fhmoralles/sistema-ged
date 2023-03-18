@@ -1,8 +1,10 @@
 package br.com.qualyvet.ged.document.file;
 
+import br.com.qualyvet.ged.document.Document;
 import br.com.qualyvet.ged.infra.exceptions.BusinessException;
 import br.com.qualyvet.ged.sysfile.SysFile;
 import br.com.qualyvet.ged.sysfile.SysFileService;
+import java.time.LocalDateTime;
 import java.util.List;
 import javax.enterprise.context.ApplicationScoped;
 import javax.inject.Inject;
@@ -32,22 +34,31 @@ public class DocumentFileService {
         return documentFileRepository.filterByDocumentAndFile(documentId, fileId);
     }
 
-    public DocumentFile createOrUpdate(Long documentId, Long sysFileId) {
-        DocumentFile documentFile = documentFileRepository.filterByDocumentAndFile(documentId, sysFileId);
+    public List<DocumentFile> filterByDocumentAndNotifiedNullAndUploadAfterCreated(
+        Long documentId, LocalDateTime createdAt) {
+        return documentFileRepository.filterByDocumentAndNotifiedNullAndUploadAfterCreated(documentId, createdAt);
+    }
+
+    public List<DocumentFile> filterByNotNotified() {
+        return documentFileRepository.filterByNotNotified();
+    }
+
+    public DocumentFile createOrUpdate(Document document, Long sysFileId) {
+        DocumentFile documentFile = documentFileRepository.filterByDocumentAndFile(document.getId(), sysFileId);
 
         if (documentFile == null) {
-            return create(documentId, sysFileId);
+            return create(document, sysFileId);
         }
 
         return update(documentFile, sysFileId);
     }
 
-    public DocumentFile create(Long documentId, Long sysFileId) {
+    public DocumentFile create(Document document, Long sysFileId) {
 
         SysFile file = fileService.findByIdOrThrow(sysFileId);
-        DocumentFile documentFile = new DocumentFile(documentId, file);
+        DocumentFile documentFile = new DocumentFile(document, file);
 
-        return documentFileRepository.persist(documentFile);
+        return persist(documentFile);
     }
 
     public DocumentFile update(DocumentFile documentFile, Long sysFileId) {
@@ -55,6 +66,10 @@ public class DocumentFileService {
         SysFile file = fileService.findByIdOrThrow(sysFileId);
         documentFile.update(file);
 
+        return persist(documentFile);
+    }
+
+    public DocumentFile persist(DocumentFile documentFile) {
         return documentFileRepository.persist(documentFile);
     }
 

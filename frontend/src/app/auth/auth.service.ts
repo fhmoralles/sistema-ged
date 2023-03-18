@@ -2,10 +2,7 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { tap } from 'rxjs/operators';
 import { ApiService } from '../shared/services/api.service';
-
-enum Type {
-  ADMINISTRADOR = 'ADMINISTRADOR'
-}
+import { Type } from '../user/user.service';
 
 export interface AuthenticatedUser {
   id: number;
@@ -107,7 +104,7 @@ export class AuthService {
   }
 
   public get isAdmin(): boolean {
-    return this.currentUser?.type === Type.ADMINISTRADOR;
+    return this.currentUser?.type === Type.ADMIN;
   }
 
 }

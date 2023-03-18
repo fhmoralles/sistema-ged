@@ -116,7 +116,7 @@ export class DocumentFormComponent extends CheckPermissoesFormComponent implemen
 
   buildEditForm() {
     if (this.document?.files) {
-      this.fileList = this.document?.files;
+      this.fileList = this.document?.files.map(df => df.file);
     }
 
     this.form = this.fb.group({

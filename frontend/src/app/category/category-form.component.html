@@ -104,7 +104,7 @@
 <nz-modal [(nzVisible)]="modalFilesDocument" [nzContent]="modalContent" nzTitle=""
   (nzOnCancel)="closeModalFilesDocument()" (nzOnOk)="closeModalFilesDocument()" nzWidth="70%">
   <ng-template #modalContent>
-    <app-grid-files [files]="documentSelect?.files"></app-grid-files>
+    <app-grid-files [document]="documentSelect"></app-grid-files>
   </ng-template>
 
 </nz-modal>

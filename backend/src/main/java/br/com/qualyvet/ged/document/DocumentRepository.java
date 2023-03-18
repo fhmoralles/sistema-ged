@@ -46,4 +46,8 @@ public class DocumentRepository extends CrudEntityRepository<Document> {
         return new PaginationDTO<>(filters.getPageIndex(), filters.getPageSize(), total, documentDTOs);
     }
 
+    public List<Document> filterByClient(long clientId) {
+        return listWhere(DOCUMENT.client.id.eq(clientId));
+    }
+
 }

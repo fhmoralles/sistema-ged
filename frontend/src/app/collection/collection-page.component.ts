@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { CheckPermissoesPageComponent } from '../shared/utils/check-permissoes-page-component.service';
 import { Location } from '@angular/common';
@@ -36,13 +36,24 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
     protected authService: AuthService,
     private categoryService: CategoryService,
     private documentService: DocumentService,
+    public route: ActivatedRoute,
   ) {
     super();
   }
 
   ngOnInit(): void {
     super.ngOnInit();
-    this.listCategories();
+
+    var documentId = null;
+    this.route.params.subscribe(params => {
+      documentId = params['documentId'];
+    });
+
+    if (documentId != null && documentId != "") {
+      this.openDocumentLink(documentId);
+    } else {
+      this.listCategories();
+    }
   }
 
   listCategories() {
@@ -75,7 +86,7 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
     this.listCategories();
   }
 
-  openCategory(category: CategoryDTO) {
+  openCategory(category: CategoryDTO, clearSelectDocument: Boolean = true) {
 
     this.loading = true;
     this.categoryService.listCollectionChildren(category.id)
@@ -95,7 +106,8 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
           }
 
           this.directoryCategories.push(category);
-          this.listDocuments();
+
+          this.listDocuments(clearSelectDocument);
         },
         () => {
           this.loading = false;
@@ -115,9 +127,11 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
     this.pageIndexChangeDocument(1);
   }
 
-  listDocuments() {
+  listDocuments(clearSelectDocument: Boolean = true) {
     this.documents = null;
-    this.documentSelect = null;
+    if (clearSelectDocument) {
+      this.documentSelect = null;
+    }
     if (this.categorySelected) {
       const filters: DocumentFilter = {
         search: this.search,
@@ -161,6 +175,44 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
           this.message.error(e.message);
         }
       );
+  }
+
+  openDocumentLink(documentId: number) {
+    this.loading = true;
+    this.documents = null
+
+    this.documentService.get(documentId)
+      .pipe(untilComponentDestroyed(this))
+      .subscribe(
+        (document) => {
+          this.loading = false;
+          if (this.authService.currentUser?.type === Type.ADMIN ||
+             this.authService.currentUser?.clientsId?.includes(document.client.id)) {
+            this.createDirCategory(document.category);  
+            this.openCategory(document.category, false);
+            this.documentSelect = document;  
+          } else {
+            this.message.error('Documento não pode ser acessado por esse usuário!');
+            this.router.navigate(['collection']);
+          }
+         },
+        (e) => {
+          this.loading = false;
+          this.message.error(e.message);
+        }
+      );
+  }
+
+  createDirCategory(category: CategoryDTO) {
+    if (category.categoryHierarchy) {
+      this.directoryCategories.push(category.categoryHierarchy);
+      this.createDirCategory(category.categoryHierarchy);
+    }
+
+    this.directoryCategories.sort((a, b) => {  
+      return a.categoryHierarchy ? a.categoryHierarchy.id != b.id
+        ? -1 : 1 : -1
+    })
   }
 
   get clientsUser() {

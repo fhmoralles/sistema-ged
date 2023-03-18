@@ -43,13 +43,13 @@ public class DocumentService {
     @Inject
     @CurrentUser
     User user;
-    
+
     Integer num1024 = 1024;
     Integer num150 = 150;
 
     public Document findByIdOrThrow(long documentId) {
         return documentRepository.findByIdOptional(documentId)
-            .orElseThrow(() -> new BusinessException("Usuário não encontrado"));
+            .orElseThrow(() -> new BusinessException("Documento não encontrado"));
     }
 
     public List<Document> filter(DocumentFilter filters) {
@@ -58,6 +58,10 @@ public class DocumentService {
 
     public PaginationDTO<DocumentBasicDTO> filterPagination(DocumentFilter filters) {
         return documentRepository.filterPagination(filters);
+    }
+
+    public List<Document> filterByClient(Long clientId) {
+        return documentRepository.filterByClient(clientId);
     }
 
     public Document create(DocumentParams params) {
@@ -132,7 +136,7 @@ public class DocumentService {
         }
 
         params.getSysFilesId()
-            .forEach(sysId -> documentFileService.createOrUpdate(document.getId(), sysId));
+            .forEach(sysId -> documentFileService.createOrUpdate(document, sysId));
 
     }
 

@@ -13,7 +13,7 @@ export interface CategoryDTO {
   id: number;
   name: string;
   type: CategoryType;
-  categoryHierarchyId: number;
+  categoryHierarchy: CategoryDTO;
   children: CategoryDTO[];
   documents: DocumentBasicDTO[];
   directoryHierarchy: String;

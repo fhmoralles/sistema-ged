@@ -1,7 +1,6 @@
 package br.com.qualyvet.ged.document.file;
 
 import br.com.qualyvet.ged.sysfile.SysFileDTO;
-import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 import javax.validation.constraints.NotNull;
@@ -16,6 +15,8 @@ public class DocumentFileParams implements Comparable<DocumentFileParams> {
     @NotNull
     private SysFileDTO file;
 
+    private List<Long> userClickIdList;
+
     @Deprecated
     public DocumentFileParams() {
         // Only for REST
@@ -24,6 +25,8 @@ public class DocumentFileParams implements Comparable<DocumentFileParams> {
     public DocumentFileParams(DocumentFile documentFile) {
         this.id = documentFile.getId();
         this.file = new SysFileDTO(documentFile.getFile());
+        this.userClickIdList = documentFile.getClicksList()
+            .stream().map(c -> c.getUserId()).collect(Collectors.toList());
     }
 
     public static DocumentFileParams ofEntity(DocumentFile documentItem) {
@@ -33,7 +36,6 @@ public class DocumentFileParams implements Comparable<DocumentFileParams> {
     public static List<DocumentFileParams> ofEntities(List<DocumentFile> documentFiles) {
         List<DocumentFileParams> params = documentFiles.stream()
             .map(DocumentFileParams::new).collect(Collectors.toList());
-        Collections.sort(params);
         return params;
     }
 

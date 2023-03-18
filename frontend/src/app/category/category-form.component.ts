@@ -120,11 +120,10 @@ export class CategoryFormComponent extends CheckPermissoesFormComponent implemen
   }
 
   buildEditForm() {
-    console.log(this.category?.categoryHierarchyId)
     this.form = this.fb.group({
       name: [this.category?.name, [Validators.required]],
       type: [{ value: this.category?.type, disabled: true }, [Validators.required]],
-      categoryHierarchyId: [this.category?.categoryHierarchyId, []],
+      categoryHierarchyId: [this.category?.categoryHierarchy.id, []],
     });
 
     //
