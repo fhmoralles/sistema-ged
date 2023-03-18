@@ -140,9 +140,12 @@
           <nz-form-item>
             <nz-form-label>Ultimo login</nz-form-label>
             <nz-form-control>
-              <span *ngIf="this.form.get('lastLogin')?.value">{{this.form.get("lastLogin")?.value
-                 | date: "dd/MM/yyyy HH:mm:ss"}}</span>
-              <span *ngIf="!this.form.get('lastLogin')?.value">Usuário ainda não fez o login</span>
+              <span *ngIf="this.form.get('lastLogin')?.value">
+                {{this.form.get("lastLogin")?.value | brDateTime:true }}
+              </span>
+              <span *ngIf="!this.form.get('lastLogin')?.value">
+                Usuário ainda não fez o login
+              </span>
             </nz-form-control>
           </nz-form-item>
         </div>
@@ -153,7 +156,7 @@
           <nz-form-item style="font-size: 12px">
             <b>Criado Em:</b>
             <nz-form-control>
-              {{ user.createdAt | date: "dd/MM/yyyy HH:mm:ss" }}
+              {{ user.createdAt | brDateTime: true }}
             </nz-form-control>
           </nz-form-item>
         </div>
@@ -169,7 +172,7 @@
           <nz-form-item style="font-size: 12px">
             <b>Atualizado Em:</b>
             <nz-form-control>
-              {{ user.updatedAt | date: "dd/MM/yyyy HH:mm:ss" }}
+              {{ user.updatedAt | brDateTime: true }}
             </nz-form-control>
           </nz-form-item>
         </div>

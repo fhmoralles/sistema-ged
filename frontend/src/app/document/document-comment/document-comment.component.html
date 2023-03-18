@@ -26,7 +26,7 @@
       <nz-avatar nz-comment-avatar nzIcon="user"></nz-avatar>
       <nz-comment-content>
         <p style="font-size: 20px;">{{ item.comment }}</p>
-       <span style="display: flex; margin-top: 10px;">{{item.createAt | date: "dd/MM/yyyy HH:mm:ss"}}</span> 
+       <span style="display: flex; margin-top: 10px;">{{item.createAt | brDateTime:true }}</span> 
       </nz-comment-content>
     </nz-comment>
   </ng-template>

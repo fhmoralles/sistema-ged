@@ -12,9 +12,9 @@ export class BrDateTimePipe implements PipeTransform {
     }
 
     if (showSeconds) {
-      return formatDate(value, 'dd/MM/yyyy HH:mm:ss', 'pt');
+      return formatDate(value, 'dd/MM/yyyy HH:mm:ss', 'pt', 'utc');
     }
 
-    return formatDate(value, 'dd/MM/yyyy HH:mm', 'pt');
+    return formatDate(value, 'dd/MM/yyyy HH:mm', 'pt', 'utc');
   }
 }
