@@ -28,7 +28,7 @@ public class ClientService {
         return clientRepository.filter(filters);
     }
 
-    public PaginationDTO<ClientFullDTO> filterPagination(ClientFilter filters) {
+    public PaginationDTO<ClientBasicDTO> filterPagination(ClientFilter filters) {
         return clientRepository.filterPagination(filters);
     }
 

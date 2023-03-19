@@ -105,11 +105,10 @@
     </div>
   </div>
 
-  <div style=" width: 100%;
-  display: flex;
-  flex-flow: row wrap;
-  margin-top: 20px;">
-    <div style="width: 12%;" *ngFor="let file of fileList">
+  <nz-spin class="spinclass" *ngIf="getFileLoading()" nzSimple nzTip="Loading..."></nz-spin>
+  
+  <div style=" width: 100%; display: flex; flex-flow: row wrap; margin-top: 20px;" *ngIf="!getFileLoading()"> 
+    <div style="width: 10%;" *ngFor="let file of fileList">
 
       <app-file-upload *ngIf="isImage(file.objectKey)" [initialImageUrl]="file.objectKey" [showUploadList]="false">
       </app-file-upload>
@@ -131,17 +130,17 @@
         nzTooltipTitle="Download">
         <span nz-icon nzType="download" nzTheme="outline"></span>
       </button>
-      <button nzType="link" nzSize="small" nz-button style="
-                  background-color: #e63757;
-                  border-color: #e63757;
-                  color: white;
-                " class="m-1" (click)="deleteFile(file)" nzDanger nz-tooltip nzTooltipTitle="Remover">
+      <button nzType="link" nzSize="small" nz-button 
+        style="background-color: #e63757; border-color: #e63757; color: white;" 
+        class="m-1" 
+        (click)="deleteFile(file)" 
+        nzDanger nz-tooltip nzTooltipTitle="Remover">
         <span nz-icon nzType="delete" nzTheme="outline"></span>
       </button>
 
     </div>
     <div style="width: 100%; text-align: center;" *ngIf="!fileList[0]">
-      <span style="font-size: 25px;">Nenhum arquivo adicionado</span>
+      <span style="font-size: 16px;">Nenhum arquivo adicionado</span>
     </div>
   </div>
 

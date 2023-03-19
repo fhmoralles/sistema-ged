@@ -18,10 +18,12 @@ import javax.persistence.Table;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Entity
 @Table(name = "client")
 @Data
+@NoArgsConstructor
 public class Client implements BaseEntity<Client>, Comparable<Client> {
 
     @Id
@@ -85,11 +87,6 @@ public class Client implements BaseEntity<Client>, Comparable<Client> {
     @OneToMany(fetch = FetchType.LAZY)
     @JoinColumn(name = "client_id")
     private List<UserClient> users = new ArrayList<>();
-
-    @Deprecated
-    protected Client() {
-        // Only for JPA
-    }
 
     public Client(String socialName, String tradeName, ClientType clientType, String cnpjCpf,
                   String inspectionInfo, String cep, String address, String number,

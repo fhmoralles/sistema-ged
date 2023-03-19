@@ -25,8 +25,10 @@ export class DocumentFormComponent extends CheckPermissoesFormComponent implemen
   clients: any[] = [];
 
   categories: any[] = [];
-
   fileList: SysFileDTO[] = [];
+  
+  fileIndex: number = 0;
+  fileLoading: Boolean[] = [];
 
   constructor(
     private documentService: DocumentService,
@@ -215,7 +217,10 @@ export class DocumentFormComponent extends CheckPermissoesFormComponent implemen
   }
 
   fileImageChange(file: any) {
-    this.loading = true;
+
+    this.fileIndex++;
+    var indexLocal = this.fileIndex;
+    this.fileLoading[indexLocal] =true;
 
     const sysFileDTO = {
       filePath: 'imagem',
@@ -228,11 +233,11 @@ export class DocumentFormComponent extends CheckPermissoesFormComponent implemen
       .pipe(untilComponentDestroyed(this))
       .subscribe(
         sysFile => {
-          this.loading = false;
+          this.fileLoading[indexLocal] = false;
           this.fileList.push(sysFile);
         },
         (e) => {
-          this.loading = false;
+          this.fileLoading[indexLocal] = false;
           this.message.error(e.message);
         }
       );
@@ -284,4 +289,7 @@ export class DocumentFormComponent extends CheckPermissoesFormComponent implemen
     return !this.isImage(url) && !this.isPdf(url) && !this.isDoc(url) && !this.isExcel(url) && !this.isVideo(url);
   }
 
+  getFileLoading() {
+    return this.fileLoading.filter(l => l === true).length > 0;
+  }
 }

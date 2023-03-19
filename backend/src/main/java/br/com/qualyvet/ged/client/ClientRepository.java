@@ -25,7 +25,7 @@ public class ClientRepository extends CrudEntityRepository<Client> {
             .fetch();
     }
 
-    public PaginationDTO<ClientFullDTO> filterPagination(ClientFilter filters) {
+    public PaginationDTO<ClientBasicDTO> filterPagination(ClientFilter filters) {
 
         JPAQuery query = searchQuery(filters.getSearch(), CLIENT.socialName,
             CLIENT.tradeName, CLIENT.inspectionInfo).orderBy(CLIENT.id.asc());

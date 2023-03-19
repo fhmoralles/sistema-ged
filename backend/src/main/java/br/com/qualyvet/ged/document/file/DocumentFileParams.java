@@ -26,7 +26,7 @@ public class DocumentFileParams implements Comparable<DocumentFileParams> {
         this.id = documentFile.getId();
         this.file = new SysFileDTO(documentFile.getFile());
         this.userClickIdList = documentFile.getClicksList()
-            .stream().map(c -> c.getUserId()).collect(Collectors.toList());
+            .stream().map(c -> c.getUser().getId()).collect(Collectors.toList());
     }
 
     public static DocumentFileParams ofEntity(DocumentFile documentItem) {

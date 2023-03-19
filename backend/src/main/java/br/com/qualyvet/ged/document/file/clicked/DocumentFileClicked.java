@@ -1,12 +1,17 @@
 package br.com.qualyvet.ged.document.file.clicked;
 
+import br.com.qualyvet.ged.document.file.DocumentFile;
 import br.com.qualyvet.ged.infra.persistence.repository.BaseEntity;
+import br.com.qualyvet.ged.user.User;
 import java.time.LocalDateTime;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
 import javax.persistence.Table;
 import javax.validation.constraints.NotNull;
 import lombok.Data;
@@ -22,12 +27,14 @@ public class DocumentFileClicked implements BaseEntity<DocumentFileClicked>, Com
     private Long id;
 
     @NotNull
-    @Column(name = "document_file_id", nullable = false, updatable = false)
-    private Long documentFileId;
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "document_file_id", nullable = false, updatable = false)
+    private DocumentFile documentFile;
 
     @NotNull
-    @Column(name = "user_id", nullable = false, updatable = false)
-    private Long userId;
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "user_id", nullable = false, updatable = false)
+    private User user;
 
     @Column(name = "clicked_at", nullable = true)
     private LocalDateTime clickedAt;
@@ -35,9 +42,9 @@ public class DocumentFileClicked implements BaseEntity<DocumentFileClicked>, Com
     public DocumentFileClicked() {
     }
 
-    public DocumentFileClicked(Long documentFileId, Long userId) {
-        this.documentFileId = documentFileId;
-        this.userId = userId;
+    public DocumentFileClicked(DocumentFile documentFile, User user) {
+        this.documentFile = documentFile;
+        this.user = user;
         this.clickedAt = LocalDateTime.now();
     }
 

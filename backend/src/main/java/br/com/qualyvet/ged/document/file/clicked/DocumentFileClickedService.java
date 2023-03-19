@@ -5,6 +5,8 @@ import br.com.qualyvet.ged.document.file.DocumentFile;
 import br.com.qualyvet.ged.document.file.DocumentFileService;
 import br.com.qualyvet.ged.infra.exceptions.BusinessException;
 import br.com.qualyvet.ged.user.User;
+import br.com.qualyvet.ged.user.UserService;
+
 import javax.enterprise.context.ApplicationScoped;
 import javax.inject.Inject;
 import javax.transaction.Transactional;
@@ -18,7 +20,10 @@ public class DocumentFileClickedService {
 
     @Inject
     DocumentFileService documentFileService;
-
+    
+    @Inject
+    UserService userService;
+    
     @Inject
     @CurrentUser
     User user;
@@ -31,8 +36,9 @@ public class DocumentFileClickedService {
     public DocumentFileClicked create(Long documentFileId) {
         DocumentFile documentFile = documentFileService.findByIdOrThrow(documentFileId);
 
+        User userClicked = userService.findByIdOrThrow(user.getId());
         DocumentFileClicked documentFileClicked =
-            new DocumentFileClicked(documentFile.getId(), user.getId());
+            new DocumentFileClicked(documentFile, userClicked);
 
         return documentFileClickedRepository.persist(documentFileClicked);
     }

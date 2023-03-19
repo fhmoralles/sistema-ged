@@ -52,29 +52,52 @@ public class DocumentNotificationMonitor {
     @Inject
     EmailService emailService;
 
-    @Scheduled(cron = "0 */15 * ? * *")
-    void notifyByEmailWithSummaryOfAllFiles() {
-        List<Client> clients = clientService.filter(new ClientFilter());
+    @Scheduled(cron = "{cron.expr.uploaded}")
+    void notifyUploaed() {
+        LOG.info("notifyUploaed");
+
+        List<DocumentFile> documentFilesForClients = documentFileService.filterUploadedAndNotNotifiedwithClient();
+        //List<Client> clients = clientService.filter(new ClientFilter());
+        List<Client> clients = documentFilesForClients
+                .stream()
+                .filter(dfFilter -> !dfFilter.getDocument().getClient().getUsers().isEmpty())
+                .map(dfMap -> dfMap.getDocument().getClient())
+                .collect(Collectors.toList());
+
         for (Client client : clients) {
-            List<User> users = userService.filterByClient(client.getId());
+            LOG.info("client.getId(): " + client.getId());
+            Boolean allNotified = true;
+            List<User> users = client.getUsers().stream()
+                    .map(userMap -> userMap.getUser())
+                    .collect(Collectors.toList());
+            
             for (User user : users) {
-                List<Document> documentsList = documentService.filterByClient(client.getId());
+                LOG.info("user.getId(): " + user.getId());
+                //List<Document> documentsList = documentService.filterByClient(client.getId());
+                List<Document> documentsList = documentFilesForClients.stream()
+                        .filter(dfFilter -> dfFilter.getDocument().getClient().equals(client))
+                        .map(dfMap -> dfMap.getDocument())
+                        .collect(Collectors.toList());
                 List<DocumentEmailParams> documentEmailParamsList = new ArrayList<>();
 
                 for (Document document : documentsList) {
-                    CategoryBasicDTO categoryDTO = new CategoryBasicDTO(document.getCategory());
-                    List<DocumentFile> documentFiles = documentFileService
-                        .filterByDocumentAndNotifiedNullAndUploadAfterCreated(document.getId(), user.getCreatedAt())
+                    LOG.info("document.getId(): " + document.getId());
+                    List<DocumentFile> documentFiles = documentFilesForClients
                         .stream()
-                        .filter(df -> !df.getNotifiedList().stream().map(n -> n.getUserId())
-                            .collect(Collectors.toList()).contains(user.getId()))
+                        .filter(dfFilter -> 
+                            dfFilter.getDocument().equals(document)
+                            && !dfFilter.getNotifiedList().stream()
+                                .map(n -> n.getUser().getId())
+                                .collect(Collectors.toList()).contains(user.getId()))
                         .collect(Collectors.toList());
 
                     if (!documentFiles.isEmpty()) {
+                        allNotified = false;
                         String token = tokenIssuer.issueForLogin(user, true);
                         String link = String.format("%s/collection?token=%s&documentId=%s",
                             painelUrl, token, document.getId());
 
+                        CategoryBasicDTO categoryDTO = new CategoryBasicDTO(document.getCategory());
                         documentEmailParamsList.add(
                             new DocumentEmailParams(categoryDTO.getDirectoryHierarchy() +
                                 document.getName(), documentFiles.size(), link));
@@ -90,62 +113,48 @@ public class DocumentNotificationMonitor {
                     emailService.sendEmailWithSummaryOfAllFiles(user.getEmail(), documentEmailParamsList);
                 }
             }
-        }
-    }
-
-    @Scheduled(cron = "0 */15 * ? * *")
-    void markAsNotifiedFiles() {
-        List<DocumentFile> documentFiles = documentFileService.filterByNotNotified();
-
-        for (DocumentFile documentFile : documentFiles) {
-            if (!documentFile.getDocument().getClient().getUsers().isEmpty()
-                && !documentFile.getNotifiedList().isEmpty()) {
-
-                List<Long> usersNotified = documentFile.getNotifiedList()
-                    .stream().map(u -> u.getUserId()).collect(Collectors.toList());
-                List<Long> allUsersDocument = documentFile.getDocument().getClient()
-                    .getUsers().stream()
-                    .filter(uc -> uc.getUser().getCreatedAt().isBefore(documentFile.getUploadedAt()))
-                    .map(uc -> uc.getUser().getId()).collect(Collectors.toList());
-                Boolean allNotified = true;
-
-                for (Long userDocument : allUsersDocument) {
-                    if (!usersNotified.contains(userDocument)) {
-                        allNotified = false;
-                    }
-                }
-
-                if (allNotified) {
+            
+            if (allNotified) {
+                List<DocumentFile> documentsListAllNotified = documentFilesForClients.stream()
+                        .filter(dfFilter -> dfFilter.getDocument().getClient().equals(client))
+                        .collect(Collectors.toList());
+                
+                for (DocumentFile documentFile : documentsListAllNotified) {
                     documentFile.setNotifiedAt(LocalDateTime.now());
+                    documentFileService.merge(documentFile);
                 }
-
-            } else if (documentFile.getDocument().getClient().getUsers().isEmpty()) {
-                documentFile.setNotifiedAt(LocalDateTime.now());
             }
-
-            documentFileService.persist(documentFile);
         }
     }
 
-    @Scheduled(cron = "0 0 8 ? * *")
-    void notifyByEmailWithSummaryOfDocumentsThatHaveNotBeenViewed() {
+    @Scheduled(cron = "{cron.expr.summary}")
+    void notifySummary() {
+        LOG.info("notifySummary");
+
         List<Client> clients = clientService.filter(new ClientFilter());
         for (Client client : clients) {
-            List<User> users = userService.filterByClient(client.getId());
-            for (User user : users) {
-                List<Document> documentsList = documentService.filterByClient(client.getId());
-                List<DocumentEmailParams> documentEmailParamsList = new ArrayList<>();
+            List<User> users = client.getUsers().stream()
+                    .map(userMap -> userMap.getUser())
+                    .collect(Collectors.toList());
+            List<Document> documentsList = documentService.filterByClient(client.getId());
 
+            for (User user : users) {
+                List<DocumentEmailParams> documentEmailParamsList = new ArrayList<>();
                 for (Document document : documentsList) {
-                    CategoryBasicDTO categoryDTO = new CategoryBasicDTO(document.getCategory());
-                    List<DocumentFile> documentFiles = documentFileService
-                        .filterByDocumentAndNotClicked(document.getId(), user.getCreatedAt());
+                    List<DocumentFile> documentFiles = documentFileService.filterByDocument(document.getId())
+                            .stream()
+                            .filter(dfFilter -> 
+                                !dfFilter.getClicksList().stream()
+                                    .map(n -> n.getUser().getId())
+                                    .collect(Collectors.toList()).contains(user.getId()))
+                            .collect(Collectors.toList());
 
                     if (!documentFiles.isEmpty()) {
                         String token = tokenIssuer.issueForLogin(user, true);
                         String link = String.format("%s/collection?token=%s&documentId=%s",
                             painelUrl, token, document.getId());
 
+                        CategoryBasicDTO categoryDTO = new CategoryBasicDTO(document.getCategory());
                         documentEmailParamsList.add(
                             new DocumentEmailParams(categoryDTO.getDirectoryHierarchy() +
                                 document.getName(), documentFiles.size(), link));
@@ -158,6 +167,7 @@ public class DocumentNotificationMonitor {
                 }
             }
         }
+
     }
 
 }

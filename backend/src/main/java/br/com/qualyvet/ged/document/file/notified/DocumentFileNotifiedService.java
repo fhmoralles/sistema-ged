@@ -21,7 +21,7 @@ public class DocumentFileNotifiedService {
 
     public DocumentFileNotified create(DocumentFile documentFile, User user) {
         DocumentFileNotified documentFileNotified =
-            new DocumentFileNotified(documentFile.getId(), user.getId());
+            new DocumentFileNotified(documentFile, user);
 
         return documentFileNotifiedRepository.persist(documentFileNotified);
     }

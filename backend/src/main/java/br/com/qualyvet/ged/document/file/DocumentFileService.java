@@ -39,14 +39,13 @@ public class DocumentFileService {
         return documentFileRepository.filterByDocumentAndNotifiedNullAndUploadAfterCreated(documentId, createdAt);
     }
 
-    public List<DocumentFile> filterByDocumentAndNotClicked(Long documentId, LocalDateTime createdAt) {
-        return documentFileRepository.filterByDocumentAndNotClicked(documentId, createdAt);
+    /*
+     * Arquivos que foram feitos UPLODAD mas não foram notificados ainda para todos os uduários
+     */
+    public List<DocumentFile> filterUploadedAndNotNotifiedwithClient() {
+        return documentFileRepository.filterUploadedAndNotNotifiedwithClient();
     }
-
-    public List<DocumentFile> filterByNotNotified() {
-        return documentFileRepository.filterByNotNotified();
-    }
-
+    
     public DocumentFile createOrUpdate(Document document, Long sysFileId) {
         DocumentFile documentFile = documentFileRepository.filterByDocumentAndFile(document.getId(), sysFileId);
 
@@ -77,6 +76,10 @@ public class DocumentFileService {
         return documentFileRepository.persist(documentFile);
     }
 
+    public DocumentFile merge(DocumentFile documentFile) {
+        return documentFileRepository.merge(documentFile);
+    }
+    
     public void delete(long documentFileId) {
         DocumentFile documentFile = findByIdOrThrow(documentFileId);
         documentFileRepository.delete(documentFile);

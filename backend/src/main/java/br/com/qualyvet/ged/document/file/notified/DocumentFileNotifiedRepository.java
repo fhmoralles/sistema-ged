@@ -16,10 +16,11 @@ public class DocumentFileNotifiedRepository extends CrudEntityRepository<Documen
     }
 
     public List<DocumentFileNotified> filterByFile(long fileId) {
-        return listWhere(DOCUMENT_FILE_NOTIFIED.documentFileId.eq(fileId));
+        return listWhere(DOCUMENT_FILE_NOTIFIED.documentFile.id.eq(fileId));
     }
 
     public DocumentFileNotified filterByFileAndUser(long fileId, long userId) {
-        return findOneWhere(DOCUMENT_FILE_NOTIFIED.documentFileId.eq(fileId), DOCUMENT_FILE_NOTIFIED.userId.eq(userId));
+        return findOneWhere(DOCUMENT_FILE_NOTIFIED.documentFile.id.eq(fileId), 
+                DOCUMENT_FILE_NOTIFIED.user.id.eq(userId));
     }
 }

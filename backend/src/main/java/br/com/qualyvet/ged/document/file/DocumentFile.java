@@ -61,7 +61,7 @@ public class DocumentFile implements BaseEntity<DocumentFile>, Comparable<Docume
     public DocumentFile(Document document, SysFile file) {
         this.document = document;
         this.file = file;
-        uploadedAt = LocalDateTime.now();
+        this.uploadedAt = LocalDateTime.now();
     }
 
     public DocumentFile update(SysFile file) {
