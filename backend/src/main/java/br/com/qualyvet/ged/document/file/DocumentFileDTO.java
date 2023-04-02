@@ -26,7 +26,11 @@ public class DocumentFileDTO implements Comparable<DocumentFileDTO> {
         this.id = documentFile.getId();
         this.file = new SysFileDTO(documentFile.getFile());
         this.userClickIdList = documentFile.getClicksList()
-            .stream().map(c -> c.getUser().getId()).collect(Collectors.toList());
+            .stream()
+            .map(c -> c.getUser().getId())
+            .collect(Collectors.toSet())
+            .stream()
+            .collect(Collectors.toList());
     }
 
     public static DocumentFileDTO ofEntity(DocumentFile documentItem) {

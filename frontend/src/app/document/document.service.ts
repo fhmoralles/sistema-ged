@@ -5,6 +5,7 @@ import { PaginationDTO, PaginationFilter } from '../theme/crud-table/crud-table.
 import { CategoryDTO } from '../category/category.service';
 import { SysFileDTO } from '../shared/services/sys-file.service';
 import { Client } from '../client/client.service';
+import { UserBasicDTO } from '../user/user.service';
 
 export enum Type {
   ADMIN = 'ADMIN',
@@ -34,6 +35,12 @@ export interface DocumentBasicDTO {
   client: Client;
   createBy: string;
   updateBy: string;
+}
+
+export interface DocumentFileClickedDTO {
+  id: number;
+  user: UserBasicDTO;
+  clickedAt: Date;
 }
 
 export interface DocumentParams {
@@ -93,4 +100,9 @@ export class DocumentService {
   public createClickFile(documentFileId: number) {
     return this.apiService.post(`document/click/file/${documentFileId}`);
   }
+
+  public getClicksFile(documentFileId: number): Observable<DocumentFileClickedDTO[]> {
+    return this.apiService.get<DocumentFileClickedDTO[]>(`document/file/clicked/file/${documentFileId}`);
+  }
+
 }

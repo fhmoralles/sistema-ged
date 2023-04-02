@@ -1,6 +1,6 @@
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { AuthService } from 'src/app/auth/auth.service';
-import { DocumentFileParams, DocumentFullDTO, DocumentService } from 'src/app/document/document.service';
+import { DocumentFileClickedDTO, DocumentFileParams, DocumentFullDTO, DocumentService } from 'src/app/document/document.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
 
 // https://docs.digitalocean.com/products/spaces/reference/s3-sdk-examples/
@@ -28,14 +28,16 @@ export class GridFilesComponent implements OnInit {
 
   @Input() document: DocumentFullDTO;
 
-  @ViewChild('pdfViewerOnDemand', { static: false }) pdfViewerOnDemand: any;
-
   loading = false;
   pdfPreview = false;
   videoPreview = false;
+  historyPreview = false;
+
   pdfSrc: Blob;
   documentFilePdf: DocumentFileParams;
   videoUrl: string;
+
+  history: DocumentFileClickedDTO[];
 
   constructor(
     private storageService: StorageService,
@@ -45,12 +47,14 @@ export class GridFilesComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    console.log(this.pdfViewerOnDemand);
+
   }
 
   downLoadFile(documentFile: DocumentFileParams) {
 
     this.loading = true;
+    this.createClickFile(documentFile.id)
+
     if (documentFile.file.type === 'mp4' || documentFile.file.type === 'mov') {
       this.generateTempLink(documentFile.file.objectKey);
     } else {
@@ -70,8 +74,6 @@ export class GridFilesComponent implements OnInit {
               download: documentFile.file.name + '.' + documentFile.file.type,
               href: url,
             }).click();
-
-            this.createClickFile(documentFile.id)
           }
           this.loading = false;
         },
@@ -82,16 +84,15 @@ export class GridFilesComponent implements OnInit {
   }
 
   createClickFile(documentFileId: number) {
-    this.loading = true;
+    //this.loading = true;
     this.documentService.createClickFile(documentFileId)
       .pipe()
       .subscribe(
         () => {
           this.getDocument(this.document.id);
-          this.loading = false;
         },
         (e) => {
-          this.loading = false;
+
         });
   }
 
@@ -118,12 +119,8 @@ export class GridFilesComponent implements OnInit {
   }
 
   public openPdfPreview(res: any) {
-    console.log(res);
     this.pdfPreview = true;
-    //this.changeDetector.detectChanges();
     this.pdfSrc = res;
-    //this.pdfViewerOnDemand.pdfSrc = res;
-    //this.pdfViewerOnDemand.refresh();
   }
 
   public closePreview() {
@@ -132,6 +129,14 @@ export class GridFilesComponent implements OnInit {
 
   public closeVideoPreview() {
     this.videoPreview = false;
+  }
+
+  public openHistoryPreview(res: any) {
+    this.historyPreview = true;
+  }
+
+  public closeHistoryPreview() {
+    this.historyPreview = false;
   }
 
   downLoadPdf() {
@@ -168,22 +173,19 @@ export class GridFilesComponent implements OnInit {
       try {
         const url = await getSignedUrl(s3Client, new GetObjectCommand(bucketParams), { expiresIn: 15 * 60 }); // Adjustable expiration.
         this.videoUrl = url;
-        console.log("URL:", url);
         this.loading = false;
         this.videoPreview = true;
         this.pdfPreview = false;
         return url;
       } catch (err) {
-        console.log("Error", err);
         this.loading = false;
         return '';
       }
     };
     
     run();
-    //console.log(url);
   }
-
+  
   isImage(url: any) {
     return url.indexOf('.jpg') >= 0 || url.indexOf('.PNG') >= 0 || url.indexOf('.jpeg') >= 0;
   }
@@ -208,5 +210,25 @@ export class GridFilesComponent implements OnInit {
     return !this.isImage(url) && !this.isPdf(url) && !this.isDoc(url) && !this.isExcel(url) && !this.isVideo(url);
   }
 
+  showHistory() {
+    console.log(this.authService.currentUser);
+    return this.authService.currentUser?.type === 'ADMIN' 
+           || this.authService.currentUser?.type === 'TECHNICAL';
+  }
+  documentHistory(fileId: number) {
+    this.loading = true;
+    this.documentService.getClicksFile(fileId)
+      .pipe()
+      .subscribe(
+        (history) => {
+          //this.getDocument(this.document.id);
+          this.history = history;
+          this.historyPreview = true;
+          this.loading = false;
+        },
+        (e) => {
+          this.loading = false;
+        });
 
+  }
 }

@@ -16,11 +16,16 @@ public class DocumentFileClickedRepository extends CrudEntityRepository<Document
     }
 
     public List<DocumentFileClicked> filterByFile(long fileId) {
-        return listWhere(DOCUMENT_FILE_CLICKED.documentFile.id.eq(fileId));
+        return entityQuery()
+                .where(DOCUMENT_FILE_CLICKED.documentFile.id.eq(fileId))
+                .orderBy(DOCUMENT_FILE_CLICKED.clickedAt.desc())
+                .fetch();
+        
     }
 
     public DocumentFileClicked filterByFileAndUser(long fileId, long userId) {
         return findOneWhere(DOCUMENT_FILE_CLICKED.documentFile.id.eq(fileId), 
                 DOCUMENT_FILE_CLICKED.user.id.eq(userId));
     }
+
 }

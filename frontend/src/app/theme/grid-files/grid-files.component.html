@@ -1,11 +1,11 @@
 <nz-spin [nzSpinning]="loading">
   <nz-card nzTitle="Arquivos" style="width: 100%;">
 
-        <div nz-card-grid style="width: 25%; max-height: 100%; text-align: center; z-index: 10;" *ngFor="let documentfile of document.files"
-        (click)="downLoadFile(documentfile)">
-       
-        <nz-ribbon nzText="Novo" style="left: 25px; top: -30px" nzColor="yellow" *ngIf="checkIfFileWasClicked(documentfile.userClickIdList)"> </nz-ribbon>       
+    <div nz-card-grid style="width: 25%; max-height: 100%; text-align: center; z-index: 10;" *ngFor="let documentfile of document.files">
+      
+      <nz-ribbon nzText="Novo" style="left: 25px; top: -30px" nzColor="yellow" *ngIf="checkIfFileWasClicked(documentfile.userClickIdList)"> </nz-ribbon>
 
+      <div (click)="downLoadFile(documentfile)">
         <app-file-upload *ngIf="isImage(documentfile.file.objectKey)" [initialImageUrl]="documentfile.file.objectKey" [showUploadList]="false"
           [showButton]="false">
         </app-file-upload>
@@ -29,6 +29,19 @@
 
         <span>{{documentfile.file.name.substring(0, 22)}}<br></span>
       </div>
+
+      <button 
+      *ngIf="showHistory()"
+        nz-button 
+        class="btn-secondary" 
+        nzSize="small" 
+        style="margin-top: 10px;"
+        (click)="documentHistory(documentfile.id)">
+        <span nz-icon nzType="menu" nzTheme="outline"></span>
+        Historico de Leitura
+      </button>
+
+    </div>
   </nz-card>
 
 </nz-spin>
@@ -43,16 +56,6 @@
   (nzOnOk)="downLoadPdf()">
 
   <ng-template #modalContentPdf>
-    <!--
-    <ng2-pdfjs-viewer
-      #pdfViewerOnDemand
-      zoom="page-width"
-      [externalWindow]="false"
-      [openFile]="true"
-      [viewBookmark]="false"
-      [download]="false">
-    </ng2-pdfjs-viewer>
-    -->
     <pdf-viewer
       [src]="pdfSrc"
       [render-text]="true"
@@ -80,6 +83,41 @@
         Your browser does not support the video tag.
       </video>
     </div>
+  </ng-template>
+
+</nz-modal>
+<!-- PDF -->
+
+<!-- HISTORY -->
+<nz-modal
+  nzWidth="25%"
+  [nzVisible]="historyPreview"
+  [nzContent]="modalContentHistory"
+  [nzOkText]="'Fechar'"
+  [nzCancelText]="'Cancelar'"
+  (nzOnOk)="closeHistoryPreview()"
+  (nzOnCancel)="closeHistoryPreview()">
+
+  <ng-template #modalContentHistory>
+
+    Histórico de acessos:<br>
+    <nz-table #table nzShowSizeChanger nzSize="small" [nzSimple]="true" [nzData]="history" [nzLoading]="loading">
+      <thead>
+        <tr>
+          <th width="50%">Em</th>
+          <th width="50%">Por</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let data of table.data">
+          <td>{{ data.clickedAt | brDateTime }}</td>
+          <td>
+            {{ data.user.name }}
+          </td>
+        </tr>
+      </tbody>
+    </nz-table>
+
   </ng-template>
 
 </nz-modal>
