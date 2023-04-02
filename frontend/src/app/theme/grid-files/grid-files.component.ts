@@ -1,7 +1,23 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { AuthService } from 'src/app/auth/auth.service';
 import { DocumentFileParams, DocumentFullDTO, DocumentService } from 'src/app/document/document.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
+
+// https://docs.digitalocean.com/products/spaces/reference/s3-sdk-examples/
+// https://www.positronx.io/angular-video-player-using-ngx-videogular-with-customized-controls-example/
+import { S3 } from "@aws-sdk/client-s3";
+import { GetObjectCommand } from "@aws-sdk/client-s3";
+import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
+
+const s3Client = new S3({
+  forcePathStyle: false, // Configures to use subdomain/virtual calling format.
+  endpoint: "https://nyc3.digitaloceanspaces.com/ged/dev",
+  region: "us-east-1",
+  credentials: {
+    accessKeyId: 'CNQDCRSBVOW75UEAN5OY',
+    secretAccessKey: 'DP1f0xk4VJ/bpG7E7ioqVJsm/g9LJ7SdezIGoyPhASw'
+  }
+});
 
 @Component({
   selector: 'app-grid-files',
@@ -12,7 +28,14 @@ export class GridFilesComponent implements OnInit {
 
   @Input() document: DocumentFullDTO;
 
+  @ViewChild('pdfViewerOnDemand', { static: false }) pdfViewerOnDemand: any;
+
   loading = false;
+  pdfPreview = false;
+  videoPreview = false;
+  pdfSrc: Blob;
+  documentFilePdf: DocumentFileParams;
+  videoUrl: string;
 
   constructor(
     private storageService: StorageService,
@@ -22,27 +45,40 @@ export class GridFilesComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    console.log(this.pdfViewerOnDemand);
   }
 
   downLoadFile(documentFile: DocumentFileParams) {
+
     this.loading = true;
-    this.storageService.getImage(documentFile.file.objectKey)
+    if (documentFile.file.type === 'mp4' || documentFile.file.type === 'mov') {
+      this.generateTempLink(documentFile.file.objectKey);
+    } else {
+      this.storageService.getFile(documentFile.file.objectKey)
       .pipe()
       .subscribe(
         (response) => {
-          console.log(response);
           const blob = new Blob([response], { type: 'application/' + documentFile.file.type });
           const url = window.URL.createObjectURL(blob);
 
-          Object.assign(document.createElement('a'), {
-            target: '_blank',
-            download: documentFile.file.name + '.' + documentFile.file.type,
-            href: url,
-          }).click();
+          if (documentFile.file.type === 'pdf') {
+            this.documentFilePdf = documentFile;
+            this.openPdfPreview(url);
+          } else {
+            Object.assign(document.createElement('a'), {
+              target: '_blank',
+              download: documentFile.file.name + '.' + documentFile.file.type,
+              href: url,
+            }).click();
 
-          this.createClickFile(documentFile.id)
+            this.createClickFile(documentFile.id)
+          }
+          this.loading = false;
+        },
+        (e) => {
           this.loading = false;
         });
+      }
   }
 
   createClickFile(documentFileId: number) {
@@ -52,6 +88,9 @@ export class GridFilesComponent implements OnInit {
       .subscribe(
         () => {
           this.getDocument(this.document.id);
+          this.loading = false;
+        },
+        (e) => {
           this.loading = false;
         });
   }
@@ -76,6 +115,73 @@ export class GridFilesComponent implements OnInit {
           this.loading = false;
         }
       );
+  }
+
+  public openPdfPreview(res: any) {
+    console.log(res);
+    this.pdfPreview = true;
+    //this.changeDetector.detectChanges();
+    this.pdfSrc = res;
+    //this.pdfViewerOnDemand.pdfSrc = res;
+    //this.pdfViewerOnDemand.refresh();
+  }
+
+  public closePreview() {
+    this.pdfPreview = false;
+  }
+
+  public closeVideoPreview() {
+    this.videoPreview = false;
+  }
+
+  downLoadPdf() {
+
+    this.loading = true;
+    this.storageService.getFile(this.documentFilePdf.file.objectKey)
+    .pipe()
+    .subscribe(
+      (response) => {
+        const blob = new Blob([response], { type: 'application/' + this.documentFilePdf.file.type });
+        const url = window.URL.createObjectURL(blob);
+
+        Object.assign(document.createElement('a'), {
+          target: '_blank',
+          download: this.documentFilePdf.file.name + '.' + this.documentFilePdf.file.type,
+          href: url,
+        }).click();
+        this.loading = false;
+      },
+      (e) => {
+        this.loading = false;
+      });
+  }
+
+  generateTempLink(keyToLink: string) {
+    console.log('generateTempLink -> ' + keyToLink);
+    const bucketParams = {
+      Bucket: 'thinkproject',
+      Key: keyToLink // 'video 2.mp4'
+    };
+    console.log(bucketParams);
+
+    const run = async () => {
+      try {
+        const url = await getSignedUrl(s3Client, new GetObjectCommand(bucketParams), { expiresIn: 15 * 60 }); // Adjustable expiration.
+        this.videoUrl = url;
+        console.log("URL:", url);
+        this.loading = false;
+        this.videoPreview = true;
+        this.pdfPreview = false;
+        return url;
+      } catch (err) {
+        console.log("Error", err);
+        this.loading = false;
+        return '';
+      }
+    };
+    
+    run();
+    //console.log(url);
   }
 
   isImage(url: any) {

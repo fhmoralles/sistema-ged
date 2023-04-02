@@ -6,7 +6,6 @@ import br.com.qualyvet.ged.document.file.DocumentFileService;
 import br.com.qualyvet.ged.infra.exceptions.BusinessException;
 import br.com.qualyvet.ged.user.User;
 import br.com.qualyvet.ged.user.UserService;
-
 import javax.enterprise.context.ApplicationScoped;
 import javax.inject.Inject;
 import javax.transaction.Transactional;

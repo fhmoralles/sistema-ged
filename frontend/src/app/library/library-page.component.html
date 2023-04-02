@@ -27,9 +27,6 @@
         <span nz-icon nzType="folder" nzTheme="outline" style="font-size: 25px; margin-right: 10px;"></span>
         {{category.name}}
       </nz-badge>
-      <!-- <span style="margin-left: 20px; font-size: 15px;">
-      {{category?.children?.length}}
-    </span> -->
     </div>
   </div>
 </span>
@@ -94,27 +91,19 @@
 
     <div class="row" style="margin-left: 20px;">
       <div class="col-4">
-        <b>Nome:</b>&nbsp; {{documentSelect?.name}}
+        <b>Nome:</b><br>
+        <span>{{documentSelect?.name}}</span>
       </div>
       <div class="col-4">
         <b>Descrição:</b>
         <span [innerHTML]="documentSelect?.description"></span>
       </div>
       <div class="col-4">
-        <b>Comentários:</b>&nbsp;
+        <b>Comentários:</b><br>
         <span *ngIf="documentSelect?.comments">Sim</span>
         <span *ngIf="!documentSelect?.comments">Não</span>
       </div>
     </div>
-
-    <!-- <nz-descriptions nzTitle="Documento" style="margin-top: 20px;">
-      <nz-descriptions-item nzTitle="Nome">{{documentSelect?.name}}</nz-descriptions-item>
-      <nz-descriptions-item nzTitle="Descrição"><span
-          [innerHTML]="documentSelect?.description"></span></nz-descriptions-item>
-      <nz-descriptions-item nzTitle="Comentários">
-        <span *ngIf="documentSelect?.comments">Sim</span>
-        <span *ngIf="!documentSelect?.comments">Não</span></nz-descriptions-item>
-    </nz-descriptions> -->
 
     <app-grid-files [document]="documentSelect"></app-grid-files>
     <br>

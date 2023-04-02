@@ -16,8 +16,12 @@ export class StorageService {
     return `${environment.apiUrl}/s3/download/${imageName}`;
   }
 
-  public getImage(imageName: string): Observable<Blob> {
+  public getFile(imageName: string): Observable<Blob> {
     return this.httpClient.get(`${environment.apiUrl}/s3/download/${imageName}`, { responseType: 'blob' });
+  }
+
+  public generateTempLink(key: string): Observable<string> {
+    return this.httpClient.get<string>(`${environment.apiUrl}/s3/link/${key}`);
   }
 
 }

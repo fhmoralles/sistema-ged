@@ -244,7 +244,7 @@ export class DocumentFormComponent extends CheckPermissoesFormComponent implemen
   }
 
   downLoadFile(file: SysFileDTO) {
-    this.storageService.getImage(file.objectKey)
+    this.storageService.getFile(file.objectKey)
       .pipe(untilComponentDestroyed(this))
       .subscribe(
         (response) => {

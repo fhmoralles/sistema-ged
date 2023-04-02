@@ -27,7 +27,7 @@ registerLocaleData(ptBr);
     BrowserAnimationsModule,
     ThemeModule,
     SharedModule,
-    AuthModule,
+    AuthModule
   ],
   providers: [
     { provide: LOCALE_ID, useValue: 'pt' },

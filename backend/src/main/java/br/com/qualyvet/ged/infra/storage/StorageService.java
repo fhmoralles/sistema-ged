@@ -9,15 +9,22 @@ import java.io.InputStream;
 import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
+import java.time.Duration;
 import java.util.UUID;
 import javax.enterprise.context.ApplicationScoped;
 import javax.inject.Inject;
 import javax.validation.ValidationException;
 import org.eclipse.microprofile.config.inject.ConfigProperty;
+import org.jboss.logging.Logger;
 import software.amazon.awssdk.core.sync.RequestBody;
+import software.amazon.awssdk.regions.Region;
 import software.amazon.awssdk.services.s3.S3Client;
+import software.amazon.awssdk.services.s3.model.GetObjectRequest;
 import software.amazon.awssdk.services.s3.model.PutObjectRequest;
 import software.amazon.awssdk.services.s3.model.PutObjectResponse;
+import software.amazon.awssdk.services.s3.presigner.S3Presigner;
+import software.amazon.awssdk.services.s3.presigner.model.GetObjectPresignRequest;
+import software.amazon.awssdk.services.s3.presigner.model.PresignedGetObjectRequest;
 
 @ApplicationScoped
 public class StorageService {
@@ -26,6 +33,8 @@ public class StorageService {
     private static final String BAR = "/";
     private static final String FULL_STOP = ".";
 
+    private static final Logger LOG = Logger.getLogger(StorageService.class);
+    
     @ConfigProperty(name = "bucket.name")
     String bucketName;
 
@@ -176,4 +185,29 @@ public class StorageService {
         }
     }
 
+    public String getTemporaryLink(String objectKey) {
+
+        String url = null;
+        String expirationTime = "60";
+        S3Presigner presigner = S3Presigner.builder()
+            .region(Region.of("us-east-1"))
+            .build();
+
+        try {
+            GetObjectRequest getObjectRequest = GetObjectRequest.builder()
+                .bucket(bucketName)
+                .key(objectKey)
+                .build();
+            GetObjectPresignRequest getObjectPresignRequest = GetObjectPresignRequest.builder()
+                .signatureDuration(Duration.ofMinutes(Long.parseLong(expirationTime)))
+                .getObjectRequest(getObjectRequest)
+                .build();
+            PresignedGetObjectRequest presignedGetObjectRequest = presigner.presignGetObject(getObjectPresignRequest);
+            url = presignedGetObjectRequest.url().toString();
+        } catch (software.amazon.awssdk.services.s3.model.NoSuchKeyException e) {
+            LOG.error("downloadForPdf -> NoSuchKeyException -> " + objectKey);
+        }
+        return url;
+    }
+    
 }
