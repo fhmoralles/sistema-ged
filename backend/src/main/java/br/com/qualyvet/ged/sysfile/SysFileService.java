@@ -7,6 +7,7 @@ import br.com.qualyvet.ged.infra.jaxrs.upload.MultipartFormData;
 import br.com.qualyvet.ged.infra.storage.StorageService;
 import br.com.qualyvet.ged.user.User;
 import br.com.qualyvet.ged.user.UserRepository;
+import java.io.File;
 import java.util.List;
 import javax.enterprise.context.ApplicationScoped;
 import javax.inject.Inject;
@@ -111,4 +112,11 @@ public class SysFileService {
         return sysFileRepository.fetchTotalSizeOfFiles(sysFilesId);
     }
 
+    public File downloadFile(SysFile sysFile) {
+        File fileObjectKey = storageService.downloadFile(sysFile.getObjectKey());
+        File fileNamed = new File(sysFile.getName() + "." + sysFile.getType());
+        fileObjectKey.renameTo(fileNamed);
+        return fileNamed;
+    }
+    
 }

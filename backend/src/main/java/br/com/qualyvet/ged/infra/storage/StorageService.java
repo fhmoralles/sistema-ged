@@ -3,13 +3,14 @@ package br.com.qualyvet.ged.infra.storage;
 import br.com.qualyvet.ged.infra.exceptions.BusinessException;
 import br.com.qualyvet.ged.infra.jaxrs.upload.ByteArrayFile;
 import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
-import java.time.Duration;
 import java.util.UUID;
 import javax.enterprise.context.ApplicationScoped;
 import javax.inject.Inject;
@@ -17,14 +18,12 @@ import javax.validation.ValidationException;
 import org.eclipse.microprofile.config.inject.ConfigProperty;
 import org.jboss.logging.Logger;
 import software.amazon.awssdk.core.sync.RequestBody;
-import software.amazon.awssdk.regions.Region;
+import software.amazon.awssdk.core.sync.ResponseTransformer;
 import software.amazon.awssdk.services.s3.S3Client;
 import software.amazon.awssdk.services.s3.model.GetObjectRequest;
+import software.amazon.awssdk.services.s3.model.GetObjectResponse;
 import software.amazon.awssdk.services.s3.model.PutObjectRequest;
 import software.amazon.awssdk.services.s3.model.PutObjectResponse;
-import software.amazon.awssdk.services.s3.presigner.S3Presigner;
-import software.amazon.awssdk.services.s3.presigner.model.GetObjectPresignRequest;
-import software.amazon.awssdk.services.s3.presigner.model.PresignedGetObjectRequest;
 
 @ApplicationScoped
 public class StorageService {
@@ -47,6 +46,32 @@ public class StorageService {
     @Inject
     S3Client s3;
 
+    public File downloadFile(String objectKey) {
+
+        File file = null;
+        FileOutputStream fos = null;
+        
+        try {
+            ByteArrayOutputStream baos = new ByteArrayOutputStream();
+            GetObjectResponse object = 
+                    s3.getObject(buildGetRequest(objectKey), ResponseTransformer.toOutputStream(baos));
+            ByteArrayInputStream inStream = new ByteArrayInputStream( baos.toByteArray() );
+                    
+            file = File.createTempFile("fileresult", ".tmp");
+            Files.copy(inStream, file.toPath(), StandardCopyOption.REPLACE_EXISTING);
+            
+            return file;
+           
+        } catch (software.amazon.awssdk.services.s3.model.NoSuchKeyException e) {
+            //e.printStackTrace();
+            LOG.error("downloadForPdf -> NoSuchKeyException -> " + objectKey);
+        } catch (IOException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
+        return file;
+    }
+
     public String createImageFile(ByteArrayFile imageFile) {
         String fileName = generateFileNameHash(imageFile);
         PutObjectResponse putResponse = s3.putObject(buildPutRequest(fileName), RequestBody
@@ -63,6 +88,13 @@ public class StorageService {
                 .bucket(bucketName)
                 .key(folderName + BAR + enviromentName + BAR + fileName)
                 .contentType("multipart/form-data")
+                .build();
+    }
+
+    public GetObjectRequest buildGetRequest(String objectKey) {
+        return GetObjectRequest.builder()
+                .bucket(bucketName)
+                .key(folderName + BAR + enviromentName + BAR + objectKey)
                 .build();
     }
 
@@ -185,29 +217,4 @@ public class StorageService {
         }
     }
 
-    public String getTemporaryLink(String objectKey) {
-
-        String url = null;
-        String expirationTime = "60";
-        S3Presigner presigner = S3Presigner.builder()
-            .region(Region.of("us-east-1"))
-            .build();
-
-        try {
-            GetObjectRequest getObjectRequest = GetObjectRequest.builder()
-                .bucket(bucketName)
-                .key(objectKey)
-                .build();
-            GetObjectPresignRequest getObjectPresignRequest = GetObjectPresignRequest.builder()
-                .signatureDuration(Duration.ofMinutes(Long.parseLong(expirationTime)))
-                .getObjectRequest(getObjectRequest)
-                .build();
-            PresignedGetObjectRequest presignedGetObjectRequest = presigner.presignGetObject(getObjectPresignRequest);
-            url = presignedGetObjectRequest.url().toString();
-        } catch (software.amazon.awssdk.services.s3.model.NoSuchKeyException e) {
-            LOG.error("downloadForPdf -> NoSuchKeyException -> " + objectKey);
-        }
-        return url;
-    }
-    
 }

@@ -99,15 +99,29 @@
         <span [innerHTML]="documentSelect?.description"></span>
       </div>
       <div class="col-4">
-        <b>Comentários:</b><br>
-        <span *ngIf="documentSelect?.comments">Sim</span>
-        <span *ngIf="!documentSelect?.comments">Não</span>
+        <b>Opções:</b><br>
+        <button 
+          nz-button
+          style="border-radius: 10px;"
+          [nzLoading]="loadingZip"
+          (click)="downloadAll(documentSelect.id)">
+          <span nz-icon nzType="menu" nzTheme="outline"></span>
+          Compactar e Baixar
+        </button>
       </div>
     </div>
 
-    <app-grid-files [document]="documentSelect"></app-grid-files>
+    <div class="row" style="margin-left: 20px;">
+      <div class="col-12">
+        <b>Descrição:</b>
+        <span [innerHTML]="documentSelect?.description"></span>
+      </div>
+    </div>
+
+    <nz-spin class="spinclass" *ngIf="loadingZip" nzSimple nzTip="Estamos preparando os arquivos para download..."></nz-spin>
+    <app-grid-files *ngIf="!loadingZip" [document]="documentSelect"></app-grid-files>
     <br>
-    <app-document-comment [document]="documentSelect" *ngIf="documentSelect?.comments"></app-document-comment>
+    <app-document-comment [document]="documentSelect" *ngIf="documentSelect?.comments && !loadingZip"></app-document-comment>
   </div>
 
 </div>

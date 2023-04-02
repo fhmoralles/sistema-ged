@@ -162,12 +162,11 @@ export class GridFilesComponent implements OnInit {
   }
 
   generateTempLink(keyToLink: string) {
-    console.log('generateTempLink -> ' + keyToLink);
+
     const bucketParams = {
       Bucket: 'thinkproject',
       Key: keyToLink // 'video 2.mp4'
     };
-    console.log(bucketParams);
 
     const run = async () => {
       try {
@@ -211,7 +210,6 @@ export class GridFilesComponent implements OnInit {
   }
 
   showHistory() {
-    console.log(this.authService.currentUser);
     return this.authService.currentUser?.type === 'ADMIN' 
            || this.authService.currentUser?.type === 'TECHNICAL';
   }

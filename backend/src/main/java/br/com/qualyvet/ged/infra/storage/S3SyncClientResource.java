@@ -81,12 +81,5 @@ public class S3SyncClientResource extends CommonResource {
                 .sorted(Comparator.comparing(S3Object::lastModified).reversed()).map(FileObject::from)
                 .collect(Collectors.toList());
     }
-    
-    @GET
-    @Path("/link/{objectKey}")
-    @Produces(MediaType.APPLICATION_JSON)
-    public String link(@PathParam("objectKey") String objectKey) {
-        return storageService.getTemporaryLink(objectKey);
-    }
-    
+
 }
