@@ -3,7 +3,9 @@ package br.com.qualyvet.ged.infra.storage;
 import br.com.qualyvet.ged.infra.exceptions.BusinessException;
 import br.com.qualyvet.ged.infra.jaxrs.upload.ByteArrayFile;
 import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URL;
@@ -14,8 +16,12 @@ import javax.enterprise.context.ApplicationScoped;
 import javax.inject.Inject;
 import javax.validation.ValidationException;
 import org.eclipse.microprofile.config.inject.ConfigProperty;
+import org.jboss.logging.Logger;
 import software.amazon.awssdk.core.sync.RequestBody;
+import software.amazon.awssdk.core.sync.ResponseTransformer;
 import software.amazon.awssdk.services.s3.S3Client;
+import software.amazon.awssdk.services.s3.model.GetObjectRequest;
+import software.amazon.awssdk.services.s3.model.GetObjectResponse;
 import software.amazon.awssdk.services.s3.model.PutObjectRequest;
 import software.amazon.awssdk.services.s3.model.PutObjectResponse;
 
@@ -26,6 +32,8 @@ public class StorageService {
     private static final String BAR = "/";
     private static final String FULL_STOP = ".";
 
+    private static final Logger LOG = Logger.getLogger(StorageService.class);
+    
     @ConfigProperty(name = "bucket.name")
     String bucketName;
 
@@ -37,6 +45,32 @@ public class StorageService {
 
     @Inject
     S3Client s3;
+
+    public File downloadFile(String objectKey) {
+
+        File file = null;
+        FileOutputStream fos = null;
+        
+        try {
+            ByteArrayOutputStream baos = new ByteArrayOutputStream();
+            GetObjectResponse object = 
+                    s3.getObject(buildGetRequest(objectKey), ResponseTransformer.toOutputStream(baos));
+            ByteArrayInputStream inStream = new ByteArrayInputStream( baos.toByteArray() );
+                    
+            file = File.createTempFile("fileresult", ".tmp");
+            Files.copy(inStream, file.toPath(), StandardCopyOption.REPLACE_EXISTING);
+            
+            return file;
+           
+        } catch (software.amazon.awssdk.services.s3.model.NoSuchKeyException e) {
+            //e.printStackTrace();
+            LOG.error("downloadForPdf -> NoSuchKeyException -> " + objectKey);
+        } catch (IOException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
+        return file;
+    }
 
     public String createImageFile(ByteArrayFile imageFile) {
         String fileName = generateFileNameHash(imageFile);
@@ -54,6 +88,13 @@ public class StorageService {
                 .bucket(bucketName)
                 .key(folderName + BAR + enviromentName + BAR + fileName)
                 .contentType("multipart/form-data")
+                .build();
+    }
+
+    public GetObjectRequest buildGetRequest(String objectKey) {
+        return GetObjectRequest.builder()
+                .bucket(bucketName)
+                .key(folderName + BAR + enviromentName + BAR + objectKey)
                 .build();
     }
 

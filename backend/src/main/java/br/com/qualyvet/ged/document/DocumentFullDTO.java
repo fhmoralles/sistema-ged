@@ -2,7 +2,7 @@ package br.com.qualyvet.ged.document;
 
 import br.com.qualyvet.ged.category.CategoryHierarchyBasicDTO;
 import br.com.qualyvet.ged.client.ClientFullDTO;
-import br.com.qualyvet.ged.document.file.DocumentFileParams;
+import br.com.qualyvet.ged.document.file.DocumentFileDTO;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -19,7 +19,7 @@ public class DocumentFullDTO {
     private CategoryHierarchyBasicDTO category;
     private ClientFullDTO client;
     private Boolean comments;
-    private List<DocumentFileParams> files = new ArrayList<>();
+    private List<DocumentFileDTO> files = new ArrayList<>();
     private String createdBy;
     private LocalDateTime createdAt;
     private String updateBy;
@@ -34,7 +34,7 @@ public class DocumentFullDTO {
         this.comments = document.getComments();
 
         if (!document.getFiles().isEmpty()) {
-            files = DocumentFileParams.ofEntities(document.getFiles());
+            files = DocumentFileDTO.ofEntities(document.getFiles());
         }
 
         if (document.getClient() != null) {

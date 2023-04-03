@@ -5,6 +5,9 @@ import { PaginationDTO, PaginationFilter } from '../theme/crud-table/crud-table.
 import { CategoryDTO } from '../category/category.service';
 import { SysFileDTO } from '../shared/services/sys-file.service';
 import { Client } from '../client/client.service';
+import { UserBasicDTO } from '../user/user.service';
+import { HttpClient } from '@angular/common/http';
+import { environment } from 'src/environments/environment';
 
 export enum Type {
   ADMIN = 'ADMIN',
@@ -36,6 +39,12 @@ export interface DocumentBasicDTO {
   updateBy: string;
 }
 
+export interface DocumentFileClickedDTO {
+  id: number;
+  user: UserBasicDTO;
+  clickedAt: Date;
+}
+
 export interface DocumentParams {
   name: string;
   description: string;
@@ -64,7 +73,10 @@ export interface DocumentFilter extends PaginationFilter {
 })
 export class DocumentService {
 
-  constructor(private apiService: ApiService) { }
+  constructor(
+    private apiService: ApiService,
+    private httpClient: HttpClient) 
+  { }
 
   public list(filters: DocumentFilter = {}): Observable<DocumentBasicDTO[]> {
     return this.apiService.get<DocumentBasicDTO[]>('document', filters);
@@ -93,4 +105,13 @@ export class DocumentService {
   public createClickFile(documentFileId: number) {
     return this.apiService.post(`document/click/file/${documentFileId}`);
   }
+
+  public getClicksFile(documentFileId: number): Observable<DocumentFileClickedDTO[]> {
+    return this.apiService.get<DocumentFileClickedDTO[]>(`document/file/clicked/file/${documentFileId}`);
+  }
+
+  public zipFile(documentId: number): Observable<Blob> {
+    return this.httpClient.get(`${environment.apiUrl}/document/zip/${documentId}`, { responseType: 'blob' });
+  }
+
 }

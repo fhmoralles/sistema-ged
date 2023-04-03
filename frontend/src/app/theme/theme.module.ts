@@ -72,7 +72,12 @@ import { NzTreeViewModule } from 'ng-zorro-antd/tree-view';
 import { NzTreeSelectModule } from 'ng-zorro-antd/tree-select';
 import { GridFilesComponent } from './grid-files/grid-files.component';
 import { DocumentCommentComponent } from '../document/document-comment/document-comment.component';
-
+import { PdfJsViewerModule } from 'ng2-pdfjs-viewer'; // <-- Import PdfJsViewerModule module
+import { PdfViewerModule } from 'ng2-pdf-viewer';
+import { VgCoreModule } from '@videogular/ngx-videogular/core';
+import { VgControlsModule } from '@videogular/ngx-videogular/controls';
+import { VgOverlayPlayModule } from '@videogular/ngx-videogular/overlay-play';
+import { VgBufferingModule } from '@videogular/ngx-videogular/buffering';
 
 const publicComponents = [
   DashboardLayoutComponent,
@@ -169,6 +174,12 @@ const quillConfig: QuillConfig = {
       provide: DateAdapter,
       useFactory: adapterFactory,
     }),
+    PdfJsViewerModule,
+    PdfViewerModule,
+    VgCoreModule,
+    VgControlsModule,
+    VgOverlayPlayModule,
+    VgBufferingModule    
   ],
   exports: [
     ...publicModules,

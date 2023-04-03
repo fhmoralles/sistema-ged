@@ -12,6 +12,8 @@ import br.com.qualyvet.ged.infra.util.PaginationDTO;
 import br.com.qualyvet.ged.sysfile.SysFileService;
 import br.com.qualyvet.ged.user.User;
 import br.com.qualyvet.ged.user.UserService;
+import java.io.File;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 import javax.enterprise.context.ApplicationScoped;
@@ -119,6 +121,30 @@ public class DocumentService {
         return documentRepository.persist(document);
     }
 
+    public File createZipFile(Long documentId) {
+
+        List<File> filesToZip = new ArrayList<>();
+        List<DocumentFile> documentFiles = documentFileService.filterByDocument(documentId);
+        for (DocumentFile documentFile: documentFiles) {
+
+            if (!documentFile.getFile().getType().equals("mp4") 
+                && !documentFile.getFile().getType().equals("mov")) {
+                File fileS3 = sysFileService.downloadFile(documentFile.getFile());
+                if (fileS3 != null) {
+                    filesToZip.add(fileS3);
+                }
+            }
+        }
+        
+        //
+        if (filesToZip.size() > 0) {
+            documentRepository.createZipFile("document_" + documentId + ".zip", filesToZip);
+            return new File("document_" + documentId + ".zip");
+        } else {
+            return null;
+        }
+    }
+    
     private void extractedUpdateReferences(DocumentParams params, Document document) {
 
         Long mbTotal = sysFileService

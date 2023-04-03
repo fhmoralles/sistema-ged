@@ -1,7 +1,24 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { AuthService } from 'src/app/auth/auth.service';
-import { DocumentFileParams, DocumentFullDTO, DocumentService } from 'src/app/document/document.service';
+import { DocumentFileClickedDTO, DocumentFileParams, DocumentFullDTO, DocumentService } from 'src/app/document/document.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
+import { environment } from '../../../environments/environment';
+
+// https://docs.digitalocean.com/products/spaces/reference/s3-sdk-examples/
+// https://www.positronx.io/angular-video-player-using-ngx-videogular-with-customized-controls-example/
+import { S3 } from "@aws-sdk/client-s3";
+import { GetObjectCommand } from "@aws-sdk/client-s3";
+import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
+
+const s3Client = new S3({
+  forcePathStyle: false, // Configures to use subdomain/virtual calling format.
+  endpoint: "https://nyc3.digitaloceanspaces.com/ged/" + environment.s3Name,
+  region: "us-east-1",
+  credentials: {
+    accessKeyId: 'CNQDCRSBVOW75UEAN5OY',
+    secretAccessKey: 'DP1f0xk4VJ/bpG7E7ioqVJsm/g9LJ7SdezIGoyPhASw'
+  }
+});
 
 @Component({
   selector: 'app-grid-files',
@@ -13,6 +30,15 @@ export class GridFilesComponent implements OnInit {
   @Input() document: DocumentFullDTO;
 
   loading = false;
+  pdfPreview = false;
+  videoPreview = false;
+  historyPreview = false;
+
+  pdfSrc: Blob;
+  documentFilePdf: DocumentFileParams;
+  videoUrl: string;
+
+  history: DocumentFileClickedDTO[];
 
   constructor(
     private storageService: StorageService,
@@ -22,37 +48,52 @@ export class GridFilesComponent implements OnInit {
   }
 
   ngOnInit(): void {
+
   }
 
   downLoadFile(documentFile: DocumentFileParams) {
+
     this.loading = true;
-    this.storageService.getImage(documentFile.file.objectKey)
+    this.createClickFile(documentFile.id)
+
+    if (documentFile.file.type === 'mp4' || documentFile.file.type === 'mov') {
+      this.generateTempLink(documentFile.file.objectKey);
+    } else {
+      this.storageService.getFile(documentFile.file.objectKey)
       .pipe()
       .subscribe(
         (response) => {
-          console.log(response);
           const blob = new Blob([response], { type: 'application/' + documentFile.file.type });
           const url = window.URL.createObjectURL(blob);
 
-          Object.assign(document.createElement('a'), {
-            target: '_blank',
-            download: documentFile.file.name + '.' + documentFile.file.type,
-            href: url,
-          }).click();
-
-          this.createClickFile(documentFile.id)
+          if (documentFile.file.type === 'pdf') {
+            this.documentFilePdf = documentFile;
+            this.openPdfPreview(url);
+          } else {
+            Object.assign(document.createElement('a'), {
+              target: '_blank',
+              download: documentFile.file.name + '.' + documentFile.file.type,
+              href: url,
+            }).click();
+          }
+          this.loading = false;
+        },
+        (e) => {
           this.loading = false;
         });
+      }
   }
 
   createClickFile(documentFileId: number) {
-    this.loading = true;
+    //this.loading = true;
     this.documentService.createClickFile(documentFileId)
       .pipe()
       .subscribe(
         () => {
           this.getDocument(this.document.id);
-          this.loading = false;
+        },
+        (e) => {
+
         });
   }
 
@@ -78,6 +119,73 @@ export class GridFilesComponent implements OnInit {
       );
   }
 
+  public openPdfPreview(res: any) {
+    this.pdfPreview = true;
+    this.pdfSrc = res;
+  }
+
+  public closePreview() {
+    this.pdfPreview = false;
+  }
+
+  public closeVideoPreview() {
+    this.videoPreview = false;
+  }
+
+  public openHistoryPreview(res: any) {
+    this.historyPreview = true;
+  }
+
+  public closeHistoryPreview() {
+    this.historyPreview = false;
+  }
+
+  downLoadPdf() {
+
+    this.loading = true;
+    this.storageService.getFile(this.documentFilePdf.file.objectKey)
+    .pipe()
+    .subscribe(
+      (response) => {
+        const blob = new Blob([response], { type: 'application/' + this.documentFilePdf.file.type });
+        const url = window.URL.createObjectURL(blob);
+
+        Object.assign(document.createElement('a'), {
+          target: '_blank',
+          download: this.documentFilePdf.file.name + '.' + this.documentFilePdf.file.type,
+          href: url,
+        }).click();
+        this.loading = false;
+      },
+      (e) => {
+        this.loading = false;
+      });
+  }
+
+  generateTempLink(keyToLink: string) {
+
+    const bucketParams = {
+      Bucket: 'thinkproject',
+      Key: keyToLink // 'video 2.mp4'
+    };
+
+    const run = async () => {
+      try {
+        const url = await getSignedUrl(s3Client, new GetObjectCommand(bucketParams), { expiresIn: 15 * 60 }); // Adjustable expiration.
+        this.videoUrl = url;
+        this.loading = false;
+        this.videoPreview = true;
+        this.pdfPreview = false;
+        return url;
+      } catch (err) {
+        this.loading = false;
+        return '';
+      }
+    };
+    
+    run();
+  }
+  
   isImage(url: any) {
     return url.indexOf('.jpg') >= 0 || url.indexOf('.PNG') >= 0 || url.indexOf('.jpeg') >= 0;
   }
@@ -102,5 +210,24 @@ export class GridFilesComponent implements OnInit {
     return !this.isImage(url) && !this.isPdf(url) && !this.isDoc(url) && !this.isExcel(url) && !this.isVideo(url);
   }
 
+  showHistory() {
+    return this.authService.currentUser?.type === 'ADMIN' 
+           || this.authService.currentUser?.type === 'TECHNICAL';
+  }
+  documentHistory(fileId: number) {
+    this.loading = true;
+    this.documentService.getClicksFile(fileId)
+      .pipe()
+      .subscribe(
+        (history) => {
+          //this.getDocument(this.document.id);
+          this.history = history;
+          this.historyPreview = true;
+          this.loading = false;
+        },
+        (e) => {
+          this.loading = false;
+        });
 
+  }
 }

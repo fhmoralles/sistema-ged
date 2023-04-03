@@ -27,6 +27,7 @@ export class LibraryPageComponent extends CheckPermissoesPageComponent implement
   documentSelect: DocumentFullDTO | null = null;
 
   loading = false;
+  loadingZip = false;
 
   constructor(
     protected message: NzMessageService,
@@ -162,5 +163,27 @@ export class LibraryPageComponent extends CheckPermissoesPageComponent implement
     } else {
       return 0;
     }
-}
+  }
+
+  downloadAll(documentId: number) {
+    this.loadingZip = true;
+    this.documentService.zipFile(documentId)
+    .pipe()
+    .subscribe(
+      (response) => {
+        const blob = new Blob([response], { type: 'application/zip, application/octet-stream' });
+        const url = window.URL.createObjectURL(blob);
+
+        Object.assign(document.createElement('a'), {
+          target: '_blank',
+          download: 'document_' + documentId + '.zip',
+          href: url,
+        }).click();
+        this.loadingZip = false;
+      },
+      (e) => {
+        this.loadingZip = false;
+        this.message.error('Não foi possível gerar o arquivo para donwload!');
+      });
+  }
 }

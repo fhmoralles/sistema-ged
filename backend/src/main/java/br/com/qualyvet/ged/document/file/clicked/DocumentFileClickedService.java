@@ -6,6 +6,7 @@ import br.com.qualyvet.ged.document.file.DocumentFileService;
 import br.com.qualyvet.ged.infra.exceptions.BusinessException;
 import br.com.qualyvet.ged.user.User;
 import br.com.qualyvet.ged.user.UserService;
+import java.util.List;
 import javax.enterprise.context.ApplicationScoped;
 import javax.inject.Inject;
 import javax.transaction.Transactional;
@@ -32,6 +33,10 @@ public class DocumentFileClickedService {
             .orElseThrow(() -> new BusinessException("Arquivo não encontrado"));
     }
 
+    public List<DocumentFileClicked> filterByFile(Long fileId) {
+        return documentFileClickedRepository.filterByFile(fileId);
+    }
+    
     public DocumentFileClicked create(Long documentFileId) {
         DocumentFile documentFile = documentFileService.findByIdOrThrow(documentFileId);
 

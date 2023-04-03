@@ -1,33 +1,124 @@
 <nz-spin [nzSpinning]="loading">
   <nz-card nzTitle="Arquivos" style="width: 100%;">
 
-        <div nz-card-grid style="width: 25%; max-height: 100%; text-align: center; z-index: 10;" *ngFor="let documentfile of document.files"
-        (click)="downLoadFile(documentfile)">
-       
-        <nz-ribbon nzText="Novo" style="left: 25px; top: -30px" nzColor="yellow" *ngIf="checkIfFileWasClicked(documentfile.userClickIdList)"> </nz-ribbon>       
+    <div nz-card-grid style="width: 25%; max-height: 100%; text-align: center; z-index: 10;" *ngFor="let documentfile of document.files">
+      
+      <nz-ribbon nzText="Novo" style="left: 25px; top: -30px" nzColor="yellow" *ngIf="checkIfFileWasClicked(documentfile.userClickIdList)"> </nz-ribbon>
 
+      <div (click)="downLoadFile(documentfile)">
         <app-file-upload *ngIf="isImage(documentfile.file.objectKey)" [initialImageUrl]="documentfile.file.objectKey" [showUploadList]="false"
           [showButton]="false">
         </app-file-upload>
 
         <img *ngIf="isDoc(documentfile.file.objectKey)" src="../../assets/images/doc.png"
-          style="width: 100px; margin-bottom: 10px;" />
+          style="width: 100px; margin: 10px;" />
 
         <img *ngIf="isPdf(documentfile.file.objectKey)" src="../../assets/images/pdf.png"
-          style="width: 100px; margin-bottom: 10px;" />
+          style="width: 100px; margin: 10px;" />
 
         <img *ngIf="isExcel(documentfile.file.objectKey)" src="../../assets/images/excel.png"
-          style="width: 100px; margin-bottom: 10px;" />
+          style="width: 100px; margin: 10px;" />
 
         <img *ngIf="isFile(documentfile.file.objectKey)" src="../../assets/images/file.png"
-          style="width: 100px; margin-bottom: 10px;" />
+          style="width: 100px; margin: 10px;" />
 
         <img *ngIf="isVideo(documentfile.file.objectKey)" src="../../assets/images/video.png"
-          style="width: 100px; margin-bottom: 10px;" />
+          style="width: 100px; margin: 10px;" />
 
         <span *ngIf="!isImage(documentfile.file.objectKey)"><br></span>
 
         <span>{{documentfile.file.name.substring(0, 22)}}<br></span>
       </div>
+
+      <button 
+        *ngIf="showHistory()"
+        nz-button 
+        class="btn-secondary" 
+        nzSize="small" 
+        style="margin-top: 10px;"
+        (click)="documentHistory(documentfile.id)">
+        <span nz-icon nzType="menu" nzTheme="outline"></span>
+        Historico de Leitura
+      </button>
+
+    </div>
   </nz-card>
+
 </nz-spin>
+
+<!-- PDF -->
+<nz-modal
+  nzWidth="900px"
+  [nzVisible]="pdfPreview"
+  [nzContent]="modalContentPdf"
+  [nzOkText]="'Baixar'"
+  (nzOnCancel)="closePreview()"
+  (nzOnOk)="downLoadPdf()">
+
+  <ng-template #modalContentPdf>
+    <pdf-viewer
+      [src]="pdfSrc"
+      [render-text]="true"
+      [original-size]="true"
+      style="width: 800px; height: 600px">
+    </pdf-viewer>
+  </ng-template>
+
+</nz-modal>
+<!-- PDF -->
+
+<!-- VIDEO -->
+<nz-modal
+  nzWidth="900px"
+  [nzVisible]="videoPreview"
+  [nzContent]="modalContentVideo"
+  [nzOkText]="'Fechar'"
+  (nzOnCancel)="closeVideoPreview()">
+
+  <ng-template #modalContentVideo>
+    <div class="video-player-wrapper">
+      <h2>Angular Video Player with Controls Example</h2>
+      <video width="100%" height="600px" controls>
+        <source [src]="videoUrl" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+  </ng-template>
+
+</nz-modal>
+<!-- PDF -->
+
+<!-- HISTORY -->
+<nz-modal
+  nzWidth="25%"
+  [nzVisible]="historyPreview"
+  [nzContent]="modalContentHistory"
+  [nzOkText]="'Fechar'"
+  [nzCancelText]="'Cancelar'"
+  (nzOnOk)="closeHistoryPreview()"
+  (nzOnCancel)="closeHistoryPreview()">
+
+  <ng-template #modalContentHistory>
+
+    Histórico de acessos:<br>
+    <nz-table #table nzShowSizeChanger nzSize="small" [nzSimple]="true" [nzData]="history" [nzLoading]="loading">
+      <thead>
+        <tr>
+          <th width="50%">Em</th>
+          <th width="50%">Por</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let data of table.data">
+          <td>{{ data.clickedAt | brDateTime }}</td>
+          <td>
+            {{ data.user.name }}
+          </td>
+        </tr>
+      </tbody>
+    </nz-table>
+
+  </ng-template>
+
+</nz-modal>
+<!-- PDF -->

@@ -77,7 +77,7 @@ export class FileUploadComponent implements OnInit {
   }
 
   emitFileChangeByUrl(initialImageUrl: string) {
-    this.storageService.getImage(initialImageUrl)
+    this.storageService.getFile(initialImageUrl)
     .subscribe(
       (response) => {
         const type = initialImageUrl.substr(initialImageUrl.indexOf('.') + 1);

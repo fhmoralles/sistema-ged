@@ -4,9 +4,16 @@ import br.com.qualyvet.ged.infra.persistence.query.Queries;
 import br.com.qualyvet.ged.infra.persistence.repository.CrudEntityRepository;
 import br.com.qualyvet.ged.infra.util.PaginationDTO;
 import com.querydsl.jpa.impl.JPAQuery;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
 import java.util.List;
 import javax.enterprise.context.ApplicationScoped;
 import javax.transaction.Transactional;
+import org.apache.commons.compress.archivers.zip.ZipArchiveEntry;
+import org.apache.commons.compress.archivers.zip.ZipArchiveOutputStream;
+import org.apache.commons.io.IOUtils;
 
 @ApplicationScoped
 @Transactional
@@ -50,4 +57,28 @@ public class DocumentRepository extends CrudEntityRepository<Document> {
         return listWhere(DOCUMENT.client.id.eq(clientId));
     }
 
+    public void createZipFile(String fileZippedName, List<File> files) {
+        // Create zip file stream.
+        try (ZipArchiveOutputStream archive = new ZipArchiveOutputStream(new FileOutputStream(fileZippedName))) {
+            File folderToZip = new File("compress-me");
+
+            files.stream().forEach(fileMatch -> {
+                System.out.println("Zipping file - " + fileMatch);
+                ZipArchiveEntry entryOne = new ZipArchiveEntry(fileMatch, fileMatch.toString());
+                try (FileInputStream fis = new FileInputStream(fileMatch)) {
+                    archive.putArchiveEntry(entryOne);
+                    IOUtils.copy(fis, archive);
+                    archive.closeArchiveEntry();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+            });
+     
+            // Complete archive entry addition.
+            archive.finish();
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }    
 }
