@@ -12,25 +12,25 @@
           [showButton]="false">
         </app-file-upload>
         -->
-        <img *ngIf="isImage(documentfile.file.objectKey)" [src]="generateTempLink(documentfile.file.objectKey)"
-          style="width: 100px; margin: 10px;" />
+        <img *ngIf="isImage(documentfile.file.objectKey)" [src]="getImageLink(documentfile)"
+          style="min-width: 100px; max-width: 100px; min-height: 100px; max-height: 100px; margin: 10px;" />
 
         <img *ngIf="isDoc(documentfile.file.objectKey)" src="../../assets/images/doc.png"
-          style="width: 100px; margin: 10px;" />
+          style="min-width: 100px; max-width: 100px; min-height: 100px; max-height: 100px; margin: 10px;" />
 
         <img *ngIf="isPdf(documentfile.file.objectKey)" src="../../assets/images/pdf.png"
-          style="width: 100px; margin: 10px;" />
+          style="min-width: 100px; max-width: 100px; min-height: 100px; max-height: 100px; margin: 10px;" />
 
         <img *ngIf="isExcel(documentfile.file.objectKey)" src="../../assets/images/excel.png"
-          style="width: 100px; margin: 10px;" />
+          style="min-width: 100px; max-width: 100px; min-height: 100px; max-height: 100px; margin: 10px;" />
 
         <img *ngIf="isFile(documentfile.file.objectKey)" src="../../assets/images/file.png"
-          style="width: 100px; margin: 10px;" />
+          style="min-width: 100px; max-width: 100px; min-height: 100px; max-height: 100px; margin: 10px;" />
 
         <img *ngIf="isVideo(documentfile.file.objectKey)" src="../../assets/images/video.png"
-          style="width: 100px; margin: 10px;" />
+          style="min-width: 100px; max-width: 100px; min-height: 100px; max-height: 100px; margin: 10px;" />
 
-        <span *ngIf="!isImage(documentfile.file.objectKey)"><br></span>
+        <br>
 
         <span>{{documentfile.file.name.substring(0, 22)}}<br></span>
       </div>

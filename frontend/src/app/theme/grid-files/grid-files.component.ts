@@ -35,10 +35,11 @@ export class GridFilesComponent implements OnInit {
   historyPreview = false;
 
   pdfSrc: Blob;
-  documentFilePdf: DocumentFileParams;
   videoUrl: string;
+  documentFilePdf: DocumentFileParams;
 
   history: DocumentFileClickedDTO[];
+  images: string[] = [];
 
   constructor(
     private storageService: StorageService,
@@ -48,7 +49,7 @@ export class GridFilesComponent implements OnInit {
   }
 
   ngOnInit(): void {
-
+    this.updateLinkFile();
   }
 
   downLoadFile(documentFile: DocumentFileParams) {
@@ -104,7 +105,7 @@ export class GridFilesComponent implements OnInit {
       return true;
     }
   }
-
+  
   getDocument(documentId: number) {
     this.loading = true;
     this.documentService.get(documentId)
@@ -112,6 +113,10 @@ export class GridFilesComponent implements OnInit {
         (document) => {
           this.loading = false;
           this.document = document;
+          this.updateLinkFile();
+          //for(var x in document.files) {
+          //  console.log(document.files[x]);
+          //}
         },
         (e) => {
           this.loading = false;
@@ -230,5 +235,42 @@ export class GridFilesComponent implements OnInit {
           this.loading = false;
         });
 
+  }
+
+  generateImageLink(documentFile: any) {
+
+    const bucketParams = {
+      Bucket: 'thinkproject',
+      Key: documentFile.file.objectKey // 'video 2.mp4'
+    };
+
+    console.log('generateImageLink');
+    console.log(bucketParams);
+    console.log(documentFile);
+    const run = async () => {
+      try {
+        const url = await getSignedUrl(s3Client, new GetObjectCommand(bucketParams), { expiresIn: 15 * 60 }); // Adjustable expiration.
+        this.images[documentFile.id] = url;
+        console.log(this.images);
+        return url;
+      } catch (err) {
+        this.loading = false;
+        return '';
+      }
+    };
+    
+    run();
+  }
+
+  getImageLink(documentfile: any) {
+    return this.images[documentfile.id];
+  }
+
+  updateLinkFile() {
+    console.log('updateLinkFile');
+    for(var x in this.document.files) {
+      console.log(this.document.files[x]);
+      this.generateImageLink(this.document.files[x]);
+    }
   }
 }
