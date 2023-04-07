@@ -2,10 +2,14 @@ package br.com.qualyvet.ged.infra.jaxrs.exmappers;
 
 public enum EnumFkMapper {
 
-    FK_DOCUMENT_FILE_CLICKED_DOCUMENT_FILE_ID("fk_document_file_clicked_document_file_id", "Existem visualizações para o(s) arquivo(s)!"),
-    FK_DOCUMENT_FILE_CLICKED_USER_ID("fk_document_file_clicked_user_id", "Usuário referenciado em documentos visualizados!"),
-    FK_DOCUMENT_FILE_NOTIFIED_DOCUMENT_FILE_ID("fk_document_file_notified_document_file_id", "Existem notificações para o(s) arquivo(s)!"),
-    FK_DOCUMENT_FILE_NOTIFIED_USER_ID("fk_document_file_notified_user_id","Usuário referenciado em documentos notificados!"),
+    FK_DOCUMENT_FILE_CLICKED_DOCUMENT_FILE_ID("fk_document_file_clicked_document_file_id",
+             "Existem visualizações para o(s) arquivo(s)!"),
+    FK_DOCUMENT_FILE_CLICKED_USER_ID("fk_document_file_clicked_user_id",
+             "Usuário referenciado em documentos visualizados!"),
+    FK_DOCUMENT_FILE_NOTIFIED_DOCUMENT_FILE_ID("fk_document_file_notified_document_file_id",
+             "Existem notificações para o(s) arquivo(s)!"),
+    FK_DOCUMENT_FILE_NOTIFIED_USER_ID("fk_document_file_notified_user_id",
+            "Usuário referenciado em documentos notificados!"),
 
     FK_DOCUMENT_FILE_DOCUMENT_ID("fk_document_file_document_id", "Arquivo referenciado por doucmento(FD)!"),
     FK_DOCUMENT_FILE_FILE_ID("fk_document_file_file_id", "Arquivo referenciado por doucmento(FF)!"),

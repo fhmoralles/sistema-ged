@@ -8,8 +8,6 @@ import br.com.qualyvet.ged.sysfile.SysFile;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-
-import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
@@ -50,11 +48,9 @@ public class DocumentFile implements BaseEntity<DocumentFile>, Comparable<Docume
     private LocalDateTime notifiedAt;
 
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "documentFile")
-    //@JoinColumn(name = "document_file_id")
     private List<DocumentFileNotified> notifiedList = new ArrayList<>();
 
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "documentFile")
-    //@JoinColumn(name = "document_file_id")
     private List<DocumentFileClicked> clicksList = new ArrayList<>();
 
     public DocumentFile() {
