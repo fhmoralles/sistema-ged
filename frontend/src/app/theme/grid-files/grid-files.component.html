@@ -4,12 +4,16 @@
 
     <div nz-card-grid class="col-2" style="text-align: center; border: 1px solid;" *ngFor="let documentfile of document.files">
       
-      <nz-ribbon nzText="Novo" style="left: 25px; top: -30px" nzColor="yellow" *ngIf="checkIfFileWasClicked(documentfile.userClickIdList)"> </nz-ribbon>
+      <nz-ribbon nzText="Novo" style="left: 10px; top: -30px" nzColor="yellow" *ngIf="checkIfFileWasClicked(documentfile.userClickIdList)"> </nz-ribbon>
 
       <div>
+        <!--
         <app-file-upload *ngIf="isImage(documentfile.file.objectKey)" [initialImageUrl]="documentfile.file.objectKey" [showUploadList]="false"
           [showButton]="false">
         </app-file-upload>
+        -->
+        <img *ngIf="isImage(documentfile.file.objectKey)" [src]="generateTempLink(documentfile.file.objectKey)"
+          style="width: 100px; margin: 10px;" />
 
         <img *ngIf="isDoc(documentfile.file.objectKey)" src="../../assets/images/doc.png"
           style="width: 100px; margin: 10px;" />

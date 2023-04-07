@@ -214,6 +214,7 @@ export class GridFilesComponent implements OnInit {
     return this.authService.currentUser?.type === 'ADMIN' 
            || this.authService.currentUser?.type === 'TECHNICAL';
   }
+
   documentHistory(fileId: number) {
     this.loading = true;
     this.documentService.getClicksFile(fileId)
