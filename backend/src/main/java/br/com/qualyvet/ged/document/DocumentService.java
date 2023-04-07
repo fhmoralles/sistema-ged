@@ -92,7 +92,7 @@ public class DocumentService {
         return document;
     }
 
-    public Document persist(Document document) {
+    public Document save(Document document) {
         return documentRepository.persist(document);
     }
 
@@ -118,7 +118,7 @@ public class DocumentService {
         );
         extractedUpdateReferences(params, document);
 
-        return documentRepository.persist(document);
+        return documentRepository.merge(document);
     }
 
     public File createZipFile(Long documentId) {
@@ -147,8 +147,7 @@ public class DocumentService {
     
     private void extractedUpdateReferences(DocumentParams params, Document document) {
 
-        Long mbTotal = sysFileService
-                .fetchTotalSizeOfFiles(params.getSysFilesId()) / (SysFileService.I_1024 * SysFileService.I_1024);
+        Long mbTotal = sysFileService.fetchTotalSizeOfFiles(params.getSysFilesId()); 
         if (mbTotal > SysFileService.I_150) {
             throw new BusinessException("Atingiu o limite de 150mb em arquivos!");
         }

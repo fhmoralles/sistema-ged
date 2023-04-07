@@ -170,10 +170,6 @@ export class CategoryFormComponent extends CheckPermissoesFormComponent implemen
     this.router.navigate(['category', categoryId]);
   }
 
-  handleSelectTipo() {
-    //  this.handleSelectCompany(); 
-  }
-
   get(categoryId: number) {
     this.loading = true;
     this.categoryService.get(categoryId)
@@ -193,6 +189,7 @@ export class CategoryFormComponent extends CheckPermissoesFormComponent implemen
   }
 
   changingSelectType() {
+    this.categoryDad = null;
     this.form.controls.categoryHierarchyId.setValue(null);
     this.listCategoriesHierarchy();
   }

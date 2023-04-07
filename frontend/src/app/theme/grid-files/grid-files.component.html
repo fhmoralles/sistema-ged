@@ -1,11 +1,12 @@
 <nz-spin [nzSpinning]="loading">
+
   <nz-card nzTitle="Arquivos" style="width: 100%;">
 
-    <div nz-card-grid style="width: 25%; max-height: 100%; text-align: center; z-index: 10;" *ngFor="let documentfile of document.files">
+    <div nz-card-grid class="col-2" style="text-align: center; border: 1px solid;" *ngFor="let documentfile of document.files">
       
       <nz-ribbon nzText="Novo" style="left: 25px; top: -30px" nzColor="yellow" *ngIf="checkIfFileWasClicked(documentfile.userClickIdList)"> </nz-ribbon>
 
-      <div (click)="downLoadFile(documentfile)">
+      <div>
         <app-file-upload *ngIf="isImage(documentfile.file.objectKey)" [initialImageUrl]="documentfile.file.objectKey" [showUploadList]="false"
           [showButton]="false">
         </app-file-upload>
@@ -30,6 +31,16 @@
         <span>{{documentfile.file.name.substring(0, 22)}}<br></span>
       </div>
 
+      <button 
+        nz-button 
+        class="btn-secondary" 
+        nzSize="small" 
+        style="margin-top: 10px;"
+        (click)="downLoadFile(documentfile)">
+        <span nz-icon nzType="download" nzTheme="outline"></span>
+        Download
+      </button>
+      <br>
       <button 
         *ngIf="showHistory()"
         nz-button 

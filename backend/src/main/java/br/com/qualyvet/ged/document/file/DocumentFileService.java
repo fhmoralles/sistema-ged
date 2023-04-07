@@ -81,6 +81,7 @@ public class DocumentFileService {
     }
     
     public void delete(long documentFileId) {
+        System.out.println("DocumentFileService -> delete ->" + documentFileId);
         DocumentFile documentFile = findByIdOrThrow(documentFileId);
         documentFileRepository.delete(documentFile);
         fileService.delete(documentFile.getFile().getId());

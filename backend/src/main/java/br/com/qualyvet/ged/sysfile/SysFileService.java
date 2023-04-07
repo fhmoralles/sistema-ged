@@ -109,7 +109,9 @@ public class SysFileService {
     }
 
     public Long fetchTotalSizeOfFiles(List<Long> sysFilesId) {
-        return sysFileRepository.fetchTotalSizeOfFiles(sysFilesId);
+        Long sumSize = sysFileRepository.fetchTotalSizeOfFiles(sysFilesId);
+        return sumSize / (SysFileService.I_1024 * SysFileService.I_1024);
+        
     }
 
     public File downloadFile(SysFile sysFile) {

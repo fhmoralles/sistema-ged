@@ -3,7 +3,7 @@
     <div class="row align-items-end">
       <div class="col">
         <h1 class="header-pretitle">
-          <a (click)="backToInitialCategories()" style="color: inherit;"> DOCUMENTO </a>
+          <a (click)="backToInitialCategories()" style="color: inherit;"> Acervo </a>
 
           <span *ngFor="let category of directoryCategories">
             <a (click)="openCategory(category)" style="color: inherit;"> > {{category?.name}}</a>
@@ -18,7 +18,7 @@
 </div>
 
 <nz-divider></nz-divider>
-<span *ngIf="categories.length > 0 && documents?.length < 1">
+<span *ngIf="categories?.length > 0 && documents?.length < 1">
   <h3> Pastas </h3>
 
   <div *ngFor="let category of categories" style="margin-top: 10px;">
@@ -33,12 +33,12 @@
 </span>
 
 <div *ngIf="!loading &&
- categories.length < 1 && documents?.length < 1" style="text-align: center;
+ categories?.length < 1 && documents?.length < 1" style="text-align: center;
  font-size: 30px; opacity: 0.5; margin-top: 100px;">
   Sem pastas ou documentos.
 </div>
 
-<div *ngIf="categories.length < 1 && documents?.length > 0" style="margin-top: 10px;">
+<div *ngIf="categories?.length < 1 && documents?.length > 0" style="margin-top: 10px;">
   <div *ngIf="!documentSelect">
     <nz-divider nzText="Documentos"></nz-divider>
     <nz-table #table nzShowSizeChanger nzSize="small" [nzSimple]="true" [nzData]="documents" [nzLoading]="loading"
@@ -81,33 +81,46 @@
   </div>
 
   <div *ngIf="documentSelect">
-    <button nz-button nzType="primary" (click)="listDocuments()" z-tooltip nzTooltipTitle="Ver Arquivos"
-      style="width: 100px;">
-      <span nz-icon nzType="arrow-left" nzTheme="outline"></span>
-      Voltar
-    </button>
-
-    <br><br>
-    <h2><b> Documento </b></h2>
-
-    <div class="row" style="margin-left: 20px;">
-      <div class="col-4">
-        <b>Nome:</b>&nbsp; {{documentSelect?.name}}
+    <div class="row">
+      <div class="col-6">
+        <button nz-button nzType="primary" (click)="listDocuments()" 
+        z-tooltip nzTooltipTitle="Ver Arquivos" style="width: 100px;">
+        <span nz-icon nzType="arrow-left" nzTheme="outline"></span>
+          Voltar
+        </button>
       </div>
-      <div class="col-4">
-          <b>Descrição:</b>
-          <span [innerHTML]="documentSelect?.description"></span>
+      <div class="col-6" style="text-align: right;">
+        <button 
+        style="right: 0px"
+        nz-button
+        [nzLoading]="loadingZip"
+        (click)="downloadAll(documentSelect.id)">
+        <span nz-icon nzType="menu" nzTheme="outline"></span>
+          Compactar e Baixar
+        </button>
       </div>
-      <div class="col-4">
-        <b>Comentários:</b>&nbsp;
-        <span *ngIf="documentSelect?.comments">Sim</span>
-        <span *ngIf="!documentSelect?.comments">Não</span>
-      </div>
-
     </div>
-    <app-grid-files [document]="documentSelect"></app-grid-files>
-    <br>
-    <app-document-comment [document]="documentSelect" *ngIf="documentSelect?.comments"></app-document-comment>
+
+    <div class="row">
+      <div class="col-12" >
+        <h2><b> Documento - {{documentSelect?.name}}</b></h2>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-12" style="border: 1px solid;">
+        <b>Descrição:</b>
+        <span [innerHTML]="documentSelect?.description"></span>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-12" style="background-color: white;">
+        <app-grid-files *ngIf="!loadingZip" [document]="documentSelect"></app-grid-files>
+        <br>
+        <app-document-comment [document]="documentSelect" *ngIf="documentSelect?.comments && !loadingZip"></app-document-comment>
+      </div>
+    </div>
   </div>
 
 </div>
