@@ -164,7 +164,8 @@ export class DocumentFormComponent extends CheckPermissoesFormComponent implemen
 
   afterSubmitSuccess(document: DocumentFullDTO, continuar: boolean): void {
     if (continuar) {
-      this.get(document.id);
+      //this.get(document.id);
+      this.router.navigate(['document', document.id]);
     } else {
       this.router.navigate(['document']);
     }

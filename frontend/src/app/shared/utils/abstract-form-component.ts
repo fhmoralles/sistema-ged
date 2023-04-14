@@ -15,7 +15,7 @@ export abstract class AbstractFormComponent extends OnDestroyMixin {
   }
 
   submit(continuar = false) {
-    console.log(continuar);
+
     if (isFormInvalid(this.form)) {
       this.message.warning('Dados Inválidos! Verifique os campos obrigatórios.');
       return;

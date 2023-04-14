@@ -33,9 +33,11 @@ export class GridFilesComponent implements OnInit {
   pdfPreview = false;
   videoPreview = false;
   historyPreview = false;
+  imagePreview = false;  
 
   pdfSrc: Blob;
   videoUrl: string;
+  imageUrl: string;
   documentFilePdf: DocumentFileParams;
 
   history: DocumentFileClickedDTO[];
@@ -57,8 +59,10 @@ export class GridFilesComponent implements OnInit {
     this.loading = true;
     this.createClickFile(documentFile.id)
 
-    if (documentFile.file.type === 'mp4' || documentFile.file.type === 'mov') {
-      this.generateTempLink(documentFile.file.objectKey);
+    if (documentFile.file.type === 'mp4' || documentFile.file.type === 'mov' ) {
+      this.videoTempLink(documentFile.file.objectKey);
+    } else if (documentFile.file.type === 'jpg' || documentFile.file.type === 'jpeg' || documentFile.file.type === 'png') {
+        this.imageTempLink(documentFile.file.objectKey);
     } else {
       this.storageService.getFile(documentFile.file.objectKey)
       .pipe()
@@ -134,6 +138,10 @@ export class GridFilesComponent implements OnInit {
     this.videoPreview = false;
   }
 
+  public closeImagePreview() {
+    this.imagePreview = false;
+  }
+
   public openHistoryPreview(res: any) {
     this.historyPreview = true;
   }
@@ -164,7 +172,7 @@ export class GridFilesComponent implements OnInit {
       });
   }
 
-  generateTempLink(keyToLink: string) {
+  videoTempLink(keyToLink: string) {
 
     const bucketParams = {
       Bucket: 'thinkproject',
@@ -178,6 +186,33 @@ export class GridFilesComponent implements OnInit {
         this.loading = false;
         this.videoPreview = true;
         this.pdfPreview = false;
+        this.imagePreview = false;
+        return url;
+      } catch (err) {
+        this.loading = false;
+        return '';
+      }
+    };
+    
+    run();
+  }
+
+  imageTempLink(keyToLink: string) {
+
+    const bucketParams = {
+      Bucket: 'thinkproject',
+      Key: keyToLink // 'video 2.mp4'
+    };
+
+    const run = async () => {
+      try {
+        const url = await getSignedUrl(s3Client, new GetObjectCommand(bucketParams), { expiresIn: 15 * 60 }); // Adjustable expiration.
+        //this.videoUrl = url;
+        this.imageUrl = url;
+        this.loading = false;
+        this.videoPreview = false;
+        this.pdfPreview = false;
+        this.imagePreview = true;
         return url;
       } catch (err) {
         this.loading = false;
@@ -189,7 +224,7 @@ export class GridFilesComponent implements OnInit {
   }
   
   isImage(url: any) {
-    return url.indexOf('.jpg') >= 0 || url.indexOf('.PNG') >= 0 || url.indexOf('.jpeg') >= 0;
+    return url.indexOf('.jpg') >= 0 || url.indexOf('.png') >= 0 || url.indexOf('.jpeg') >= 0;
   }
 
   isVideo(url: any) {

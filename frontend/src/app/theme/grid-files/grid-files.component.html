@@ -3,9 +3,9 @@
 <nz-spin [nzSpinning]="loading">
 
   <div class="row">
-    <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2" style="padding: 10px;" *ngFor="let documentfile of document.files">
-      <div class="col-12" style="background-color: white; text-align: center; padding: 10px;">
-        <nz-ribbon nzText="Novo" style="left: 0px; top: 0px" nzColor="yellow" *ngIf="checkIfFileWasClicked(documentfile.userClickIdList)"> </nz-ribbon>
+    <div class="col-xs-1 col-sm-1 col-md-1 col-lg-1" style="padding: 10px;" *ngFor="let documentfile of document.files">
+      <div class="col-12" style="background-color: white; text-align: center; padding: 10px; border: 1px solid lightgrey;">
+        <nz-ribbon nzText="Novo" style="left: 10px; top: -20px" nzColor="yellow" *ngIf="checkIfFileWasClicked(documentfile.userClickIdList)"> </nz-ribbon>
 
         <img *ngIf="isImage(documentfile.file.objectKey)" src="../../assets/images/img.png" style="width: 100%" />
         <img *ngIf="isDoc(documentfile.file.objectKey)" src="../../assets/images/doc.png" style="width: 100%" />
@@ -37,7 +37,7 @@
           style="margin-top: 10px;"
           (click)="documentHistory(documentfile.id)">
           <span nz-icon nzType="menu" nzTheme="outline"></span>
-          Historico de Leitura
+          Leitura
         </button>
       </div>
     </div>
@@ -136,6 +136,23 @@
 
 </nz-modal>
 <!-- VIDEO -->
+
+<!-- IMAGE -->
+<nz-modal
+  nzWidth="1024px"
+  [nzVisible]="imagePreview"
+  [nzContent]="modalContentImg"
+  [nzOkText]="'Fechar'"
+  (nzOnCancel)="closeImagePreview()">
+
+  <ng-template #modalContentImg>
+    <div>
+      <img [src]="imageUrl" style="width: 100%;" />
+    </div>
+  </ng-template>
+
+</nz-modal>
+<!-- IMAGE -->
 
 <!-- HISTORY -->
 <nz-modal
