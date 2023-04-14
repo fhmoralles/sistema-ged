@@ -14,7 +14,10 @@ import br.com.qualyvet.ged.user.User;
 import br.com.qualyvet.ged.user.UserService;
 import java.io.File;
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Iterator;
 import java.util.List;
+import java.util.Set;
 import java.util.stream.Collectors;
 import javax.enterprise.context.ApplicationScoped;
 import javax.inject.Inject;
@@ -152,14 +155,19 @@ public class DocumentService {
             throw new BusinessException("Atingiu o limite de 150mb em arquivos!");
         }
 
+        //Iterator<DocumentFile> iteFiles = document.getFiles().iterator();
         for (DocumentFile documentFile : document.getFiles()) {
+        //while(iteFiles.hasNext()) {
+            //DocumentFile documentFileItem = iteFiles.next();
             if (params.getSysFilesId().stream()
                     .filter(fileId -> fileId == documentFile.getFile().getId())
                     .collect(Collectors.toList()).isEmpty()) {
                 documentFileService.delete(documentFile.getId());
+                //iteFiles.remove();
             }
         }
 
+        document.getFiles().clear();
         params.getSysFilesId()
             .forEach(sysId -> documentFileService.createOrUpdate(document, sysId));
 

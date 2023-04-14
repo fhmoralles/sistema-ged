@@ -5,8 +5,10 @@ import java.util.List;
 import java.util.stream.Collectors;
 import javax.validation.constraints.NotNull;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 
 @Getter
+@NoArgsConstructor
 public class DocumentFileDTO implements Comparable<DocumentFileDTO> {
 
     @NotNull
@@ -16,11 +18,6 @@ public class DocumentFileDTO implements Comparable<DocumentFileDTO> {
     private SysFileDTO file;
 
     private List<Long> userClickIdList;
-
-    @Deprecated
-    public DocumentFileDTO() {
-        // Only for REST
-    }
 
     public DocumentFileDTO(DocumentFile documentFile) {
         this.id = documentFile.getId();
@@ -33,8 +30,8 @@ public class DocumentFileDTO implements Comparable<DocumentFileDTO> {
             .collect(Collectors.toList());
     }
 
-    public static DocumentFileDTO ofEntity(DocumentFile documentItem) {
-        return new DocumentFileDTO(documentItem);
+    public static DocumentFileDTO ofEntity(DocumentFile documentFile) {
+        return new DocumentFileDTO(documentFile);
     }
 
     public static List<DocumentFileDTO> ofEntities(List<DocumentFile> documentFiles) {

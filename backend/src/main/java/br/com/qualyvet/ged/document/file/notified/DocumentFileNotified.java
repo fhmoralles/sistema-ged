@@ -14,11 +14,13 @@ import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import javax.persistence.Table;
 import javax.validation.constraints.NotNull;
-import lombok.Data;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 
 @Entity
 @Table(name = "document_file_notified")
-@Data
+@Getter
+@NoArgsConstructor
 public class DocumentFileNotified implements BaseEntity<DocumentFileNotified>, Comparable<DocumentFileNotified> {
 
     @Id
@@ -38,9 +40,6 @@ public class DocumentFileNotified implements BaseEntity<DocumentFileNotified>, C
 
     @Column(name = "notified_at", nullable = true)
     private LocalDateTime notifiedAt;
-
-    public DocumentFileNotified() {
-    }
 
     public DocumentFileNotified(DocumentFile documentFile, User user) {
         this.documentFile = documentFile;

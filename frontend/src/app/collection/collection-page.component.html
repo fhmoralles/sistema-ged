@@ -107,20 +107,20 @@
       </div>
     </div>
 
-    <div class="row">
-      <div class="col-12" style="border: 1px solid;">
-        <b>Descrição:</b>
-        <span [innerHTML]="documentSelect?.description"></span>
+    <div class="row" style="margin-bottom: 10px;">
+      <div class="col-12">
+        <span [innerHTML]="documentSelect?.description | safeHtml"></span>
       </div>
     </div>
 
+    <app-grid-files *ngIf="!loadingZip" [document]="documentSelect"></app-grid-files>
+
     <div class="row">
-      <div class="col-12" style="background-color: white;">
-        <app-grid-files *ngIf="!loadingZip" [document]="documentSelect"></app-grid-files>
-        <br>
+      <div class="col-12">
         <app-document-comment [document]="documentSelect" *ngIf="documentSelect?.comments && !loadingZip"></app-document-comment>
       </div>
     </div>
+
   </div>
 
 </div>

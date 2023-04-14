@@ -71,7 +71,7 @@ public class SysFileService {
         String nameSysFile = getNameSysFile(file, name);
         SysFile sysFile = new SysFile(nameSysFile,
             storageService.getFileExtension(file.getFileName()),
-            fileSize, fileNameKey, userLogged);
+            (int)fileSize, fileNameKey, userLogged);
 
         return sysFileRepository.persist(sysFile);
     }
@@ -89,7 +89,7 @@ public class SysFileService {
         sysFile.update(
             nameSysFile,
             storageService.getFileExtension(file.getFileName()),
-            fileSize,
+            (int)fileSize,
             fileNameKey,
             userLogged
         );

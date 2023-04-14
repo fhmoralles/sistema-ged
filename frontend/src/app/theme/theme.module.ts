@@ -78,6 +78,7 @@ import { VgCoreModule } from '@videogular/ngx-videogular/core';
 import { VgControlsModule } from '@videogular/ngx-videogular/controls';
 import { VgOverlayPlayModule } from '@videogular/ngx-videogular/overlay-play';
 import { VgBufferingModule } from '@videogular/ngx-videogular/buffering';
+import { SafeHtmlPipe } from '../shared/pipes/safe-html.pipe';
 
 const publicComponents = [
   DashboardLayoutComponent,
@@ -92,7 +93,8 @@ const publicComponents = [
   FileUploadComponent,
   ImageUploadComponent,
   GridFilesComponent,
-  DocumentCommentComponent
+  DocumentCommentComponent,
+  SafeHtmlPipe
 ];
 
 const publicModules = [

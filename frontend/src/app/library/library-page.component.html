@@ -109,8 +109,7 @@
 
     <div class="row">
       <div class="col-12" style="border: 1px solid;">
-        <b>Descrição:</b>
-        <span [innerHTML]="documentSelect?.description"></span>
+        <span [innerHTML]="documentSelect?.description | safeHtml"></span>
       </div>
     </div>
 

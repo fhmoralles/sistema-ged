@@ -14,11 +14,14 @@ import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import javax.persistence.Table;
 import javax.validation.constraints.NotNull;
-import lombok.Data;
+
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 
 @Entity
 @Table(name = "document_file_clicked")
-@Data
+@Getter
+@NoArgsConstructor
 public class DocumentFileClicked implements BaseEntity<DocumentFileClicked>, Comparable<DocumentFileClicked> {
 
     @Id
@@ -38,9 +41,6 @@ public class DocumentFileClicked implements BaseEntity<DocumentFileClicked>, Com
 
     @Column(name = "clicked_at", nullable = true)
     private LocalDateTime clickedAt;
-
-    public DocumentFileClicked() {
-    }
 
     public DocumentFileClicked(DocumentFile documentFile, User user) {
         this.documentFile = documentFile;

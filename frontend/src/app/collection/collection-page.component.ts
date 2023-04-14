@@ -7,7 +7,7 @@ import { AuthService } from '../auth/auth.service'; import { CategoryDTO, Catego
 import { untilComponentDestroyed } from '@w11k/ngx-componentdestroyed';
 import { DocumentFilter, DocumentFullDTO, DocumentService } from '../document/document.service';
 import { Type } from '../user/user.service';
-;
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-collection-page',
@@ -192,6 +192,7 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
             this.createDirCategory(document.category);  
             this.openCategory(document.category, false);
             this.documentSelect = document;  
+            console.log(this.documentSelect);
           } else {
             this.message.error('Documento não pode ser acessado por esse usuário!');
             this.router.navigate(['collection']);

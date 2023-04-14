@@ -149,6 +149,7 @@ export class LibraryPageComponent extends CheckPermissoesPageComponent implement
           (document) => {
             this.loading = false;
             this.documentSelect = document;
+            console.log(this.documentSelect);
           },
           (e) => {
             this.loading = false;

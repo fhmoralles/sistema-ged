@@ -8,6 +8,8 @@ import br.com.qualyvet.ged.user.User;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+
+import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
@@ -57,8 +59,8 @@ public class Document implements BaseEntity<Document>, Comparable<Document> {
     @Column(name = "comments", nullable = true)
     private Boolean comments;
 
-    @OneToMany(fetch = FetchType.LAZY)
-    @JoinColumn(name = "document_id")
+    @OneToMany(fetch = FetchType.LAZY, mappedBy = "document")
+    //@JoinColumn(name = "document_id")
     private List<DocumentFile> files = new ArrayList<>();
 
     @NotNull

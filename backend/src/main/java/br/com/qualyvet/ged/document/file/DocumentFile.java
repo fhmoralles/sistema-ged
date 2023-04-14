@@ -5,9 +5,12 @@ import br.com.qualyvet.ged.document.file.clicked.DocumentFileClicked;
 import br.com.qualyvet.ged.document.file.notified.DocumentFileNotified;
 import br.com.qualyvet.ged.infra.persistence.repository.BaseEntity;
 import br.com.qualyvet.ged.sysfile.SysFile;
+
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
+
+import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
@@ -19,11 +22,11 @@ import javax.persistence.ManyToOne;
 import javax.persistence.OneToMany;
 import javax.persistence.Table;
 import javax.validation.constraints.NotNull;
-import lombok.Data;
+import lombok.Getter;
 
 @Entity
 @Table(name = "document_file")
-@Data
+@Getter
 public class DocumentFile implements BaseEntity<DocumentFile>, Comparable<DocumentFile> {
 
     @Id
@@ -47,11 +50,11 @@ public class DocumentFile implements BaseEntity<DocumentFile>, Comparable<Docume
     @Column(name = "notified_at", nullable = true)
     private LocalDateTime notifiedAt;
 
-    @OneToMany(fetch = FetchType.LAZY, mappedBy = "documentFile")
-    private List<DocumentFileNotified> notifiedList = new ArrayList<>();
+    @OneToMany(fetch = FetchType.EAGER, cascade = CascadeType.REMOVE, mappedBy = "documentFile")
+    private Set<DocumentFileNotified> notifiedList = new HashSet<>();
 
-    @OneToMany(fetch = FetchType.LAZY, mappedBy = "documentFile")
-    private List<DocumentFileClicked> clicksList = new ArrayList<>();
+    @OneToMany(fetch = FetchType.EAGER, cascade = CascadeType.REMOVE, mappedBy = "documentFile")
+    private Set<DocumentFileClicked> clicksList = new HashSet<>();
 
     public DocumentFile() {
     }
