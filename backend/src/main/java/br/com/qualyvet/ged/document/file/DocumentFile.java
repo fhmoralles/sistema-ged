@@ -5,11 +5,9 @@ import br.com.qualyvet.ged.document.file.clicked.DocumentFileClicked;
 import br.com.qualyvet.ged.document.file.notified.DocumentFileNotified;
 import br.com.qualyvet.ged.infra.persistence.repository.BaseEntity;
 import br.com.qualyvet.ged.sysfile.SysFile;
-
 import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
-
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
@@ -23,10 +21,12 @@ import javax.persistence.OneToMany;
 import javax.persistence.Table;
 import javax.validation.constraints.NotNull;
 import lombok.Getter;
+import lombok.Setter;
 
 @Entity
 @Table(name = "document_file")
 @Getter
+@Setter
 public class DocumentFile implements BaseEntity<DocumentFile>, Comparable<DocumentFile> {
 
     @Id

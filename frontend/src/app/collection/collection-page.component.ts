@@ -8,6 +8,7 @@ import { untilComponentDestroyed } from '@w11k/ngx-componentdestroyed';
 import { DocumentFilter, DocumentFullDTO, DocumentService } from '../document/document.service';
 import { Type } from '../user/user.service';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { ClientService } from '../client/client.service';
 
 @Component({
   selector: 'app-collection-page',
@@ -30,6 +31,9 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
   loading = false;
   loadingZip = false;
 
+  clients: any[] = [];
+  clientId: number = -1;
+
   constructor(
     protected message: NzMessageService,
     protected router: Router,
@@ -38,6 +42,7 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
     private categoryService: CategoryService,
     private documentService: DocumentService,
     public route: ActivatedRoute,
+    private clientService: ClientService
   ) {
     super();
   }
@@ -54,16 +59,14 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
       this.openDocumentLink(documentId);
     } else {
       this.listCategories();
+      this.searchClients();
     }
   }
 
   listCategories() {
-    const filters: CategoryFilter = {
-      search: this.search
-    };
 
     this.loading = true;
-    this.categoryService.listCollectionFirstLevel()
+    this.categoryService.listCollectionFirstLevel(this.clientId || -1)
       .pipe(untilComponentDestroyed(this))
       .subscribe(
         (categories) => {
@@ -74,6 +77,20 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
         },
         () => {
           this.loading = false;
+        }
+      );
+  }
+
+  searchClients() {
+    this.clientService.listActive({ search: '' })
+      .pipe(untilComponentDestroyed(this))
+      .subscribe(
+        (clients) => {
+          this.clients = clients.map(client => ({ label: client.socialName, value: client.id }));
+          console.log(this.clients);
+        },
+        () => {
+
         }
       );
   }
@@ -107,7 +124,6 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
           }
 
           this.directoryCategories.push(category);
-
           this.listDocuments(clearSelectDocument);
         },
         () => {
@@ -134,6 +150,7 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
       this.documentSelect = null;
     }
     if (this.categorySelected) {
+
       const filters: DocumentFilter = {
         search: this.search,
         categoryId: this.categorySelected?.id,
@@ -256,4 +273,7 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
       });
   }
 
+  filterCollectionClient() {
+    this.listCategories();
+  }
 }

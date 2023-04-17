@@ -65,9 +65,9 @@ public class CategoryResource {
     }
 
     @GET
-    @Path("/collection/first/level")
-    public List<CategoryBasicDTO> listCollectionFirstLevel() {
-        var categorys = categoryService.filterCollectionFirstLevel();
+    @Path("/collection/first/level/{clientId}")
+    public List<CategoryBasicDTO> listCollectionFirstLevel(@PathParam("clientId") long clienteId) {
+        var categorys = categoryService.filterCollectionFirstLevel(clienteId);
         return CategoryBasicDTO.ofEntities(categorys);
     }
 

@@ -4,20 +4,37 @@
       <div class="col">
         <h1 class="header-pretitle">
           <a (click)="backToInitialCategories()" style="color: inherit;"> Acervo </a>
-
           <span *ngFor="let category of directoryCategories">
             <a (click)="openCategory(category)" style="color: inherit;"> > {{category?.name}}</a>
           </span>
         </h1>
       </div>
-      <div class="col-auto hide-empty">
-        <ng-content select="[slot=right]"></ng-content>
+    </div>
+  </div>
+</div>
+
+<div class="header" [ngClass]="{'mb-0': true}" *ngIf="!categorySelected">
+  <div class="header-body" [ngClass]="{'pb-0': true, 'border-0': true}">
+    <div class="row align-items-end">
+      <div class="col-12">
+        <nz-divider></nz-divider>
+        Selecione o Cliente:<br>
+        <nz-select 
+          style="width: 100%;"
+          nzShowSearch 
+          nzAllowClear 
+          [nzOptions]="clients" 
+          [(ngModel)]="clientId" 
+          [ngModelOptions]="{ standalone: true }"
+          (ngModelChange)="filterCollectionClient()">
+        </nz-select>
       </div>
     </div>
   </div>
 </div>
 
 <nz-divider></nz-divider>
+
 <span *ngIf="categories?.length > 0 && documents?.length < 1">
   <h3> Pastas </h3>
 
@@ -115,11 +132,7 @@
 
     <app-grid-files *ngIf="!loadingZip" [document]="documentSelect"></app-grid-files>
 
-    <div class="row">
-      <div class="col-12">
-        <app-document-comment [document]="documentSelect" *ngIf="documentSelect?.comments && !loadingZip"></app-document-comment>
-      </div>
-    </div>
+    <app-document-comment [document]="documentSelect" *ngIf="documentSelect?.comments && !loadingZip"></app-document-comment>
 
   </div>
 

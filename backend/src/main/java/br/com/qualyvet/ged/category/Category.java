@@ -43,12 +43,12 @@ public class Category implements BaseEntity<Category>, Comparable<Category> {
     @JoinColumn(name = "category_hierarchy", nullable = true)
     private Category categoryHierarchy;
 
-    @OneToMany(fetch = FetchType.LAZY)
-    @JoinColumn(name = "category_hierarchy")
+    @OneToMany(fetch = FetchType.LAZY, mappedBy = "categoryHierarchy")
+    //@JoinColumn(name = "category_hierarchy")
     private List<Category> categoriesChilds = new ArrayList<>();
 
-    @OneToMany(fetch = FetchType.LAZY)
-    @JoinColumn(name = "category_id")
+    @OneToMany(fetch = FetchType.LAZY, mappedBy = "category")
+    //@JoinColumn(name = "category_id")
     private List<Document> documents = new ArrayList<>();
 
     @Deprecated

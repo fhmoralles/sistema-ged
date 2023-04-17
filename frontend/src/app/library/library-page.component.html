@@ -113,14 +113,9 @@
       </div>
     </div>
 
-    <div class="row">
-      <div class="col-12" style="background-color: white;">
-        <nz-spin class="spinclass" *ngIf="loadingZip" nzSimple nzTip="Estamos preparando os arquivos para download..."></nz-spin>
-        <app-grid-files *ngIf="!loadingZip" [document]="documentSelect"></app-grid-files>
-        <br>
-        <app-document-comment [document]="documentSelect" *ngIf="documentSelect?.comments && !loadingZip"></app-document-comment>
-      </div>
-    </div>
+    <app-grid-files *ngIf="!loadingZip" [document]="documentSelect"></app-grid-files>
+
+    <app-document-comment [document]="documentSelect" *ngIf="documentSelect?.comments && !loadingZip"></app-document-comment>
 
   </div>
 

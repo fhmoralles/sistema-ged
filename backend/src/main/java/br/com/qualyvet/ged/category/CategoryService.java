@@ -6,6 +6,8 @@ import br.com.qualyvet.ged.infra.exceptions.BusinessException;
 import br.com.qualyvet.ged.user.User;
 import br.com.qualyvet.ged.user.UserService;
 import br.com.qualyvet.ged.user.UserType;
+
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 import javax.enterprise.context.ApplicationScoped;
@@ -67,11 +69,14 @@ public class CategoryService {
         return false;
     }
 
-    public List<Category> filterCollectionFirstLevel() {
+    public List<Category> filterCollectionFirstLevel(Long clienteId) {
         User user = userService.findByIdOrThrow(this.user.getId());
         List<Long> clientIds;
 
-        if (!user.getType().equals(UserType.ADMIN)) {
+        if (clienteId != null && clienteId > 0) {
+            clientIds = new ArrayList<>();
+            clientIds.add(clienteId);
+        } else if (!user.getType().equals(UserType.ADMIN)) {
             clientIds = user.getClients().stream().map(c -> c.getClient().getId())
                 .collect(Collectors.toList());
         } else {
@@ -79,10 +84,11 @@ public class CategoryService {
         }
 
         return categoryRepository.filterAndCategoryHierarchyIsNull(new CategoryFilter(CategoryType.COLLECTION))
-            .stream().filter(c -> checkHasDocumentWithClient(c, clientIds)).collect(Collectors.toList());
+            .stream().filter(categoryFilter -> checkHasDocumentWithClient(categoryFilter, clientIds)).collect(Collectors.toList());
     }
 
     public List<Category> filterCollectionChildren(Long categoryId) {
+
         Category category = findByIdOrThrow(categoryId);
         User user = userService.findByIdOrThrow(this.user.getId());
         List<Long> clientIds;
@@ -95,10 +101,12 @@ public class CategoryService {
         }
 
         return category.getCategoriesChilds()
-            .stream().filter(c -> checkHasDocumentWithClient(c, clientIds)).collect(Collectors.toList());
+            .stream().filter(categoryFilter -> checkHasDocumentWithClient(categoryFilter, clientIds)).collect(Collectors.toList());
     }
 
     public Boolean checkHasDocumentWithClient(Category category, List<Long> clientIds) {
+        
+        System.out.println(clientIds);
         List<Document> documentsClientList = category.getDocuments()
             .stream()
             .filter(d -> clientIds != null
@@ -111,7 +119,7 @@ public class CategoryService {
             return true;
         } else {
             for (Category categoryChild : category.getCategoriesChilds()) {
-                if (checkHasDocument(categoryChild)) {
+                if (checkHasDocumentWithClient(categoryChild, clientIds)) {
                     return true;
                 }
             }
