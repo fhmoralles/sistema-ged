@@ -6,7 +6,6 @@ import br.com.qualyvet.ged.infra.exceptions.BusinessException;
 import br.com.qualyvet.ged.user.User;
 import br.com.qualyvet.ged.user.UserService;
 import br.com.qualyvet.ged.user.UserType;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -84,7 +83,9 @@ public class CategoryService {
         }
 
         return categoryRepository.filterAndCategoryHierarchyIsNull(new CategoryFilter(CategoryType.COLLECTION))
-            .stream().filter(categoryFilter -> checkHasDocumentWithClient(categoryFilter, clientIds)).collect(Collectors.toList());
+            .stream()
+            .filter(categoryFilter -> checkHasDocumentWithClient(categoryFilter, clientIds))
+            .collect(Collectors.toList());
     }
 
     public List<Category> filterCollectionChildren(Long categoryId) {
@@ -101,7 +102,9 @@ public class CategoryService {
         }
 
         return category.getCategoriesChilds()
-            .stream().filter(categoryFilter -> checkHasDocumentWithClient(categoryFilter, clientIds)).collect(Collectors.toList());
+            .stream()
+            .filter(categoryFilter -> checkHasDocumentWithClient(categoryFilter, clientIds))
+            .collect(Collectors.toList());
     }
 
     public Boolean checkHasDocumentWithClient(Category category, List<Long> clientIds) {
