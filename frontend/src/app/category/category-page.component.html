@@ -3,10 +3,23 @@
 
 <form nz-form nzLayout="vertical">
   <div class="row">
-    <div class="col-12 col-xl-8">
+    <div class="col-6 col-xl-6">
       <nz-form-item>
         <nz-form-label>Nome</nz-form-label>
         <input nz-input type="text" [(ngModel)]="search" [ngModelOptions]="{ standalone: true }" />
+      </nz-form-item>
+    </div>
+    <div class="col-md-2 col-lg-2">
+      <nz-form-item>
+        <nz-form-label>Tipo</nz-form-label>
+        <nz-form-control>
+          <nz-select 
+            [(ngModel)]="type" 
+            [nzOptions]="types" 
+            [ngModelOptions]="{ standalone: true }"
+            nzAllowClear>
+          </nz-select>
+        </nz-form-control>
       </nz-form-item>
     </div>
 

@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { untilComponentDestroyed } from '@w11k/ngx-componentdestroyed';
 import { Router } from '@angular/router';
 import { NzMessageService } from 'ng-zorro-antd/message';
-import { CategoryDTO, CategoryFilter, CategoryService } from './category.service';
+import { CategoryDTO, CategoryFilter, CategoryService, CategoryType } from './category.service';
 import { CheckPermissoesPageComponent } from '../shared/utils/check-permissoes-page-component.service';
 import { Location } from '@angular/common';
 import { AuthService } from '../auth/auth.service';
@@ -28,6 +28,13 @@ interface FlatNode {
 export class CategoryPageComponent extends CheckPermissoesPageComponent implements OnInit {
 
   search: string;
+
+  type: string;
+
+  types = [
+    { label: 'Acervo', value: CategoryType.COLLECTION },
+    { label: 'Biblioteca', value: CategoryType.LIBRARY }
+  ];
 
   loading = false;
   private transformer = (node: CategoryDTO, level: number): FlatNode => ({
@@ -77,6 +84,7 @@ export class CategoryPageComponent extends CheckPermissoesPageComponent implemen
 
 
   list() {
+    
     this.loading = true;
     this.categoryService.listFirstLevel({})
       .pipe(untilComponentDestroyed(this))
@@ -93,7 +101,14 @@ export class CategoryPageComponent extends CheckPermissoesPageComponent implemen
   filterTreeCategories(data: CategoryDTO[]) {
     const needsToExpanded = new Set<CategoryDTO>();
     const _filter = (node: CategoryDTO, result: CategoryDTO[]): CategoryDTO[] => {
-      if (node.name.search(this.search) !== -1) {
+      console.log('node')
+      console.log(node)
+      console.log('this.search');
+      console.log(this.search);
+      console.log('this.type');
+      console.log(this.type);
+
+      if (node.name.search(this.search) !== -1 && node.type === (this.type ? this.type : node.type)) {
         result.push(node);
         return result;
       }
@@ -174,6 +189,7 @@ export class CategoryPageComponent extends CheckPermissoesPageComponent implemen
 
   resetFilter() {
     this.search = '';
+    this.type = '';
     this.list();
   }
 
