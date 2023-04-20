@@ -54,10 +54,8 @@ public class DocumentNotificationMonitor {
 
     @Scheduled(cron = "{cron.expr.uploaded}")
     void notifyUploaed() {
-        LOG.info("notifyUploaed");
 
         List<DocumentFile> documentFilesForClients = documentFileService.filterUploadedAndNotNotifiedwithClient();
-        //List<Client> clients = clientService.filter(new ClientFilter());
         List<Client> clients = documentFilesForClients
                 .stream()
                 .filter(dfFilter -> !dfFilter.getDocument().getClient().getUsers().isEmpty())

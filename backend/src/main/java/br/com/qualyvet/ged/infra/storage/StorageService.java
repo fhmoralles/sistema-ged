@@ -210,7 +210,6 @@ public class StorageService {
                     .buildPutRequest(fileName),
                 RequestBody.fromFile(this.uploadToTemp(new ByteArrayInputStream(file.getBytes()))));
         if (putResponse != null) {
-            System.out.println(putResponse);
             return fileName;
         } else {
             throw new BusinessException("Não foi possível salvar o arquivo!");

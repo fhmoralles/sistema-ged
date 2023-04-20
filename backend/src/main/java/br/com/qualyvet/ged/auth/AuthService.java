@@ -63,7 +63,7 @@ public class AuthService {
         try {
             System.out.println(usuarioLogado.getId() + " -- " + usuarioLogado.getEmail());
         } catch (IllegalArgumentException e) {
-            System.out.println("ERRO");
+            e.printStackTrace();
         }
     }
 }

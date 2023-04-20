@@ -81,7 +81,6 @@ public class DocumentFileService {
     }
     
     public void delete(long documentFileId) {
-        System.out.println("DocumentFileService -> delete ->" + documentFileId);
         DocumentFile documentFile = findByIdOrThrow(documentFileId);
         documentFileRepository.delete(documentFile);
         fileService.delete(documentFile.getFile().getId());
@@ -91,7 +90,6 @@ public class DocumentFileService {
     public void deleteByDocument(long documentId) {
         List<DocumentFile> documentFileList = this.filterByDocument(documentId);
         for (DocumentFile documentFile : documentFileList) {
-            System.out.println("deleteByDocument -> documentFile -> " + documentFile.getId());
             documentFileRepository.delete(documentFile);
         }
     }

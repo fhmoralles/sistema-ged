@@ -63,7 +63,6 @@ public class DocumentRepository extends CrudEntityRepository<Document> {
             File folderToZip = new File("compress-me");
 
             files.stream().forEach(fileMatch -> {
-                System.out.println("Zipping file - " + fileMatch);
                 ZipArchiveEntry entryOne = new ZipArchiveEntry(fileMatch, fileMatch.toString());
                 try (FileInputStream fis = new FileInputStream(fileMatch)) {
                     archive.putArchiveEntry(entryOne);
