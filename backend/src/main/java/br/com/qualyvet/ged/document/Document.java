@@ -39,15 +39,15 @@ public class Document implements BaseEntity<Document>, Comparable<Document> {
     private String name;
 
     @NotBlank
-    @Column(name = "description", nullable = false)
+    @Column(name = "description", nullable = true)
     private String description;
 
     @NotBlank
-    @Column(name = "revision", nullable = false)
+    @Column(name = "revision", nullable = true)
     private String revision;
 
     @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "category_id", nullable = true)
+    @JoinColumn(name = "category_id", nullable = false)
     private Category category;
 
     @ManyToOne(fetch = FetchType.EAGER)
@@ -71,7 +71,7 @@ public class Document implements BaseEntity<Document>, Comparable<Document> {
     private LocalDateTime createdAt;
 
     @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "updated_By")
+    @JoinColumn(name = "updated_By", nullable = true)
     private User updatedBy;
 
     @Column(name = "updated_At", nullable = true)

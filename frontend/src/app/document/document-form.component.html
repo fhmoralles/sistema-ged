@@ -12,8 +12,14 @@
       <nz-form-item>
         <nz-form-label>Categoria</nz-form-label>
         <nz-form-control>
-          <nz-tree-select [nzExpandedKeys]="true" [nzNodes]="categories" nzShowSearch
-            nzPlaceHolder="Selecione a categoria" formControlName="categoryId"
+          <nz-tree-select 
+            [nzExpandedKeys]="'[]'"
+            [nzDefaultExpandAll]="false"
+            [nzVirtualHeight]="'300px'"
+            [nzNodes]="categories" 
+            nzShowSearch
+            nzPlaceHolder="Selecione a categoria" 
+            formControlName="categoryId"
             (ngModelChange)="changingSelectCategory()"></nz-tree-select>
         </nz-form-control>
       </nz-form-item>
