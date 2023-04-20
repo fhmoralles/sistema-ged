@@ -44,14 +44,17 @@ public class CategoryService {
     }
 
     public List<Category> filterLibraryFirstLevel() {
+        // .filter(c -> checkHasDocument(c))
         return categoryRepository.filterAndCategoryHierarchyIsNull(new CategoryFilter(CategoryType.LIBRARY))
-            .stream().filter(c -> checkHasDocument(c)).collect(Collectors.toList());
+            .stream().collect(Collectors.toList());
     }
 
     public List<Category> filterLibraryChildren(Long categoryId) {
+        
+        // .filter(c -> checkHasDocument(c))
         Category category = findByIdOrThrow(categoryId);
         return category.getCategoriesChilds()
-            .stream().filter(c -> checkHasDocument(c)).collect(Collectors.toList());
+            .stream().collect(Collectors.toList());
     }
 
     public Boolean checkHasDocument(Category category) {
