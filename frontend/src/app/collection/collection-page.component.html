@@ -62,10 +62,8 @@
       [nzShowPagination]="false">
       <thead>
         <tr>
-          <th width="80%">
-            Nome
-          </th>
-
+          <th width="40%">Nome</th>
+          <th width="40%">Cliente</th>
           <th width="20%">
             <input nz-input type="text" [(ngModel)]="search" placeholder="Buscar..."
               [ngModelOptions]="{ standalone: true }" (ngModelChange)="listDocuments()" />
@@ -75,6 +73,7 @@
       <tbody>
         <tr *ngFor="let data of table.data">
           <td>{{data.name}}</td>
+          <td>{{data.client?.socialName}}</td>
           <td>
             <button nz-button nzType="primary" (click)="openDocument(data.id)" z-tooltip nzTooltipTitle="Ver Arquivos"
               style="width: 100%;">
