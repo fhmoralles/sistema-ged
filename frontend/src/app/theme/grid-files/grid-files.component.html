@@ -1,4 +1,4 @@
-<nz-divider nzText="{{document.files.length}} arquivos"></nz-divider>
+<nz-divider nzText="{{document.files?.length}} arquivos"></nz-divider>
 
 <nz-spin [nzSpinning]="loading">
 
@@ -7,12 +7,18 @@
       <div class="col-12" style="background-color: white; text-align: center; padding: 10px; border: 1px solid lightgrey;">
         <nz-ribbon nzText="Novo" style="left: 10px; top: -20px" nzColor="yellow" *ngIf="checkIfFileWasClicked(documentfile.userClickIdList)"> </nz-ribbon>
 
-        <img *ngIf="isImage(documentfile.file.objectKey)" src="../../assets/images/img.png" style="width: 100%" />
-        <img *ngIf="isDoc(documentfile.file.objectKey)" src="../../assets/images/doc.png" style="width: 100%" />
-        <img *ngIf="isPdf(documentfile.file.objectKey)" src="../../assets/images/pdf.png" style="width: 100%" />
-        <img *ngIf="isExcel(documentfile.file.objectKey)" src="../../assets/images/excel.png" style="width: 100%" />
-        <img *ngIf="isFile(documentfile.file.objectKey)" src="../../assets/images/file.png" style="width: 100%" />
-        <img *ngIf="isVideo(documentfile.file.objectKey)" src="../../assets/images/video.png" style="width: 100%" />
+        <div>
+          <b><i>{{ documentfile.file.name + '.' + documentfile.file.type }}</i></b>
+        </div>
+
+        <div style="width: 50%; margin-left: 25%;">
+          <img *ngIf="isImage(documentfile.file.objectKey)" src="../../assets/images/img.png" style="width: 100%" />
+          <img *ngIf="isDoc(documentfile.file.objectKey)" src="../../assets/images/doc.png" style="width: 100%" />
+          <img *ngIf="isPdf(documentfile.file.objectKey)" src="../../assets/images/pdf.png" style="width: 100%" />
+          <img *ngIf="isExcel(documentfile.file.objectKey)" src="../../assets/images/excel.png" style="width: 100%" />
+          <img *ngIf="isFile(documentfile.file.objectKey)" src="../../assets/images/file.png" style="width: 100%" />
+          <img *ngIf="isVideo(documentfile.file.objectKey)" src="../../assets/images/video.png" style="width: 100%" />
+        </div>
   
         <button 
           nz-button 
@@ -53,58 +59,6 @@
       </div>
     </div>
   </div>
-    <!--
-    <div nz-card-grid class="col-2" style="text-align: center; border: 1px solid;" *ngFor="let documentfile of document.files">
-      
-      <nz-ribbon nzText="Novo" style="left: 10px; top: -30px" nzColor="yellow" *ngIf="checkIfFileWasClicked(documentfile.userClickIdList)"> </nz-ribbon>
-
-      <div>
-        <img *ngIf="isImage(documentfile.file.objectKey)" src="../../assets/images/img.png"
-          style="width: 100%" />
-
-        <img *ngIf="isDoc(documentfile.file.objectKey)" src="../../assets/images/doc.png"
-          style="width: 100%" />
-
-        <img *ngIf="isPdf(documentfile.file.objectKey)" src="../../assets/images/pdf.png"
-          style="width: 100%" />
-
-        <img *ngIf="isExcel(documentfile.file.objectKey)" src="../../assets/images/excel.png"
-          style="width: 100%" />
-
-        <img *ngIf="isFile(documentfile.file.objectKey)" src="../../assets/images/file.png"
-          style="width: 100%" />
-
-        <img *ngIf="isVideo(documentfile.file.objectKey)" src="../../assets/images/video.png"
-          style="width: 100%" />
-
-        <br>
-
-        <span>{{documentfile.file.name.substring(0, 22)}}<br></span>
-      </div>
-
-      <button 
-        nz-button 
-        class="btn-secondary" 
-        nzSize="small" 
-        style="margin-top: 10px;"
-        (click)="downLoadFile(documentfile)">
-        <span nz-icon nzType="download" nzTheme="outline"></span>
-        Download
-      </button>
-      <br>
-      <button 
-        *ngIf="showHistory()"
-        nz-button 
-        class="btn-secondary" 
-        nzSize="small" 
-        style="margin-top: 10px;"
-        (click)="documentHistory(documentfile.id)">
-        <span nz-icon nzType="menu" nzTheme="outline"></span>
-        Historico de Leitura
-      </button>
-
-    </div>
-    -->
 </nz-spin>
 
 <!-- PDF -->

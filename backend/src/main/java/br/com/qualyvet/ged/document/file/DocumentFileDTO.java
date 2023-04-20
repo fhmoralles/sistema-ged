@@ -1,6 +1,8 @@
 package br.com.qualyvet.ged.document.file;
 
 import br.com.qualyvet.ged.sysfile.SysFileDTO;
+
+import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 import javax.validation.constraints.NotNull;
@@ -37,6 +39,7 @@ public class DocumentFileDTO implements Comparable<DocumentFileDTO> {
     public static List<DocumentFileDTO> ofEntities(List<DocumentFile> documentFiles) {
         List<DocumentFileDTO> params = documentFiles.stream()
             .map(DocumentFileDTO::new).collect(Collectors.toList());
+        Collections.sort(params);
         return params;
     }
 
