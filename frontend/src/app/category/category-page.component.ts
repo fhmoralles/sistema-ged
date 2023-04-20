@@ -111,12 +111,11 @@ export class CategoryPageComponent extends CheckPermissoesPageComponent implemen
     const treeCategories = data.reduce((a, b) => _filter(b, a), [] as CategoryDTO[]);
 
     this.dataSource.setData(treeCategories);
-    this.treeControl.expandAll();
+    //this.treeControl.expandAll();
     this.selectListSelection.clear();
     this.categorySelected = null;
     this.loading = false;
   }
-
 
   selectCategoria(node: FlatNode) {
     this.selectListSelection.clear();
