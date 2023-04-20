@@ -112,6 +112,7 @@ export class CategoryFormComponent extends CheckPermissoesFormComponent implemen
   }
 
   buildCreateForm() {
+    this.categoryDad = null;  
     this.form = this.fb.group({
       name: [null, [Validators.required]],
       type: [this.categorySelected ? this.categorySelected.type : null, [Validators.required]],
@@ -158,16 +159,23 @@ export class CategoryFormComponent extends CheckPermissoesFormComponent implemen
   }
 
   afterSubmitSuccess(category: CategoryDTO, continuar: boolean): void {
+    console.log('afterSubmitSuccess');
+    console.log(category);
+    console.log(continuar);
     if (continuar) {
-      this.get(category.id);
+      //this.get(category.id);
+      //this.router.navigate(['category', 'new']);
+      //this.buildCreateForm();
+      this.category = null;
+      this.ngOnInit();
     } else {
       this.router.navigate(['category']);
     }
   }
 
   handlePreviousOrNext(categoryId: number) {
-    this.get(categoryId);
-    this.router.navigate(['category', categoryId]);
+    //this.get(categoryId);
+    this.router.navigate(['category', 'new']);
   }
 
   get(categoryId: number) {
@@ -251,9 +259,8 @@ export class CategoryFormComponent extends CheckPermissoesFormComponent implemen
 
   openModalFilesDocument(documentId: number) {
     this.modalFilesDocument = true;
-console.log(documentId)
-      this.loading = true;
-      this.documentService.get(documentId)
+    this.loading = true;
+    this.documentService.get(documentId)
         .pipe(untilComponentDestroyed(this))
         .subscribe(
           (document) => {
