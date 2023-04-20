@@ -13,4 +13,6 @@ public class CategoryParams {
 
     private Long categoryHierarchyId;
 
+    private Integer order;
+    
 }

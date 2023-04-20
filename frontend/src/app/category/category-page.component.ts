@@ -101,13 +101,6 @@ export class CategoryPageComponent extends CheckPermissoesPageComponent implemen
   filterTreeCategories(data: CategoryDTO[]) {
     const needsToExpanded = new Set<CategoryDTO>();
     const _filter = (node: CategoryDTO, result: CategoryDTO[]): CategoryDTO[] => {
-      console.log('node')
-      console.log(node)
-      console.log('this.search');
-      console.log(this.search);
-      console.log('this.type');
-      console.log(this.type);
-
       if (node.name.search(this.search) !== -1 && node.type === (this.type ? this.type : node.type)) {
         result.push(node);
         return result;

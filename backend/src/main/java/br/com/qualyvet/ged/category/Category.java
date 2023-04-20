@@ -19,10 +19,12 @@ import javax.persistence.Table;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Entity
 @Table(name = "category")
 @Data
+@NoArgsConstructor
 public class Category implements BaseEntity<Category>, Comparable<Category> {
 
     @Id
@@ -43,32 +45,30 @@ public class Category implements BaseEntity<Category>, Comparable<Category> {
     @JoinColumn(name = "category_hierarchy", nullable = true)
     private Category categoryHierarchy;
 
+    @Column(name = "\"order\"", nullable = false)
+    private Integer order;
+    
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "categoryHierarchy")
-    //@JoinColumn(name = "category_hierarchy")
     private List<Category> categoriesChilds = new ArrayList<>();
 
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "category")
-    //@JoinColumn(name = "category_id")
     private List<Document> documents = new ArrayList<>();
 
-    @Deprecated
-    protected Category() {
-        // Only for JPA
-    }
-
-    public Category(String name, CategoryType type, Category categoryHierarchy) {
+    public Category(String name, CategoryType type, Category categoryHierarchy, Integer order) {
         this.name = name;
         this.type = type;
         this.categoryHierarchy = categoryHierarchy;
+        this.order = order;
     }
 
-    public void update(String name, Category categoryHierarchy) {
+    public void update(String name, Category categoryHierarchy, Integer order) {
         this.name = name;
         this.categoryHierarchy = categoryHierarchy;
+        this.order = order;
     }
 
     @Override
     public int compareTo(Category o) {
-        return this.name.compareTo(o.getName());
+        return this.order.compareTo(o.getOrder());
     }
 }

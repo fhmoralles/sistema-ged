@@ -145,7 +145,8 @@ public class CategoryService {
         Category category = new Category(
             params.getName(),
             params.getType(),
-            categoryHierarchy
+            categoryHierarchy,
+            params.getOrder()
         );
 
         category = categoryRepository.persist(category);
@@ -168,7 +169,8 @@ public class CategoryService {
 
         category.update(
             params.getName(),
-            categoryHierarchy
+            categoryHierarchy,
+            params.getOrder()
         );
         return categoryRepository.persist(category);
     }

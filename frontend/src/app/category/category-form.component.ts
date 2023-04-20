@@ -116,6 +116,7 @@ export class CategoryFormComponent extends CheckPermissoesFormComponent implemen
     this.form = this.fb.group({
       name: [null, [Validators.required]],
       type: [this.categorySelected ? this.categorySelected.type : null, [Validators.required]],
+      order: [0, [Validators.required]],
       categoryHierarchyId: [this.categorySelected && !this.categorySelected.documents ? this.categorySelected.id : null, []],
     });
   }
@@ -124,6 +125,7 @@ export class CategoryFormComponent extends CheckPermissoesFormComponent implemen
     this.form = this.fb.group({
       name: [this.category?.name, [Validators.required]],
       type: [{ value: this.category?.type, disabled: true }, [Validators.required]],
+      order: [this.category?.order, [Validators.required]],
       categoryHierarchyId: [this.category?.categoryHierarchy?.id, []],
     });
 

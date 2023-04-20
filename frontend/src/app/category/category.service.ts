@@ -13,6 +13,7 @@ export interface CategoryDTO {
   id: number;
   name: string;
   type: CategoryType;
+  order: number;
   categoryHierarchy: CategoryDTO;
   children: CategoryDTO[];
   documents: DocumentBasicDTO[];
@@ -22,6 +23,7 @@ export interface CategoryDTO {
 export interface CategorySelectTreeDTO {
   key: number;
   title: string;
+  order: number;
   disabled: Boolean;
   children: CategorySelectTreeDTO[];
   documents: DocumentBasicDTO[];
@@ -30,6 +32,7 @@ export interface CategorySelectTreeDTO {
 export interface CategoryParams {
   name: string;
   type: CategoryType;
+  order: number;
   categoryHierarchyId: number;
 }
 

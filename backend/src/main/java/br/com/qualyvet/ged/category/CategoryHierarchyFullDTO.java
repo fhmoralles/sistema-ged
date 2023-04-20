@@ -1,16 +1,18 @@
 package br.com.qualyvet.ged.category;
 
 import br.com.qualyvet.ged.document.DocumentBasicDTO;
+import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 import lombok.Getter;
 
 @Getter
-public class CategoryHierarchyFullDTO {
+public class CategoryHierarchyFullDTO implements Comparable<CategoryHierarchyFullDTO> {
 
     public Long id;
     private String name;
     private String type;
+    private Integer order;
     private CategoryBasicDTO categoryHierarchy;
     private List<CategoryHierarchyFullDTO> children;
     private List<DocumentBasicDTO> documents;
@@ -21,6 +23,7 @@ public class CategoryHierarchyFullDTO {
         this.id = category.getId();
         this.name = category.getName();
         this.type = category.getType().toString();
+        this.order = category.getOrder();
 
         if (category.getCategoryHierarchy() != null) {
             this.categoryHierarchy = new
@@ -47,7 +50,16 @@ public class CategoryHierarchyFullDTO {
     }
 
     public static List<CategoryHierarchyFullDTO> ofEntities(List<Category> categorys) {
-        return categorys.stream().map(CategoryHierarchyFullDTO::new).collect(Collectors.toList());
+        List<CategoryHierarchyFullDTO> dtos = 
+                categorys.stream().map(CategoryHierarchyFullDTO::new).collect(Collectors.toList());
+        Collections.sort(dtos);
+        return dtos;
+        
+    }
+
+    @Override
+    public int compareTo(CategoryHierarchyFullDTO o) {
+        return this.getOrder().compareTo(o.getOrder());
     }
 
 }

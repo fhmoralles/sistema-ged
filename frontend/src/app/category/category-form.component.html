@@ -1,6 +1,6 @@
 <form nz-form nzLayout="vertical" [formGroup]="form">
   <div class="row">
-    <div class="col-md-12 col-lg-6">
+    <div class="col-md-8 col-lg-8">
       <nz-form-item>
         <nz-form-label>Nome</nz-form-label>
         <nz-form-control>
@@ -9,7 +9,7 @@
       </nz-form-item>
     </div>
 
-    <div class="col-md-12 col-lg-6">
+    <div class="col-md-2 col-lg-2">
       <nz-form-item>
         <nz-form-label>Tipo</nz-form-label>
         <nz-form-control>
@@ -19,6 +19,16 @@
         </nz-form-control>
       </nz-form-item>
     </div>
+
+    <div class="col-md-2 col-lg-2">
+      <nz-form-item>
+        <nz-form-label>Ordem</nz-form-label>
+        <nz-form-control>
+          <input type="number" nz-input formControlName="order" />
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+
   </div>
 
   <div class="row">
