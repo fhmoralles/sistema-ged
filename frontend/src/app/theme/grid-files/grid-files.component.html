@@ -3,7 +3,7 @@
 <nz-spin [nzSpinning]="loading">
 
   <div class="row">
-    <div class="col-xs-1 col-sm-1 col-md-1 col-lg-1" style="padding: 10px;" *ngFor="let documentfile of document.files">
+    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-2" style="padding: 10px;" *ngFor="let documentfile of document.files">
       <div class="col-12" style="background-color: white; text-align: center; padding: 10px; border: 1px solid lightgrey;">
         <nz-ribbon nzText="Novo" style="left: 10px; top: -20px" nzColor="yellow" *ngIf="checkIfFileWasClicked(documentfile.userClickIdList)"> </nz-ribbon>
 
@@ -20,12 +20,23 @@
           nzSize="small" 
           style="margin-top: 10px;"
           (click)="downLoadFile(documentfile)">
-          <span nz-icon nzType="download" nzTheme="outline"></span>
 
-          <span *ngIf="isImage(documentfile.file.objectKey)">Visualizar</span>
-          <span *ngIf="isDoc(documentfile.file.objectKey) || isExcel(documentfile.file.objectKey) || isFile(documentfile.file.objectKey)">Baixar</span>
-          <span *ngIf="isPdf(documentfile.file.objectKey)">Abrir</span>
-          <span *ngIf="isVideo(documentfile.file.objectKey)">Assistir</span>
+          <span *ngIf="isImage(documentfile.file.objectKey)">
+            <span nz-icon nzType="eye" nzTheme="outline"></span>
+            Visualizar
+          </span>
+          <span *ngIf="isDoc(documentfile.file.objectKey) || isExcel(documentfile.file.objectKey) || isFile(documentfile.file.objectKey)">
+            <span nz-icon nzType="download" nzTheme="outline"></span>
+            Baixar
+          </span>
+          <span *ngIf="isPdf(documentfile.file.objectKey)">
+            <span nz-icon nzType="eye" nzTheme="outline"></span>
+            Abrir
+          </span>
+          <span *ngIf="isVideo(documentfile.file.objectKey)">
+            <span nz-icon nzType="eye" nzTheme="outline"></span>
+            Assistir
+          </span>
   
         </button>
         <br>
