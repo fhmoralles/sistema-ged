@@ -1,7 +1,6 @@
 package br.com.qualyvet.ged.document.file;
 
 import br.com.qualyvet.ged.sysfile.SysFileDTO;
-
 import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
