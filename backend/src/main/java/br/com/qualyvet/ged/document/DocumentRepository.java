@@ -38,7 +38,7 @@ public class DocumentRepository extends CrudEntityRepository<Document> {
         }
 
         JPAQuery query = searchQuery(filters.getSearch(), DOCUMENT.name, DOCUMENT.category.name,
-            DOCUMENT.createdBy.name)
+                DOCUMENT.client.socialName, DOCUMENT.createdBy.name, DOCUMENT.updatedBy.name)
             .where(Queries.optional(DOCUMENT.category.id::eq, filters.getCategoryId()))
             .where(filters.getOnlyWithoutClient() != null
                 && filters.getOnlyWithoutClient() == true ? DOCUMENT.client.isNull() : null)

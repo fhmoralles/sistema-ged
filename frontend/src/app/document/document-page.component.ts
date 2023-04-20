@@ -43,6 +43,11 @@ export class DocumentPageComponent extends CheckPermissoesPageComponent implemen
   }
 
 
+  listFilter() {
+    this.pageIndex = 1;
+    this.list();
+}
+
   list() {
       const filters: DocumentFilter = {
         search: this.search,
