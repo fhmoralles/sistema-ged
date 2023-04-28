@@ -1,5 +1,6 @@
 package br.com.qualyvet.ged.client;
 
+import br.com.qualyvet.ged.client.subject.ClientSubject;
 import br.com.qualyvet.ged.infra.persistence.repository.BaseEntity;
 import br.com.qualyvet.ged.user.client.UserClient;
 import java.util.ArrayList;
@@ -88,6 +89,10 @@ public class Client implements BaseEntity<Client>, Comparable<Client> {
     @JoinColumn(name = "client_id")
     private List<UserClient> users = new ArrayList<>();
 
+    @OneToMany(fetch = FetchType.LAZY)
+    @JoinColumn(name = "client_id")
+    private List<ClientSubject> subjects = new ArrayList<>();
+    
     public Client(String socialName, String tradeName, ClientType clientType, String cnpjCpf,
                   String inspectionInfo, String cep, String address, String number,
                   String neighborhood, String city, String state, String complement,

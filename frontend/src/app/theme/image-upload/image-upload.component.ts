@@ -31,6 +31,8 @@ export class ImageUploadComponent implements OnInit {
   previewImage: string;
   previewVisible: boolean | false;
 
+  @Input() styleSelect = false;
+  
   constructor(
     private apiService: ApiService,
     protected message: NzMessageService) { }

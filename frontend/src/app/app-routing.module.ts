@@ -28,6 +28,8 @@ const routes: Routes = [
       { path: 'document', loadChildren: () => import('./document/document.module').then(m => m.DocumentModule) },
       { path: 'library', loadChildren: () => import('./library/library.module').then(m => m.LibraryModule) },
       { path: 'collection', loadChildren: () => import('./collection/collection.module').then(m => m.CollectionModule) },
+      { path: 'news', loadChildren: () => import('./news/news.module').then(m => m.NewsModule) },
+      { path: 'subject', loadChildren: () => import('./subject/subject.module').then(m => m.SubjectModule) },
     ]
   },
   { path: '**', redirectTo: '' },

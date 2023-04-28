@@ -11,6 +11,7 @@ import br.com.qualyvet.ged.document.file.notified.DocumentFileNotifiedService;
 import br.com.qualyvet.ged.infra.mail.EmailService;
 import br.com.qualyvet.ged.user.User;
 import br.com.qualyvet.ged.user.UserService;
+import br.com.qualyvet.ged.user.UserType;
 import io.quarkus.scheduler.Scheduled;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -66,6 +67,7 @@ public class DocumentNotificationMonitor {
             LOG.info("client.getId(): " + client.getId());
             Boolean allNotified = true;
             List<User> users = client.getUsers().stream()
+                    .filter(userMap -> userMap.getUser().getType() == UserType.CLIENT)
                     .map(userMap -> userMap.getUser())
                     .collect(Collectors.toList());
             
@@ -132,6 +134,7 @@ public class DocumentNotificationMonitor {
         List<Client> clients = clientService.filter(new ClientFilter());
         for (Client client : clients) {
             List<User> users = client.getUsers().stream()
+                    .filter(userMap -> userMap.getUser().getType() == UserType.CLIENT)
                     .map(userMap -> userMap.getUser())
                     .collect(Collectors.toList());
             List<Document> documentsList = documentService.filterByClient(client.getId());

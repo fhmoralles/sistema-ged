@@ -77,6 +77,24 @@
   </div>
 
   <div class="row">
+    <div
+      class="col-md-12 col-lg-12">
+      <nz-form-item>
+        <nz-form-label>Assuntos de interesse</nz-form-label>
+        <nz-form-control>
+          <nz-select
+            nzMode="multiple"
+            nzShowSearch
+            nzAllowClear
+            [nzOptions]="subjects"
+            formControlName="subjects"
+          ></nz-select>
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+  </div>
+
+  <div class="row">
     <div class="col-md-12 col-lg-4">
       <nz-form-item>
         <nz-form-label>CEP:</nz-form-label>

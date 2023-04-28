@@ -209,7 +209,6 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
             this.createDirCategory(document.category);  
             this.openCategory(document.category, false);
             this.documentSelect = document;  
-            console.log(this.documentSelect);
           } else {
             this.message.error('Documento não pode ser acessado por esse usuário!');
             this.router.navigate(['collection']);

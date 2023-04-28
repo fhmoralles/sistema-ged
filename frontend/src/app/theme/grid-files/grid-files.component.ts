@@ -2,23 +2,9 @@ import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { AuthService } from 'src/app/auth/auth.service';
 import { DocumentFileClickedDTO, DocumentFileParams, DocumentFullDTO, DocumentService } from 'src/app/document/document.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
-import { environment } from '../../../environments/environment';
-
-// https://docs.digitalocean.com/products/spaces/reference/s3-sdk-examples/
-// https://www.positronx.io/angular-video-player-using-ngx-videogular-with-customized-controls-example/
-import { S3 } from "@aws-sdk/client-s3";
 import { GetObjectCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
-
-const s3Client = new S3({
-  forcePathStyle: false, // Configures to use subdomain/virtual calling format.
-  endpoint: "https://nyc3.digitaloceanspaces.com/ged/" + environment.s3Name,
-  region: "us-east-1",
-  credentials: {
-    accessKeyId: 'CNQDCRSBVOW75UEAN5OY',
-    secretAccessKey: 'DP1f0xk4VJ/bpG7E7ioqVJsm/g9LJ7SdezIGoyPhASw'
-  }
-});
+import { s3Client } from 'src/environments/environment';
 
 @Component({
   selector: 'app-grid-files',

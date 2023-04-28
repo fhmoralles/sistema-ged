@@ -13,11 +13,6 @@ public class UserClientParams {
     @NotNull
     private Client client;
 
-    @Deprecated
-    public UserClientParams() {
-        // only for REST
-    }
-
     public UserClientParams(Client client) {
         this.client = client;
     }

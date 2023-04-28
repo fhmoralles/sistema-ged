@@ -1,0 +1,61 @@
+<form nz-form nzLayout="vertical" [formGroup]="form">
+  <div class="row">
+    <div class="col-md-12 col-lg-12">
+      <nz-form-item>
+        <nz-form-label>Nome</nz-form-label>
+        <nz-form-control>
+          <input
+            type="text"
+            minlength="1"
+            maxlength="255"
+            nz-input
+            formControlName="name"
+          />
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+  </div>
+
+  <div class="row" *ngIf="subject != null">
+    <div class="col-md-3 col-lg-3">
+      <nz-form-item style="font-size: 12px">
+        <b>Criado Em:</b>
+        <nz-form-control>
+          {{ subject.createdAt | brDateTime: true }}
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+    <div class="col-md-3 col-lg-3">
+      <nz-form-item style="font-size: 12px">
+        <b>Criado Por:</b>
+        <nz-form-control>
+          {{ subject.createdBy }}
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+    <div class="col-md-3 col-lg-3">
+      <nz-form-item style="font-size: 12px">
+        <b>Atualizado Em:</b>
+        <nz-form-control>
+          {{ subject.updatedAt | brDateTime: true }}
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+    <div class="col-md-3 col-lg-3">
+      <nz-form-item style="font-size: 12px">
+        <b>Atualizado Por:</b>
+        <nz-form-control>
+          {{ subject.updatedBy }}
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+  </div>
+  <app-form-footer
+    [loading]="loading"
+    [objectId]="subject?.id"
+    className="Subject"
+    (goBack)="handleGoBack()"
+    (previousOrNext)="handlePreviousOrNext($event)"
+    (buttonSubmitEmit)="submit($event)"
+  ></app-form-footer>
+</form>

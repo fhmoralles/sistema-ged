@@ -1,0 +1,127 @@
+<form nz-form nzLayout="vertical" [formGroup]="form">
+  <div class="row">
+    <div class="col-md-12 col-lg-12">
+      <nz-form-item>
+        <nz-form-label>Título</nz-form-label>
+        <nz-form-control>
+          <input
+            type="text"
+            minlength="1"
+            maxlength="255"
+            nz-input
+            formControlName="title"
+          />
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-12 col-lg-6">
+      <nz-form-item>
+        <nz-form-label>Descrição</nz-form-label>
+        <nz-form-control>
+          <div [ngxSummernote]="configPt" formControlName="description"></div>
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+    <div class="col-md-12 col-lg-6">
+      <div class="row">
+        <div class="col-md-12 col-lg-12">
+          <nz-form-label>Imagem</nz-form-label>
+          <nz-form-control>
+            <app-image-upload
+              #imageUploadCompProfile
+              [styleSelect]="true"
+              (fileChange)="fileImageChange($event)"
+              [initialImageUrl]="this.news?.image"
+            >
+            </app-image-upload>
+          </nz-form-control>
+          <img [src]="imageUrl" style="max-width: 100%;" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div
+      class="col-md-12 col-lg-12">
+      <nz-form-item>
+        <nz-form-label>Assuntos relacionados</nz-form-label>
+        <nz-form-control>
+          <nz-select
+            nzMode="multiple"
+            nzShowSearch
+            nzAllowClear
+            [nzOptions]="subjects"
+            formControlName="subjects"
+            (ngModelChange)="searchClients(true)"
+          ></nz-select>
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+  </div>
+  
+  <div class="row">
+    <div
+      class="col-md-12 col-lg-12">
+      <nz-form-item>
+        <nz-form-label>Clientes</nz-form-label>
+        <nz-form-control>
+          <nz-select
+            nzMode="multiple"
+            nzShowSearch
+            nzAllowClear
+            [nzOptions]="clients"
+            formControlName="clients"
+          ></nz-select>
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+  </div>
+
+  <div class="row" *ngIf="news != null">
+    <div class="col-md-3 col-lg-3">
+      <nz-form-item style="font-size: 12px">
+        <b>Criado Em:</b>
+        <nz-form-control>
+          {{ news.createdAt | brDateTime: true }}
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+    <div class="col-md-3 col-lg-3">
+      <nz-form-item style="font-size: 12px">
+        <b>Criado Por:</b>
+        <nz-form-control>
+          {{ news.createdBy }}
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+    <div class="col-md-3 col-lg-3">
+      <nz-form-item style="font-size: 12px">
+        <b>Atualizado Em:</b>
+        <nz-form-control>
+          {{ news.updatedAt | brDateTime: true }}
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+    <div class="col-md-3 col-lg-3">
+      <nz-form-item style="font-size: 12px">
+        <b>Atualizado Por:</b>
+        <nz-form-control>
+          {{ news.updatedBy }}
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+  </div>
+  
+  <app-form-footer
+    [loading]="loading"
+    [objectId]="news?.id"
+    className="News"
+    (goBack)="handleGoBack()"
+    (previousOrNext)="handlePreviousOrNext($event)"
+    (buttonSubmitEmit)="submit($event)"
+  ></app-form-footer>
+</form>
