@@ -2,6 +2,7 @@ package br.com.qualyvet.ged.news;
 
 import br.com.qualyvet.ged.auth.CurrentUser;
 import br.com.qualyvet.ged.infra.exceptions.BusinessException;
+import br.com.qualyvet.ged.infra.storage.StorageService;
 import br.com.qualyvet.ged.infra.util.PaginationDTO;
 import br.com.qualyvet.ged.news.client.NewsClientService;
 import br.com.qualyvet.ged.user.User;
@@ -28,6 +29,9 @@ public class NewsService {
     @CurrentUser
     User user;
     
+    @Inject
+    StorageService storageService;
+    
     public News findByIdOrThrow(long newsId) {
         return newsRepository.findByIdOptional(newsId)
             .orElseThrow(() -> new BusinessException("Usuário não encontrado"));
@@ -52,9 +56,15 @@ public class NewsService {
         News news = new News(
             params.getTitle(),
             params.getDescription(),
+            params.getImage(),
             newsLogged
         );
 
+        if (params.getImageFile() != null) {
+            news.setImage(storageService
+                .createImageFile(params.getImageFile()));
+        }
+        
         news = newsRepository.persist(news);
         extractedUpdateReferences(params, news);
 
@@ -73,11 +83,17 @@ public class NewsService {
         news.update(
             params.getTitle(),
             params.getDescription(),
+            params.getImage(),
             newsLogged
         );
         extractedUpdateReferences(params, news);
 
-        return newsRepository.persist(news);
+        if (params.getImageFile() != null) {
+            news.setImage(storageService
+                .createImageFile(params.getImageFile()));
+        }
+        
+        return newsRepository.merge(news);
     }
 
     private void extractedUpdateReferences(NewsParams params, News news) {

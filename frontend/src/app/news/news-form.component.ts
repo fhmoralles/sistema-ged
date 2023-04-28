@@ -7,11 +7,10 @@ import { CheckPermissoesFormComponent } from '../shared/utils/check-permissoes-f
 import { AuthService } from '../auth/auth.service';
 import { Location } from '@angular/common';
 import { untilComponentDestroyed } from '@w11k/ngx-componentdestroyed';
-import { passwordConfirmationValidation } from 'src/app/shared/utils/form-validators';
 import { Client, ClientService } from '../client/client.service';
-import { SysFileService } from '../shared/services/sys-file.service';
-import { FileUploadComponent } from '../theme/file-upload/file-upload.component';
-import { PasswordGeneratorService } from '../shared/utils/password-generator.service';
+import { GetObjectCommand } from "@aws-sdk/client-s3";
+import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
+import { s3Client } from 'src/environments/environment';
 
 @Component({
   selector: 'app-news-form',
@@ -25,6 +24,8 @@ export class NewsFormComponent extends CheckPermissoesFormComponent implements O
   companies: any[] = [];
   clients: any[] = [];
   clientsAux: Client[] = [];
+
+  imageUrl = '';
 
   constructor(
     private newsService: NewsService,
@@ -81,11 +82,11 @@ export class NewsFormComponent extends CheckPermissoesFormComponent implements O
     this.form = this.fb.group({
       title: [this.news?.title, [Validators.required]],
       description: [this.news?.description, [Validators.required]],
-      image: [this.news?.image, []],
+      image: [null, []],
       clients: [this.news?.clients, []],
     });
 
-    //
+    this.generateImageLink(this.news?.image);
     this.cdr.detectChanges();
   }
 
@@ -104,9 +105,7 @@ export class NewsFormComponent extends CheckPermissoesFormComponent implements O
   doSubmit() {
 
     const params = {
-      ...this.form.value,
-      passwordConfirmation: undefined,
-      lastLogin: undefined
+      ...this.form.value
     };
 
     if (this.isCreating) {
@@ -125,33 +124,7 @@ export class NewsFormComponent extends CheckPermissoesFormComponent implements O
   }
 
   handlePreviousOrNext(newsId: number) {
-    //this.get(newsId);
     this.router.navigate(['news']);
-  }
-
-  // handleSelectCompany() {
-  //   if (this.form.get('type')?.value === 'COMPANY') {
-  //     this.clients = [];
-
-  //     if (!this.isCreating && this.form.controls.companies.value != null) {
-  //       const clientsFromNews = this.news?.clients;
-  //       this.filterClientsWhenSelectCompany();
-  //       this.form.controls.clients.setValue(clientsFromNews);
-  //     }
-  //   }
-  // }
-
-  handleSelectTipo() {
-    //  this.handleSelectCompany();
-    const clientType = this.form.get('type')?.value === 'CUSTOMER';
-
-    if ((this.clients.length === 0 && clientType) || clientType) {
-      this.searchClients();
-    }
-  }
-
-  addClientsFromSelectedCompany() {
-    this.form.controls.clients.setValue(this.clients.map(client => client.value));
   }
 
   get(newsId: number) {
@@ -170,6 +143,32 @@ export class NewsFormComponent extends CheckPermissoesFormComponent implements O
           this.message.error(e.message);
         }
       );
+  }
+
+  fileImageChange(file: File | null) {
+    this.form.controls.image.setValue(file);
+   // this.beforeUpload(file, 1);
+  }
+
+  generateImageLink(objectKey: any) {
+
+    const bucketParams = {
+      Bucket: 'thinkproject',
+      Key: objectKey // 'video 2.mp4'
+    };
+
+    const run = async () => {
+      try {
+        const url = await getSignedUrl(s3Client, new GetObjectCommand(bucketParams), { expiresIn: 15 * 60 }); // Adjustable expiration.
+        this.imageUrl = url;
+        return url;
+      } catch (err) {
+        this.loading = false;
+        return '';
+      }
+    };
+    
+    run();
   }
 
 }

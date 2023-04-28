@@ -60,18 +60,20 @@ public class News implements BaseEntity<News>, Comparable<News> {
     @Column(name = "updated_at", nullable = true)
     private LocalDateTime updatedAt;
     
-    public News(String title, String description, User createdBy) {
+    public News(String title, String description, String image, User createdBy) {
         this.title = title;
         this.description = description;
+        this.image = image;
         this.createdBy = createdBy;
         this.createdAt = LocalDateTime.now();
         this.updatedBy = createdBy;
         this.updatedAt = LocalDateTime.now();
     }
 
-    public void update(String title, String description, User updatedBy) {
+    public void update(String title, String description, String image, User updatedBy) {
         this.title = title;
         this.description = description;
+        this.image = image;
         this.updatedBy = updatedBy;
         this.updatedAt = LocalDateTime.now();
     }

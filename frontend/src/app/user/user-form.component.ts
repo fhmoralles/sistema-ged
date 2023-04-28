@@ -157,50 +157,12 @@ export class UserFormComponent extends CheckPermissoesFormComponent implements O
     this.router.navigate(['user', userId]);
   }
 
-  // handleSelectCompany() {
-  //   if (this.form.get('type')?.value === 'COMPANY') {
-  //     this.clients = [];
-
-  //     if (!this.isCreating && this.form.controls.companies.value != null) {
-  //       const clientsFromUser = this.user?.clients;
-  //       this.filterClientsWhenSelectCompany();
-  //       this.form.controls.clients.setValue(clientsFromUser);
-  //     }
-  //   }
-  // }
-
   handleSelectTipo() {
-    //  this.handleSelectCompany();
     const clientType = this.form.get('type')?.value === 'CUSTOMER';
 
     if ((this.clients.length === 0 && clientType) || clientType) {
       this.searchClients();
     }
-  }
-
-  // filterClientsWhenSelectCompany() {
-
-  //   const selectedCompanyId = this.form.value.companyId;
-  //   const currentClients: any[] = [];
-
-  //   this.form.controls.clients.setValue(null);
-  //   this.clients = [];
-
-  //   this.clientsAux.forEach(client => {
-  //     client.companyIdList.forEach(companyId => {
-  //       if (selectedCompanyId === companyId) {
-  //         if (!currentClients.includes(client)) {
-  //           currentClients.push(client);
-  //         }
-  //       }
-  //     });
-  //   });
-
-  //   this.clients = currentClients.map(client => ({ label: client.name, value: client.id }));
-  // }
-
-  addClientsFromSelectedCompany() {
-    this.form.controls.clients.setValue(this.clients.map(client => client.value));
   }
 
   get typeForm(): Type | null {
@@ -209,15 +171,6 @@ export class UserFormComponent extends CheckPermissoesFormComponent implements O
     }
     return this.form.controls.type.value;
   }
-
-
-  // getMenuLabel(menu: string) {
-  //   const menusLabelFiltered = this.menusLabel.filter(menuLabel => menuLabel.value === menu);
-  //   if (menusLabelFiltered.length > 0) {
-  //     return menusLabelFiltered[0].label;
-  //   }
-  //   return menu;
-  // }
 
   get(userId: number) {
     this.loading = true;

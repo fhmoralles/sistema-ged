@@ -83,7 +83,7 @@ public class ClientService {
                 .createImageFile(params.getImageFile()));
         }
 
-        return clientRepository.persist(client);
+        return clientRepository.merge(client);
     }
 
     public void delete(long clientId) {

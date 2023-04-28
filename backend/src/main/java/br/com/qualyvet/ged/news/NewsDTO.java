@@ -12,6 +12,7 @@ public class NewsDTO {
     public Long id;
     private String title;
     private String description;
+    private String image;
 
     private List<Long> clients = new ArrayList<>();
 
@@ -24,6 +25,7 @@ public class NewsDTO {
         this.id = news.getId();
         this.title = news.getTitle();
         this.description = news.getDescription();
+        this.image = news.getImage();
         
         if (news.getClients() != null) {
             this.clients = news.getClients()

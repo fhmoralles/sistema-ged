@@ -3,6 +3,12 @@ import { ApiService } from '../shared/services/api.service';
 import { Observable } from 'rxjs';
 import { PaginationDTO, PaginationFilter } from '../theme/crud-table/crud-table.component';
 
+export function appendUtf8JsonObject(formData: FormData, key: string, jsonObject: any) {
+  formData.append(key, new Blob([JSON.stringify(jsonObject)], {
+    type: 'application/json;charset=UTF-8'
+  }));
+}
+
 export interface NewsDTO {
   id: number;
   title: string;
@@ -18,6 +24,7 @@ export interface NewsDTO {
 export interface NewsParams {
   title: string;
   description: string;
+  image: string;
 }
 
 export interface NewsFilter extends PaginationFilter {
@@ -44,12 +51,40 @@ export class NewsService {
     return this.apiService.get<NewsDTO>(`news/${newsId}`);
   }
 
-  public create(params: NewsParams): Observable<NewsDTO> {
-    return this.apiService.post<NewsDTO>(`news`, params);
+  public create({image, ...rest}: NewsParams): Observable<NewsDTO> {
+
+    let params: any = {
+      ...rest,
+    };
+
+    const formData = new FormData();
+
+    if (image != null) {
+      formData.append('image', image);
+      params = { ...params, image: 'image' };
+    }
+
+    appendUtf8JsonObject(formData, 'news', params);
+
+    return this.apiService.post<NewsDTO>(`news`, formData);
   }
 
-  public update(newsId: number, params: NewsParams): Observable<NewsDTO> {
-    return this.apiService.put<NewsDTO>(`news/${newsId}`, params);
+  public update(newsId: number, {image, ...rest}: NewsParams): Observable<NewsDTO> {
+
+    let params: any = {
+      ...rest,
+    };
+
+    const formData = new FormData();
+
+    if (image != null) {
+      formData.append('image', image);
+      params = { ...params, image: 'image' };
+    }
+
+    appendUtf8JsonObject(formData, 'news', params);
+
+    return this.apiService.put<NewsDTO>(`news/${newsId}`, formData);
   }
 
   public delete(newsId: number) {

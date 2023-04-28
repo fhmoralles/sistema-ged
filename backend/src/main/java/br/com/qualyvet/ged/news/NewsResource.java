@@ -1,5 +1,7 @@
 package br.com.qualyvet.ged.news;
 
+import br.com.qualyvet.ged.infra.jaxrs.upload.ByteArrayFile;
+import br.com.qualyvet.ged.infra.jaxrs.upload.MultipartFormData;
 import br.com.qualyvet.ged.infra.util.PaginationDTO;
 import java.util.List;
 import javax.enterprise.context.RequestScoped;
@@ -51,14 +53,22 @@ public class NewsResource {
     }
 
     @POST
-    public NewsDTO create(@Valid NewsParams params) {
+    @Consumes("multipart/form-data")
+    public NewsDTO create(MultipartFormData formData) {
+        NewsParams params = formData.getFromJson("news", NewsParams.class);
+        params.setImageFile(extractedImageFile(params.getImage(), formData));
+        
         var news = newsService.create(params);
         return NewsDTO.ofEntity(news);
     }
 
     @PUT
     @Path("/{id}")
-    public NewsDTO update(@PathParam("id") long newsId, @Valid NewsParams params) {
+    @Consumes("multipart/form-data")
+    public NewsDTO update(@PathParam("id") long newsId, MultipartFormData formData) {
+        NewsParams params = formData.getFromJson("news", NewsParams.class);
+        params.setImageFile(extractedImageFile(params.getImage(), formData));
+        
         var news = newsService.update(newsId, params);
         return NewsDTO.ofEntity(news);
     }
@@ -69,4 +79,12 @@ public class NewsResource {
         newsService.delete(newsId);
     }
 
+    private ByteArrayFile extractedImageFile(String imagemPath, MultipartFormData formData) {
+        if (imagemPath != null && formData.hasKey(imagemPath)) {
+            ByteArrayFile file = formData.getFile(imagemPath);
+            return file;
+        }
+        return null;
+    }
+    
 }

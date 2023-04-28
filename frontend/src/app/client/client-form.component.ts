@@ -7,8 +7,6 @@ import { CheckPermissoesFormComponent } from '../shared/utils/check-permissoes-f
 import { AuthService } from '../auth/auth.service';
 import { Location } from '@angular/common';
 import { untilComponentDestroyed } from '@w11k/ngx-componentdestroyed';
-import { SysFileService } from '../shared/services/sys-file.service';
-import { NzUploadFile } from 'ng-zorro-antd/upload';
 import { isFormInvalid } from '../shared/utils/form-utils';
 import { ServiceError } from '../shared/services/api.service';
 import { AddressService } from '../address/address.service';

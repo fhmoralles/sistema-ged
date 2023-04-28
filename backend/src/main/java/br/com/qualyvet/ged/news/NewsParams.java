@@ -1,5 +1,7 @@
 package br.com.qualyvet.ged.news;
 
+import br.com.qualyvet.ged.infra.jaxrs.upload.ByteArrayFile;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import java.util.ArrayList;
 import java.util.List;
 import javax.validation.constraints.NotBlank;
@@ -13,6 +15,11 @@ public class NewsParams {
 
     private String description;
 
+    private String image;
+    
     private List<Long> clients = new ArrayList<>();
 
+    @JsonIgnore
+    private ByteArrayFile imageFile;
+    
 }
