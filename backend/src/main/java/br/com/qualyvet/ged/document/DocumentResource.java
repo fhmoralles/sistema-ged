@@ -94,5 +94,5 @@ public class DocumentResource {
         response.header("Content-Disposition", "attachment;filename=" + fileZiped.getName());
         return response.build();
     }
-    
+
 }
