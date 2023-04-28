@@ -48,6 +48,25 @@
     <div
       class="col-md-12 col-lg-12">
       <nz-form-item>
+        <nz-form-label>Assuntos relacionados</nz-form-label>
+        <nz-form-control>
+          <nz-select
+            nzMode="multiple"
+            nzShowSearch
+            nzAllowClear
+            [nzOptions]="subjects"
+            formControlName="subjects"
+            (ngModelChange)="searchClients(true)"
+          ></nz-select>
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+  </div>
+  
+  <div class="row">
+    <div
+      class="col-md-12 col-lg-12">
+      <nz-form-item>
         <nz-form-label>Clientes</nz-form-label>
         <nz-form-control>
           <nz-select

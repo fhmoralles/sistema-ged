@@ -5,7 +5,33 @@
 </app-page-header>
 
 <div style="background: #ECECEC;padding:30px;">
-  <div nz-row [nzGutter]="8">
+  <div nz-row [nzGutter]="12">
+    <div nz-col [nzSpan]="12" *ngFor="let data of news">
+      <nz-card [nzTitle]="data.title" [nzExtra]="extraTemplate">
+        <div class="row">
+          <div class="col-12">
+            <span [innerHTML]="data?.description | safeHtml"></span><br>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-12">
+            <img [src]="images[data.id]" style="width: 100%;" />
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-6">
+            Criado por: {{ data.createdBy }}
+          </div>
+          <div class="col-6">
+            Criado em: {{ data.createdAt | brDate }}
+          </div>
+        </div>
+      </nz-card>
+      <ng-template #extraTemplate>
+        <a (click)="markRead(data)">Marcar como lido</a>
+      </ng-template>      
+    </div>
+    <!--
     <div nz-col [nzSpan]="8">
       <nz-card nzTitle="Card title">
         <p>Card content</p>
@@ -16,10 +42,6 @@
         <p>Card content</p>
       </nz-card>
     </div>
-    <div nz-col [nzSpan]="8">
-      <nz-card nzTitle="Card title">
-        <p>Card content</p>
-      </nz-card>
-    </div>
+    -->
   </div>
 </div>

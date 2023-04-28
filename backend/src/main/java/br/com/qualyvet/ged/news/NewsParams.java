@@ -18,6 +18,7 @@ public class NewsParams {
     private String image;
     
     private List<Long> clients = new ArrayList<>();
+    private List<Long> subjects = new ArrayList<>();
 
     @JsonIgnore
     private ByteArrayFile imageFile;

@@ -2,6 +2,8 @@ package br.com.qualyvet.ged.news;
 
 import br.com.qualyvet.ged.infra.persistence.repository.BaseEntity;
 import br.com.qualyvet.ged.news.client.NewsClient;
+import br.com.qualyvet.ged.news.read.NewsRead;
+import br.com.qualyvet.ged.news.subject.NewsSubject;
 import br.com.qualyvet.ged.user.User;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -42,10 +44,6 @@ public class News implements BaseEntity<News>, Comparable<News> {
     @Column(name = "image", nullable = false)
     private String image;
 
-    @OneToMany(fetch = FetchType.LAZY)
-    @JoinColumn(name = "news_id")
-    private List<NewsClient> clients = new ArrayList<>();
-
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "created_by", nullable = true)
     private User createdBy;
@@ -59,6 +57,18 @@ public class News implements BaseEntity<News>, Comparable<News> {
 
     @Column(name = "updated_at", nullable = true)
     private LocalDateTime updatedAt;
+
+    @OneToMany(fetch = FetchType.LAZY)
+    @JoinColumn(name = "news_id")
+    private List<NewsClient> clients = new ArrayList<>();
+
+    @OneToMany(fetch = FetchType.LAZY)
+    @JoinColumn(name = "news_id")
+    private List<NewsSubject> subjects = new ArrayList<>();
+
+    @OneToMany(fetch = FetchType.LAZY)
+    @JoinColumn(name = "news_id")
+    private List<NewsRead> reads = new ArrayList<>();
     
     public News(String title, String description, String image, User createdBy) {
         this.title = title;

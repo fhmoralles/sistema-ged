@@ -15,6 +15,7 @@ export interface NewsDTO {
   description: string;
   image: string;
   clients: number[];
+  subjects: number[];
   createdBy: string;
   createdAt: Date;
   updatedBy: string;
@@ -43,12 +44,20 @@ export class NewsService {
     return this.apiService.get<NewsDTO[]>('news', filters);
   }
 
+  public listForDashboard(): Observable<NewsDTO[]> {
+    return this.apiService.get<NewsDTO[]>('news/dashboard');
+  }
+
   public listPagination(filters: NewsFilter): Observable<PaginationDTO> {
     return this.apiService.get<PaginationDTO>('news/paginated', filters);
   }
 
   public get(newsId: number): Observable<NewsDTO> {
     return this.apiService.get<NewsDTO>(`news/${newsId}`);
+  }
+
+  public markRead(newsId: number): Observable<void> {
+    return this.apiService.put<void>(`news/read/${newsId}`);
   }
 
   public create({image, ...rest}: NewsParams): Observable<NewsDTO> {

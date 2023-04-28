@@ -15,6 +15,7 @@ public class NewsDTO {
     private String image;
 
     private List<Long> clients = new ArrayList<>();
+    private List<Long> subjects = new ArrayList<>();
 
     private String createdBy;
     private LocalDateTime createdAt;
@@ -30,6 +31,10 @@ public class NewsDTO {
         if (news.getClients() != null) {
             this.clients = news.getClients()
                 .stream().map(c -> c.getClient().getId()).collect(Collectors.toList());
+        }
+        if (news.getSubjects() != null) {
+            this.subjects = news.getSubjects()
+                .stream().map(c -> c.getSubject().getId()).collect(Collectors.toList());
         }
 
         if (news.getCreatedBy() != null) {

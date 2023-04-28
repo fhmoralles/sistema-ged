@@ -1,5 +1,6 @@
 package br.com.qualyvet.ged.client;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 import lombok.Getter;
@@ -23,9 +24,10 @@ public class ClientFullDTO {
     private String phone;
     private String cellphone;
     private String image;
-
     private Boolean active;
 
+    private List<Long> subjects = new ArrayList<>();
+    
     public ClientFullDTO(Client client) {
         this.id = client.getId();
         this.socialName = client.getSocialName();
@@ -44,6 +46,12 @@ public class ClientFullDTO {
         this.cellphone = client.getCellphone();
         this.image = client.getImage();
         this.active = client.getActive();
+
+        if (client.getSubjects() != null) {
+            this.subjects = client.getSubjects()
+                .stream().map(c -> c.getSubject().getId()).collect(Collectors.toList());
+        }
+        
     }
 
     public static ClientFullDTO ofEntity(Client client) {

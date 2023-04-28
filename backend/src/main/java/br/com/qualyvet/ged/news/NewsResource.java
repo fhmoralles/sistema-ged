@@ -42,10 +42,17 @@ public class NewsResource {
 
     @GET
     public List<NewsDTO> list(@BeanParam @Valid NewsFilter filters) {
-        var newss = newsService.filter(filters);
+        List<News> newss = newsService.filter(filters);
         return NewsDTO.ofEntities(newss);
     }
 
+    @GET
+    @Path("/dashboard")
+    public List<NewsDTO> listDashboard() {
+        List<News> newss = newsService.listDashboard();
+        return NewsDTO.ofEntities(newss);
+    }
+    
     @GET
     @Path("/paginated")
     public PaginationDTO<NewsDTO> listPagination(@BeanParam @Valid NewsFilter filters) {
@@ -73,6 +80,12 @@ public class NewsResource {
         return NewsDTO.ofEntity(news);
     }
 
+    @PUT
+    @Path("/read/{id}")
+    public void markAsRead(@PathParam("id") long newsId) {
+        newsService.markAsRead(newsId);
+    }
+    
     @DELETE
     @Path("/{id}")
     public void delete(@PathParam("id") long newsId) {

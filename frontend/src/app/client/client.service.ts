@@ -26,6 +26,7 @@ export interface Client {
   cellphone: string;
   image: string;
   active: boolean;
+  subjects: number[];
 }
 
 export interface ClientCreateParams {

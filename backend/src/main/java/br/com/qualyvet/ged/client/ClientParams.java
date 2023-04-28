@@ -2,6 +2,8 @@ package br.com.qualyvet.ged.client;
 
 import br.com.qualyvet.ged.infra.jaxrs.upload.ByteArrayFile;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import java.util.ArrayList;
+import java.util.List;
 import javax.validation.constraints.NotBlank;
 import lombok.Data;
 
@@ -27,6 +29,8 @@ public class ClientParams {
     private String cellphone;
     private String image;
     private Boolean active;
+
+    private List<Long> subjects = new ArrayList<>();
 
     @JsonIgnore
     private ByteArrayFile imageFile;

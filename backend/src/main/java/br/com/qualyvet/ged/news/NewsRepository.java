@@ -25,6 +25,14 @@ public class NewsRepository extends CrudEntityRepository<News> {
             .fetch();
     }
 
+    public List<News> filterClientsOrSubjects(List<Long> subjects, List<Long> clients) {
+        return entityQuery()
+            .where(Queries.optional(NEWS.clients.any().client.id::in, clients))
+            .where(Queries.optional(NEWS.subjects.any().subject.id::in, subjects))
+            .orderBy(NEWS.id.asc())
+            .fetch();
+    }
+    
     public PaginationDTO<NewsDTO> filterPagination(NewsFilter filters) {
 
         JPAQuery query = searchQuery(filters.getSearch(), NEWS.title)

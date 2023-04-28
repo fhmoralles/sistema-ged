@@ -14,6 +14,8 @@ public class NewsFilter extends PaginationFilter {
 
     private Long clientId;
 
+    private Long subjectId;
+    
     public NewsFilter() {
     }
 
