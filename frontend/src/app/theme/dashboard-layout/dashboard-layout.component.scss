@@ -15,6 +15,7 @@ $scrollbar-track-color: $gray-800;
   position: relative;
   z-index: 10;
   min-height: 100vh;
+  background-color: #2f6535;
 }
 
 .menu-sidebar-children {
@@ -63,7 +64,7 @@ $scrollbar-track-color: $gray-800;
   align-items: center;
   flex-direction: row;
   flex-wrap: wrap;
-  border-top: 1px solid lighten($dark-soft, 7%);
+  border-top: 1px solid lighten(#2f6535, 7%);
 
   > * {
     padding: 1rem;
@@ -94,5 +95,9 @@ nz-content {
 }
 
 ::ng-deep .ant-menu-dark .ant-menu-inline.ant-menu-sub {
-  background-color: #152e4d;
+  background-color: #2f6535;
+}
+
+.ant-menu-dark.ant-menu-dark:not(.ant-menu-horizontal) .ant-menu-item-selected {
+  background-color: #3a7d42;
 }

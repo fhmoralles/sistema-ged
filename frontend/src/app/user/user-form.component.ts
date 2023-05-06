@@ -12,6 +12,8 @@ import { Client, ClientService } from '../client/client.service';
 import { SysFileService } from '../shared/services/sys-file.service';
 import { FileUploadComponent } from '../theme/file-upload/file-upload.component';
 import { PasswordGeneratorService } from '../shared/utils/password-generator.service';
+import { isFormInvalid } from '../shared/utils/form-utils';
+import { ServiceError } from '../shared/services/api.service';
 
 @Component({
   selector: 'app-user-form',
@@ -93,7 +95,7 @@ export class UserFormComponent extends CheckPermissoesFormComponent implements O
       name: [null, [Validators.required]],
       type: [null, [Validators.required]],
       email: [null, [Validators.required, Validators.email]],
-      password: [, [Validators.required, Validators.minLength(8)]],
+      password: [, [Validators.required, Validators.minLength(1)]],
       passwordConfirmation: [null, [Validators.required, passwordConfirmationValidation('password')]],
       active: ['true', [Validators.required]],
       clients: [[]],
@@ -129,8 +131,38 @@ export class UserFormComponent extends CheckPermissoesFormComponent implements O
     this.router.navigate(['user']);
   }
 
-  doSubmit() {
+  submit(continuar = false) {
+    if (isFormInvalid(this.form)) {
+      return;
+    }
 
+    if (this.form.value.password?.length > 0 &&
+      this.form.value.password?.length < 8) {
+        this.message.error("A senha precisa ter no mínimo 8 caracteres.");
+        return;
+    }
+
+    this.loading = true;
+
+    this.doSubmit()
+    .pipe(untilComponentDestroyed(this))
+    .subscribe(
+      (result) => {
+        this.loading = false;
+        this.afterSubmitSuccess(result, continuar);
+        if (this.successMessage !== null) {
+          this.message.success(this.successMessage);
+        }
+      },
+      (e: ServiceError) => {
+        this.loading = false;
+        this.message.error(e.message);
+        this.afterSubmitError(e);
+      }
+    );
+  }
+
+  doSubmit() {
     const params = {
       ...this.form.value,
       passwordConfirmation: undefined,

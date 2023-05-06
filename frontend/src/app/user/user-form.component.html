@@ -96,6 +96,13 @@
                 />
               </nz-input-group>
             </nz-form-control>
+            <span
+            *ngIf="this.form.value.password?.length > 0 &&
+            this.form.value.password?.length < 8"
+            class="strength-text"
+            style="color: rgb(237, 78, 79)">
+            A senha precisa ter no mínimo 8 caracteres.
+          </span>
           </nz-form-item>
         </div>
         <ng-template #suffixTemplate>

@@ -39,6 +39,12 @@ export class AuthGuard implements CanActivate {
         );
     } else {
       if (this.authService.isLoggedIn) {
+        if (!this.authService.hasRoutePermission(pathName)) {
+          setTimeout(() => {
+            this.router.navigate(['/dashboard'])
+          }, 100);
+        }
+
         return true;
       }
     }

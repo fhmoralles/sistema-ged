@@ -34,6 +34,8 @@ export class DashboardLayoutComponent implements OnInit {
   ngOnInit(): void {
     this.menusView = this.menus;
     this.currentUser = this.authService.currentUser;
+
+    this.menusView = this.filterMenus();
   }
 
   logout(): void {
@@ -49,6 +51,33 @@ export class DashboardLayoutComponent implements OnInit {
     this.router.navigate(['/perfil', this.authService.currentUser?.id]);
   }
 
+
+  filterMenus() {
+
+    console.log('filter');
+    const menusFiltered: any[] = [];
+    for (const menu of this.menusView) {
+
+      if (this.hasLink(menu)) {
+        if (this.authService.hasMenuPermission(menu.link)) {
+          menusFiltered.push(menu);
+        }
+      } else {
+        const children = [];
+        for (const child of menu.children!) {
+          if (this.authService.hasMenuPermission(child.link)) {
+            children.push(child);
+          }
+        }
+        if (children.length > 0) {
+          menu.children = children;
+          menusFiltered.push(menu);
+        }
+      }
+
+    }
+    return menusFiltered;
+  }
   get menusToView() {
     return this.menusView;
   }

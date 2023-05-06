@@ -26,6 +26,7 @@
         nzMode="inline"
         style="color: #6e84a3"
         [nzInlineCollapsed]="isCollapsed"
+        style="background-color: #2f6535;"
       >
         <ng-container
           *ngTemplateOutlet="
@@ -54,7 +55,8 @@
               [nzIcon]="menu.icon"
               nz-submenu
               style="color: #6e84a3;"
-              [nzTitle]="menu.name"
+              [nzTitle]="menu.name"  
+              style="background-color: #2f6535;"
             >
               <ul class="ml-3">
                 <ng-container

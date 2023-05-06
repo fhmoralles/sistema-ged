@@ -15,8 +15,6 @@ export interface AuthenticatedUser {
 export interface LoginParams {
   login: string;
   password: string;
-  //library: string;
-  //collection: string;
 }
 
 @Injectable({
@@ -106,5 +104,41 @@ export class AuthService {
   public get isAdmin(): boolean {
     return this.currentUser?.type === Type.ADMIN;
   }
+
+  hasRoutePermission(link: string) {
+    if (this.hasMenuPermission(link)) {
+      return true;
+    }
+    return false;
+  }
+
+  hasMenuPermission(link: string) {
+    const menuName = link.replace('/', '');
+
+    if (this.currentUser?.type === 'ADMIN') {
+      return true;
+    } else if (this.currentUser?.type === 'CLIENT') {
+      console.log(menuName)
+      let menusClient: string[] = ['dashboard', 'collection', 'library'];
+     
+      if (menusClient.includes(menuName)) {
+        return true;
+      }
+
+      return false;
+    } else if (this.currentUser?.type === 'TECHNICAL') {
+      let menusTechinical: string[] = ['dashboard', 'document', 
+      'library', 'collection', 'news'];
+     
+      if (menusTechinical.includes(menuName)) {
+        return true;
+      }
+
+      return false;
+    }
+
+    return false;
+  }
+  
 
 }
