@@ -48,7 +48,7 @@ export class NewsFormComponent extends CheckPermissoesFormComponent implements O
       this.buildEditForm();
     }
 
-    //this.searchClients();
+    this.searchClients();
     this.searchSubjects();
   }
 
@@ -56,17 +56,18 @@ export class NewsFormComponent extends CheckPermissoesFormComponent implements O
 
   }
 
-  searchClients(clearSubject: boolean) {
+  searchClients() {
     console.log('searchClients');
     this.clients = [];
     //this.form.controls.subjects.setValue(null);
-    if (clearSubject) {
-      this.form.get('clients')?.setValue([]);
-    }
+    //if (clearSubject) {
+    //  this.form.get('clients')?.setValue([]);
+    //}
     this.clientService.listActive({ search: '' })
       .pipe(untilComponentDestroyed(this))
       .subscribe(
         (clients) => {
+          this.clients = clients.map(client => ({ label: client.socialName, value: client.id }));;
           /*
           for (var x in this.subjects) {
             for (var y in clients) {
@@ -76,11 +77,11 @@ export class NewsFormComponent extends CheckPermissoesFormComponent implements O
               }
             }
           }
-          */
           this.clients = clients
             .filter(client => this.clientHasAllSubjects(client))
             .map(client => ({ label: client.socialName, value: client.id }));
           //this.form.controls.subjects.setValue([]);
+          */
         },
         () => {
 
@@ -88,6 +89,13 @@ export class NewsFormComponent extends CheckPermissoesFormComponent implements O
       );
   }
 
+  clearClients() {
+    console.log('clearClients');
+    //this.form.get('clients')?.setValue([]);
+    this.form.controls.clients.setValue(null);
+  }
+
+  /*
   clientHasAllSubjects(client: Client) {
 
     console.log(client.subjects);
@@ -100,19 +108,27 @@ export class NewsFormComponent extends CheckPermissoesFormComponent implements O
 
     return false;
   }
+  */
 
   searchSubjects() {
+    console.log('searchSubjects');
     this.subjectService.list({ search: '' })
       .pipe(untilComponentDestroyed(this))
       .subscribe(
         (subjects) => {
           this.subjects = subjects.map(subject => ({ label: subject.name, value: subject.id }));
-          this.searchClients(false);
+          //this.searchClients(false);
         },
         () => {
 
         }
       );
+  }
+
+  clearSubjects() {
+    console.log('clearSubjects');
+    //this.form.get('subjects')?.setValue([]);
+    this.form.controls.subjects.setValue(null);
   }
 
   buildCreateForm() {

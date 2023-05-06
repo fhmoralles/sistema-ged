@@ -3,9 +3,13 @@
     <div class="row align-items-end">
       <div class="col">
         <h1 class="header-pretitle">
-          <a (click)="backToInitialCategories()" style="color: inherit;"> Acervo </a>
+          <a (click)="backToInitialCategories()" style="color: inherit;">
+            <span style="text-decoration: underline;">Acervo </span>
+          </a>
           <span *ngFor="let category of directoryCategories">
-            <a (click)="openCategory(category)" style="color: inherit;"> > {{category?.name}}</a>
+            <a (click)="openCategory(category)" style="color: inherit;"> > 
+              <span style="text-decoration: underline;">{{category?.name}}</span>
+            </a>
           </span>
         </h1>
       </div>
