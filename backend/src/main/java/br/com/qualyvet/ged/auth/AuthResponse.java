@@ -13,6 +13,7 @@ public class AuthResponse {
     private final String email;
     private final String type;
     private final String token;
+    private final String name;
 
     private List<Long> clientsId = new ArrayList<>();
 
@@ -21,6 +22,7 @@ public class AuthResponse {
         this.email = user.getEmail();
         this.type = user.getType().toString();
         this.token = token;
+        this.name = user.getName();
 
         if (!user.getClients().isEmpty()) {
             this.clientsId = user.getClients().stream()

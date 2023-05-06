@@ -4,8 +4,9 @@
 >
 </app-page-header>
 
-<div style="background: #ECECEC;padding:30px;">
-  <div nz-row [nzGutter]="12">
+<div style="background: #ECECEC;padding:30px;" >
+  <nz-spin class="spinclass" *ngIf="loadingNews" nzSimple nzTip="Loading..."></nz-spin>
+  <div nz-row [nzGutter]="12" >
     <div nz-col [nzSpan]="12" *ngFor="let data of news">
       <nz-card [nzTitle]="data.title" [nzExtra]="extraTemplate">
         <div class="row">
@@ -31,17 +32,5 @@
         <a (click)="markRead(data)">Marcar como lido</a>
       </ng-template>      
     </div>
-    <!--
-    <div nz-col [nzSpan]="8">
-      <nz-card nzTitle="Card title">
-        <p>Card content</p>
-      </nz-card>
-    </div>
-    <div nz-col [nzSpan]="8">
-      <nz-card nzTitle="Card title">
-        <p>Card content</p>
-      </nz-card>
-    </div>
-    -->
   </div>
 </div>

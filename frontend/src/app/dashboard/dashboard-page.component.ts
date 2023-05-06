@@ -21,6 +21,8 @@ export class DashboardPageComponent extends CheckPermissoesPageComponent impleme
   news: NewsDTO[] = [];
   images: string[] = [];
 
+  loadingNews = false;
+
   constructor(
     protected router: Router,
     protected location: Location,
@@ -38,24 +40,28 @@ export class DashboardPageComponent extends CheckPermissoesPageComponent impleme
   }
 
   get welcomeMessage() {
+    console.log(this.user);
     if (this.user == null) {
-      return `Hello, User!`;
+      return `Olá, Usuário!`;
     }
-    return `Hello, ${this.user.name}!`;
+    return `Olá, ${this.user.name}!`;
   }
 
   searchNews() {
+
+    this.loadingNews = true;
     this.newService.listForDashboard()
       .pipe(untilComponentDestroyed(this))
       .subscribe(
         (news) => {
           this.news = news;
+          this.loadingNews = false;
           for (var x in this.news) {
             this.generateImageLink(news[x]);
           }
         },
         () => {
-
+          this.loadingNews = false;
         }
       );
   }
@@ -88,6 +94,7 @@ export class DashboardPageComponent extends CheckPermissoesPageComponent impleme
       .subscribe(
         () => {
           this.message.success('Marcada como lida!');
+          this.searchNews();
         },
         () => {
           this.message.error('Não foi possível marcar como lida!');

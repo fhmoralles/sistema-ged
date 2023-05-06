@@ -115,7 +115,7 @@ export class CategoryFormComponent extends CheckPermissoesFormComponent implemen
     this.categoryDad = null;  
     this.form = this.fb.group({
       name: [null, [Validators.required]],
-      type: [this.categorySelected ? this.categorySelected.type : null, [Validators.required]],
+      type: [this.categorySelected ? this.categorySelected.type : CategoryType.COLLECTION, [Validators.required]],
       order: [0, [Validators.required]],
       categoryHierarchyId: [this.categorySelected && !this.categorySelected.documents ? this.categorySelected.id : null, []],
     });

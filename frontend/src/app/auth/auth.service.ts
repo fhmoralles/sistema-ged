@@ -9,6 +9,7 @@ export interface AuthenticatedUser {
   email: string;
   token: string;
   type: Type;
+  name: string;
   clientsId?: number[];
 }
 
