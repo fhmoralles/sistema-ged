@@ -77,7 +77,7 @@ public class News implements BaseEntity<News>, Comparable<News> {
         this.title = title;
         this.description = description;
         this.image = image;
-        this.backgroundColor  = backgroundColor;
+        this.backgroundColor = backgroundColor;
         this.createdBy = createdBy;
         this.createdAt = LocalDateTime.now();
         this.updatedBy = createdBy;
@@ -88,7 +88,7 @@ public class News implements BaseEntity<News>, Comparable<News> {
         this.title = title;
         this.description = description;
         this.image = image;
-        this.backgroundColor  = backgroundColor;
+        this.backgroundColor = backgroundColor;
         this.updatedBy = updatedBy;
         this.updatedAt = LocalDateTime.now();
     }

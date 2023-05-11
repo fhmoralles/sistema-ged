@@ -20,8 +20,8 @@ public class CategorySelectTreeDTO implements Comparable<CategorySelectTreeDTO> 
 
     public CategorySelectTreeDTO(Category category) {
         this.key = category.getId();
-        this.title = (category.getType() == CategoryType.LIBRARY ? "[B] " : "[A] ") 
-                +  category.getName();
+        this.title = (category.getType() == CategoryType.LIBRARY ? "[B] " : "[A] ") + 
+                category.getName();
         this.order = category.getOrder();
         
         if (!category.getCategoriesChilds().isEmpty()) {
