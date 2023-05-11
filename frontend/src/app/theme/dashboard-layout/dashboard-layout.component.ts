@@ -9,7 +9,7 @@ import { AuthService } from 'src/app/auth/auth.service';
 })
 export class DashboardLayoutComponent implements OnInit {
 
-  menuDashboard = { name: 'Dashboard', link: '/dashboard', icon: 'dashboard', children: null };
+  menuDashboard = { name: 'Mural de Avisos', link: '/dashboard', icon: 'dashboard', children: null };
   menuClient = { name: 'Cliente', link: '/client', icon: 'idcard', children: null };
   menuUser = { name: 'Usuário', link: '/user', icon: 'user', children: null };
   menuCategory = { name: 'Categoria', link: '/category', icon: 'group', children: null };

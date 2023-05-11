@@ -1,5 +1,5 @@
 <app-page-header
-  title="Dashboard"
+  title="Mural de Avisos"
   [subtitle]="welcomeMessage"
 >
 </app-page-header>
@@ -8,7 +8,7 @@
   <nz-spin class="spinclass" *ngIf="loadingNews" nzSimple nzTip="Loading..."></nz-spin>
   <div nz-row [nzGutter]="12" >
     <div nz-col [nzSpan]="12" *ngFor="let data of news">
-      <nz-card [nzTitle]="data.title" [nzExtra]="extraTemplate">
+      <nz-card [nzTitle]="data.title" [nzExtra]="extraTemplate" [ngStyle]="{ 'background-color': data.backgroundColor }">
         <div class="row">
           <div class="col-12">
             <span [innerHTML]="data?.description | safeHtml"></span><br>

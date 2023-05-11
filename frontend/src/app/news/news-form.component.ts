@@ -59,29 +59,11 @@ export class NewsFormComponent extends CheckPermissoesFormComponent implements O
   searchClients() {
     console.log('searchClients');
     this.clients = [];
-    //this.form.controls.subjects.setValue(null);
-    //if (clearSubject) {
-    //  this.form.get('clients')?.setValue([]);
-    //}
     this.clientService.listActive({ search: '' })
       .pipe(untilComponentDestroyed(this))
       .subscribe(
         (clients) => {
           this.clients = clients.map(client => ({ label: client.socialName, value: client.id }));;
-          /*
-          for (var x in this.subjects) {
-            for (var y in clients) {
-              if (clients[y].subjects.indexOf(this.subjects[x]) ) {
-                this.clients.push({ label: clients[y].socialName, value: clients[y].id });
-                console.log(this.clients);
-              }
-            }
-          }
-          this.clients = clients
-            .filter(client => this.clientHasAllSubjects(client))
-            .map(client => ({ label: client.socialName, value: client.id }));
-          //this.form.controls.subjects.setValue([]);
-          */
         },
         () => {
 
@@ -91,24 +73,8 @@ export class NewsFormComponent extends CheckPermissoesFormComponent implements O
 
   clearClients() {
     console.log('clearClients');
-    //this.form.get('clients')?.setValue([]);
     this.form.controls.clients.setValue(null);
   }
-
-  /*
-  clientHasAllSubjects(client: Client) {
-
-    console.log(client.subjects);
-    console.log(this.form.value.subjects);
-    for (var x in this.form.value.subjects) {
-      if (client.subjects.includes(this.form.value.subjects[x])) {
-        return true;
-      }
-    }
-
-    return false;
-  }
-  */
 
   searchSubjects() {
     console.log('searchSubjects');
@@ -117,7 +83,6 @@ export class NewsFormComponent extends CheckPermissoesFormComponent implements O
       .subscribe(
         (subjects) => {
           this.subjects = subjects.map(subject => ({ label: subject.name, value: subject.id }));
-          //this.searchClients(false);
         },
         () => {
 
@@ -126,8 +91,6 @@ export class NewsFormComponent extends CheckPermissoesFormComponent implements O
   }
 
   clearSubjects() {
-    console.log('clearSubjects');
-    //this.form.get('subjects')?.setValue([]);
     this.form.controls.subjects.setValue(null);
   }
 
@@ -136,8 +99,9 @@ export class NewsFormComponent extends CheckPermissoesFormComponent implements O
       title: [null, [Validators.required]],
       description: [null, [Validators.required]],
       image: [null, []],
+      backgroundColor: [null, []],      
       clients: [[]],
-      subjects: [[]],
+      subjects: [[]]
     });
   }
 
@@ -146,6 +110,7 @@ export class NewsFormComponent extends CheckPermissoesFormComponent implements O
       title: [this.news?.title, [Validators.required]],
       description: [this.news?.description, [Validators.required]],
       image: [null, []],
+      backgroundColor: [this.news?.backgroundColor || 'BRANCO', []],
       clients: [this.news?.clients, []],
       subjects: [this.news?.subjects, []],
     });

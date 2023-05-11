@@ -28,8 +28,7 @@ interface FlatNode {
 export class CategoryPageComponent extends CheckPermissoesPageComponent implements OnInit {
 
   search: string;
-
-  type: string;
+  type: string = CategoryType.COLLECTION;
 
   types = [
     { label: 'Acervo', value: CategoryType.COLLECTION },

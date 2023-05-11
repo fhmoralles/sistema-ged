@@ -16,6 +16,8 @@ public class NewsParams {
     private String description;
 
     private String image;
+
+    private String backgroundColor;
     
     private List<Long> clients = new ArrayList<>();
     private List<Long> subjects = new ArrayList<>();

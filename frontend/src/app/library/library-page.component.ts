@@ -52,7 +52,6 @@ export class LibraryPageComponent extends CheckPermissoesPageComponent implement
       .subscribe(
         (categories) => {
           this.categories = categories;
-
           this.directoryCategories = [];
           this.loading = false;
         },
@@ -72,6 +71,7 @@ export class LibraryPageComponent extends CheckPermissoesPageComponent implement
   }
 
   openCategory(category: CategoryDTO) {
+
     this.loading = true;
     this.categoryService.listLibraryChildren(category.id)
       .pipe(untilComponentDestroyed(this))
@@ -79,9 +79,8 @@ export class LibraryPageComponent extends CheckPermissoesPageComponent implement
         (categories) => {
           this.categories = categories;
           this.categorySelected = category;
-      
           let indexCategory = this.directoryCategories.indexOf(category);
-      
+                
           while (indexCategory >= 0) {
             this.directoryCategories.splice(indexCategory, 1);
             if (!this.directoryCategories[indexCategory]) {
@@ -186,4 +185,5 @@ export class LibraryPageComponent extends CheckPermissoesPageComponent implement
         this.message.error('Não foi possível gerar o arquivo para donwload!');
       });
   }
+
 }

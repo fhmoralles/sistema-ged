@@ -1,4 +1,4 @@
-<div class="header" [ngClass]="{'mb-0': true}">
+<div class="header" style="margin-bottom: 10px;">
   <div class="header-body" [ngClass]="{'pb-0': true, 'border-0': true}">
     <div class="row align-items-end">
       <div class="col">
@@ -13,17 +13,31 @@
           </span>
         </h1>
       </div>
-      <div class="col-auto hide-empty">
-        <ng-content select="[slot=right]"></ng-content>
+    </div>
+    <div class="row">
+      <div class="col">
+        <button 
+          type="button" 
+          style="background-color: #2f6535; width: 100%; color: white;"
+          nz-button 
+          (click)="openCategory(directoryCategories[directoryCategories.length-2])" 
+          *ngIf="directoryCategories.length > 1"> 
+          VOLTAR PARA {{ directoryCategories[directoryCategories.length-2]?.name }}
+        </button>
+        <button 
+          type="button" 
+          style="background-color:#2f6535; width: 100%; color: white;"
+          nz-button 
+          (click)="backToInitialCategories()" 
+          *ngIf="directoryCategories.length == 1"> 
+          VOLTAR PARA ACERVO
+        </button>
       </div>
     </div>
   </div>
-</div>
 
-<nz-divider></nz-divider>
 <span *ngIf="categories?.length > 0 && documents?.length < 1">
   <h3> Pastas </h3>
-
   <div *ngFor="let category of categories" style="margin-top: 10px;">
     <div nz-card-grid class="grid-style" (click)="openCategory(category)">
       <nz-badge [nzCount]="countDocuments(category?.documents)" [nzOffset]="[15, 5]" 
@@ -35,9 +49,8 @@
   </div>
 </span>
 
-<div *ngIf="!loading &&
- categories?.length < 1 && documents?.length < 1" style="text-align: center;
- font-size: 30px; opacity: 0.5; margin-top: 100px;">
+<div *ngIf="!loading && categories?.length < 1 && documents?.length < 1" 
+      style="text-align: center; font-size: 30px; opacity: 0.5; margin-top: 100px;">
   Sem pastas ou documentos.
 </div>
 

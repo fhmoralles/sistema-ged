@@ -14,6 +14,7 @@ export interface NewsDTO {
   title: string;
   description: string;
   image: string;
+  backgroundColor: string;
   clients: number[];
   subjects: number[];
   createdBy: string;

@@ -21,13 +21,15 @@ public class NewsDTO {
     private LocalDateTime createdAt;
     private String updatedBy;
     private LocalDateTime updatedAt;
-    
+
+    private String backgroundColor;
+
     public NewsDTO(News news) {
         this.id = news.getId();
         this.title = news.getTitle();
         this.description = news.getDescription();
         this.image = news.getImage();
-        
+
         if (news.getClients() != null) {
             this.clients = news.getClients()
                 .stream().map(c -> c.getClient().getId()).collect(Collectors.toList());
@@ -45,7 +47,10 @@ public class NewsDTO {
         if (news.getUpdatedBy() != null) {
             this.updatedBy = news.getUpdatedBy().getName();
         }
+
         this.updatedAt = news.getUpdatedAt();
+        this.backgroundColor = news.getBackgroundColor();
+
     }
 
     public static NewsDTO ofEntity(News news) {

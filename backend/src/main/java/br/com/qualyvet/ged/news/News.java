@@ -58,6 +58,9 @@ public class News implements BaseEntity<News>, Comparable<News> {
     @Column(name = "updated_at", nullable = true)
     private LocalDateTime updatedAt;
 
+    @Column(name = "background_color", nullable = false)
+    private String backgroundColor;
+    
     @OneToMany(fetch = FetchType.LAZY)
     @JoinColumn(name = "news_id")
     private List<NewsClient> clients = new ArrayList<>();
@@ -70,20 +73,22 @@ public class News implements BaseEntity<News>, Comparable<News> {
     @JoinColumn(name = "news_id")
     private List<NewsRead> reads = new ArrayList<>();
     
-    public News(String title, String description, String image, User createdBy) {
+    public News(String title, String description, String image, String backgroundColor, User createdBy) {
         this.title = title;
         this.description = description;
         this.image = image;
+        this.backgroundColor  = backgroundColor;
         this.createdBy = createdBy;
         this.createdAt = LocalDateTime.now();
         this.updatedBy = createdBy;
         this.updatedAt = LocalDateTime.now();
     }
 
-    public void update(String title, String description, String image, User updatedBy) {
+    public void update(String title, String description, String image, String backgroundColor, User updatedBy) {
         this.title = title;
         this.description = description;
         this.image = image;
+        this.backgroundColor  = backgroundColor;
         this.updatedBy = updatedBy;
         this.updatedAt = LocalDateTime.now();
     }

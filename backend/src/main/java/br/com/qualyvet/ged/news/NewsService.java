@@ -113,6 +113,7 @@ public class NewsService {
             params.getTitle(),
             params.getDescription(),
             params.getImage(),
+            params.getBackgroundColor(),
             newsLogged
         );
 
@@ -141,6 +142,7 @@ public class NewsService {
             params.getTitle(),
             params.getDescription(),
             params.getImage(),
+            params.getBackgroundColor(),
             newsLogged
         );
         extractedUpdateClientReferences(params, news);

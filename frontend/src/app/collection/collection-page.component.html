@@ -14,6 +14,26 @@
         </h1>
       </div>
     </div>
+    <div class="row">
+      <div class="col">
+        <button 
+          type="button" 
+          style="background-color: #2f6535; width: 100%; color: white;"
+          nz-button 
+          (click)="openCategory(directoryCategories[directoryCategories.length-2])" 
+          *ngIf="directoryCategories.length > 1"> 
+          VOLTAR PARA {{ directoryCategories[directoryCategories.length-2]?.name }}
+        </button>
+        <button 
+          type="button" 
+          style="background-color:#2f6535; width: 100%; color: white;"
+          nz-button 
+          (click)="backToInitialCategories()" 
+          *ngIf="directoryCategories.length == 1"> 
+          VOLTAR PARA BIBLIOTECA
+        </button>
+      </div>
+    </div>
   </div>
 </div>
 
