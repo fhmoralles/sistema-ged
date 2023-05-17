@@ -13,14 +13,12 @@ public class DocumentParams {
 
     private Long categoryId;
 
-    @NotBlank
     private String revision;
 
     private Boolean comments;
 
     private Long clientId;
 
-    @NotBlank
     private String description;
 
     private List<Long> sysFilesId = new ArrayList<>();

@@ -7,6 +7,9 @@ import { CheckPermissoesPageComponent } from '../shared/utils/check-permissoes-p
 import { Location } from '@angular/common';
 import { AuthService } from '../auth/auth.service';
 import { ClientService } from '../client/client.service';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { CategoryFilter, CategorySelectTreeDTO, CategoryService, CategoryType } from '../category/category.service';
+import { isFormInvalid } from '../shared/utils/form-utils';
 
 @Component({
   selector: 'app-document-page',
@@ -27,12 +30,22 @@ export class DocumentPageComponent extends CheckPermissoesPageComponent implemen
 
   loading = false;
 
+  modalMassChange = false;
+  documentsSelect: any[] = [];
+  categoriesSelect: any[] = [];
+  formMassChange: FormGroup = this.fb.group({
+    documentsId: [null, [Validators.required]],
+    categoryId: [null, [Validators.required]]
+  });
+
   constructor(
     private documentService: DocumentService,
     protected message: NzMessageService,
     protected router: Router,
     protected location: Location,
-    protected authService: AuthService
+    protected authService: AuthService,
+    protected categoryService: CategoryService,
+    private fb: FormBuilder,
   ) {
     super();
   }
@@ -96,6 +109,60 @@ export class DocumentPageComponent extends CheckPermissoesPageComponent implemen
   resetFilter() {
     this.search = '';
     this.list();
+  }
+
+  openMassChange() {
+    this.loading = true;
+    this.formMassChange.reset();
+    this.documentService.list()
+      .pipe(untilComponentDestroyed(this))
+      .subscribe(
+        (documents) => {
+          this.modalMassChange = true;
+          this.documentsSelect = documents.map(d => ({ label: d.name, value: d.id }));
+          this.loading = false;
+        },
+        () => {
+          this.loading = false;
+        }
+      );
+      this.listCategories();
+  }
+
+  saveMassChange() {
+    if (isFormInvalid(this.formMassChange)) {
+      return;
+    }
+
+    this.documentService.massUpdate(this.formMassChange.value)
+    .pipe(untilComponentDestroyed(this))
+    .subscribe(
+      () => {
+        this.modalMassChange = false;
+        this.loading = false;
+        this.list();
+      },
+      () => {
+        this.loading = false;
+      }
+    );
+  }
+
+  listCategories() {
+    this.loading = true;
+    this.categoryService.listSelectTree({search: ""})
+      .pipe(untilComponentDestroyed(this))
+      .subscribe(
+        (categories) => {
+          this.categoriesSelect = categories;
+          this.categoryService.
+          disableCategoriesWithChildren(this.categoriesSelect);
+          this.loading = false;
+        },
+        () => {
+          this.loading = false;
+        }
+      );
   }
 
 }

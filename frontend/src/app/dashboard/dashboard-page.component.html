@@ -29,7 +29,10 @@
         </div>
       </nz-card>
       <ng-template #extraTemplate>
-        <a (click)="markRead(data)">Marcar como lido</a>
+        <button nz-button nzType="primary" (click)="markRead(data)" nzShape="round">
+          <span nz-icon nzType="read" nzTheme="outline"></span>
+          Marcar como lido
+        </button>
       </ng-template>      
     </div>
   </div>

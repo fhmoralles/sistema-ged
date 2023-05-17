@@ -30,7 +30,7 @@
           nz-button 
           (click)="backToInitialCategories()" 
           *ngIf="directoryCategories.length == 1"> 
-          VOLTAR PARA BIBLIOTECA
+          VOLTAR PARA ACERVO
         </button>
       </div>
     </div>
@@ -134,7 +134,7 @@
         style="right: 0px"
         nz-button
         [nzLoading]="loadingZip"
-        (click)="downloadAll(documentSelect.id)">
+        (click)="downloadAll(documentSelect)">
         <span nz-icon nzType="menu" nzTheme="outline"></span>
           Compactar e Baixar
         </button>

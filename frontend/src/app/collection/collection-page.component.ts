@@ -5,7 +5,7 @@ import { CheckPermissoesPageComponent } from '../shared/utils/check-permissoes-p
 import { Location } from '@angular/common';
 import { AuthService } from '../auth/auth.service'; import { CategoryDTO, CategoryFilter, CategoryService } from '../category/category.service';
 import { untilComponentDestroyed } from '@w11k/ngx-componentdestroyed';
-import { DocumentFilter, DocumentFullDTO, DocumentService } from '../document/document.service';
+import { DocumentFileParams, DocumentFilter, DocumentFullDTO, DocumentService } from '../document/document.service';
 import { Type } from '../user/user.service';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { ClientService } from '../client/client.service';
@@ -86,7 +86,12 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
       .pipe(untilComponentDestroyed(this))
       .subscribe(
         (clients) => {
-          this.clients = clients.map(client => ({ label: client.socialName, value: client.id }));
+          if (this.authService.isAdmin) {
+            this.clients = clients.map(client => ({ label: client.socialName, value: client.id }));
+          } else {
+            this.clients = clients.filter(c => this.clientsUser.includes(c.id))
+              .map(client => ({ label: client.socialName, value: client.id }));
+          }
           console.log(this.clients);
         },
         () => {
@@ -205,15 +210,15 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
         (document) => {
           this.loading = false;
           if (this.authService.currentUser?.type === Type.ADMIN ||
-             this.authService.currentUser?.clientsId?.includes(document.client.id)) {
-            this.createDirCategory(document.category);  
+            this.authService.currentUser?.clientsId?.includes(document.client.id)) {
+            this.createDirCategory(document.category);
             this.openCategory(document.category, false);
-            this.documentSelect = document;  
+            this.documentSelect = document;
           } else {
             this.message.error('Documento não pode ser acessado por esse usuário!');
             this.router.navigate(['collection']);
           }
-         },
+        },
         (e) => {
           this.loading = false;
           this.message.error(e.message);
@@ -227,7 +232,7 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
       this.createDirCategory(category.categoryHierarchy);
     }
 
-    this.directoryCategories.sort((a, b) => {  
+    this.directoryCategories.sort((a, b) => {
       return a.categoryHierarchy ? a.categoryHierarchy.id != b.id
         ? -1 : 1 : -1
     })
@@ -250,26 +255,40 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
     }
   }
 
-  downloadAll(documentId: number) {
+  downloadAll(documentSelect: DocumentFullDTO) {
     this.loadingZip = true;
-    this.documentService.zipFile(documentId)
-    .pipe()
-    .subscribe(
-      (response) => {
-        const blob = new Blob([response], { type: 'application/zip, application/octet-stream' });
-        const url = window.URL.createObjectURL(blob);
+    this.documentService.zipFile(documentSelect.id)
+      .pipe()
+      .subscribe(
+        (response) => {
+          const blob = new Blob([response], { type: 'application/zip, application/octet-stream' });
+          const url = window.URL.createObjectURL(blob);
 
-        Object.assign(document.createElement('a'), {
-          target: '_blank',
-          download: 'document_' + documentId + '.zip',
-          href: url,
-        }).click();
-        this.loadingZip = false;
-      },
-      (e) => {
-        this.loadingZip = false;
-        this.message.error('Não foi possível gerar o arquivo para donwload!');
-      });
+          Object.assign(document.createElement('a'), {
+            target: '_blank',
+            download: 'document_' + documentSelect.id + '.zip',
+            href: url,
+          }).click();
+          this.loadingZip = false;
+
+          documentSelect.files.forEach(documentFile => {
+            this.createClickFile(documentFile.id);
+          });
+        },
+        (e) => {
+          this.loadingZip = false;
+          this.message.error('Não foi possível gerar o arquivo para donwload!');
+        });
+  }
+
+  createClickFile(documentFileId: number) {
+    this.documentService.createClickFile(documentFileId)
+      .pipe()
+      .subscribe(
+        () => {
+          this.openDocument(this.documentSelect?.id || -1);
+        },
+        (e) => { });
   }
 
   filterCollectionClient() {

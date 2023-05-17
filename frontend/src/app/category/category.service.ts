@@ -92,4 +92,13 @@ export class CategoryService {
     return this.apiService.delete(`category/${categoryId}`);
   }
 
+  public disableCategoriesWithChildren(categories: CategorySelectTreeDTO[]) {
+    categories.forEach(category => {
+      if (category?.children) {
+        category.disabled = true;
+        this.disableCategoriesWithChildren(category.children);
+      }
+    });
+  }
+
 }

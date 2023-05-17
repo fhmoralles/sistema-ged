@@ -34,7 +34,7 @@ import org.jboss.logging.Logger;
 public class DocumentResource {
 
     private static final Logger LOG = Logger.getLogger(DocumentResource.class);
-    
+
     @Inject
     DocumentService documentService;
 
@@ -71,6 +71,12 @@ public class DocumentResource {
     public DocumentFullDTO update(@PathParam("id") long documentId, @Valid DocumentParams params) {
         var document = documentService.update(documentId, params);
         return DocumentFullDTO.ofEntity(document);
+    }
+
+    @PUT
+    @Path("/mass-update")
+    public void massUpdate(@Valid DocumentMassParams params) {
+        documentService.massUpdate(params);
     }
 
     @DELETE

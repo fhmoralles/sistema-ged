@@ -124,7 +124,7 @@ export class NewsFormComponent extends CheckPermissoesFormComponent implements O
   }
 
   get successMessage() {
-    return this.isCreating ? 'Usuário criado com sucesso' : 'Usuário atualizado com sucesso';
+    return this.isCreating ? 'Notícia criada com sucesso' : 'Notícia atualizada com sucesso';
   }
 
   handleGoBack() {

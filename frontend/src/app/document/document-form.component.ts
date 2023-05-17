@@ -86,22 +86,14 @@ export class DocumentFormComponent extends CheckPermissoesFormComponent implemen
       .subscribe(
         (categories) => {
           this.categories = categories;
-          this.disableCategoriesWithChildren(this.categories);
+          this.categoryService.disableCategoriesWithChildren(
+            this.categories);
           this.loading = false;
         },
         () => {
           this.loading = false;
         }
       );
-  }
-
-  disableCategoriesWithChildren(categories: CategorySelectTreeDTO[]) {
-    categories.forEach(category => {
-      if (category?.children) {
-        category.disabled = true;
-        this.disableCategoriesWithChildren(category.children);
-      }
-    });
   }
 
   buildCreateForm() {
@@ -126,7 +118,7 @@ export class DocumentFormComponent extends CheckPermissoesFormComponent implemen
       revision: [this.document?.revision, []],
       comments: [this.document?.comments],
       clientId: [{ value: this.document?.client?.id, disabled: this.document?.category.type != CategoryType.COLLECTION }],
-      description: [this.document?.description, [Validators.required]],
+      description: [this.document?.description],
     });
 
     //

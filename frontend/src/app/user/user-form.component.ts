@@ -54,8 +54,6 @@ export class UserFormComponent extends CheckPermissoesFormComponent implements O
     protected location: Location,
     private clientService: ClientService,
     protected message: NzMessageService,
-    private sysFileService: SysFileService,
-    private passwordGeneratorService: PasswordGeneratorService,
     private cdr: ChangeDetectorRef
   ) {
     super(message);

@@ -55,7 +55,7 @@ export class AuthService {
   }
 
 
-  private saveUserToLocalStorage(user: object): void {
+  public saveUserToLocalStorage(user: object): void {
     localStorage.setItem(this.currentUserLocalStorageKey, JSON.stringify(user));
   }
 

@@ -45,7 +45,7 @@
             />
           </nz-form-item>
         </div>
-
+       
         <div class="col-12 col-xl-2" style="margin-top: 30px;">
           <nz-form-item>
             <button nz-button nzType="primary" (click)="listFilter()">
@@ -61,6 +61,17 @@
           </nz-form-item>
         </div>
       </div>
+      <div class="row">
+        <div class="col-12 col-xl-2" >
+          <nz-form-item>
+            <button nz-button nzType="primary" (click)="openMassChange()" 
+            style="background-color: orange; border-color: orange;">
+              <span nz-icon nzType="edit" nzTheme="outline"></span>
+              Alteração em massa
+            </button>
+          </nz-form-item>
+        </div>
+      </div>
 
     </form>
   </ng-template>
@@ -70,3 +81,51 @@
     {{data?.client?.socialName}}
   </ng-template>
 </app-crud-table>
+
+<nz-modal
+[nzVisible]="modalMassChange"
+[nzContent]="modalContent"
+(nzOnOk)="saveMassChange()"
+(nzOnCancel)="this.modalMassChange = false"
+nzOkText="Salvar">
+<ng-template #modalContent>
+  <form nz-form nzLayout="vertical" [formGroup]="formMassChange">
+  <div class="row">
+    <div class="col-md-12 col-lg-12">
+      <nz-form-item>
+        <nz-form-label>Documentos</nz-form-label>
+        <nz-form-control>
+          <nz-select
+            nzMode="multiple"
+            nzShowSearch
+            nzAllowClear
+            [nzOptions]="documentsSelect"
+            nzPlaceHolder="Selecione o documento"
+            formControlName="documentsId"
+          ></nz-select>
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-12 col-lg-12">
+        <nz-form-item>
+          <nz-form-label>Categoria</nz-form-label>
+          <nz-form-control>
+            <nz-tree-select 
+              [nzExpandedKeys]="'[]'"
+              [nzDefaultExpandAll]="false"
+              [nzVirtualHeight]="'300px'"
+              [nzNodes]="categoriesSelect" 
+              [nzAllowClear]="false"
+              nzShowSearch
+              nzPlaceHolder="Selecione a categoria" 
+              formControlName="categoryId"></nz-tree-select>
+          </nz-form-control>
+        </nz-form-item>
+    </div>
+  </div>
+</form>
+</ng-template>
+</nz-modal>

@@ -48,7 +48,7 @@ export class DashboardLayoutComponent implements OnInit {
   }
 
   accountConfiguration() {
-    this.router.navigate(['/perfil', this.authService.currentUser?.id]);
+    this.router.navigate(['/user-config']);
   }
 
 

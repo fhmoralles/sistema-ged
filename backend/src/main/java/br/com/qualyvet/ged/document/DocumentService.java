@@ -3,6 +3,7 @@ package br.com.qualyvet.ged.document;
 import br.com.qualyvet.ged.auth.CurrentUser;
 import br.com.qualyvet.ged.category.Category;
 import br.com.qualyvet.ged.category.CategoryService;
+import br.com.qualyvet.ged.category.CategoryType;
 import br.com.qualyvet.ged.client.Client;
 import br.com.qualyvet.ged.client.ClientService;
 import br.com.qualyvet.ged.document.file.DocumentFile;
@@ -13,6 +14,7 @@ import br.com.qualyvet.ged.sysfile.SysFileService;
 import br.com.qualyvet.ged.user.User;
 import br.com.qualyvet.ged.user.UserService;
 import java.io.File;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -121,13 +123,32 @@ public class DocumentService {
         return documentRepository.merge(document);
     }
 
+    public void massUpdate(DocumentMassParams params) {
+
+        for (Long documentId: params.getDocumentsId()) {
+            Document document = findByIdOrThrow(documentId);
+            User userLogged = userService.findByIdOrThrow(this.user.getId());
+            Category category = categoryService.findByIdOrThrow(params.getCategoryId());
+
+            if (!category.getType().equals(CategoryType.COLLECTION)) {
+                document.setClient(null);
+            }
+
+            document.setCategory(category);
+            document.setUpdatedBy(userLogged);
+            document.setUpdatedAt(LocalDateTime.now());
+
+            documentRepository.merge(document);
+        }
+    }
+
     public File createZipFile(Long documentId) {
 
         List<File> filesToZip = new ArrayList<>();
         List<DocumentFile> documentFiles = documentFileService.filterByDocument(documentId);
         for (DocumentFile documentFile: documentFiles) {
 
-            if (!documentFile.getFile().getType().equals("mp4") 
+            if (!documentFile.getFile().getType().equals("mp4")
                 && !documentFile.getFile().getType().equals("mov")) {
                 File fileS3 = sysFileService.downloadFile(documentFile.getFile());
                 if (fileS3 != null) {
@@ -135,7 +156,7 @@ public class DocumentService {
                 }
             }
         }
-        
+
         //
         if (filesToZip.size() > 0) {
             documentRepository.createZipFile("document_" + documentId + ".zip", filesToZip);
@@ -144,10 +165,10 @@ public class DocumentService {
             return null;
         }
     }
-    
+
     private void extractedUpdateReferences(DocumentParams params, Document document) {
 
-        Long mbTotal = sysFileService.fetchTotalSizeOfFiles(params.getSysFilesId()); 
+        Long mbTotal = sysFileService.fetchTotalSizeOfFiles(params.getSysFilesId());
         if (mbTotal > SysFileService.I_150) {
             throw new BusinessException("Atingiu o limite de 150mb em arquivos!");
         }

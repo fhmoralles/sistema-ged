@@ -72,6 +72,10 @@ export class UserService {
     return this.apiService.put<UserFullDTO>(`user/${userId}`, params);
   }
 
+  public updateProfile(userId: number, params: UserParams): Observable<UserFullDTO> {
+    return this.apiService.put<UserFullDTO>(`user/${userId}/profile`, params);
+  }
+
   public delete(userId: number) {
     return this.apiService.delete(`user/${userId}`);
   }

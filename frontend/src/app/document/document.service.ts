@@ -55,6 +55,11 @@ export interface DocumentParams {
   sysFilesId: number[];
 }
 
+export interface DocumentMassParams {
+  documentsId: number[];
+  categoryId: number;
+}
+
 export interface DocumentFileParams {
   id: number;
   file: SysFileDTO;
@@ -96,6 +101,10 @@ export class DocumentService {
 
   public update(documentId: number, params: DocumentParams): Observable<DocumentFullDTO> {
     return this.apiService.put<DocumentFullDTO>(`document/${documentId}`, params);
+  }
+
+  public massUpdate(params: DocumentParams) {
+    return this.apiService.put(`document/mass-update`, params);
   }
 
   public delete(documentId: number) {

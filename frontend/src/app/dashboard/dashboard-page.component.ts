@@ -40,7 +40,6 @@ export class DashboardPageComponent extends CheckPermissoesPageComponent impleme
   }
 
   get welcomeMessage() {
-    console.log(this.user);
     if (this.user == null) {
       return `Olá, Usuário!`;
     }

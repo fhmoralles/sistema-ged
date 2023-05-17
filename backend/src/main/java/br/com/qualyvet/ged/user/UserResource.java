@@ -63,6 +63,13 @@ public class UserResource {
         return UserFullDTO.ofEntity(user);
     }
 
+    @PUT
+    @Path("/{id}/profile")
+    public UserFullDTO updateProfile(@PathParam("id") long userId, @Valid UserProfileParams params) {
+        var user = userService.updateProfile(userId, params);
+        return UserFullDTO.ofEntity(user);
+    }
+
     @DELETE
     @Path("/{id}")
     public void delete(@PathParam("id") long userId) {

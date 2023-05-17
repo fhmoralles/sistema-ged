@@ -38,11 +38,9 @@ public class Document implements BaseEntity<Document>, Comparable<Document> {
     @Column(name = "name", nullable = false)
     private String name;
 
-    @NotBlank
     @Column(name = "description", nullable = true)
     private String description;
 
-    @NotBlank
     @Column(name = "revision", nullable = true)
     private String revision;
 

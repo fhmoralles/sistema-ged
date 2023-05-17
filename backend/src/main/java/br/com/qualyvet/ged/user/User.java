@@ -103,6 +103,16 @@ public class User implements BaseEntity<User>, Comparable<User> {
         this.active = active;
     }
 
+    public void updateProfile(String name, String email, String password, User updatedBy) {
+        this.name = name;
+        this.email = email;
+        if (StringUtils.isNotBlank(password)) {
+            this.password = generateHash(password);
+        }
+        this.updatedBy = updatedBy;
+        this.updatedAt = LocalDateTime.now();
+    }
+
     private String generateHash(String password) {
         return Password.of(password).hash();
     }

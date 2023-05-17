@@ -95,6 +95,21 @@ public class UserService {
         return userRepository.persist(user);
     }
 
+    public User updateProfile(long userId, UserProfileParams params) {
+        User user = findByIdOrThrow(userId);
+
+        validateUniqueEmail(user, params.getEmail());
+
+        user.updateProfile(
+            params.getName(),
+            params.getEmail(),
+            params.getPassword(),
+            user
+        );
+
+        return userRepository.persist(user);
+    }
+
     private void extractedUpdateReferences(UserParams params, User user) {
 
         userClientService.deleteByUser(user.getId());

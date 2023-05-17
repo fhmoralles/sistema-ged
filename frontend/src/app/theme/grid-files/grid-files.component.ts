@@ -19,7 +19,7 @@ export class GridFilesComponent implements OnInit {
   pdfPreview = false;
   videoPreview = false;
   historyPreview = false;
-  imagePreview = false;  
+  imagePreview = false;
 
   pdfSrc: Blob;
   videoUrl: string;
@@ -40,43 +40,60 @@ export class GridFilesComponent implements OnInit {
     this.updateLinkFile();
   }
 
+  viewFile(documentFile: DocumentFileParams) {
+
+    this.loading = true;
+    this.createClickFile(documentFile.id)
+
+    if (documentFile.file.type === 'mp4' || documentFile.file.type === 'mov') {
+      this.videoTempLink(documentFile.file.objectKey);
+    } else if (documentFile.file.type === 'jpg' || documentFile.file.type === 'jpeg' || documentFile.file.type === 'png') {
+      this.imageTempLink(documentFile.file.objectKey);
+    } else {
+      this.storageService.getFile(documentFile.file.objectKey)
+        .pipe()
+        .subscribe(
+          (response) => {
+            const blob = new Blob([response], { type: 'application/' + documentFile.file.type });
+            const url = window.URL.createObjectURL(blob);
+
+            if (documentFile.file.type === 'pdf') {
+              this.documentFilePdf = documentFile;
+              this.openPdfPreview(url);
+            }
+            this.loading = false;
+          },
+          (e) => {
+            this.loading = false;
+          });
+    }
+  }
+
   downLoadFile(documentFile: DocumentFileParams) {
 
     this.loading = true;
     this.createClickFile(documentFile.id)
 
-    if (documentFile.file.type === 'mp4' || documentFile.file.type === 'mov' ) {
-      this.videoTempLink(documentFile.file.objectKey);
-    } else if (documentFile.file.type === 'jpg' || documentFile.file.type === 'jpeg' || documentFile.file.type === 'png') {
-        this.imageTempLink(documentFile.file.objectKey);
-    } else {
-      this.storageService.getFile(documentFile.file.objectKey)
+    this.storageService.getFile(documentFile.file.objectKey)
       .pipe()
       .subscribe(
         (response) => {
           const blob = new Blob([response], { type: 'application/' + documentFile.file.type });
           const url = window.URL.createObjectURL(blob);
 
-          if (documentFile.file.type === 'pdf') {
-            this.documentFilePdf = documentFile;
-            this.openPdfPreview(url);
-          } else {
-            Object.assign(document.createElement('a'), {
-              target: '_blank',
-              download: documentFile.file.name + '.' + documentFile.file.type,
-              href: url,
-            }).click();
-          }
+          Object.assign(document.createElement('a'), {
+            target: '_blank',
+            download: documentFile.file.name + '.' + documentFile.file.type,
+            href: url,
+          }).click();
           this.loading = false;
         },
         (e) => {
           this.loading = false;
         });
-      }
   }
 
   createClickFile(documentFileId: number) {
-    //this.loading = true;
     this.documentService.createClickFile(documentFileId)
       .pipe()
       .subscribe(
@@ -95,7 +112,7 @@ export class GridFilesComponent implements OnInit {
       return true;
     }
   }
-  
+
   getDocument(documentId: number) {
     this.loading = true;
     this.documentService.get(documentId)
@@ -140,22 +157,22 @@ export class GridFilesComponent implements OnInit {
 
     this.loading = true;
     this.storageService.getFile(this.documentFilePdf.file.objectKey)
-    .pipe()
-    .subscribe(
-      (response) => {
-        const blob = new Blob([response], { type: 'application/' + this.documentFilePdf.file.type });
-        const url = window.URL.createObjectURL(blob);
+      .pipe()
+      .subscribe(
+        (response) => {
+          const blob = new Blob([response], { type: 'application/' + this.documentFilePdf.file.type });
+          const url = window.URL.createObjectURL(blob);
 
-        Object.assign(document.createElement('a'), {
-          target: '_blank',
-          download: this.documentFilePdf.file.name + '.' + this.documentFilePdf.file.type,
-          href: url,
-        }).click();
-        this.loading = false;
-      },
-      (e) => {
-        this.loading = false;
-      });
+          Object.assign(document.createElement('a'), {
+            target: '_blank',
+            download: this.documentFilePdf.file.name + '.' + this.documentFilePdf.file.type,
+            href: url,
+          }).click();
+          this.loading = false;
+        },
+        (e) => {
+          this.loading = false;
+        });
   }
 
   videoTempLink(keyToLink: string) {
@@ -179,7 +196,7 @@ export class GridFilesComponent implements OnInit {
         return '';
       }
     };
-    
+
     run();
   }
 
@@ -205,12 +222,13 @@ export class GridFilesComponent implements OnInit {
         return '';
       }
     };
-    
+
     run();
   }
-  
+
   isImage(url: any) {
-    return url.indexOf('.jpg') >= 0 || url.indexOf('.png') >= 0 || url.indexOf('.jpeg') >= 0;
+    return url.indexOf('.jpg') >= 0 || url.indexOf('.png') >= 0 ||
+      url.indexOf('.PNG') >= 0 || url.indexOf('.jpeg') >= 0;
   }
 
   isVideo(url: any) {
@@ -234,8 +252,8 @@ export class GridFilesComponent implements OnInit {
   }
 
   showHistory() {
-    return this.authService.currentUser?.type === 'ADMIN' 
-           || this.authService.currentUser?.type === 'TECHNICAL';
+    return this.authService.currentUser?.type === 'ADMIN'
+      || this.authService.currentUser?.type === 'TECHNICAL';
   }
 
   documentHistory(fileId: number) {
@@ -272,7 +290,7 @@ export class GridFilesComponent implements OnInit {
         return '';
       }
     };
-    
+
     run();
   }
 
@@ -281,7 +299,7 @@ export class GridFilesComponent implements OnInit {
   }
 
   updateLinkFile() {
-    for(var x in this.document.files) {
+    for (var x in this.document.files) {
       this.generateImageLink(this.document.files[x]);
     }
   }

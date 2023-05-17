@@ -9,12 +9,12 @@ import { S3 } from "@aws-sdk/client-s3";
 export const environment = {
   production: false,
   apiUrl: 'http://localhost:8080/api',
-  s3Name: 'hom'
+  s3Name: 'dev'
 };
 
 export const s3Client = new S3({
   forcePathStyle: false, // Configures to use subdomain/virtual calling format.
-  endpoint: "https://nyc3.digitaloceanspaces.com/ged/" + environment.s3Name,
+  endpoint: "https://nyc3.digitaloceanspaces.com/petkus/" + environment.s3Name,
   region: "us-east-1",
   credentials: {
     accessKeyId: 'CNQDCRSBVOW75UEAN5OY',

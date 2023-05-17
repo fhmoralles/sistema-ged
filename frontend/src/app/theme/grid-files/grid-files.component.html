@@ -21,20 +21,23 @@
         </div>
   
         <button 
+         *ngIf="!isDoc(documentfile.file.objectKey) || 
+         !isExcel(documentfile.file.objectKey) || 
+         !isFile(documentfile.file.objectKey)"
           nz-button 
           class="btn-secondary" 
           nzSize="small" 
           style="margin-top: 10px;"
-          (click)="downLoadFile(documentfile)">
+          (click)="viewFile(documentfile)">
 
           <span *ngIf="isImage(documentfile.file.objectKey)">
             <span nz-icon nzType="eye" nzTheme="outline"></span>
             Visualizar
           </span>
-          <span *ngIf="isDoc(documentfile.file.objectKey) || isExcel(documentfile.file.objectKey) || isFile(documentfile.file.objectKey)">
+          <!-- <span *ngIf="isDoc(documentfile.file.objectKey) || isExcel(documentfile.file.objectKey) || isFile(documentfile.file.objectKey)">
             <span nz-icon nzType="download" nzTheme="outline"></span>
             Baixar
-          </span>
+          </span> -->
           <span *ngIf="isPdf(documentfile.file.objectKey)">
             <span nz-icon nzType="eye" nzTheme="outline"></span>
             Abrir
@@ -46,6 +49,16 @@
   
         </button>
         <br>
+        <button 
+          nz-button 
+          class="btn-secondary" 
+          nzSize="small" 
+          style="margin-top: 10px;"
+          (click)="downLoadFile(documentfile)">
+          <span nz-icon nzType="download" nzTheme="outline"></span>
+            Baixar
+          </button>
+          <br>
         <button 
           *ngIf="showHistory()"
           nz-button 
