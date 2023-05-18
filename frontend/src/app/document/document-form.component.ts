@@ -100,10 +100,10 @@ export class DocumentFormComponent extends CheckPermissoesFormComponent implemen
     this.form = this.fb.group({
       name: [null, [Validators.required]],
       categoryId: [null, [Validators.required]],
-      revision: [null, []],
+      revision: [null],
       comments: [null],
       clientId: [{ value: null, disabled: true }],
-      description: [null, []],
+      description: [null],
     });
   }
 
@@ -115,7 +115,7 @@ export class DocumentFormComponent extends CheckPermissoesFormComponent implemen
     this.form = this.fb.group({
       name: [this.document?.name, [Validators.required]],
       categoryId: [this.document?.category.id, [Validators.required]],
-      revision: [this.document?.revision, []],
+      revision: [this.document?.revision],
       comments: [this.document?.comments],
       clientId: [{ value: this.document?.client?.id, disabled: this.document?.category.type != CategoryType.COLLECTION }],
       description: [this.document?.description],
