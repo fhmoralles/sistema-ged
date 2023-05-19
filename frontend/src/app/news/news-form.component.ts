@@ -109,13 +109,13 @@ export class NewsFormComponent extends CheckPermissoesFormComponent implements O
     this.form = this.fb.group({
       title: [this.news?.title, [Validators.required]],
       description: [this.news?.description, [Validators.required]],
-      image: [null, []],
+      image: [this.news?.image, []],
       backgroundColor: [this.news?.backgroundColor || 'BRANCO', []],
       clients: [this.news?.clients, []],
       subjects: [this.news?.subjects, []],
     });
 
-    this.generateImageLink(this.news?.image);
+    //this.generateImageLink(this.news?.image);
     this.cdr.detectChanges();
   }
 

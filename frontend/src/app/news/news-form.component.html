@@ -22,7 +22,7 @@
             <nz-option nzLabel="BRANCO" nzValue="#ffffff"> </nz-option>
             <nz-option nzLabel="AZUL" nzValue="#2c7be5"> </nz-option>
             <nz-option nzLabel="VERDE" nzValue="#00d97e"> </nz-option>
-            <nz-option nzLabel="LARANJA" nzValue="#cfab63"> </nz-option>
+            <nz-option nzLabel="LARANJA" nzValue="#faad14"> </nz-option>
             <nz-option nzLabel="VERMELHO" nzValue="#e63757"> </nz-option>
           </nz-select>
         </nz-form-control>
@@ -31,7 +31,7 @@
   </div>
 
   <div class="row">
-    <div class="col-md-12 col-lg-6">
+    <div class="col-md-12 col-lg-10">
       <nz-form-item>
         <nz-form-label>Descrição</nz-form-label>
         <nz-form-control>
@@ -39,22 +39,13 @@
         </nz-form-control>
       </nz-form-item>
     </div>
-    <div class="col-md-12 col-lg-6">
-      <div class="row">
-        <div class="col-md-12 col-lg-12">
+    <div class="col-md-12 col-lg-2" >
           <nz-form-label>Imagem</nz-form-label>
-          <nz-form-control>
-            <app-image-upload
-              #imageUploadCompProfile
-              [styleSelect]="true"
-              (fileChange)="fileImageChange($event)"
-              [initialImageUrl]="this.news?.image"
-            >
+          <nz-form-control style="margin-bottom: 20px;">
+            <app-image-upload (fileChange)="fileImageChange($event)" [initialImageUrl]="this.news?.image" >
             </app-image-upload>
           </nz-form-control>
-          <img [src]="imageUrl" style="max-width: 100%;" />
-        </div>
-      </div>
+          <!-- <img [src]="imageUrl" style="max-width: 100%;" /> -->
     </div>
   </div>
 

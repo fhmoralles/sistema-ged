@@ -119,7 +119,6 @@ export class AuthService {
     if (this.currentUser?.type === 'ADMIN') {
       return true;
     } else if (this.currentUser?.type === 'CLIENT') {
-      console.log(menuName)
       let menusClient: string[] = ['dashboard', 'collection', 'library'];
      
       if (menusClient.includes(menuName)) {

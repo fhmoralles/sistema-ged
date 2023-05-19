@@ -35,20 +35,20 @@ public class NewsService {
 
     @Inject
     NewsSubjectService newsSubjectService;
-    
+
     @Inject
     NewsReadService newsReadService;
-    
+
     @Inject
     UserService userService;
-    
+
     @Inject
     @CurrentUser
     User user;
-    
+
     @Inject
     StorageService storageService;
-    
+
     public News findByIdOrThrow(long newsId) {
         return newsRepository.findByIdOptional(newsId)
             .orElseThrow(() -> new BusinessException("Usuário não encontrado"));
@@ -59,7 +59,7 @@ public class NewsService {
     }
 
     public List<News> listDashboard() {
-        
+
         List<News> newss = new ArrayList<>();
         if (user.getType() == UserType.ADMIN) {
             newss = newsRepository.filterClientsOrSubjects(null, null);
@@ -74,15 +74,15 @@ public class NewsService {
 
             //
             List<Subject> subjects = new ArrayList<>();
-            clients.forEach(client -> 
+            clients.forEach(client ->
                 subjects.addAll(client.getSubjects().stream().map(ClientSubject::getSubject)
                         .collect(Collectors.toList())));
             List<Long> idsSubjects = subjects.stream().map(Subject::getId).collect(Collectors.toList());
-            
+
             //
             newss = newsRepository.filterClientsOrSubjects(idsSubjects, idsClients);
         }
-        
+
         // Filtar por não lido.
         Iterator<News> ite = newss.iterator();
         while (ite.hasNext()) {
@@ -93,10 +93,10 @@ public class NewsService {
                 ite.remove();
             }
         }
-        
+
         return newss;
     }
-    
+
     public List<News> filterByClient(Long clientId) {
         return newsRepository.filterByClient(clientId);
     }
@@ -121,7 +121,7 @@ public class NewsService {
             news.setImage(storageService
                 .createImageFile(params.getImageFile()));
         }
-        
+
         news = newsRepository.persist(news);
         extractedUpdateClientReferences(params, news);
         extractedUpdateSubjectReferences(params, news);
@@ -152,7 +152,7 @@ public class NewsService {
             news.setImage(storageService
                 .createImageFile(params.getImageFile()));
         }
-        
+
         return newsRepository.merge(news);
     }
 
@@ -179,7 +179,7 @@ public class NewsService {
         News news = findByIdOrThrow(newsId);
         newsRepository.delete(news);
     }
-    
+
     public void markAsRead(Long newsId) {
         newsReadService.create(newsId, this.user.getId());
     }

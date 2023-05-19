@@ -58,13 +58,11 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
     if (documentId != null && documentId != "") {
       this.openDocumentLink(documentId);
     } else {
-      this.listCategories();
       this.searchClients();
     }
   }
 
   listCategories() {
-
     this.loading = true;
     this.categoryService.listCollectionFirstLevel(this.clientId || -1)
       .pipe(untilComponentDestroyed(this))
@@ -89,10 +87,11 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
           if (this.authService.isAdmin) {
             this.clients = clients.map(client => ({ label: client.socialName, value: client.id }));
           } else {
+            this.clientId = this.clientsUser.length === 1 ? this.clientsUser[0] : -1;
             this.clients = clients.filter(c => this.clientsUser.includes(c.id))
               .map(client => ({ label: client.socialName, value: client.id }));
           }
-          console.log(this.clients);
+          this.listCategories();
         },
         () => {
 
