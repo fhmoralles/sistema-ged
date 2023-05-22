@@ -68,6 +68,10 @@ export class DocumentPageComponent extends CheckPermissoesPageComponent implemen
         pageSize: this.pageSize
       };
 
+      if (this.isTechnical) {
+        filters.clientsId = this.authService.currentUser?.clientsId;
+      }
+
       this.loading = true;
       this.documentService.listPagination(filters)
         .pipe(untilComponentDestroyed(this))
@@ -163,6 +167,10 @@ export class DocumentPageComponent extends CheckPermissoesPageComponent implemen
           this.loading = false;
         }
       );
+  }
+
+  get isTechnical() {
+    return this.authService.currentUser?.type === Type.TECHNICAL;
   }
 
 }

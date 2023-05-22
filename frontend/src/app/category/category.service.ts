@@ -24,6 +24,7 @@ export interface CategorySelectTreeDTO {
   key: number;
   title: string;
   order: number;
+  type: CategoryType;
   disabled: Boolean;
   children: CategorySelectTreeDTO[];
   documents: DocumentBasicDTO[];

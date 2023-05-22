@@ -20,10 +20,10 @@ public class CategorySelectTreeDTO implements Comparable<CategorySelectTreeDTO> 
 
     public CategorySelectTreeDTO(Category category) {
         this.key = category.getId();
-        this.title = (category.getType() == CategoryType.LIBRARY ? "[B] " : "[A] ") + 
+        this.title = (category.getType() == CategoryType.LIBRARY ? "[B] " : "[A] ") +
                 category.getName();
         this.order = category.getOrder();
-        
+
         if (!category.getCategoriesChilds().isEmpty()) {
             category.getCategoriesChilds().sort(Category::compareTo);
             this.children = ofEntities(category.getCategoriesChilds());
@@ -36,7 +36,7 @@ public class CategorySelectTreeDTO implements Comparable<CategorySelectTreeDTO> 
     }
 
     public static List<CategorySelectTreeDTO> ofEntities(List<Category> categorys) {
-        List<CategorySelectTreeDTO> dtos = 
+        List<CategorySelectTreeDTO> dtos =
                 categorys.stream().map(CategorySelectTreeDTO::new).collect(Collectors.toList());
         Collections.sort(dtos);
         return dtos;

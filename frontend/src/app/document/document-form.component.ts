@@ -11,6 +11,7 @@ import { ClientService } from '../client/client.service';
 import { CategoryDTO, CategoryFilter, CategorySelectTreeDTO, CategoryService, CategoryType } from '../category/category.service';
 import { SysFileDTO, SysFileService } from '../shared/services/sys-file.service';
 import { StorageService } from '../shared/services/storage.service';
+import { Type } from '../user/user.service';
 
 @Component({
   selector: 'app-document-form',
@@ -26,7 +27,7 @@ export class DocumentFormComponent extends CheckPermissoesFormComponent implemen
 
   categories: any[] = [];
   fileList: SysFileDTO[] = [];
-  
+
   fileIndex: number = 0;
   fileLoading: Boolean[] = [];
 
@@ -67,6 +68,10 @@ export class DocumentFormComponent extends CheckPermissoesFormComponent implemen
       .pipe(untilComponentDestroyed(this))
       .subscribe(
         (clients) => {
+          if (this.isTechnical) {
+            clients = clients.filter(c => this.authService.currentUser?.clientsId?.includes(c.id));
+          }
+
           this.clients = clients.map(client => ({ label: client.socialName, value: client.id }));
         },
         () => {
@@ -212,7 +217,7 @@ export class DocumentFormComponent extends CheckPermissoesFormComponent implemen
 
     this.fileIndex++;
     var indexLocal = this.fileIndex;
-    this.fileLoading[indexLocal] =true;
+    this.fileLoading[indexLocal] = true;
 
     const sysFileDTO = {
       filePath: 'imagem',
@@ -258,7 +263,7 @@ export class DocumentFormComponent extends CheckPermissoesFormComponent implemen
 
   isImage(url: any) {
     return url.indexOf('.jpg') >= 0 || url.indexOf('.png') >= 0 || url.indexOf('.PNG') >= 0
-     || url.indexOf('.jpeg') >= 0;
+      || url.indexOf('.jpeg') >= 0;
   }
 
   isVideo(url: any) {
@@ -283,5 +288,9 @@ export class DocumentFormComponent extends CheckPermissoesFormComponent implemen
 
   getFileLoading() {
     return this.fileLoading.filter(l => l === true).length > 0;
+  }
+
+  get isTechnical() {
+    return this.authService.currentUser?.type === Type.TECHNICAL;
   }
 }

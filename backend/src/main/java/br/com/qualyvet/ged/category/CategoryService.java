@@ -40,6 +40,10 @@ public class CategoryService {
     }
 
     public List<Category> filterFirstLevel(CategoryFilter filters) {
+        if (user.getType().equals(UserType.TECHNICAL)) {
+            filters.setType(CategoryType.COLLECTION);
+        }
+
         return categoryRepository.filterAndCategoryHierarchyIsNull(filters);
     }
 
@@ -50,7 +54,7 @@ public class CategoryService {
     }
 
     public List<Category> filterLibraryChildren(Long categoryId) {
-        
+
         // .filter(c -> checkHasDocument(c))
         Category category = findByIdOrThrow(categoryId);
         return category.getCategoriesChilds()
@@ -111,7 +115,7 @@ public class CategoryService {
     }
 
     public Boolean checkHasDocumentWithClient(Category category, List<Long> clientIds) {
-        
+
         List<Document> documentsClientList = category.getDocuments()
             .stream()
             .filter(d -> clientIds != null
