@@ -30,10 +30,9 @@ public class EmailService {
         }
     }
 
-    public void sendEmailWithSummaryOfAllFiles(String email, List<DocumentEmailParams> documentEmailParamsList) {
-        String title = "Resumo de todos os arquivos";
+    public void sendEmailWithSummaryOfAllFiles(
+            String title, String email, List<DocumentEmailParams> documentEmailParamsList) {
         String content = emailContentService.createEmailWithSummaryOfAllFiles(documentEmailParamsList);
-
         this.sendEmail(email, title, content);
     }
 }

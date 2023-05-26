@@ -220,4 +220,8 @@ export class UserFormComponent extends CheckPermissoesFormComponent implements O
       );
   }
 
+  insertAll() {
+    this.form.controls.clients.setValue(this.clients.map(client => client.value));
+  }
+
 }

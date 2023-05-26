@@ -93,6 +93,22 @@ nzOkText="Salvar">
   <div class="row">
     <div class="col-md-12 col-lg-12">
       <nz-form-item>
+        <nz-form-label>Clientes:</nz-form-label>
+        <nz-form-control>
+          <nz-select
+            nzShowSearch
+            nzAllowClear
+            [nzOptions]="clientsSelect"
+            nzPlaceHolder="Selecione o cliente"
+            [(ngModel)]="clientSelect"
+            [ngModelOptions]="{ standalone: true }"
+            (ngModelChange)="filterForClient()"
+          ></nz-select>
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+    <div class="col-md-12 col-lg-12">
+      <nz-form-item>
         <nz-form-label>Documentos</nz-form-label>
         <nz-form-control>
           <nz-select

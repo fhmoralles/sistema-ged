@@ -63,8 +63,8 @@ public class UserService {
             params.getActive()
         );
 
-        user = userRepository.persist(user);
         validateUniqueEmail(user, params.getEmail());
+        user = userRepository.persist(user);
         extractedUpdateReferences(params, user);
 
         return user;

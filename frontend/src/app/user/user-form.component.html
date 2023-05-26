@@ -68,7 +68,12 @@
               *ngIf="this.form.get('type')?.value == 'TECHNICAL' || this.form.get('type')?.value == 'CLIENT'"
             >
               <nz-form-item>
-                <nz-form-label>Clientes</nz-form-label>
+                <nz-form-label>
+                  Clientes 
+                  <button type="button" nz-button (click)="insertAll()" style="margin-left: 10px;" nzSize="small">
+                    <span nz-icon nzType="plus"></span>
+                  </button>
+                </nz-form-label>
                 <nz-form-control>
                   <nz-select
                     nzMode="multiple"

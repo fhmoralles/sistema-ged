@@ -38,6 +38,11 @@ export class DocumentPageComponent extends CheckPermissoesPageComponent implemen
     categoryId: [null, [Validators.required]]
   });
 
+  clientSelect: any;
+  clientsMass: any[] = [];
+  clientsSelect: any[] = [];
+  documentsMass: any[] = [];
+
   constructor(
     private documentService: DocumentService,
     protected message: NzMessageService,
@@ -46,6 +51,7 @@ export class DocumentPageComponent extends CheckPermissoesPageComponent implemen
     protected authService: AuthService,
     protected categoryService: CategoryService,
     private fb: FormBuilder,
+    private clientService: ClientService,
   ) {
     super();
   }
@@ -123,6 +129,7 @@ export class DocumentPageComponent extends CheckPermissoesPageComponent implemen
       .subscribe(
         (documents) => {
           this.modalMassChange = true;
+          this.documentsMass = documents;
           this.documentsSelect = documents.map(d => ({ label: d.name, value: d.id }));
           this.loading = false;
         },
@@ -131,6 +138,7 @@ export class DocumentPageComponent extends CheckPermissoesPageComponent implemen
         }
       );
       this.listCategories();
+      this.searchClients();
   }
 
   saveMassChange() {
@@ -173,4 +181,33 @@ export class DocumentPageComponent extends CheckPermissoesPageComponent implemen
     return this.authService.currentUser?.type === Type.TECHNICAL;
   }
 
+  searchClients() {
+    this.clientService.listActive({ search: '' })
+      .pipe(untilComponentDestroyed(this))
+      .subscribe(
+        (clients) => {
+          this.clientsMass = clients;
+          this.clientsSelect = clients.map(client => ({ label: client.socialName, value: client.id }));
+        },
+        () => {
+
+        }
+      );
+  }
+
+  filterForClient() {
+    console.log('filterForClient');
+    console.log(this.clientSelect);
+    console.log(this.documentsMass);
+
+    if (this.clientSelect) {
+      this.documentsSelect = this.documentsMass
+        .filter(document => document.client?.id == this.clientSelect)
+        .map(d => ({ label: d.name, value: d.id }));
+    } else {
+      this.documentsSelect = this.documentsMass
+        .map(d => ({ label: d.name, value: d.id }));
+    }
+
+  }
 }

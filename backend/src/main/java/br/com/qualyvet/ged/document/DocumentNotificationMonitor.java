@@ -57,32 +57,39 @@ public class DocumentNotificationMonitor {
     void notifyUploaed() {
 
         List<DocumentFile> documentFilesForClients = documentFileService.filterUploadedAndNotNotifiedwithClient();
+        LOG.info("documentFilesForClients: " + documentFilesForClients.size());
         List<Client> clients = documentFilesForClients
                 .stream()
                 .filter(dfFilter -> !dfFilter.getDocument().getClient().getUsers().isEmpty())
                 .map(dfMap -> dfMap.getDocument().getClient())
+                .collect(Collectors.toSet())
+                .stream()
                 .collect(Collectors.toList());
 
         for (Client client : clients) {
             LOG.info("client.getId(): " + client.getId());
             Boolean allNotified = true;
-            List<User> users = client.getUsers().stream()
+            
+            List<Document> documentsClientList = documentFilesForClients.stream()
+                    .filter(dfFilter -> dfFilter.getDocument().getClient().equals(client))
+                    .map(dfMap -> dfMap.getDocument())
+                    .collect(Collectors.toSet())
+                    .stream()
+                    .collect(Collectors.toList());
+            
+            List<User> usersClientList = client.getUsers().stream()
                     .filter(userMap -> userMap.getUser().getType() == UserType.CLIENT)
                     .map(userMap -> userMap.getUser())
                     .collect(Collectors.toList());
-
-            for (User user : users) {
+            
+            for (User user : usersClientList) {
                 LOG.info("user.getId(): " + user.getId());
-                //List<Document> documentsList = documentService.filterByClient(client.getId());
-                List<Document> documentsList = documentFilesForClients.stream()
-                        .filter(dfFilter -> dfFilter.getDocument().getClient().equals(client))
-                        .map(dfMap -> dfMap.getDocument())
-                        .collect(Collectors.toList());
-                List<DocumentEmailParams> documentEmailParamsList = new ArrayList<>();
 
-                for (Document document : documentsList) {
+                List<DocumentEmailParams> documentEmailParamsList = new ArrayList<>();
+                for (Document document : documentsClientList) {
                     LOG.info("document.getId(): " + document.getId());
-                    List<DocumentFile> documentFiles = documentFilesForClients
+
+                    List<DocumentFile> documentFilesNotNotifiedToUser = documentFilesForClients
                         .stream()
                         .filter(dfFilter ->
                             dfFilter.getDocument().equals(document)
@@ -91,7 +98,7 @@ public class DocumentNotificationMonitor {
                                 .collect(Collectors.toList()).contains(user.getId()))
                         .collect(Collectors.toList());
 
-                    if (!documentFiles.isEmpty()) {
+                    if (!documentFilesNotNotifiedToUser.isEmpty()) {
                         allNotified = false;
                         String token = tokenIssuer.issueForLogin(user, true);
                         String link = String.format("%s/collection?token=%s&documentId=%s",
@@ -100,17 +107,19 @@ public class DocumentNotificationMonitor {
                         CategoryBasicDTO categoryDTO = new CategoryBasicDTO(document.getCategory());
                         documentEmailParamsList.add(
                             new DocumentEmailParams(categoryDTO.getDirectoryHierarchy() +
-                                document.getName(), documentFiles.size(), link));
+                                document.getName(), documentFilesNotNotifiedToUser.size(), link));
 
-                        for (DocumentFile documentFile : documentFiles) {
+                        for (DocumentFile documentFile : documentFilesNotNotifiedToUser) {
                             documentFileNotifiedService.create(documentFile, user);
                         }
                     }
-                }
 
+                }
+                
                 if (!documentEmailParamsList.isEmpty()) {
                     LOG.info("Notificando arquivos para o email: " + user.getEmail());
-                    emailService.sendEmailWithSummaryOfAllFiles(user.getEmail(), documentEmailParamsList);
+                    emailService.sendEmailWithSummaryOfAllFiles(
+                            "Arquvivos novos", user.getEmail(), documentEmailParamsList);
                 }
             }
 
@@ -124,6 +133,7 @@ public class DocumentNotificationMonitor {
                     documentFileService.merge(documentFile);
                 }
             }
+
         }
     }
 
@@ -137,6 +147,7 @@ public class DocumentNotificationMonitor {
                     .filter(userMap -> userMap.getUser().getType() == UserType.CLIENT)
                     .map(userMap -> userMap.getUser())
                     .collect(Collectors.toList());
+            
             List<Document> documentsList = documentService.filterByClient(client.getId());
 
             for (User user : users) {
@@ -164,7 +175,8 @@ public class DocumentNotificationMonitor {
 
                 if (!documentEmailParamsList.isEmpty()) {
                     LOG.info("Notificando arquivos não visualizados para o email: " + user.getEmail());
-                    emailService.sendEmailWithSummaryOfAllFiles(user.getEmail(), documentEmailParamsList);
+                    emailService.sendEmailWithSummaryOfAllFiles(
+                            "Arquivos não visualizados", user.getEmail(), documentEmailParamsList);
                 }
             }
         }
