@@ -26,13 +26,10 @@ public class NewsRepository extends CrudEntityRepository<News> {
     }
 
     public List<News> filterClientsOrSubjects(List<Long> subjects, List<Long> clients) {
-        System.out.println("clients: " + clients);
-        System.out.println("subjects: " + subjects);
-
         return entityQuery()
             .where(clients != null ? Queries.optional(NEWS.clients.any().client.id::in, clients)
                 .or(subjects != null ? Queries.optional(NEWS.subjects.any().subject.id::in, subjects)
-                    : null) : null)
+                    : null).or(NEWS.clients.isEmpty().and(NEWS.subjects.isEmpty())) : null)
             .orderBy(NEWS.id.asc())
             .fetch();
     }

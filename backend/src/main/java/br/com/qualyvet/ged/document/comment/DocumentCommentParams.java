@@ -9,5 +9,6 @@ public class DocumentCommentParams {
     @NotBlank
     private String comment;
     private Long documentId;
+    private Long commentAnsweredId;
 
 }

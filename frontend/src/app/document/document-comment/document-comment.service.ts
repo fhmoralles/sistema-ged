@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { ApiService } from '../../shared/services/api.service';
 import { Observable } from 'rxjs';
-import { PaginationDTO, PaginationFilter } from '../../theme/crud-table/crud-table.component';
+import { PaginationFilter } from '../../theme/crud-table/crud-table.component';
 import { DocumentBasicDTO } from '../document.service';
 import { UserBasicDTO } from 'src/app/user/user.service';
 
@@ -10,6 +10,8 @@ export interface DocumentCommentDTO {
   id: number;
   comment: string;
   document: DocumentBasicDTO;
+  replyExpand: boolean;
+  answersList: DocumentCommentDTO[];
   createdBy: UserBasicDTO;
   createdAt: Date;
 }
@@ -18,6 +20,7 @@ export interface DocumentCommentDTO {
 export interface DocumentCommentParams {
   comment: string;
   documentId?: number;
+  commentAnsweredId?: number;
 }
 
 export interface DocumentCommentFilter extends PaginationFilter {

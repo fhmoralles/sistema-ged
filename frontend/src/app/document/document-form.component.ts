@@ -271,7 +271,7 @@ export class DocumentFormComponent extends CheckPermissoesFormComponent implemen
   }
 
   isPdf(url: any) {
-    return url.indexOf('.pdf') >= 0;
+    return url.indexOf('.pdf') >= 0 || url.indexOf('.PDF') >= 0;
   }
 
   isDoc(url: any) {

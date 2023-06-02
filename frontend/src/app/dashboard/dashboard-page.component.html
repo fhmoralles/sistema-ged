@@ -5,7 +5,7 @@
 </app-page-header>
 
 <div style="background: #ECECEC;padding:30px;" >
-  <nz-spin class="spinclass" *ngIf="loadingNews" nzSimple nzTip="Loading..."></nz-spin>
+  <nz-spin class="spinclass" *ngIf="loadingNews" nzSimple nzTip="Carregando..."></nz-spin>
   <div nz-row [nzGutter]="12" >
     <div nz-col [nzSpan]="12" *ngFor="let data of news">
       <nz-card [nzTitle]="data.title" [nzExtra]="extraTemplate" [ngStyle]="{ 'background-color': data.backgroundColor }">

@@ -37,7 +37,7 @@
   </div>
 </div>
 
-<div class="header" [ngClass]="{'mb-0': true}" *ngIf="!categorySelected">
+<div class="header" [ngClass]="{'mb-0': true}" *ngIf="!categorySelected && clients?.length > 1">
   <div class="header-body" [ngClass]="{'pb-0': true, 'border-0': true}">
     <div class="row align-items-end">
       <div class="col-12">
@@ -149,7 +149,7 @@
 
     <div class="row" style="margin-bottom: 10px;">
       <div class="col-12">
-        <span [innerHTML]="documentSelect?.description | safeHtml"></span>
+        <span *ngIf="documentSelect?.description" [innerHTML]="documentSelect?.description | safeHtml"></span>
       </div>
     </div>
 

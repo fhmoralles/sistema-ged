@@ -47,8 +47,13 @@ public class DocumentCommentService {
 
         Document document = documentService.findByIdOrThrow(params.getDocumentId());
 
+        DocumentComment commentAnswered = null;
+        if (params.getCommentAnsweredId() != null) {
+            commentAnswered = findByIdOrThrow(params.getCommentAnsweredId());
+        }
+
         DocumentComment documentComment = new DocumentComment(params.getComment(),
-            document, userLogged);
+            document, commentAnswered, userLogged);
 
         documentComment = documentCommentRepository.persist(documentComment);
 

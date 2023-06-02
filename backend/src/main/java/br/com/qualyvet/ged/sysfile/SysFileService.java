@@ -33,9 +33,9 @@ public class SysFileService {
 
     public static final Integer I_1024 = 1024;
     public static final Integer I_150 = 150;
-    
-    public SysFile findByIdOrThrow(long companyId) {
-        return sysFileRepository.findByIdOptional(companyId)
+
+    public SysFile findByIdOrThrow(long sysFileId) {
+        return sysFileRepository.findByIdOptional(sysFileId)
             .orElseThrow(() -> new BusinessException("Arquivo não encontrado"));
     }
 
@@ -111,7 +111,7 @@ public class SysFileService {
     public Long fetchTotalSizeOfFiles(List<Long> sysFilesId) {
         Long sumSize = sysFileRepository.fetchTotalSizeOfFiles(sysFilesId);
         return sumSize / (SysFileService.I_1024 * SysFileService.I_1024);
-        
+
     }
 
     public File downloadFile(SysFile sysFile) {
@@ -120,5 +120,5 @@ public class SysFileService {
         fileObjectKey.renameTo(fileNamed);
         return fileNamed;
     }
-    
+
 }

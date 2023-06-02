@@ -4,6 +4,8 @@ import br.com.qualyvet.ged.document.Document;
 import br.com.qualyvet.ged.infra.persistence.repository.BaseEntity;
 import br.com.qualyvet.ged.user.User;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
@@ -12,6 +14,7 @@ import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
+import javax.persistence.OneToMany;
 import javax.persistence.Table;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
@@ -40,6 +43,10 @@ public class DocumentComment implements BaseEntity<DocumentComment>, Comparable<
     @JoinColumn(name = "document_id", nullable = false)
     private Document document;
 
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "comment_answered_id")
+    private DocumentComment commentAnswered;
+
     @NotNull
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "created_by", nullable = false)
@@ -49,14 +56,18 @@ public class DocumentComment implements BaseEntity<DocumentComment>, Comparable<
     @Column(name = "created_at", nullable = false)
     private LocalDateTime createdAt;
 
+    @OneToMany(fetch = FetchType.LAZY, mappedBy = "commentAnswered")
+    private List<DocumentComment> answersList = new ArrayList<>();
+
     @Deprecated
     protected DocumentComment() {
         // Only for JPA
     }
 
-    public DocumentComment(String comment, Document document, User createdBy) {
+    public DocumentComment(String comment, Document document, DocumentComment commentAnswered, User createdBy) {
         this.comment = comment;
         this.document = document;
+        this.commentAnswered = commentAnswered;
         this.createdBy = createdBy;
         this.createdAt = LocalDateTime.now();
     }

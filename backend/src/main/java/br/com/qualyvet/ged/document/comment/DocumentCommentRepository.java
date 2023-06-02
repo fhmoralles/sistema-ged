@@ -18,6 +18,7 @@ public class DocumentCommentRepository extends CrudEntityRepository<DocumentComm
     public List<DocumentComment> filterCommentsByDocumentAndCommentReplyIsNull(DocumentCommentFilter filters) {
         return entityQuery()
             .where(DOCUMENT_COMMENT.document.id.eq(filters.getDocumentId()))
+            .where(DOCUMENT_COMMENT.commentAnswered.isNull())
             .orderBy(DOCUMENT_COMMENT.createdAt.desc())
             .fetch();
     }

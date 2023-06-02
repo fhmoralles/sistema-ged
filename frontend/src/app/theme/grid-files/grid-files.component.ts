@@ -47,7 +47,8 @@ export class GridFilesComponent implements OnInit {
 
     if (documentFile.file.type === 'mp4' || documentFile.file.type === 'mov') {
       this.videoTempLink(documentFile.file.objectKey);
-    } else if (documentFile.file.type === 'jpg' || documentFile.file.type === 'jpeg' || documentFile.file.type === 'png') {
+    } else if (documentFile.file.type === 'jpg' || documentFile.file.type === 'jpeg' ||
+     documentFile.file.type === 'png' || documentFile.file.type === 'PNG') {
       this.imageTempLink(documentFile.file.objectKey);
     } else {
       this.storageService.getFile(documentFile.file.objectKey)
@@ -57,7 +58,8 @@ export class GridFilesComponent implements OnInit {
             const blob = new Blob([response], { type: 'application/' + documentFile.file.type });
             const url = window.URL.createObjectURL(blob);
 
-            if (documentFile.file.type === 'pdf') {
+            if (documentFile.file.type === 'pdf' ||
+              documentFile.file.type === 'PDF') {
               this.documentFilePdf = documentFile;
               this.openPdfPreview(url);
             }
@@ -236,7 +238,7 @@ export class GridFilesComponent implements OnInit {
   }
 
   isPdf(url: any) {
-    return url.indexOf('.pdf') >= 0;
+    return url.indexOf('.pdf') >= 0 || url.indexOf('.PDF') >= 0;
   }
 
   isDoc(url: any) {

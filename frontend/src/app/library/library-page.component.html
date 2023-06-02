@@ -110,7 +110,7 @@
         style="right: 0px"
         nz-button
         [nzLoading]="loadingZip"
-        (click)="downloadAll(documentSelect.id)">
+        (click)="downloadAll(documentSelect)">
         <span nz-icon nzType="menu" nzTheme="outline"></span>
           Compactar e Baixar
         </button>
@@ -125,7 +125,7 @@
 
     <div class="row">
       <div class="col-12" style="border: 1px solid;">
-        <span [innerHTML]="documentSelect?.description | safeHtml"></span>
+        <span *ngIf="documentSelect?.description" [innerHTML]="documentSelect?.description | safeHtml"></span>
       </div>
     </div>
 

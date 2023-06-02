@@ -3,6 +3,7 @@ package br.com.qualyvet.ged.document.comment;
 import br.com.qualyvet.ged.document.DocumentBasicDTO;
 import br.com.qualyvet.ged.user.UserBasicDTO;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 import lombok.Getter;
@@ -16,10 +17,17 @@ public class DocumentCommentDTO {
     private UserBasicDTO createdBy;
     private LocalDateTime createAt;
 
+    private List<DocumentCommentDTO> answersList = new ArrayList<>();
+
     public DocumentCommentDTO(DocumentComment documentComment) {
         this.id = documentComment.getId();
         this.comment = documentComment.getComment();
         this.document = new DocumentBasicDTO(documentComment.getDocument());
+
+        if (!documentComment.getAnswersList().isEmpty()) {
+           this.answersList = ofEntities(documentComment.getAnswersList());
+        }
+
         this.createdBy = new UserBasicDTO(documentComment.getCreatedBy());
         this.createAt = documentComment.getCreatedAt();
     }

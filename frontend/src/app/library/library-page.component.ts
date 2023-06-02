@@ -80,14 +80,14 @@ export class LibraryPageComponent extends CheckPermissoesPageComponent implement
           this.categories = categories;
           this.categorySelected = category;
           let indexCategory = this.directoryCategories.indexOf(category);
-                
+
           while (indexCategory >= 0) {
             this.directoryCategories.splice(indexCategory, 1);
             if (!this.directoryCategories[indexCategory]) {
               indexCategory = -1;
             }
           }
-      
+
           this.directoryCategories.push(category);
           this.listDocuments();
         },
@@ -127,10 +127,10 @@ export class LibraryPageComponent extends CheckPermissoesPageComponent implement
         .subscribe(
           (pagination) => {
             if (pagination && pagination.rows.length > 0) {
-                this.documents = pagination.rows;
-                this.pageTotalDocument = pagination.pageTotal;
+              this.documents = pagination.rows;
+              this.pageTotalDocument = pagination.pageTotal;
             }
-           
+
             this.loading = false;
           },
           () => {
@@ -141,49 +141,62 @@ export class LibraryPageComponent extends CheckPermissoesPageComponent implement
   }
 
   openDocument(documentId: number) {
-      this.loading = true;
-      this.documentService.get(documentId)
-        .pipe(untilComponentDestroyed(this))
-        .subscribe(
-          (document) => {
-            this.loading = false;
-            this.documentSelect = document;
-          },
-          (e) => {
-            this.loading = false;
-            this.message.error(e.message);
-          }
-        );
+    this.loading = true;
+    this.documentService.get(documentId)
+      .pipe(untilComponentDestroyed(this))
+      .subscribe(
+        (document) => {
+          this.loading = false;
+          this.documentSelect = document;
+        },
+        (e) => {
+          this.loading = false;
+          this.message.error(e.message);
+        }
+      );
   }
 
   countDocuments(documents: DocumentFullDTO[]) {
     if (documents) {
-        return documents.filter(d => !d.client).length;
+      return documents.filter(d => !d.client).length;
     } else {
       return 0;
     }
   }
 
-  downloadAll(documentId: number) {
+  downloadAll(documentSelect: DocumentFullDTO) {
     this.loadingZip = true;
-    this.documentService.zipFile(documentId)
-    .pipe()
-    .subscribe(
-      (response) => {
-        const blob = new Blob([response], { type: 'application/zip, application/octet-stream' });
-        const url = window.URL.createObjectURL(blob);
+    this.documentService.zipFile(documentSelect.id)
+      .pipe()
+      .subscribe(
+        (response) => {
+          const blob = new Blob([response], { type: 'application/zip, application/octet-stream' });
+          const url = window.URL.createObjectURL(blob);
 
-        Object.assign(document.createElement('a'), {
-          target: '_blank',
-          download: 'document_' + documentId + '.zip',
-          href: url,
-        }).click();
-        this.loadingZip = false;
-      },
-      (e) => {
-        this.loadingZip = false;
-        this.message.error('Não foi possível gerar o arquivo para donwload!');
-      });
+          Object.assign(document.createElement('a'), {
+            target: '_blank',
+            download: 'document_' + documentSelect.id + '.zip',
+            href: url,
+          }).click();
+          this.loadingZip = false;
+          documentSelect.files.forEach(documentFile => {
+            this.createClickFile(documentFile.id);
+          });
+        },
+        (e) => {
+          this.loadingZip = false;
+          this.message.error('Não foi possível gerar o arquivo para donwload!');
+        });
+  }
+
+  createClickFile(documentFileId: number) {
+    this.documentService.createClickFile(documentFileId)
+      .pipe()
+      .subscribe(
+        () => {
+          this.openDocument(this.documentSelect?.id || -1);
+        },
+        (e) => { });
   }
 
 }
