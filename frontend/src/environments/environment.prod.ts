@@ -4,7 +4,7 @@ import { S3 } from "@aws-sdk/client-s3";
 
 export const environment = {
   production: true,
-  apiUrl: '',
+  apiUrl: 'https://sistemaged-prod-sozea.ondigitalocean.app/resources/api',
   mapsKey: '',
   s3Name: 'prod'
 };
