@@ -25,7 +25,7 @@ public class DocumentCommentDTO {
         this.document = new DocumentBasicDTO(documentComment.getDocument());
 
         if (!documentComment.getAnswersList().isEmpty()) {
-           this.answersList = ofEntities(documentComment.getAnswersList());
+            this.answersList = ofEntities(documentComment.getAnswersList());
         }
 
         this.createdBy = new UserBasicDTO(documentComment.getCreatedBy());

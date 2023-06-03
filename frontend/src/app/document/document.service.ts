@@ -28,6 +28,8 @@ export interface DocumentFullDTO {
   createdAt: Date;
   updatedBy: string;
   updatedAt: Date;
+  notNotifyUpload: Boolean;
+  notNotifySummary: Boolean;
 }
 
 export interface DocumentBasicDTO {

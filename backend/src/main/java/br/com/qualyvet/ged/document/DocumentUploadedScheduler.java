@@ -3,7 +3,6 @@ package br.com.qualyvet.ged.document;
 import br.com.qualyvet.ged.auth.TokenIssuer;
 import br.com.qualyvet.ged.category.CategoryBasicDTO;
 import br.com.qualyvet.ged.client.Client;
-import br.com.qualyvet.ged.client.ClientFilter;
 import br.com.qualyvet.ged.client.ClientService;
 import br.com.qualyvet.ged.document.file.DocumentFile;
 import br.com.qualyvet.ged.document.file.DocumentFileService;
@@ -25,9 +24,9 @@ import org.jboss.logging.Logger;
 
 @ApplicationScoped
 @Transactional
-public class DocumentNotificationMonitor {
+public class DocumentUploadedScheduler {
 
-    private static final Logger LOG = Logger.getLogger(DocumentNotificationMonitor.class);
+    private static final Logger LOG = Logger.getLogger(DocumentUploadedScheduler.class);
 
     @Inject
     ClientService clientService;
@@ -54,7 +53,7 @@ public class DocumentNotificationMonitor {
     EmailService emailService;
 
     @Scheduled(cron = "{cron.expr.uploaded}")
-    void notifyUploaed() {
+    void notifyUploaded() {
 
         List<DocumentFile> documentFilesForClients = documentFileService.filterUploadedAndNotNotifiedwithClient();
         LOG.info("documentFilesForClients: " + documentFilesForClients.size());
@@ -135,52 +134,6 @@ public class DocumentNotificationMonitor {
             }
 
         }
-    }
-
-    @Scheduled(cron = "{cron.expr.summary}")
-    void notifySummary() {
-        LOG.info("notifySummary");
-
-        List<Client> clients = clientService.filter(new ClientFilter());
-        for (Client client : clients) {
-            List<User> users = client.getUsers().stream()
-                    .filter(userMap -> userMap.getUser().getType() == UserType.CLIENT)
-                    .map(userMap -> userMap.getUser())
-                    .collect(Collectors.toList());
-            
-            List<Document> documentsList = documentService.filterByClient(client.getId());
-
-            for (User user : users) {
-                List<DocumentEmailParams> documentEmailParamsList = new ArrayList<>();
-                for (Document document : documentsList) {
-                    List<DocumentFile> documentFiles = documentFileService.filterByDocument(document.getId())
-                            .stream()
-                            .filter(dfFilter ->
-                                !dfFilter.getClicksList().stream()
-                                    .map(n -> n.getUser().getId())
-                                    .collect(Collectors.toList()).contains(user.getId()))
-                            .collect(Collectors.toList());
-
-                    if (!documentFiles.isEmpty()) {
-                        String token = tokenIssuer.issueForLogin(user, true);
-                        String link = String.format("%s/collection?token=%s&documentId=%s",
-                            painelUrl, token, document.getId());
-
-                        CategoryBasicDTO categoryDTO = new CategoryBasicDTO(document.getCategory());
-                        documentEmailParamsList.add(
-                            new DocumentEmailParams(categoryDTO.getDirectoryHierarchy() +
-                                document.getName(), documentFiles.size(), link));
-                    }
-                }
-
-                if (!documentEmailParamsList.isEmpty()) {
-                    LOG.info("Notificando arquivos não visualizados para o email: " + user.getEmail());
-                    emailService.sendEmailWithSummaryOfAllFiles(
-                            "Arquivos não visualizados", user.getEmail(), documentEmailParamsList);
-                }
-            }
-        }
-
     }
 
 }

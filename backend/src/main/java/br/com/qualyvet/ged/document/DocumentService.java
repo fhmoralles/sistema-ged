@@ -85,7 +85,9 @@ public class DocumentService {
             category,
             client,
             params.getComments(),
-            userLogged
+            userLogged,
+            params.getNotNotifyUpload(),
+            params.getNotNotifySummary()
         );
 
         document = documentRepository.persist(document);
@@ -116,7 +118,9 @@ public class DocumentService {
             category,
             client,
             params.getComments(),
-            userLogged
+            userLogged,
+            params.getNotNotifyUpload(),
+            params.getNotNotifySummary()
         );
         extractedUpdateReferences(params, document);
 

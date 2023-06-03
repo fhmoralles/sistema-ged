@@ -21,5 +21,9 @@ public class DocumentParams {
 
     private String description;
 
+    private Boolean notNotifyUpload;
+
+    private Boolean notNotifySummary;
+    
     private List<Long> sysFilesId = new ArrayList<>();
 }

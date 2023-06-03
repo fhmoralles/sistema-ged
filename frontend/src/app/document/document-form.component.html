@@ -28,7 +28,7 @@
   </div>
 
   <div class="row">
-    <div class="col-md-12 col-lg-5">
+    <div class="col-md-12 col-lg-2">
       <nz-form-item>
         <nz-form-label>Revisão</nz-form-label>
         <nz-form-control>
@@ -37,11 +37,25 @@
       </nz-form-item>
     </div>
 
-    <div class="col-md-12 col-lg-3" style="justify-content: center; display: flex;">
+    <div class="col-md-12 col-lg-2" style="justify-content: center; display: flex;">
       <nz-form-item>
         <nz-form-label>Comentários:</nz-form-label>
         <nz-form-control>
           <label nz-checkbox formControlName="comments"></label>
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+
+    <div class="col-md-12 col-lg-4" style="justify-content: center; display: flex;">
+      <nz-form-item>
+        <nz-form-label>Nâo notificar:</nz-form-label>
+        <nz-form-control>
+          <span>
+            Upload: <label nz-checkbox formControlName="notNotifyUpload"></label>
+          </span>
+          <span>
+            Sumário: <label nz-checkbox formControlName="notNotifySummary"></label>
+          </span>
         </nz-form-control>
       </nz-form-item>
     </div>

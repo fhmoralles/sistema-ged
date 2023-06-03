@@ -106,9 +106,11 @@ export class DocumentFormComponent extends CheckPermissoesFormComponent implemen
       name: [null, [Validators.required]],
       categoryId: [null, [Validators.required]],
       revision: [null],
-      comments: [null],
+      comments: [false],
       clientId: [{ value: null, disabled: true }],
       description: [null],
+      notNotifyUpload: [false],
+      notNotifySummary: [false]
     });
   }
 
@@ -124,6 +126,8 @@ export class DocumentFormComponent extends CheckPermissoesFormComponent implemen
       comments: [this.document?.comments],
       clientId: [{ value: this.document?.client?.id, disabled: this.document?.category.type != CategoryType.COLLECTION }],
       description: [this.document?.description],
+      notNotifyUpload: [this.document?.notNotifyUpload],
+      notNotifySummary: [this.document?.notNotifySummary]
     });
 
     //

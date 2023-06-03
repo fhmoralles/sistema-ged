@@ -75,8 +75,15 @@ public class Document implements BaseEntity<Document>, Comparable<Document> {
     @Column(name = "updated_At", nullable = true)
     private LocalDateTime updatedAt;
 
+    @Column(name = "not_notify_upload", nullable = false)
+    private Boolean notNotifyUpload;
+
+    @Column(name = "not_notify_summary", nullable = false)
+    private Boolean notNotifySummary;
+    
     public Document(String name, String description, String revision,
-                    Category category, Client client, Boolean comments, User createdBy) {
+                    Category category, Client client, Boolean comments, User createdBy,
+                    Boolean notNotifyUpload, Boolean notNotifySummary) {
         this.name = name;
         this.description = description;
         this.revision = revision;
@@ -85,10 +92,13 @@ public class Document implements BaseEntity<Document>, Comparable<Document> {
         this.comments = comments;
         this.createdBy = createdBy;
         this.createdAt = LocalDateTime.now();
+        this.notNotifyUpload = notNotifyUpload;
+        this.notNotifySummary = notNotifySummary;
     }
 
     public void update(String name, String description, String revision,
-                       Category category, Client client, Boolean comments, User updatedBy) {
+                       Category category, Client client, Boolean comments, User updatedBy,
+                       Boolean notNotifyUpload, Boolean notNotifySummary) {
         this.name = name;
         this.description = description;
         this.revision = revision;
@@ -97,6 +107,8 @@ public class Document implements BaseEntity<Document>, Comparable<Document> {
         this.comments = comments;
         this.updatedBy = updatedBy;
         this.updatedAt = LocalDateTime.now();
+        this.notNotifyUpload = notNotifyUpload;
+        this.notNotifySummary = notNotifySummary;
     }
 
     @Override

@@ -35,7 +35,8 @@ public class DocumentFileRepository extends CrudEntityRepository<DocumentFile> {
         return listWhere(
             DOCUMENT_FILE.notifiedAt.isNull(),
             DOCUMENT_FILE.uploadedAt.isNotNull(),
-            DOCUMENT_FILE.document.client.isNotNull());
+            DOCUMENT_FILE.document.client.isNotNull(),
+            DOCUMENT_FILE.document.notNotifyUpload.isFalse());
     }
     
 }

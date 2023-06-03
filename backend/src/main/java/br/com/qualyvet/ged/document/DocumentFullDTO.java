@@ -24,6 +24,8 @@ public class DocumentFullDTO {
     private LocalDateTime createdAt;
     private String updateBy;
     private LocalDateTime updatedAt;
+    private Boolean notNotifyUpload;
+    private Boolean notNotifySummary;
 
     public DocumentFullDTO(Document document) {
         this.id = document.getId();
@@ -32,6 +34,8 @@ public class DocumentFullDTO {
         this.revision = document.getRevision();
         this.category = new CategoryHierarchyBasicDTO(document.getCategory());
         this.comments = document.getComments();
+        this.notNotifyUpload = document.getNotNotifyUpload();
+        this.notNotifySummary = document.getNotNotifySummary();
 
         if (!document.getFiles().isEmpty()) {
             files = DocumentFileDTO.ofEntities(document.getFiles());
