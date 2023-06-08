@@ -37,7 +37,9 @@ public class NewsRepository extends CrudEntityRepository<News> {
     public PaginationDTO<NewsDTO> filterPagination(NewsFilter filters) {
 
         JPAQuery query = searchQuery(filters.getSearch(), NEWS.title)
-            .orderBy(NEWS.id.asc());
+            .orderBy(NEWS.id.asc())
+            .limit(filters.getPageSize())
+            .offset((filters.getPageIndex() - 1) * filters.getPageSize());
 
         long total = query.fetchCount();
         List<News> users = query.fetch();

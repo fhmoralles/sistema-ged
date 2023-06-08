@@ -26,7 +26,9 @@ public class SubjectRepository extends CrudEntityRepository<Subject> {
     public PaginationDTO<SubjectDTO> filterPagination(SubjectFilter filters) {
 
         JPAQuery query = searchQuery(filters.getSearch(), SUBJECT.name)
-            .orderBy(SUBJECT.id.asc());
+            .orderBy(SUBJECT.id.asc())
+            .limit(filters.getPageSize())
+            .offset((filters.getPageIndex() - 1) * filters.getPageSize());
 
         long total = query.fetchCount();
         List<Subject> users = query.fetch();

@@ -31,7 +31,9 @@ public class UserRepository extends CrudEntityRepository<User> {
 
         JPAQuery query = searchQuery(filters.getSearch(), USER.name,
             USER.email).where(Queries.optional(USER.type::eq, filters.getUserType()))
-            .orderBy(USER.id.asc());
+            .orderBy(USER.id.asc())
+            .limit(filters.getPageSize())
+            .offset((filters.getPageIndex() - 1) * filters.getPageSize());
 
         long total = query.fetchCount();
         List<User> users = query.fetch();

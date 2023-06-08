@@ -45,7 +45,9 @@ public class DocumentRepository extends CrudEntityRepository<Document> {
             .where(filters.getOnlyWithoutClient() != null
                 && filters.getOnlyWithoutClient() == false ? DOCUMENT.client.isNotNull() : null)
             .where(Queries.optional(DOCUMENT.client.id::in, filters.getClientsId()))
-            .orderBy(DOCUMENT.id.asc());
+            .orderBy(DOCUMENT.id.asc())
+            .limit(filters.getPageSize())
+            .offset((filters.getPageIndex() - 1) * filters.getPageSize());
 
         long total = query.fetchCount();
         List<Document> documents = query.fetch();
