@@ -8,7 +8,7 @@
   [fields]="[
     { label: '#', key: 'id' },
     { label: 'Nome', key: 'name' },
-    { label: 'Categoria', key: 'category' },
+    { label: 'Categoria', template: category },
     { label: 'Cliente', template: client },
     { label: 'Criado Por', key: 'createdBy' },
     { label: 'Atualizado Por', key: 'updatedBy' }
@@ -76,9 +76,12 @@
     </form>
   </ng-template>
 
-
   <ng-template #client let-data>
     {{data?.client?.socialName}}
+  </ng-template>
+
+  <ng-template #category let-data>
+    {{data?.category?.name}}
   </ng-template>
 </app-crud-table>
 
@@ -107,6 +110,31 @@ nzOkText="Salvar">
         </nz-form-control>
       </nz-form-item>
     </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-12 col-lg-12">
+        <nz-form-item>
+          <nz-form-label>Categoria Origem</nz-form-label>
+          <nz-form-control>
+            <nz-tree-select 
+              nzCheckable
+              [nzVirtualHeight]="'300px'"
+              [nzNodes]="categoriesSelect" 
+              [nzAllowClear]="false"
+              nzShowSearch
+              nzPlaceHolder="Selecione a categoria origem" 
+              [(ngModel)]="categoryOriginSelect"
+              [ngModelOptions]="{ standalone: true }"
+              (ngModelChange)="addDocumentsByCategoryOrigin()">
+            
+            </nz-tree-select>
+          </nz-form-control>
+        </nz-form-item>
+    </div>
+  </div>
+
+  <div class="row">
     <div class="col-md-12 col-lg-12">
       <nz-form-item>
         <nz-form-label>Documentos</nz-form-label>
@@ -127,7 +155,7 @@ nzOkText="Salvar">
   <div class="row">
     <div class="col-md-12 col-lg-12">
         <nz-form-item>
-          <nz-form-label>Categoria</nz-form-label>
+          <nz-form-label>Categoria Destino</nz-form-label>
           <nz-form-control>
             <nz-tree-select 
               [nzExpandedKeys]="'[]'"
@@ -136,7 +164,7 @@ nzOkText="Salvar">
               [nzNodes]="categoriesSelect" 
               [nzAllowClear]="false"
               nzShowSearch
-              nzPlaceHolder="Selecione a categoria" 
+              nzPlaceHolder="Selecione a categoria destino" 
               formControlName="categoryId"></nz-tree-select>
           </nz-form-control>
         </nz-form-item>

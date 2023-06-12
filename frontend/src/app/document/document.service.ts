@@ -35,7 +35,7 @@ export interface DocumentFullDTO {
 export interface DocumentBasicDTO {
   id: number;
   name: string;
-  category: string;
+  category: CategoryDTO;
   client: Client;
   createBy: string;
   updateBy: string;

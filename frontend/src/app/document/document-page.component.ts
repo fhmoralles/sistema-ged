@@ -39,6 +39,7 @@ export class DocumentPageComponent extends CheckPermissoesPageComponent implemen
   });
 
   clientSelect: any;
+  categoryOriginSelect: any[] = [];
   clientsMass: any[] = [];
   clientsSelect: any[] = [];
   documentsMass: any[] = [];
@@ -65,32 +66,32 @@ export class DocumentPageComponent extends CheckPermissoesPageComponent implemen
   listFilter() {
     this.pageIndex = 1;
     this.list();
-}
+  }
 
   list() {
-      const filters: DocumentFilter = {
-        search: this.search,
-        pageIndex: this.pageIndex,
-        pageSize: this.pageSize
-      };
+    const filters: DocumentFilter = {
+      search: this.search,
+      pageIndex: this.pageIndex,
+      pageSize: this.pageSize
+    };
 
-      if (this.isTechnical) {
-        filters.clientsId = this.authService.currentUser?.clientsId;
-      }
+    if (this.isTechnical) {
+      filters.clientsId = this.authService.currentUser?.clientsId;
+    }
 
-      this.loading = true;
-      this.documentService.listPagination(filters)
-        .pipe(untilComponentDestroyed(this))
-        .subscribe(
-          (pagination) => {
-            this.documents = pagination.rows;
-            this.loading = false;
-            this.pageTotal = pagination.pageTotal;
-          },
-          () => {
-            this.loading = false;
-          }
-        );
+    this.loading = true;
+    this.documentService.listPagination(filters)
+      .pipe(untilComponentDestroyed(this))
+      .subscribe(
+        (pagination) => {
+          this.documents = pagination.rows;
+          this.loading = false;
+          this.pageTotal = pagination.pageTotal;
+        },
+        () => {
+          this.loading = false;
+        }
+      );
   }
 
   create() {
@@ -131,14 +132,16 @@ export class DocumentPageComponent extends CheckPermissoesPageComponent implemen
           this.modalMassChange = true;
           this.documentsMass = documents;
           this.documentsSelect = documents.map(d => ({ label: d.name, value: d.id }));
+          this.clientSelect = null;
+          this.categoryOriginSelect = [];
           this.loading = false;
         },
         () => {
           this.loading = false;
         }
       );
-      this.listCategories();
-      this.searchClients();
+    this.listCategories();
+    this.searchClients();
   }
 
   saveMassChange() {
@@ -147,28 +150,28 @@ export class DocumentPageComponent extends CheckPermissoesPageComponent implemen
     }
 
     this.documentService.massUpdate(this.formMassChange.value)
-    .pipe(untilComponentDestroyed(this))
-    .subscribe(
-      () => {
-        this.modalMassChange = false;
-        this.loading = false;
-        this.list();
-      },
-      () => {
-        this.loading = false;
-      }
-    );
+      .pipe(untilComponentDestroyed(this))
+      .subscribe(
+        () => {
+          this.modalMassChange = false;
+          this.loading = false;
+          this.list();
+        },
+        () => {
+          this.loading = false;
+        }
+      );
   }
 
   listCategories() {
     this.loading = true;
-    this.categoryService.listSelectTree({search: ""})
+    this.categoryService.listSelectTree({ search: "" })
       .pipe(untilComponentDestroyed(this))
       .subscribe(
         (categories) => {
           this.categoriesSelect = categories;
           this.categoryService.
-          disableCategoriesWithChildren(this.categoriesSelect);
+            disableCategoriesWithChildren(this.categoriesSelect);
           this.loading = false;
         },
         () => {
@@ -196,10 +199,6 @@ export class DocumentPageComponent extends CheckPermissoesPageComponent implemen
   }
 
   filterForClient() {
-    console.log('filterForClient');
-    console.log(this.clientSelect);
-    console.log(this.documentsMass);
-
     if (this.clientSelect) {
       this.documentsSelect = this.documentsMass
         .filter(document => document.client?.id == this.clientSelect)
@@ -208,6 +207,11 @@ export class DocumentPageComponent extends CheckPermissoesPageComponent implemen
       this.documentsSelect = this.documentsMass
         .map(d => ({ label: d.name, value: d.id }));
     }
+  }
 
+  addDocumentsByCategoryOrigin() {
+      this.formMassChange.controls.documentsId.setValue(this.documentsMass
+        .filter(document => (this.categoryOriginSelect.includes(document.category?.id)))
+        .map(d => (d.id)));
   }
 }
