@@ -59,11 +59,11 @@
 
 <nz-divider></nz-divider>
 
+<!--
 <span *ngIf="categories?.length > 0 && documents?.length < 1">
   <h3> Pastas </h3>
-
   <div *ngFor="let category of categories" style="margin-top: 10px;">
-    <div nz-card-grid class="grid-style" (click)="openCategory(category)">
+    <div nz-card-grid  (click)="openCategory(category)">
       <nz-badge [nzCount]="countDocuments(category?.documents)" [nzOffset]="[15, 5]"
         [nzStyle]="{ backgroundColor: '#52c41a' }">
         <span nz-icon nzType="folder" nzTheme="outline" style="font-size: 25px; margin-right: 10px;"></span>
@@ -72,10 +72,30 @@
     </div>
   </div>
 </span>
+-->
 
-<div *ngIf="!loading &&
- categories?.length < 1 && documents?.length < 1" style="text-align: center;
- font-size: 30px; opacity: 0.5; margin-top: 100px;">
+<div *ngIf="categories?.length > 0 && documents?.length < 1"
+      style="background: #f0f2f5;" >
+  <div nz-row [nzGutter]="6" >
+    <div nz-col [nzSpan]="6" *ngFor="let data of categories" (click)="openCategory(data)">
+      <nz-card [nzTitle]="data.title" class="grid-style" [ngStyle]="{ 'background-color': data.backgroundColor }">
+        <div class="row" >
+          <div class="col-12">
+            <nz-badge [nzCount]="countDocuments(data?.documents)" [nzOffset]="[15, 5]"
+              [nzStyle]="{ backgroundColor: '#52c41a' }">
+              <span nz-icon nzType="folder" nzTheme="outline" style="font-size: 25px; margin-right: 10px;"></span>
+              {{data.name}}
+            </nz-badge>
+    
+          </div>
+        </div>
+      </nz-card>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="!loading && categories?.length < 1 && documents?.length < 1" 
+     style="text-align: center; font-size: 30px; opacity: 0.5; margin-top: 100px;">
   Sem pastas ou documentos.
 </div>
 
@@ -154,7 +174,6 @@
     </div>
 
     <app-grid-files *ngIf="!loadingZip" [document]="documentSelect"></app-grid-files>
-
     <app-document-comment [document]="documentSelect" *ngIf="documentSelect?.comments && !loadingZip"></app-document-comment>
 
   </div>
