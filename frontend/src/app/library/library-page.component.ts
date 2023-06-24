@@ -5,7 +5,7 @@ import { CheckPermissoesPageComponent } from '../shared/utils/check-permissoes-p
 import { Location } from '@angular/common';
 import { AuthService } from '../auth/auth.service'; import { CategoryDTO, CategoryFilter, CategoryService } from '../category/category.service';
 import { untilComponentDestroyed } from '@w11k/ngx-componentdestroyed';
-import { DocumentFilter, DocumentFullDTO, DocumentService } from '../document/document.service';
+import { DocumentCategoryFilter, DocumentFilter, DocumentFullDTO, DocumentService } from '../document/document.service';
 ;
 
 @Component({
@@ -113,24 +113,17 @@ export class LibraryPageComponent extends CheckPermissoesPageComponent implement
     this.documents = null;
     this.documentSelect = null;
     if (this.categorySelected) {
-      const filters: DocumentFilter = {
-        search: this.search,
+
+      const filters: DocumentCategoryFilter = {
         categoryId: this.categorySelected?.id,
-        onlyWithoutClient: true,
-        pageIndex: this.pageIndexDocument,
-        pageSize: this.pageSizeDocument
       };
 
       this.loading = true;
-      this.documentService.listPagination(filters)
+      this.documentService.listCategory(filters)
         .pipe(untilComponentDestroyed(this))
         .subscribe(
-          (pagination) => {
-            if (pagination && pagination.rows.length > 0) {
-              this.documents = pagination.rows;
-              this.pageTotalDocument = pagination.pageTotal;
-            }
-
+          (documents) => {
+            this.documents = documents;
             this.loading = false;
           },
           () => {

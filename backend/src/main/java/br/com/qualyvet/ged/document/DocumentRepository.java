@@ -45,19 +45,23 @@ public class DocumentRepository extends CrudEntityRepository<Document> {
     }
     
     public PaginationDTO<DocumentBasicDTO> filterPagination(DocumentFilter filters) {
-        if (filters.getClientsId().isEmpty()) {
-            filters.setClientsId(null);
-        }
+        
+        System.out.println(filters);
+        //if (filters.getClientsId().isEmpty()) {
+        //    filters.setClientsId(null);
+        //}
 
+        System.out.println(filters.getOnlyWithoutClient() != null && !filters.getOnlyWithoutClient());
+        System.out.println(filters.getOnlyWithoutClient() != null && filters.getOnlyWithoutClient());
         JPAQuery query = searchQuery(filters.getSearch(), DOCUMENT.name, DOCUMENT.category.name,
-                DOCUMENT.client.socialName, DOCUMENT.createdBy.name, DOCUMENT.updatedBy.name)
-            .where(Queries.optional(DOCUMENT.category.id::eq, filters.getCategoryId()))
-            .where(filters.getOnlyWithoutClient() != null
-                && filters.getOnlyWithoutClient() ? DOCUMENT.client.isNull() : null)
-            .where(filters.getOnlyWithoutClient() != null
-                && !filters.getOnlyWithoutClient() ? DOCUMENT.client.isNotNull() : null)
-            .where(Queries.optional(DOCUMENT.client.id::in, filters.getClientsId()))
-            .orderBy(DOCUMENT.id.asc())
+                DOCUMENT.client.socialName, DOCUMENT.createdBy.name)
+            //.where(Queries.optional(DOCUMENT.category.id::eq, filters.getCategoryId()))
+            //.where(filters.getOnlyWithoutClient() != null
+            //    && filters.getOnlyWithoutClient() ? DOCUMENT.client.isNull() : null)
+            //.where(filters.getOnlyWithoutClient() != null
+            //    && !filters.getOnlyWithoutClient() ? DOCUMENT.client.isNotNull() : null)
+            //.where(Queries.optional(DOCUMENT.client.id::in, filters.getClientsId()))
+            .orderBy(DOCUMENT.name.asc())
             .limit(filters.getPageSize())
             .offset((filters.getPageIndex() - 1) * filters.getPageSize());
 

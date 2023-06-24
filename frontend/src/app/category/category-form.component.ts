@@ -7,7 +7,7 @@ import { CheckPermissoesFormComponent } from '../shared/utils/check-permissoes-f
 import { AuthService } from '../auth/auth.service';
 import { Location } from '@angular/common';
 import { untilComponentDestroyed } from '@w11k/ngx-componentdestroyed';
-import { DocumentFilter, DocumentFullDTO, DocumentService, Type } from '../document/document.service';
+import { DocumentCategoryFilter, DocumentFilter, DocumentFullDTO, DocumentService, Type } from '../document/document.service';
 import { SysFileDTO } from '../shared/services/sys-file.service';
 import { StorageService } from '../shared/services/storage.service';
 
@@ -206,21 +206,21 @@ export class CategoryFormComponent extends CheckPermissoesFormComponent implemen
 
 
   listDocuments() {
-    const filters: DocumentFilter = {
-      search: this.search,
+    const filters: DocumentCategoryFilter = {
+      //search: this.search,
       categoryId: this.category?.id,
-      pageIndex: this.pageIndexDocument,
-      pageSize: this.pageSizeDocument
+      //pageIndex: this.pageIndexDocument,
+      //pageSize: this.pageSizeDocument
     };
 
     this.loading = true;
-    this.documentService.listPagination(filters)
+    this.documentService.listCategory(filters)
       .pipe(untilComponentDestroyed(this))
       .subscribe(
-        (pagination) => {
-          this.documents = pagination.rows;
+        (documents) => {
+          this.documents = documents;
           this.loading = false;
-          this.pageTotalDocument = pagination.pageTotal;
+          //this.pageTotalDocument = pagination.pageTotal;
         },
         () => {
           this.loading = false;

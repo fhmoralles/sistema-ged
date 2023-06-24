@@ -98,7 +98,7 @@ export class DocumentService {
   public listPagination(filters: DocumentFilter): Observable<PaginationDTO> {
     return this.apiService.get<PaginationDTO>('document/paginated', filters);
   }
-
+ 
   public listCategory(filters: DocumentCategoryFilter): Observable<DocumentBasicDTO[]> {
     return this.apiService.get<DocumentBasicDTO[]>('document/category', filters);
   }

@@ -70,7 +70,7 @@ export class DocumentPageComponent extends CheckPermissoesPageComponent implemen
 
   list() {
     const filters: DocumentFilter = {
-      search: this.search,
+      search: this.search ? this.search : '',
       pageIndex: this.pageIndex,
       pageSize: this.pageSize
     };
@@ -84,6 +84,7 @@ export class DocumentPageComponent extends CheckPermissoesPageComponent implemen
       .pipe(untilComponentDestroyed(this))
       .subscribe(
         (pagination) => {
+          console.log(pagination);
           this.documents = pagination.rows;
           this.loading = false;
           this.pageTotal = pagination.pageTotal;
