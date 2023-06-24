@@ -67,17 +67,21 @@ public class Queries {
         if (searchTerm == null || searchTerm.isEmpty()) {
             return EMPTY_EXPRESSION;
         }
-
+        
         //StringExpression expr = Expressions.stringTemplate("FUNCTION('unaccent', {0})", searchTerm);
         BooleanBuilder booleanBuilder = new BooleanBuilder();
-
+        
         return Arrays.stream(paths)
             .reduce(
-                OptionalBooleanBuilder.empty(),
-                (builder, path) -> builder.notEmptyOr(path::containsIgnoreCase, searchTerm),
-                OptionalBooleanBuilder::and
+                booleanBuilder,
+                (builder, path) -> 
+                    builder.or(
+                        Expressions.stringTemplate("FUNCTION('public.unaccent', {0})", path).likeIgnoreCase(
+                        Expressions.stringTemplate("FUNCTION('public.unaccent', {0})", '%' + searchTerm + '%'))
+                    )
+                   .or(path.containsIgnoreCase(searchTerm)),
+                BooleanBuilder::or
             ).getValue();
-
 
 //        return Arrays.stream(paths)
 //            .reduce(

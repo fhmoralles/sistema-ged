@@ -23,4 +23,8 @@ public class DocumentFilter extends PaginationFilter {
     @QueryParam("clientsId")
     @Setter
     private List<Long> clientsId;
+    
+    public String getSearch() {
+        return "%" + search + "%";
+    }
 }
