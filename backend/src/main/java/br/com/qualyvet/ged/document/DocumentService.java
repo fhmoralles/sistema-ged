@@ -60,6 +60,10 @@ public class DocumentService {
         return documentRepository.filter(filters);
     }
 
+    public List<Document> filterCategory(DocumentFilter filters) {
+        return documentRepository.filterCategory(filters);
+    }
+    
     public PaginationDTO<DocumentBasicDTO> filterPagination(DocumentFilter filters) {
         return documentRepository.filterPagination(filters);
     }

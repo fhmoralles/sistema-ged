@@ -76,6 +76,7 @@
 
 <div *ngIf="categories?.length > 0 && documents?.length < 1"
       style="background: #f0f2f5;" >
+  <h3> Pastas </h3>
   <div nz-row [nzGutter]="6" >
     <div nz-col [nzSpan]="6" *ngFor="let data of categories" (click)="openCategory(data)">
       <nz-card [nzTitle]="data.title" class="grid-style" [ngStyle]="{ 'background-color': data.backgroundColor }">
@@ -102,8 +103,7 @@
 <div *ngIf="categories?.length < 1 && documents?.length > 0" style="margin-top: 10px;">
   <div *ngIf="!documentSelect">
     <nz-divider nzText="Documentos"></nz-divider>
-    <nz-table #table nzShowSizeChanger nzSize="small" [nzSimple]="true" [nzData]="documents" [nzLoading]="loading"
-      [nzShowPagination]="false">
+    <nz-table #table nzShowSizeChanger nzSize="small" [nzSimple]="true" [nzData]="documents" [nzLoading]="loading">
       <thead>
         <tr>
           <th width="40%">Nome</th>
@@ -127,17 +127,6 @@
         </tr>
       </tbody>
     </nz-table>
-
-    <div class="text-right" style="margin: 10px;">
-
-      <nz-pagination [nzPageIndex]="pageIndexDocument" [nzTotal]="pageTotalDocument" [nzShowTotal]="rangeTemplate"
-        (nzPageIndexChange)="pageIndexChangeDocument($event)" (nzPageSizeChange)="pageSizeChangeDocument($event)"
-        nzShowSizeChanger>
-      </nz-pagination>
-      <ng-template #rangeTemplate let-range="range" let-total>
-        {{ range[0] }}-{{ range[1] }} de {{ total }} Registros
-      </ng-template>
-    </div>
   </div>
 
   <div *ngIf="documentSelect">

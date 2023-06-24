@@ -75,6 +75,12 @@ export interface DocumentFilter extends PaginationFilter {
   onlyWithoutClient?: Boolean;
 }
 
+export interface DocumentCategoryFilter {
+  categoryId?: number;
+  clientsId?: number[];
+  onlyWithoutClient?: Boolean;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -91,6 +97,10 @@ export class DocumentService {
 
   public listPagination(filters: DocumentFilter): Observable<PaginationDTO> {
     return this.apiService.get<PaginationDTO>('document/paginated', filters);
+  }
+
+  public listCategory(filters: DocumentCategoryFilter): Observable<DocumentBasicDTO[]> {
+    return this.apiService.get<DocumentBasicDTO[]>('document/category', filters);
   }
 
   public get(documentId: number): Observable<DocumentFullDTO> {

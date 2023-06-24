@@ -32,6 +32,18 @@ public class DocumentRepository extends CrudEntityRepository<Document> {
             .fetch();
     }
 
+    public List<Document> filterCategory(DocumentFilter filters) {
+        return entityQuery()
+            .where(Queries.optional(DOCUMENT.category.id::eq, filters.getCategoryId()))
+            .where(filters.getOnlyWithoutClient() != null
+                && filters.getOnlyWithoutClient() ? DOCUMENT.client.isNull() : null)
+            .where(filters.getOnlyWithoutClient() != null
+                && !filters.getOnlyWithoutClient() ? DOCUMENT.client.isNotNull() : null)
+            .where(Queries.optional(DOCUMENT.client.id::in, filters.getClientsId()))
+            .orderBy(DOCUMENT.id.asc())
+            .fetch();
+    }
+    
     public PaginationDTO<DocumentBasicDTO> filterPagination(DocumentFilter filters) {
         if (filters.getClientsId().isEmpty()) {
             filters.setClientsId(null);
@@ -41,9 +53,9 @@ public class DocumentRepository extends CrudEntityRepository<Document> {
                 DOCUMENT.client.socialName, DOCUMENT.createdBy.name, DOCUMENT.updatedBy.name)
             .where(Queries.optional(DOCUMENT.category.id::eq, filters.getCategoryId()))
             .where(filters.getOnlyWithoutClient() != null
-                && filters.getOnlyWithoutClient() == true ? DOCUMENT.client.isNull() : null)
+                && filters.getOnlyWithoutClient() ? DOCUMENT.client.isNull() : null)
             .where(filters.getOnlyWithoutClient() != null
-                && filters.getOnlyWithoutClient() == false ? DOCUMENT.client.isNotNull() : null)
+                && !filters.getOnlyWithoutClient() ? DOCUMENT.client.isNotNull() : null)
             .where(Queries.optional(DOCUMENT.client.id::in, filters.getClientsId()))
             .orderBy(DOCUMENT.id.asc())
             .limit(filters.getPageSize())
