@@ -26,6 +26,7 @@ export class DocumentFormComponent extends CheckPermissoesFormComponent implemen
   clients: any[] = [];
 
   categories: any[] = [];
+  categorySelected: any = [];
   fileList: SysFileDTO[] = [];
 
   fileIndex: number = 0;
@@ -57,6 +58,7 @@ export class DocumentFormComponent extends CheckPermissoesFormComponent implemen
 
     this.searchClients();
     this.listCategories();
+    this.categorySelected = undefined;
   }
 
   ngAfterViewInit(): void {
@@ -155,6 +157,14 @@ export class DocumentFormComponent extends CheckPermissoesFormComponent implemen
       lastLogin: undefined
     };
 
+    if (this.categorySelected && this.categorySelected.type == CategoryType.COLLECTION && !this.form.value.clientId) {
+      console.log("3")
+      //this.message.warning('');
+      this.loading = false;
+      this.message.warning('Necessário selecinoar um cliente!');
+      throw ('Necessário selecinoar um cliente!');
+    }
+
     if (this.isCreating) {
       return this.documentService.create(params);
     } else {
@@ -201,6 +211,7 @@ export class DocumentFormComponent extends CheckPermissoesFormComponent implemen
       .subscribe(
         (category) => {
           this.loading = false;
+          this.categorySelected = category;
           if (category.type != CategoryType.COLLECTION) {
             this.form.controls.clientId.setValue(null);
             this.form.controls.clientId.disable();

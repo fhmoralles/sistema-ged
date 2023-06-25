@@ -211,8 +211,14 @@ export class DocumentPageComponent extends CheckPermissoesPageComponent implemen
   }
 
   addDocumentsByCategoryOrigin() {
-      this.formMassChange.controls.documentsId.setValue(this.documentsMass
-        .filter(document => (this.categoryOriginSelect.includes(document.category?.id)))
-        .map(d => (d.id)));
+      this.formMassChange.controls.documentsId.setValue(
+        this.documentsMass
+          .filter(document => (this.categoryOriginSelect.includes(document.category?.id)))
+          .map(d => (d.id))
+      );
+
+      this.documentsSelect = this.documentsMass
+        .filter(document => this.categoryOriginSelect.includes(document.category?.id) )
+        .map(d => ({ label: d.name, value: d.id }));
   }
 }

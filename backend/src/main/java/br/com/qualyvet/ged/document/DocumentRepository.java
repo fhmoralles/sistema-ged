@@ -27,7 +27,7 @@ public class DocumentRepository extends CrudEntityRepository<Document> {
 
     public List<Document> filter(DocumentFilter filters) {
         return searchQuery(filters.getSearch(), DOCUMENT.name, DOCUMENT.category.name,
-            DOCUMENT.client.socialName, DOCUMENT.createdBy.name, DOCUMENT.updatedBy.name)
+            DOCUMENT.client.socialName, DOCUMENT.createdBy.name)
             .orderBy(DOCUMENT.id.asc())
             .fetch();
     }
@@ -56,11 +56,10 @@ public class DocumentRepository extends CrudEntityRepository<Document> {
         //    filters.setClientsId(null);
         //}
 
-        System.out.println(filters.getOnlyWithoutClient() != null && !filters.getOnlyWithoutClient());
-        System.out.println(filters.getOnlyWithoutClient() != null && filters.getOnlyWithoutClient());
         JPAQuery query = searchQuery(filters.getSearch(), DOCUMENT.name, DOCUMENT.category.name,
-                DOCUMENT.client.socialName, DOCUMENT.createdBy.name)
-            //.where(Queries.optional(DOCUMENT.category.id::eq, filters.getCategoryId()))
+                DOCUMENT.createdBy.name)
+            //.where(Queries.optional(DOCUMENT.client.socialName::like, filters.getSearch()))
+            //.where(Queries.optional(DOCUMENT.updatedBy.name::like, filters.getSearch()))
             //.where(filters.getOnlyWithoutClient() != null
             //    && filters.getOnlyWithoutClient() ? DOCUMENT.client.isNull() : null)
             //.where(filters.getOnlyWithoutClient() != null

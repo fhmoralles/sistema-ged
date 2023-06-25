@@ -162,13 +162,7 @@ export class CategoryFormComponent extends CheckPermissoesFormComponent implemen
   }
 
   afterSubmitSuccess(category: CategoryDTO, continuar: boolean): void {
-    console.log('afterSubmitSuccess');
-    console.log(category);
-    console.log(continuar);
     if (continuar) {
-      //this.get(category.id);
-      //this.router.navigate(['category', 'new']);
-      //this.buildCreateForm();
       this.category = null;
       this.ngOnInit();
     } else {
@@ -177,7 +171,6 @@ export class CategoryFormComponent extends CheckPermissoesFormComponent implemen
   }
 
   handlePreviousOrNext(categoryId: number) {
-    //this.get(categoryId);
     this.router.navigate(['category', 'new']);
   }
 
