@@ -57,52 +57,27 @@
   <div *ngIf="!this.isCreating && category?.documents">
     <nz-divider nzText="Documentos"></nz-divider>
 
-    <app-crud-table [fields]="[
-    { label: '#', key: 'id' },
-    { label: 'Nome', key: 'name' },
-    { label: 'Categoria', key: 'category' },
-    { label: 'Cliente', template: client },
-    { label: 'Criado Por', key: 'createdBy' },
-    { label: 'Atualizado Por', key: 'updatedBy' },
-    { label: 'Arquivos', template: openModalFiles }
-  ]" [items]="documents" [pageIndex]="pageIndexDocument" [pageTotal]="pageTotalDocument"
-      [formatItemFn]="formatItemFnDocument" (pageIndexChange)="pageIndexChangeDocument($event)"
-      (pageSizeChange)="pageSizeChangeDocument($event)" [loading]="loading" [showSearch]="false" [showDeleteBtn]="false"
-      [showEditBtn]="false" [showActions]="false" [showPagination]="false" [frontPagination]="false"
-      [filters]="filtersTemplate">
-      <ng-template #filtersTemplate>
-        <form nz-form nzLayout="vertical">
-          <div class="row">
-            <div class="col-12 col-xl-10">
-              <nz-form-item>
-                <nz-form-label>Nome / Categoria / Cliente / Usuário</nz-form-label>
-                <input nz-input type="text" [(ngModel)]="search" [ngModelOptions]="{ standalone: true }" />
-              </nz-form-item>
-            </div>
-
-            <div class="col-12 col-xl-2" style="margin-top: 30px;">
-              <nz-form-item>
-                <button nz-button nzType="primary" (click)="listDocuments()">
-                  Pesquisar
-                </button>
-              </nz-form-item>
-            </div>
-          </div>
-        </form>
-      </ng-template>
-
-      <ng-template #client let-data>
-        {{data.client?.socialName}}
-      </ng-template>
-
-      <ng-template #openModalFiles let-data>
-        <button type="button" nz-button (click)="openModalFilesDocument(data.id)" class="m-1"
-        z-tooltip nzTooltipTitle="Ver Arquivos">
-        <span nz-icon nzType="folder-view" nzTheme="outline"  style="font-size: 30px;" ></span>
-        </button>
-      </ng-template>
-
-    </app-crud-table>
+    <nz-table #table nzShowSizeChanger nzSize="small" [nzSimple]="true" [nzData]="documents" [nzLoading]="loading">
+      <thead>
+        <tr>
+          <th width="40%">Nome</th>
+          <th width="40%">Cliente</th>
+          <th width="20%">Arquivos</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let data of table.data">
+          <td>{{data.name}}</td>
+          <td>{{data.client?.socialName}}</td>
+          <td>
+            <button type="button" nz-button (click)="openModalFilesDocument(data.id)" class="m-1"
+              z-tooltip nzTooltipTitle="Ver Arquivos">
+              <span nz-icon nzType="folder-view" nzTheme="outline"  style="font-size: 30px;" ></span>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </nz-table>
   </div>
 
   <app-form-footer [loading]="loading" [objectId]="category?.id" className="User" (goBack)="handleGoBack()"

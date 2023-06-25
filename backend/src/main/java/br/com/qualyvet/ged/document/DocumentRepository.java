@@ -33,6 +33,11 @@ public class DocumentRepository extends CrudEntityRepository<Document> {
     }
 
     public List<Document> filterCategory(DocumentFilter filters) {
+        
+        if (filters.getClientsId().isEmpty()) {
+            filters.setClientsId(null);
+        }
+
         return entityQuery()
             .where(Queries.optional(DOCUMENT.category.id::eq, filters.getCategoryId()))
             .where(filters.getOnlyWithoutClient() != null

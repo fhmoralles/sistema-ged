@@ -59,21 +59,6 @@
 
 <nz-divider></nz-divider>
 
-<!--
-<span *ngIf="categories?.length > 0 && documents?.length < 1">
-  <h3> Pastas </h3>
-  <div *ngFor="let category of categories" style="margin-top: 10px;">
-    <div nz-card-grid  (click)="openCategory(category)">
-      <nz-badge [nzCount]="countDocuments(category?.documents)" [nzOffset]="[15, 5]"
-        [nzStyle]="{ backgroundColor: '#52c41a' }">
-        <span nz-icon nzType="folder" nzTheme="outline" style="font-size: 25px; margin-right: 10px;"></span>
-        {{category.name}}
-      </nz-badge>
-    </div>
-  </div>
-</span>
--->
-
 <div *ngIf="categories?.length > 0 && documents?.length < 1"
       style="background: #f0f2f5;" >
   <h3> Pastas </h3>
