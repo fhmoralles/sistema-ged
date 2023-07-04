@@ -36,44 +36,48 @@
     </div>
   </div>
 
-<!--
-<span *ngIf="categories?.length > 0 && documents?.length < 1">
-  <h3> Pastas </h3>
-  <div *ngFor="let category of categories" style="margin-top: 10px;">
-    <div nz-card-grid class="grid-style" (click)="openCategory(category)">
-      <nz-badge [nzCount]="countDocuments(category?.documents)" [nzOffset]="[15, 5]" 
-        [nzStyle]="{ backgroundColor: '#52c41a' }">
-        <span nz-icon nzType="folder" nzTheme="outline" style="font-size: 25px; margin-right: 10px;"></span>
-        {{category.name}}
-      </nz-badge>
-    </div>
-  </div>
-</span>
--->
-
-<div *ngIf="categories?.length > 0 && documents?.length < 1"  style="background: #f0f2f5;" >
-  <h3> Pastas </h3>
-  <div nz-row [nzGutter]="6" >
-    <div nz-col [nzSpan]="6" *ngFor="let data of categories" (click)="openCategory(data)">
-      <nz-card [nzTitle]="data.title" class="grid-style" [ngStyle]="{ 'background-color': data.backgroundColor }">
-        <div class="row">
-          <div class="col-12">
-            <nz-badge [nzCount]="countDocuments(data?.documents)" [nzOffset]="[15, 5]"
-              [nzStyle]="{ backgroundColor: '#52c41a' }">
-              <span nz-icon nzType="folder" nzTheme="outline" style="font-size: 25px; margin-right: 10px;"></span>
-              {{data.name}}
-            </nz-badge>
-
-          </div>
+  <div class="header" [ngClass]="{'mb-0': true}" *ngIf="isAdmin">
+    <div class="header-body" [ngClass]="{'pb-0': true, 'border-0': true}">
+      <div class="row align-items-end">
+        <div class="col-10">
+          <nz-divider></nz-divider>
+          Pesquisar:<br>
+          <input type="text" minlength="0" maxlength="200" nz-input [(ngModel)]="categorySearch" />
         </div>
-      </nz-card>
+        <div class="col-2">
+          <button nz-button nzType="primary" (click)="pesquisar()" style="width: 100%;">
+            Pesquisar
+          </button>
+        </div>
+    </div>
+    <nz-divider></nz-divider>
+  </div>
+  
+  <div *ngIf="categories?.length > 0 && documents?.length < 1"  style="background: #f0f2f5;" >
+    <h3> Pastas </h3>
+    <div nz-row [nzGutter]="6" >
+      <div nz-col [nzSpan]="6" *ngFor="let data of categories" (click)="openCategory(data)">
+        <nz-card [nzTitle]="data.title" class="grid-style" [ngStyle]="{ 'background-color': data.backgroundColor }">
+          <div class="row">
+            <div class="col-12">
+              <nz-badge [nzCount]="countDocuments(data?.documents)" [nzOffset]="[15, 5]"
+                [nzStyle]="{ backgroundColor: '#52c41a' }">
+                <span nz-icon nzType="folder" nzTheme="outline" style="font-size: 25px; margin-right: 10px;"></span>
+                {{data.name}}
+              </nz-badge>
+
+            </div>
+          </div>
+        </nz-card>
+      </div>
     </div>
   </div>
-</div>
 
-<div *ngIf="!loading && categories?.length < 1 && documents?.length < 1" 
-      style="text-align: center; font-size: 30px; opacity: 0.5; margin-top: 100px;">
-  Sem pastas ou documentos.
+  <div *ngIf="!loading && categories?.length < 1 && documents?.length < 1" 
+        style="text-align: center; font-size: 30px; opacity: 0.5; margin-top: 100px;">
+    Sem pastas ou documentos.
+  </div>
+
 </div>
 
 <div *ngIf="categories?.length < 1 && documents?.length > 0" style="margin-top: 10px;">
