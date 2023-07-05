@@ -60,7 +60,8 @@ public class CategoryResource {
 
     @GET
     @Path("/library/children/{id}")
-    public List<CategoryBasicDTO> listLibraryChildren(@PathParam("id") long categoryId, @BeanParam @Valid CategoryFilter filters) {
+    public List<CategoryBasicDTO> listLibraryChildren(
+            @PathParam("id") long categoryId, @BeanParam @Valid CategoryFilter filters) {
         System.out.println("listLibraryChildren -> " + categoryId);
         var categorys = categoryService.filterLibraryChildren(categoryId, filters.getSearch());
         return CategoryBasicDTO.ofEntities(categorys);

@@ -53,7 +53,8 @@ public class CategoryService {
         return categoryRepository.filterAndCategoryHierarchyIsNull(new CategoryFilter(CategoryType.LIBRARY))
             .stream()
             .filter(categoryFilter -> 
-                checkHasToken(categoryFilter, token))
+                checkCategoryHasToken(categoryFilter, token)
+                || checkDocumentHasToken(categoryFilter, token))
             .collect(Collectors.toList());
         
     }
@@ -65,7 +66,8 @@ public class CategoryService {
         return category.getCategoriesChilds()
             .stream()
             .filter(categoryFilter -> 
-                checkHasToken(categoryFilter, token))
+                checkCategoryHasToken(categoryFilter, token)
+                || checkDocumentHasToken(categoryFilter, token))
             .collect(Collectors.toList());
     }
 
@@ -147,7 +149,7 @@ public class CategoryService {
         return false;
     }
 
-    private Boolean checkHasToken(Category category, String token) {
+    private Boolean checkCategoryHasToken(Category category, String token) {
         //return (category.getCategoriesChilds().size() == 0 && category.getName().contains(token))
         System.out.println("checkHasToken -> " + category.getName());
 
@@ -157,7 +159,7 @@ public class CategoryService {
             if (category.getCategoriesChilds().size() > 0) {
                 System.out.println("Tem filhos -> " + category.getName());
                 for (Category categoryChildren: category.getCategoriesChilds()) {
-                    if (this.checkHasToken(categoryChildren, token)) {
+                    if (this.checkCategoryHasToken(categoryChildren, token)) {
                         return true;
                     }
                 }
@@ -171,6 +173,19 @@ public class CategoryService {
         }
 
         return true;
+    }
+
+    private Boolean checkDocumentHasToken(Category category, String token) {
+        System.out.println("checkDocumentHasToken -> 1 -> " + category.getName());
+        if (token != null && !token.equals(StringUtils.EMPTY) 
+                && category.getDocuments().size() > 0) {
+            System.out.println("checkDocumentHasToken -> 2 -> " + category.getDocuments().size());
+            return category.getDocuments()
+                    .stream()
+                    .anyMatch(document -> document.getName().contains(token));
+        }
+
+        return false;
     }
     
     public Category create(CategoryParams params) {

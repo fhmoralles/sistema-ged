@@ -83,7 +83,7 @@
 <div *ngIf="categories?.length < 1 && documents?.length > 0" style="margin-top: 10px;">
   <div *ngIf="!documentSelect">
     <nz-divider nzText="Documentos"></nz-divider>
-    <nz-table #table nzShowSizeChanger nzSize="small" [nzSimple]="true" [nzData]="documents" [nzLoading]="loading"
+    <nz-table #table nzSize="small" [nzSimple]="true" [nzData]="documents" [nzLoading]="loading"
       [nzShowPagination]="false">
       <thead>
         <tr>
@@ -109,17 +109,6 @@
         </tr>
       </tbody>
     </nz-table>
-
-    <div class="text-right" style="margin: 10px;">
-
-      <nz-pagination [nzPageIndex]="pageIndexDocument" [nzTotal]="pageTotalDocument" [nzShowTotal]="rangeTemplate"
-        (nzPageIndexChange)="pageIndexChangeDocument($event)" (nzPageSizeChange)="pageSizeChangeDocument($event)"
-        nzShowSizeChanger>
-      </nz-pagination>
-      <ng-template #rangeTemplate let-range="range" let-total>
-        {{ range[0] }}-{{ range[1] }} de {{ total }} Registros
-      </ng-template>
-    </div>
   </div>
 
   <div *ngIf="documentSelect">
