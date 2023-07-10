@@ -182,7 +182,11 @@ public class CategoryService {
             System.out.println("checkDocumentHasToken -> 2 -> " + category.getDocuments().size());
             return category.getDocuments()
                     .stream()
-                    .anyMatch(document -> document.getName().contains(token));
+                    .anyMatch(document -> 
+                        document.getName().contains(token) 
+                        || document.getFiles().stream()
+                            .anyMatch(file -> file.getFile().getName().contains(token))
+                    );
         }
 
         return false;
