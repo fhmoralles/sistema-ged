@@ -176,17 +176,26 @@ public class CategoryService {
     }
 
     private Boolean checkDocumentHasToken(Category category, String token) {
+        
         System.out.println("checkDocumentHasToken -> 1 -> " + category.getName());
-        if (token != null && !token.equals(StringUtils.EMPTY) 
-                && category.getDocuments().size() > 0) {
-            System.out.println("checkDocumentHasToken -> 2 -> " + category.getDocuments().size());
-            return category.getDocuments()
+        if (token != null && !token.equals(StringUtils.EMPTY)) {
+            if (category.getCategoriesChilds().size() > 0) {
+                System.out.println("Tem filhos -> " + category.getName());
+                for (Category categoryChildren: category.getCategoriesChilds()) {
+                    if (this.checkDocumentHasToken(categoryChildren, token)) {
+                        return true;
+                    }
+                }
+            } else if (category.getDocuments().size() > 0) {
+                System.out.println("checkDocumentHasToken -> 2 -> " + category.getDocuments().size());
+                return category.getDocuments()
                     .stream()
                     .anyMatch(document -> 
                         document.getName().contains(token) 
                         || document.getFiles().stream()
                             .anyMatch(file -> file.getFile().getName().contains(token))
                     );
+            }
         }
 
         return false;
