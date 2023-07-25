@@ -15,6 +15,7 @@ import { DocumentCategoryFilter, DocumentFilter, DocumentFullDTO, DocumentServic
 })
 export class LibraryPageComponent extends CheckPermissoesPageComponent implements OnInit {
 
+  categorySearch = '';
   categories: CategoryDTO[] = [];
   directoryCategories: CategoryDTO[] = [];
   categorySelected: CategoryDTO | null = null;
@@ -45,9 +46,18 @@ export class LibraryPageComponent extends CheckPermissoesPageComponent implement
     this.listCategories();
   }
 
+  pesquisar() {
+    this.listCategories();
+  }
+
   listCategories() {
     this.loading = true;
-    this.categoryService.listLibraryFirstLevel()
+
+    const params = {
+      search: this.categorySearch
+    };
+
+    this.categoryService.listLibraryFirstLevel(params)
       .pipe(untilComponentDestroyed(this))
       .subscribe(
         (categories) => {
@@ -73,7 +83,12 @@ export class LibraryPageComponent extends CheckPermissoesPageComponent implement
   openCategory(category: CategoryDTO) {
 
     this.loading = true;
-    this.categoryService.listLibraryChildren(category.id)
+
+    const params = {
+      search: this.categorySearch
+    };
+
+    this.categoryService.listLibraryChildren(category.id, params)
       .pipe(untilComponentDestroyed(this))
       .subscribe(
         (categories) => {
@@ -190,6 +205,10 @@ export class LibraryPageComponent extends CheckPermissoesPageComponent implement
           this.openDocument(this.documentSelect?.id || -1);
         },
         (e) => { });
+  }
+
+  get isAdmin() {
+    return this.authService.isAdmin;
   }
 
 }

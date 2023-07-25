@@ -57,11 +57,8 @@ public class DocumentFileService {
     }
 
     public DocumentFile create(Document document, Long sysFileId) {
-
-        System.out.println("DocumentFileService -> create -> sysFileId: " + sysFileId);
         SysFile file = fileService.findByIdOrThrow(sysFileId);
         DocumentFile documentFile = new DocumentFile(document, file);
-
         return persist(documentFile);
     }
 

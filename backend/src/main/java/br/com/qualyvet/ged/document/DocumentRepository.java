@@ -51,20 +51,8 @@ public class DocumentRepository extends CrudEntityRepository<Document> {
     
     public PaginationDTO<DocumentBasicDTO> filterPagination(DocumentFilter filters) {
         
-        System.out.println(filters);
-        //if (filters.getClientsId().isEmpty()) {
-        //    filters.setClientsId(null);
-        //}
-
         JPAQuery query = searchQuery(filters.getSearch(), DOCUMENT.name, DOCUMENT.category.name,
                 DOCUMENT.createdBy.name)
-            //.where(Queries.optional(DOCUMENT.client.socialName::like, filters.getSearch()))
-            //.where(Queries.optional(DOCUMENT.updatedBy.name::like, filters.getSearch()))
-            //.where(filters.getOnlyWithoutClient() != null
-            //    && filters.getOnlyWithoutClient() ? DOCUMENT.client.isNull() : null)
-            //.where(filters.getOnlyWithoutClient() != null
-            //    && !filters.getOnlyWithoutClient() ? DOCUMENT.client.isNotNull() : null)
-            //.where(Queries.optional(DOCUMENT.client.id::in, filters.getClientsId()))
             .orderBy(DOCUMENT.name.asc())
             .limit(filters.getPageSize())
             .offset((filters.getPageIndex() - 1) * filters.getPageSize());

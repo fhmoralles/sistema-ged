@@ -105,7 +105,6 @@ public class DocumentService {
 
     public Document update(long documentId, DocumentParams params) {
 
-        System.out.println("DocumentService -> update");
         Document document = findByIdOrThrow(documentId);
         User userLogged = userService.findByIdOrThrow(this.user.getId());
         Category category = categoryService.findByIdOrThrow(params.getCategoryId());
@@ -181,15 +180,10 @@ public class DocumentService {
             throw new BusinessException("Atingiu o limite de 150mb em arquivos!");
         }
 
-        //Iterator<DocumentFile> iteFiles = document.getFiles().iterator();
-        System.out.println("DocumentService -> extractedUpdateReferences");
         for (DocumentFile documentFile : document.getFiles()) {
-            System.out.println(params.getSysFilesId());
-            System.out.println(documentFile.getFile().getId());
             Boolean anyMatch = params.getSysFilesId().stream()
                     .anyMatch(fileId -> fileId.equals(documentFile.getFile().getId()));
             if (!anyMatch) {
-                System.out.println("entrou");
                 documentFileService.delete(documentFile.getId());
             }
         }
