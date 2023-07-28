@@ -60,6 +60,13 @@ public class DocumentResource {
         return documentService.filterPagination(filters);
     }
 
+    @GET
+    @Path("/paginated-client")
+    public PaginationDTO<DocumentBasicDTO> listPaginationByLoggedInUserClients(
+        @BeanParam @Valid DocumentFilter filters) {
+        return documentService.filterPaginationByLoggedInUserClients(filters);
+    }
+
     @POST
     public DocumentFullDTO create(@Valid DocumentParams params) {
         var document = documentService.create(params);

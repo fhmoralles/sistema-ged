@@ -64,6 +64,12 @@ public class DocumentService {
         return documentRepository.filterPagination(filters);
     }
 
+    public PaginationDTO<DocumentBasicDTO> filterPaginationByLoggedInUserClients(DocumentFilter filters) {
+        filters.setClientsId(user.getClients().stream().map(c -> c.getClient().getId())
+            .collect(Collectors.toList()));
+        return documentRepository.filterPaginationByLoggedInUserClients(filters);
+    }
+
     public List<Document> filterByClient(Long clientId) {
         return documentRepository.filterByClient(clientId);
     }

@@ -55,6 +55,19 @@ public class DocumentRepository extends CrudEntityRepository<Document> {
         return new PaginationDTO<>(filters.getPageIndex(), filters.getPageSize(), total, documentDTOs);
     }
 
+    public PaginationDTO<DocumentBasicDTO> filterPaginationByLoggedInUserClients(DocumentFilter filters) {
+        JPAQuery query = searchQuery(filters.getSearch(), DOCUMENT.name, DOCUMENT.files.any().file.name)
+            .where(Queries.optional(DOCUMENT.client.id::in, filters.getClientsId()))
+            .orderBy(DOCUMENT.id.asc())
+            .limit(filters.getPageSize())
+            .offset((filters.getPageIndex() - 1) * filters.getPageSize());
+
+        long total = query.fetchCount();
+        List<Document> documents = query.fetch();
+        List<DocumentBasicDTO> documentDTOs = DocumentBasicDTO.ofEntities(documents);
+        return new PaginationDTO<>(filters.getPageIndex(), filters.getPageSize(), total, documentDTOs);
+    }
+
     public List<Document> filterByClient(long clientId) {
         return listWhere(DOCUMENT.client.id.eq(clientId));
     }
@@ -74,12 +87,12 @@ public class DocumentRepository extends CrudEntityRepository<Document> {
                     e.printStackTrace();
                 }
             });
-     
+
             // Complete archive entry addition.
             archive.finish();
 
         } catch (IOException e) {
             e.printStackTrace();
         }
-    }    
+    }
 }

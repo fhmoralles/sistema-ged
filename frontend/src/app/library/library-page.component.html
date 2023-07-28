@@ -75,7 +75,7 @@
         <tr *ngFor="let data of table.data">
           <td>{{data.name}}</td>
           <td>
-            <button nz-button nzType="primary" (click)="openDocument(data.id)" z-tooltip nzTooltipTitle="Ver Arquivos"
+            <button nz-button nzType="primary" (click)="openDocument(data.id)" nz-tooltip nzTooltipTitle="Ver Arquivos"
               style="width: 100%;">
               Visualizar
             </button>
@@ -99,8 +99,7 @@
   <div *ngIf="documentSelect">
     <div class="row">
       <div class="col-6">
-        <button nz-button nzType="primary" (click)="listDocuments()" 
-        z-tooltip nzTooltipTitle="Ver Arquivos" style="width: 100px;">
+        <button nz-button nzType="primary" (click)="listDocuments()" style="width: 100px;">
         <span nz-icon nzType="arrow-left" nzTheme="outline"></span>
           Voltar
         </button>

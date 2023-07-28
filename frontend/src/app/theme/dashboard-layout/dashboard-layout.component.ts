@@ -14,6 +14,7 @@ export class DashboardLayoutComponent implements OnInit {
   menuUser = { name: 'Usuário', link: '/user', icon: 'user', children: null };
   menuCategory = { name: 'Categoria', link: '/category', icon: 'group', children: null };
   menuDocument = { name: 'Documento', link: '/document', icon: 'group', children: null };
+  menuDocumentClient = { name: 'Documento', link: '/document-client', icon: 'group', children: null };
   menuLibrary = { name: 'Biblioteca', link: '/library', icon: 'book', children: null };
   menuCollection = { name: 'Acervo', link: '/collection', icon: 'book', children: null };
   menuSubject = { name: 'Assunto', link: '/subject', icon: 'book', children: null };
@@ -89,6 +90,7 @@ export class DashboardLayoutComponent implements OnInit {
       this.menuUser,
       this.menuCategory,
       this.menuDocument,
+      this.menuDocumentClient,
       this.menuLibrary,
       this.menuCollection,
       this.menuSubject,
