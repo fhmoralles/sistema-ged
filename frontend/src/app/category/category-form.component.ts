@@ -7,7 +7,7 @@ import { CheckPermissoesFormComponent } from '../shared/utils/check-permissoes-f
 import { AuthService } from '../auth/auth.service';
 import { Location } from '@angular/common';
 import { untilComponentDestroyed } from '@w11k/ngx-componentdestroyed';
-import { DocumentFilter, DocumentFullDTO, DocumentService, Type } from '../document/document.service';
+import { DocumentBasicDTO, DocumentCategoryFilter, DocumentFilter, DocumentFullDTO, DocumentService, Type } from '../document/document.service';
 import { SysFileDTO } from '../shared/services/sys-file.service';
 import { StorageService } from '../shared/services/storage.service';
 
@@ -31,7 +31,7 @@ export class CategoryFormComponent extends CheckPermissoesFormComponent implemen
     { label: 'Biblioteca', value: CategoryType.LIBRARY }
   ];
 
-  documents: any[] = [];
+  documents: DocumentBasicDTO[] | undefined = [];
   search: string;
   pageIndexDocument = 1;
   pageSizeDocument = 10;
@@ -62,9 +62,9 @@ export class CategoryFormComponent extends CheckPermissoesFormComponent implemen
     }
 
     this.listCategoriesHierarchy();
-    if (!this.isCreating) {
-      this.listDocuments();
-    }
+    //if (!this.isCreating) {
+    //  this.listDocuments();
+    //}
 
     this.changeSelectBuildDirectoryHierarchy();
   }
@@ -130,6 +130,7 @@ export class CategoryFormComponent extends CheckPermissoesFormComponent implemen
     });
 
     //
+    this.documents = this.category?.documents;
     this.cdr.detectChanges();
   }
 
@@ -161,13 +162,7 @@ export class CategoryFormComponent extends CheckPermissoesFormComponent implemen
   }
 
   afterSubmitSuccess(category: CategoryDTO, continuar: boolean): void {
-    console.log('afterSubmitSuccess');
-    console.log(category);
-    console.log(continuar);
     if (continuar) {
-      //this.get(category.id);
-      //this.router.navigate(['category', 'new']);
-      //this.buildCreateForm();
       this.category = null;
       this.ngOnInit();
     } else {
@@ -176,7 +171,6 @@ export class CategoryFormComponent extends CheckPermissoesFormComponent implemen
   }
 
   handlePreviousOrNext(categoryId: number) {
-    //this.get(categoryId);
     this.router.navigate(['category', 'new']);
   }
 
@@ -204,32 +198,34 @@ export class CategoryFormComponent extends CheckPermissoesFormComponent implemen
     this.listCategoriesHierarchy();
   }
 
-
+  /*
   listDocuments() {
-    const filters: DocumentFilter = {
-      search: this.search,
+    const filters: DocumentCategoryFilter = {
+      //search: this.search,
       categoryId: this.category?.id,
-      pageIndex: this.pageIndexDocument,
-      pageSize: this.pageSizeDocument
+      //pageIndex: this.pageIndexDocument,
+      //pageSize: this.pageSizeDocument
     };
 
-    this.loading = true;
-    this.documentService.listPagination(filters)
+    //this.loading = true;
+    this.documentService.listCategory(filters)
       .pipe(untilComponentDestroyed(this))
       .subscribe(
-        (pagination) => {
-          this.documents = pagination.rows;
+        (documents) => {
+          this.documents = documents;
           this.loading = false;
-          this.pageTotalDocument = pagination.pageTotal;
+          //this.pageTotalDocument = pagination.pageTotal;
         },
         () => {
           this.loading = false;
         }
       );
   }
+  */
 
   formatItemFnDocument = (document: DocumentFullDTO) => `Documento ${document.name}`;
 
+  /*
   pageIndexChangeDocument(pageIndex: number) {
     this.pageIndexDocument = pageIndex;
     this.listDocuments();
@@ -239,6 +235,7 @@ export class CategoryFormComponent extends CheckPermissoesFormComponent implemen
     this.pageSizeDocument = pageSize;
     this.pageIndexChangeDocument(1);
   }
+  */
 
   changeSelectBuildDirectoryHierarchy() {
     if (this.form.value.categoryHierarchyId) {

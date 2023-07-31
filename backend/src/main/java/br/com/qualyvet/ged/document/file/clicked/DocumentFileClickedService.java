@@ -30,7 +30,7 @@ public class DocumentFileClickedService {
 
     public DocumentFileClicked findByIdOrThrow(Long id) {
         return documentFileClickedRepository.findByIdOptional(id)
-            .orElseThrow(() -> new BusinessException("Arquivo não encontrado"));
+            .orElseThrow(() -> new BusinessException("Documento não encontrado"));
     }
 
     public List<DocumentFileClicked> filterByFile(Long fileId) {

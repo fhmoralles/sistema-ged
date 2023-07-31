@@ -67,6 +67,13 @@ public class DocumentResource {
         return documentService.filterPaginationByLoggedInUserClients(filters);
     }
 
+    @GET
+    @Path("/category")
+    public List<DocumentBasicDTO> listCategory(@BeanParam @Valid DocumentFilter filters) {
+        var documents = documentService.filterCategory(filters);
+        return DocumentBasicDTO.ofEntities(documents);
+    }
+    
     @POST
     public DocumentFullDTO create(@Valid DocumentParams params) {
         var document = documentService.create(params);

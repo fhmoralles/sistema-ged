@@ -27,25 +27,33 @@ public class DocumentRepository extends CrudEntityRepository<Document> {
 
     public List<Document> filter(DocumentFilter filters) {
         return searchQuery(filters.getSearch(), DOCUMENT.name, DOCUMENT.category.name,
-            DOCUMENT.client.socialName, DOCUMENT.createdBy.name, DOCUMENT.updatedBy.name)
+            DOCUMENT.client.socialName, DOCUMENT.createdBy.name)
             .orderBy(DOCUMENT.id.asc())
             .fetch();
     }
 
-    public PaginationDTO<DocumentBasicDTO> filterPagination(DocumentFilter filters) {
+    public List<Document> filterCategory(DocumentFilter filters) {
+        
         if (filters.getClientsId().isEmpty()) {
             filters.setClientsId(null);
         }
 
-        JPAQuery query = searchQuery(filters.getSearch(), DOCUMENT.name, DOCUMENT.category.name,
-                DOCUMENT.client.socialName, DOCUMENT.createdBy.name, DOCUMENT.updatedBy.name)
+        return entityQuery()
             .where(Queries.optional(DOCUMENT.category.id::eq, filters.getCategoryId()))
             .where(filters.getOnlyWithoutClient() != null
-                && filters.getOnlyWithoutClient() == true ? DOCUMENT.client.isNull() : null)
+                && filters.getOnlyWithoutClient() ? DOCUMENT.client.isNull() : null)
             .where(filters.getOnlyWithoutClient() != null
-                && filters.getOnlyWithoutClient() == false ? DOCUMENT.client.isNotNull() : null)
+                && !filters.getOnlyWithoutClient() ? DOCUMENT.client.isNotNull() : null)
             .where(Queries.optional(DOCUMENT.client.id::in, filters.getClientsId()))
             .orderBy(DOCUMENT.id.asc())
+            .fetch();
+    }
+    
+    public PaginationDTO<DocumentBasicDTO> filterPagination(DocumentFilter filters) {
+        
+        JPAQuery query = searchQuery(filters.getSearch(), DOCUMENT.name, DOCUMENT.category.name,
+                DOCUMENT.createdBy.name)
+            .orderBy(DOCUMENT.name.asc())
             .limit(filters.getPageSize())
             .offset((filters.getPageIndex() - 1) * filters.getPageSize());
 

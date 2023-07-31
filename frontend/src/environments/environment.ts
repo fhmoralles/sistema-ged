@@ -14,7 +14,7 @@ export const environment = {
 
 export const s3Client = new S3({
   forcePathStyle: false, // Configures to use subdomain/virtual calling format.
-  endpoint: "https://nyc3.digitaloceanspaces.com/petkus/" + environment.s3Name,
+  endpoint: "https://nyc3.digitaloceanspaces.com/ged/" + environment.s3Name,
   region: "us-east-1",
   credentials: {
     accessKeyId: 'CNQDCRSBVOW75UEAN5OY',

@@ -24,7 +24,6 @@ public class EmailService {
     }
 
     private void sendEmail(String email, String title, String content) {
-        System.out.printf("sending email to %s%n", email);
         if (email != null) {
             mailer.send(Mail.withHtml(email, title, content));
         }

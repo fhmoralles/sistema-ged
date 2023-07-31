@@ -43,7 +43,7 @@ public class AES {
         } catch (NoSuchPaddingException | NoSuchAlgorithmException | InvalidKeyException | IllegalBlockSizeException
                  | BadPaddingException | UnsupportedEncodingException e
         ) {
-            System.out.println("Error while encrypting: " + e);
+            e.printStackTrace();
         }
         return null;
     }
@@ -58,7 +58,7 @@ public class AES {
         } catch (NoSuchPaddingException | NoSuchAlgorithmException | InvalidKeyException | IllegalBlockSizeException
                  | BadPaddingException e
         ) {
-            System.out.println("Error while decrypting: " + e);
+            e.printStackTrace();
         }
         return null;
     }

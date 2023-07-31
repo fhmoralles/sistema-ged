@@ -47,7 +47,7 @@ public class SysFile implements BaseEntity<SysFile>, Comparable<SysFile> {
     private String objectKey;
 
     @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "created_by")
+    @JoinColumn(name = "created_by", nullable = false)
     private User createdBy;
 
     @NotNull

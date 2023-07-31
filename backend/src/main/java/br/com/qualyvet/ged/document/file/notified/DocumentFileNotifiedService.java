@@ -16,7 +16,7 @@ public class DocumentFileNotifiedService {
 
     public DocumentFileNotified findByIdOrThrow(Long id) {
         return documentFileNotifiedRepository.findByIdOptional(id)
-            .orElseThrow(() -> new BusinessException("Arquivo não encontrado"));
+            .orElseThrow(() -> new BusinessException("Arquivo(Documento) não encontrado"));
     }
 
     public DocumentFileNotified create(DocumentFile documentFile, User user) {

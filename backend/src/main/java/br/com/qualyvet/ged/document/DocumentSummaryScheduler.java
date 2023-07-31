@@ -54,8 +54,6 @@ public class DocumentSummaryScheduler {
 
     @Scheduled(cron = "{cron.expr.summary}")
     void notifySummary() {
-        LOG.info("notifySummary");
-
         List<Client> clients = clientService.filter(new ClientFilter());
         for (Client client : clients) {
             List<User> users = client.getUsers().stream()

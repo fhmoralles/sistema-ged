@@ -5,7 +5,7 @@ import { CheckPermissoesPageComponent } from '../shared/utils/check-permissoes-p
 import { Location } from '@angular/common';
 import { AuthService } from '../auth/auth.service'; import { CategoryDTO, CategoryFilter, CategoryService } from '../category/category.service';
 import { untilComponentDestroyed } from '@w11k/ngx-componentdestroyed';
-import { DocumentFileParams, DocumentFilter, DocumentFullDTO, DocumentService } from '../document/document.service';
+import { DocumentBasicDTO, DocumentCategoryFilter, DocumentFileParams, DocumentFilter, DocumentFullDTO, DocumentService } from '../document/document.service';
 import { Type } from '../user/user.service';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { ClientService } from '../client/client.service';
@@ -21,7 +21,7 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
   directoryCategories: CategoryDTO[] = [];
   categorySelected: CategoryDTO | null = null;
 
-  documents: any[] | null = null;
+  documents: DocumentBasicDTO[] | null = null;
   search: string;
   pageIndexDocument = 1;
   pageSizeDocument = 10;
@@ -149,31 +149,39 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
   }
 
   listDocuments(clearSelectDocument: Boolean = true) {
+
+    console.log('listDocuments');
     this.documents = null;
     if (clearSelectDocument) {
       this.documentSelect = null;
     }
     if (this.categorySelected) {
 
-      const filters: DocumentFilter = {
-        search: this.search,
+      var clientsIdFilter: number[] | undefined = [];
+      //var onlyWithoutClientFilter = null;
+      if (this.clientId && this.clientId > 0) {
+        clientsIdFilter[0] = this.clientId;
+      } else if (this.authService.currentUser?.type == Type.ADMIN) {
+        clientsIdFilter = this.clients.map(client => client.value);
+      } else {
+        clientsIdFilter = this.authService.currentUser?.clientsId;        
+      }
+
+      const filters: DocumentCategoryFilter = {
+        //search: this.search,
         categoryId: this.categorySelected?.id,
         onlyWithoutClient: false,
-        clientsId: this.authService.currentUser?.clientsId,
-        pageIndex: this.pageIndexDocument,
-        pageSize: this.pageSizeDocument
+        clientsId: clientsIdFilter?.length == 0 ? undefined : clientsIdFilter,
+        //pageIndex: this.pageIndexDocument,
+        //pageSize: this.pageSizeDocument
       };
 
       this.loading = true;
-      this.documentService.listPagination(filters)
+      this.documentService.listCategory(filters)
         .pipe(untilComponentDestroyed(this))
         .subscribe(
-          (pagination) => {
-            if (pagination && pagination.rows.length > 0) {
-              this.documents = pagination.rows;
-              this.pageTotalDocument = pagination.pageTotal;
-            }
-
+          (documents) => {
+            this.documents = documents;
             this.loading = false;
           },
           () => {

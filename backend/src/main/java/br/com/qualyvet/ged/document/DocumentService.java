@@ -17,7 +17,6 @@ import java.io.File;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 import javax.enterprise.context.ApplicationScoped;
 import javax.inject.Inject;
 import javax.transaction.Transactional;
@@ -60,6 +59,10 @@ public class DocumentService {
         return documentRepository.filter(filters);
     }
 
+    public List<Document> filterCategory(DocumentFilter filters) {
+        return documentRepository.filterCategory(filters);
+    }
+    
     public PaginationDTO<DocumentBasicDTO> filterPagination(DocumentFilter filters) {
         return documentRepository.filterPagination(filters);
     }
@@ -183,11 +186,10 @@ public class DocumentService {
             throw new BusinessException("Atingiu o limite de 150mb em arquivos!");
         }
 
-        //Iterator<DocumentFile> iteFiles = document.getFiles().iterator();
         for (DocumentFile documentFile : document.getFiles()) {
-            if (params.getSysFilesId().stream()
-                    .filter(fileId -> fileId == documentFile.getFile().getId())
-                    .collect(Collectors.toList()).isEmpty()) {
+            Boolean anyMatch = params.getSysFilesId().stream()
+                    .anyMatch(fileId -> fileId.equals(documentFile.getFile().getId()));
+            if (!anyMatch) {
                 documentFileService.delete(documentFile.getId());
             }
         }

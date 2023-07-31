@@ -70,7 +70,7 @@ export class DocumentPageComponent extends CheckPermissoesPageComponent implemen
 
   list() {
     const filters: DocumentFilter = {
-      search: this.search,
+      search: this.search ? this.search : '',
       pageIndex: this.pageIndex,
       pageSize: this.pageSize
     };
@@ -84,6 +84,7 @@ export class DocumentPageComponent extends CheckPermissoesPageComponent implemen
       .pipe(untilComponentDestroyed(this))
       .subscribe(
         (pagination) => {
+          console.log(pagination);
           this.documents = pagination.rows;
           this.loading = false;
           this.pageTotal = pagination.pageTotal;
@@ -210,8 +211,14 @@ export class DocumentPageComponent extends CheckPermissoesPageComponent implemen
   }
 
   addDocumentsByCategoryOrigin() {
-      this.formMassChange.controls.documentsId.setValue(this.documentsMass
-        .filter(document => (this.categoryOriginSelect.includes(document.category?.id)))
-        .map(d => (d.id)));
+      this.formMassChange.controls.documentsId.setValue(
+        this.documentsMass
+          .filter(document => (this.categoryOriginSelect.includes(document.category?.id)))
+          .map(d => (d.id))
+      );
+
+      this.documentsSelect = this.documentsMass
+        .filter(document => this.categoryOriginSelect.includes(document.category?.id) )
+        .map(d => ({ label: d.name, value: d.id }));
   }
 }
