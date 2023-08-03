@@ -67,17 +67,17 @@ public class DocumentUploadedScheduler {
         for (Client client : clients) {
             Boolean allNotified = true;
             List<Document> documentsClientList = documentFilesForClients.stream()
-                    .filter(dfFilter -> dfFilter.getDocument().getClient().equals(client))
+                    .filter(dfFilter -> dfFilter.getDocument().getClient().getId().equals(client.getId()))
                     .map(dfMap -> dfMap.getDocument())
                     .collect(Collectors.toSet())
                     .stream()
                     .collect(Collectors.toList());
-            
+
             List<User> usersClientList = client.getUsers().stream()
                     .filter(userMap -> userMap.getUser().getType() == UserType.CLIENT)
                     .map(userMap -> userMap.getUser())
                     .collect(Collectors.toList());
-            
+
             for (User user : usersClientList) {
                 List<DocumentEmailParams> documentEmailParamsList = new ArrayList<>();
                 for (Document document : documentsClientList) {
