@@ -22,11 +22,13 @@ import javax.persistence.Table;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 import org.apache.commons.lang3.StringUtils;
 
 @Entity
 @Table(name = "\"user\"")
 @Data
+@NoArgsConstructor
 public class User implements BaseEntity<User>, Comparable<User> {
 
     @Id
@@ -75,11 +77,6 @@ public class User implements BaseEntity<User>, Comparable<User> {
 
     @Column(name = "last_login", nullable = true)
     private LocalDateTime lastLogin;
-
-    @Deprecated
-    protected User() {
-        // Only for JPA
-    }
 
     public User(String name, UserType type, String email, String password, User createdBy, Boolean active) {
         this.name = name;

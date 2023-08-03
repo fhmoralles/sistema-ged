@@ -53,7 +53,6 @@ public class CategoryResource {
     @GET
     @Path("/library/first/level")
     public List<CategoryBasicDTO> listLibraryFirstLevel(@BeanParam @Valid CategoryFilter filters) {
-        System.out.println("listLibraryFirstLevel -> ''");
         var categorys = categoryService.filterLibraryFirstLevel(filters.getSearch());
         return CategoryBasicDTO.ofEntities(categorys);
     }
@@ -62,7 +61,6 @@ public class CategoryResource {
     @Path("/library/children/{id}")
     public List<CategoryBasicDTO> listLibraryChildren(
             @PathParam("id") long categoryId, @BeanParam @Valid CategoryFilter filters) {
-        System.out.println("listLibraryChildren -> " + categoryId);
         var categorys = categoryService.filterLibraryChildren(categoryId, filters.getSearch());
         return CategoryBasicDTO.ofEntities(categorys);
     }

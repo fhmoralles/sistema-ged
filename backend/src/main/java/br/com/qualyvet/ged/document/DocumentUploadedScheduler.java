@@ -56,7 +56,6 @@ public class DocumentUploadedScheduler {
     void notifyUploaded() {
 
         List<DocumentFile> documentFilesForClients = documentFileService.filterUploadedAndNotNotifiedwithClient();
-        LOG.info("documentFilesForClients: " + documentFilesForClients.size());
         List<Client> clients = documentFilesForClients
                 .stream()
                 .filter(dfFilter -> !dfFilter.getDocument().getClient().getUsers().isEmpty())
@@ -80,8 +79,6 @@ public class DocumentUploadedScheduler {
                     .collect(Collectors.toList());
             
             for (User user : usersClientList) {
-                LOG.info("user.getId(): " + user.getId());
-
                 List<DocumentEmailParams> documentEmailParamsList = new ArrayList<>();
                 for (Document document : documentsClientList) {
 
@@ -113,7 +110,6 @@ public class DocumentUploadedScheduler {
                 }
                 
                 if (!documentEmailParamsList.isEmpty()) {
-                    LOG.info("Notificando arquivos para o email: " + user.getEmail());
                     emailService.sendEmailWithSummaryOfAllFiles(
                             "Arquvivos novos", user.getEmail(), documentEmailParamsList);
                 }
