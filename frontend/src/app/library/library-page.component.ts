@@ -5,7 +5,7 @@ import { CheckPermissoesPageComponent } from '../shared/utils/check-permissoes-p
 import { Location } from '@angular/common';
 import { AuthService } from '../auth/auth.service'; import { CategoryDTO, CategoryFilter, CategoryService } from '../category/category.service';
 import { untilComponentDestroyed } from '@w11k/ngx-componentdestroyed';
-import { DocumentFilter, DocumentFullDTO, DocumentService } from '../document/document.service';
+import { DocumentCategoryFilter, DocumentFilter, DocumentFullDTO, DocumentService } from '../document/document.service';
 ;
 
 @Component({
@@ -15,6 +15,7 @@ import { DocumentFilter, DocumentFullDTO, DocumentService } from '../document/do
 })
 export class LibraryPageComponent extends CheckPermissoesPageComponent implements OnInit {
 
+  categorySearch = '';
   categories: CategoryDTO[] = [];
   directoryCategories: CategoryDTO[] = [];
   categorySelected: CategoryDTO | null = null;
@@ -27,6 +28,7 @@ export class LibraryPageComponent extends CheckPermissoesPageComponent implement
   documentSelect: DocumentFullDTO | null = null;
 
   loading = false;
+  loadingZip = false;
 
   constructor(
     protected message: NzMessageService,
@@ -44,18 +46,24 @@ export class LibraryPageComponent extends CheckPermissoesPageComponent implement
     this.listCategories();
   }
 
+  pesquisar() {
+    this.listCategories();
+  }
+
   listCategories() {
-    const filters: CategoryFilter = {
-      search: this.search
+    this.loading = true;
+
+    const params = {
+      search: this.categorySearch
     };
 
-    this.loading = true;
-    this.categoryService.listFirstLevel(filters)
+    this.categoryService.listLibraryFirstLevel(params)
       .pipe(untilComponentDestroyed(this))
       .subscribe(
         (categories) => {
           this.categories = categories;
-
+          console.log(categories?.length > 0 && (this.documents || [])?.length < 1);
+          console.log(!this.loading && categories?.length < 1 && (this.documents || []).length < 1);
           this.directoryCategories = [];
           this.loading = false;
         },
@@ -75,20 +83,35 @@ export class LibraryPageComponent extends CheckPermissoesPageComponent implement
   }
 
   openCategory(category: CategoryDTO) {
-    this.categories = category.children;
-    this.categorySelected = category;
 
-    let indexCategory = this.directoryCategories.indexOf(category);
+    this.loading = true;
 
-    while (indexCategory >= 0) {
-      this.directoryCategories.splice(indexCategory, 1);
-      if (!this.directoryCategories[indexCategory]) {
-        indexCategory = -1;
-      }
-    }
+    const params = {
+      search: this.categorySearch
+    };
 
-    this.directoryCategories.push(category);
-    this.listDocuments();
+    this.categoryService.listLibraryChildren(category.id, params)
+      .pipe(untilComponentDestroyed(this))
+      .subscribe(
+        (categories) => {
+          this.categories = categories;
+          this.categorySelected = category;
+          let indexCategory = this.directoryCategories.indexOf(category);
+
+          while (indexCategory >= 0) {
+            this.directoryCategories.splice(indexCategory, 1);
+            if (!this.directoryCategories[indexCategory]) {
+              indexCategory = -1;
+            }
+          }
+
+          this.directoryCategories.push(category);
+          this.listDocuments();
+        },
+        () => {
+          this.loading = false;
+        }
+      );
   }
 
   formatItemFnDocument = (document: DocumentFullDTO) => `Documento ${document.name}`;
@@ -106,23 +129,19 @@ export class LibraryPageComponent extends CheckPermissoesPageComponent implement
   listDocuments() {
     this.documents = null;
     this.documentSelect = null;
-    if (this.categorySelected && this.categorySelected.documents) {
-      const filters: DocumentFilter = {
-        search: this.search,
+    if (this.categorySelected) {
+
+      const filters: DocumentCategoryFilter = {
         categoryId: this.categorySelected?.id,
-        onlyWithoutClient: true,
-        pageIndex: this.pageIndexDocument,
-        pageSize: this.pageSizeDocument
       };
 
       this.loading = true;
-      this.documentService.listPagination(filters)
+      this.documentService.listCategory(filters)
         .pipe(untilComponentDestroyed(this))
         .subscribe(
-          (pagination) => {
-            this.documents = pagination.rows;
+          (documents) => {
+            this.documents = documents;
             this.loading = false;
-            this.pageTotalDocument = pagination.pageTotal;
           },
           () => {
             this.loading = false;
@@ -132,26 +151,66 @@ export class LibraryPageComponent extends CheckPermissoesPageComponent implement
   }
 
   openDocument(documentId: number) {
-      this.loading = true;
-      this.documentService.get(documentId)
-        .pipe(untilComponentDestroyed(this))
-        .subscribe(
-          (document) => {
-            this.loading = false;
-            this.documentSelect = document;
-          },
-          (e) => {
-            this.loading = false;
-            this.message.error(e.message);
-          }
-        );
+    this.loading = true;
+    this.documentService.get(documentId)
+      .pipe(untilComponentDestroyed(this))
+      .subscribe(
+        (document) => {
+          this.loading = false;
+          this.documentSelect = document;
+        },
+        (e) => {
+          this.loading = false;
+          this.message.error(e.message);
+        }
+      );
   }
 
   countDocuments(documents: DocumentFullDTO[]) {
     if (documents) {
-        return documents.filter(d => !d.client).length;
+      return documents.filter(d => !d.client).length;
     } else {
       return 0;
     }
-}
+  }
+
+  downloadAll(documentSelect: DocumentFullDTO) {
+    this.loadingZip = true;
+    this.documentService.zipFile(documentSelect.id)
+      .pipe()
+      .subscribe(
+        (response) => {
+          const blob = new Blob([response], { type: 'application/zip, application/octet-stream' });
+          const url = window.URL.createObjectURL(blob);
+
+          Object.assign(document.createElement('a'), {
+            target: '_blank',
+            download: 'document_' + documentSelect.id + '.zip',
+            href: url,
+          }).click();
+          this.loadingZip = false;
+          documentSelect.files.forEach(documentFile => {
+            this.createClickFile(documentFile.id);
+          });
+        },
+        (e) => {
+          this.loadingZip = false;
+          this.message.error('Não foi possível gerar o arquivo para donwload!');
+        });
+  }
+
+  createClickFile(documentFileId: number) {
+    this.documentService.createClickFile(documentFileId)
+      .pipe()
+      .subscribe(
+        () => {
+          this.openDocument(this.documentSelect?.id || -1);
+        },
+        (e) => { });
+  }
+
+  get isAdmin() {
+    return this.authService.isAdmin;
+  }
+
 }

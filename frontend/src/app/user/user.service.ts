@@ -1,8 +1,6 @@
 import { Injectable } from '@angular/core';
 import { ApiService } from '../shared/services/api.service';
 import { Observable } from 'rxjs';
-import { Client } from '../client/client.service';
-import { SysFileDTO } from '../shared/services/sys-file.service';
 import { PaginationDTO, PaginationFilter } from '../theme/crud-table/crud-table.component';
 
 export enum Type {
@@ -72,6 +70,10 @@ export class UserService {
 
   public update(userId: number, params: UserParams): Observable<UserFullDTO> {
     return this.apiService.put<UserFullDTO>(`user/${userId}`, params);
+  }
+
+  public updateProfile(userId: number, params: UserParams): Observable<UserFullDTO> {
+    return this.apiService.put<UserFullDTO>(`user/${userId}/profile`, params);
   }
 
   public delete(userId: number) {

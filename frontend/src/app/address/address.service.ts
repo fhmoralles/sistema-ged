@@ -81,7 +81,7 @@ export class AddressService {
       { value: 'PE', label: 'Pernambuco' },
       { value: 'PI', label: 'Piauí' },
       { value: 'RJ', label: 'Rio de Janeiro' },
-      { value: 'RN', label: 'Rio Grande do Nor' },
+      { value: 'RN', label: 'Rio Grande do Norte' },
       { value: 'RS', label: 'Rio Grande do Sul' },
       { value: 'RO', label: 'Rondônia' },
       { value: 'RR', label: 'Roraima' },

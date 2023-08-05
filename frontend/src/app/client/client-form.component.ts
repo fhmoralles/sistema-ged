@@ -7,11 +7,10 @@ import { CheckPermissoesFormComponent } from '../shared/utils/check-permissoes-f
 import { AuthService } from '../auth/auth.service';
 import { Location } from '@angular/common';
 import { untilComponentDestroyed } from '@w11k/ngx-componentdestroyed';
-import { SysFileService } from '../shared/services/sys-file.service';
-import { NzUploadFile } from 'ng-zorro-antd/upload';
 import { isFormInvalid } from '../shared/utils/form-utils';
 import { ServiceError } from '../shared/services/api.service';
 import { AddressService } from '../address/address.service';
+import { SubjectService } from '../subject/subject.service';
 
 @Component({
   selector: 'app-client-form',
@@ -27,6 +26,8 @@ export class ClientFormComponent extends CheckPermissoesFormComponent implements
   cellMask = '(00) 00000-0000';
   states: any = this.addressService.states;
 
+  subjects: any[] = [];
+
   constructor(
     private clientService: ClientService,
     private fb: FormBuilder,
@@ -34,7 +35,8 @@ export class ClientFormComponent extends CheckPermissoesFormComponent implements
     protected router: Router,
     protected location: Location,
     message: NzMessageService,
-    private addressService: AddressService
+    private addressService: AddressService,
+    private subjectService: SubjectService
   ) {
     super(message);
   }
@@ -46,6 +48,21 @@ export class ClientFormComponent extends CheckPermissoesFormComponent implements
     } else {
       this.buildEditForm();
     }
+
+    this.searchSubjects();    
+  }
+
+  searchSubjects() {
+    this.subjectService.list({ search: '' })
+      .pipe(untilComponentDestroyed(this))
+      .subscribe(
+        (subjects) => {
+          this.subjects = subjects.map(subject => ({ label: subject.name, value: subject.id }));
+        },
+        () => {
+
+        }
+      );
   }
 
   buildCreateForm() {
@@ -65,7 +82,8 @@ export class ClientFormComponent extends CheckPermissoesFormComponent implements
       phone: [null],
       cellphone: [null],
       image: [null],
-      active: ['true', [Validators.required]]
+      active: ['true', [Validators.required]],
+      subjects: [[]],
     });
   }
 
@@ -86,7 +104,8 @@ export class ClientFormComponent extends CheckPermissoesFormComponent implements
       phone: [this.client?.phone],
       cellphone: [this.client?.cellphone],
       image: [null],
-      active: [this.client?.active ? 'true' : 'false', [Validators.required]]
+      active: [this.client?.active ? 'true' : 'false', [Validators.required]],
+      subjects: [this.client?.subjects, []],
     });
   }
 
@@ -99,7 +118,7 @@ export class ClientFormComponent extends CheckPermissoesFormComponent implements
   }
 
   handleGoBack() {
-    this.router.navigate(['clientes']);
+    this.router.navigate(['client']);
   }
 
   submit(continuar = false) {
@@ -137,17 +156,15 @@ export class ClientFormComponent extends CheckPermissoesFormComponent implements
 
   afterSubmitSuccess(client: Client, continuar: boolean): void {
     if (continuar) {
-      // this.router.navigate(['clientes', client.id]);
-      // new Promise(resolve => setTimeout(resolve, 500)).then(() => window.location.reload());
       this.get(client.id);
     } else {
-      this.router.navigate(['clientes']);
+      this.router.navigate(['client']);
     }
   }
 
   handlePreviousOrNext(clientId: number) {
     this.get(clientId);
-    this.router.navigate(['clientes', clientId]);
+    this.router.navigate(['client', clientId]);
   }
 
   get(clientId: number) {
@@ -163,7 +180,7 @@ export class ClientFormComponent extends CheckPermissoesFormComponent implements
         },
         (e) => {
           this.loading = false;
-          this.router.navigate(['/clientes']);
+          this.router.navigate(['/client']);
           this.message.error(e.message);
         }
       );

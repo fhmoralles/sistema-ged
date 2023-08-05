@@ -1,21 +1,33 @@
 package br.com.qualyvet.ged.client;
 
+import br.com.qualyvet.ged.client.subject.ClientSubject;
 import br.com.qualyvet.ged.infra.persistence.repository.BaseEntity;
+import br.com.qualyvet.ged.user.client.UserClient;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.EnumType;
 import javax.persistence.Enumerated;
+import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.OneToMany;
 import javax.persistence.Table;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
-import lombok.Data;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 @Entity
 @Table(name = "client")
-@Data
+@Getter
+@Setter
+@NoArgsConstructor
 public class Client implements BaseEntity<Client>, Comparable<Client> {
 
     @Id
@@ -76,11 +88,14 @@ public class Client implements BaseEntity<Client>, Comparable<Client> {
     @Column(name = "active", nullable = false)
     private Boolean active;
 
-    @Deprecated
-    protected Client() {
-        // Only for JPA
-    }
+    @OneToMany(fetch = FetchType.LAZY)
+    @JoinColumn(name = "client_id")
+    private List<UserClient> users = new ArrayList<>();
 
+    @OneToMany(fetch = FetchType.LAZY)
+    @JoinColumn(name = "client_id")
+    private List<ClientSubject> subjects = new ArrayList<>();
+    
     public Client(String socialName, String tradeName, ClientType clientType, String cnpjCpf,
                   String inspectionInfo, String cep, String address, String number,
                   String neighborhood, String city, String state, String complement,
@@ -125,6 +140,27 @@ public class Client implements BaseEntity<Client>, Comparable<Client> {
 
     @Override
     public int compareTo(Client o) {
-        return 0;
+        return this.id.compareTo(o.getId());
     }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null) {
+            return false;
+        }
+        if (getClass() != obj.getClass()) {
+            return false;
+        }
+        Client other = (Client) obj;
+        return Objects.equals(id, other.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id);
+    }
+
 }

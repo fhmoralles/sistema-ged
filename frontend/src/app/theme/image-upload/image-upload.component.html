@@ -1,8 +1,8 @@
 <nz-upload
-  style="display: inline"
+  style="display: inline; width: 300px;"
   #nzUpload
   nzAction=""
-  nzListType="picture-card"
+  [nzListType]="!styleSelect ? 'picture-card' : 'text'"
   nzAccept="image/png, image/jpeg"
   [(nzFileList)]="fileList"
   [nzShowButton]="fileList.length === 0 && showButton"
@@ -11,8 +11,19 @@
   (nzChange)="handleChange($event)"
   [nzPreview]="handlePreview"
 >
-  <i class="upload-icon" nz-icon nzType="plus"></i>
-  <div class="ant-upload-text">Imagem</div>
+  <i class="upload-icon" nz-icon nzType="plus" *ngIf="!styleSelect"></i>
+  <button
+  type="button"
+  nz-button
+  (click)="handleChange($event)"
+  *ngIf="styleSelect"
+  style="width: 100%;"
+>
+  <span nz-icon nzType="upload"></span>
+  Selecionar
+</button>
+  <!-- <span style="margin-right: 10px;" *ngIf="styleSelect">Selecionar</span> -->
+  <div class="ant-upload-text" *ngIf="!styleSelect">Imagem</div>
 
   <nz-modal
     [nzVisible]="previewVisible"

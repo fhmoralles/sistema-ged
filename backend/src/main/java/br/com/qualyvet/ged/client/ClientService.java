@@ -1,5 +1,6 @@
 package br.com.qualyvet.ged.client;
 
+import br.com.qualyvet.ged.client.subject.ClientSubjectService;
 import br.com.qualyvet.ged.infra.exceptions.BusinessException;
 import br.com.qualyvet.ged.infra.storage.StorageService;
 import br.com.qualyvet.ged.infra.util.PaginationDTO;
@@ -17,6 +18,9 @@ public class ClientService {
     ClientRepository clientRepository;
 
     @Inject
+    ClientSubjectService clientSubjectService;
+    
+    @Inject
     StorageService storageService;
 
     public Client findByIdOrThrow(long clientId) {
@@ -28,7 +32,7 @@ public class ClientService {
         return clientRepository.filter(filters);
     }
 
-    public PaginationDTO<ClientFullDTO> filterPagination(ClientFilter filters) {
+    public PaginationDTO<ClientBasicDTO> filterPagination(ClientFilter filters) {
         return clientRepository.filterPagination(filters);
     }
 
@@ -53,7 +57,10 @@ public class ClientService {
                 .createImageFile(params.getImageFile()));
         }
 
-        return clientRepository.persist(client);
+        client = clientRepository.persist(client);
+        extractedUpdateSubjectReferences(params, client);
+        
+        return client;
     }
 
     public Client persist(Client client) {
@@ -83,9 +90,20 @@ public class ClientService {
                 .createImageFile(params.getImageFile()));
         }
 
-        return clientRepository.persist(client);
+        client = clientRepository.merge(client);
+        extractedUpdateSubjectReferences(params, client);
+
+        return client;
     }
 
+    private void extractedUpdateSubjectReferences(ClientParams params, Client client) {
+
+        clientSubjectService.deleteByClient(client.getId());
+        if (params.getSubjects() != null) {
+            params.getSubjects().forEach(subjectId -> clientSubjectService.create(client.getId(), subjectId));
+        }
+    }
+    
     public void delete(long clientId) {
         Client client = findByIdOrThrow(clientId);
         clientRepository.delete(client);

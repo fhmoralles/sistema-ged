@@ -39,7 +39,7 @@ public class SysFile implements BaseEntity<SysFile>, Comparable<SysFile> {
 
     @NotNull
     @Column(name = "size", nullable = false)
-    private Long size;
+    private Integer size;
 
     @NotNull
     @Column(name = "object_key", nullable = false)
@@ -47,7 +47,7 @@ public class SysFile implements BaseEntity<SysFile>, Comparable<SysFile> {
     private String objectKey;
 
     @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "created_by")
+    @JoinColumn(name = "created_by", nullable = false)
     private User createdBy;
 
     @NotNull
@@ -57,7 +57,7 @@ public class SysFile implements BaseEntity<SysFile>, Comparable<SysFile> {
     public SysFile() {
     }
 
-    public SysFile(String name, String type, Long size, String objectKey, User createdBy) {
+    public SysFile(String name, String type, Integer size, String objectKey, User createdBy) {
         this.name = name;
         this.type = type;
         this.size = size;
@@ -71,7 +71,7 @@ public class SysFile implements BaseEntity<SysFile>, Comparable<SysFile> {
         return 0;
     }
 
-    public void update(String name, String type, Long size, String objectKey, User createdBy) {
+    public void update(String name, String type, Integer size, String objectKey, User createdBy) {
         this.name = name;
         this.type = type;
         this.size = size;

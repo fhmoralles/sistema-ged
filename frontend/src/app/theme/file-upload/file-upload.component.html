@@ -2,6 +2,7 @@
   style="display: inline"
   #nzUpload
   nzAction=""
+  [nzMultiple]="true"
   [nzListType]="!styleSelect ? 'picture-card' : 'text'"
   [(nzFileList)]="fileList"
   [nzShowButton]="fileList.length === 0 && showButton"

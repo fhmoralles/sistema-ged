@@ -20,7 +20,7 @@ export class ImageUploadService extends OnDestroyMixin {
   public getImageFromRest(url: string, callback: (img: string) => void): void {
     const type = url.substr(url.indexOf('.') + 1);
 
-    this.storageService.getImage(url)
+    this.storageService.getFile(url)
       .pipe(untilComponentDestroyed(this))
       .subscribe(
         (response) => {

@@ -7,11 +7,14 @@ import io.quarkus.security.UnauthorizedException;
 import javax.enterprise.context.ApplicationScoped;
 import javax.inject.Inject;
 import javax.transaction.Transactional;
+import org.jboss.logging.Logger;
 
 @ApplicationScoped
 @Transactional
 public class AuthService {
 
+    private static final Logger LOG = Logger.getLogger(AuthService.class);
+    
     @Inject
     UserService userService;
 
@@ -61,9 +64,9 @@ public class AuthService {
 
     public void logout() {
         try {
-            System.out.println(usuarioLogado.getId() + " -- " + usuarioLogado.getEmail());
+            LOG.info(usuarioLogado.getId() + " -- " + usuarioLogado.getEmail());
         } catch (IllegalArgumentException e) {
-            System.out.println("ERRO");
+            e.printStackTrace();
         }
     }
 }

@@ -68,7 +68,12 @@
               *ngIf="this.form.get('type')?.value == 'TECHNICAL' || this.form.get('type')?.value == 'CLIENT'"
             >
               <nz-form-item>
-                <nz-form-label>Clientes</nz-form-label>
+                <nz-form-label>
+                  Clientes 
+                  <button type="button" nz-button (click)="insertAll()" style="margin-left: 10px;" nzSize="small">
+                    <span nz-icon nzType="plus"></span>
+                  </button>
+                </nz-form-label>
                 <nz-form-control>
                   <nz-select
                     nzMode="multiple"
@@ -96,6 +101,13 @@
                 />
               </nz-input-group>
             </nz-form-control>
+            <span
+            *ngIf="this.form.value.password?.length > 0 &&
+            this.form.value.password?.length < 8"
+            class="strength-text"
+            style="color: rgb(237, 78, 79)">
+            A senha precisa ter no mínimo 8 caracteres.
+          </span>
           </nz-form-item>
         </div>
         <ng-template #suffixTemplate>
@@ -135,14 +147,17 @@
         </ng-template>
       </div>
 
-      <div class="row">
+      <div class="row" *ngIf="user != null">
         <div class="col-md-12 col-lg-6">
           <nz-form-item>
             <nz-form-label>Ultimo login</nz-form-label>
             <nz-form-control>
-              <span *ngIf="this.form.get('lastLogin')?.value">{{this.form.get("lastLogin")?.value
-                 | date: "dd/MM/yyyy HH:mm:ss"}}</span>
-              <span *ngIf="!this.form.get('lastLogin')?.value">Usuário ainda não fez o login</span>
+              <span *ngIf="this.form.get('lastLogin')?.value">
+                {{this.form.get("lastLogin")?.value | brDateTime:true }}
+              </span>
+              <span *ngIf="!this.form.get('lastLogin')?.value">
+                Usuário ainda não fez o login
+              </span>
             </nz-form-control>
           </nz-form-item>
         </div>
@@ -153,7 +168,7 @@
           <nz-form-item style="font-size: 12px">
             <b>Criado Em:</b>
             <nz-form-control>
-              {{ user.createdAt | date: "dd/MM/yyyy HH:mm:ss" }}
+              {{ user.createdAt | brDateTime: true }}
             </nz-form-control>
           </nz-form-item>
         </div>
@@ -169,7 +184,7 @@
           <nz-form-item style="font-size: 12px">
             <b>Atualizado Em:</b>
             <nz-form-control>
-              {{ user.updatedAt | date: "dd/MM/yyyy HH:mm:ss" }}
+              {{ user.updatedAt | brDateTime: true }}
             </nz-form-control>
           </nz-form-item>
         </div>

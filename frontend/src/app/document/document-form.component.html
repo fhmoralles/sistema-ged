@@ -12,8 +12,15 @@
       <nz-form-item>
         <nz-form-label>Categoria</nz-form-label>
         <nz-form-control>
-          <nz-tree-select [nzExpandedKeys]="true" [nzNodes]="categories" nzShowSearch
-            nzPlaceHolder="Selecione a categoria" formControlName="categoryId"
+          <nz-tree-select 
+            [nzExpandedKeys]="'[]'"
+            [nzDefaultExpandAll]="false"
+            [nzVirtualHeight]="'300px'"
+            [nzNodes]="categories" 
+            [nzAllowClear]="false"
+            nzShowSearch
+            nzPlaceHolder="Selecione a categoria" 
+            formControlName="categoryId"
             (ngModelChange)="changingSelectCategory()"></nz-tree-select>
         </nz-form-control>
       </nz-form-item>
@@ -21,7 +28,7 @@
   </div>
 
   <div class="row">
-    <div class="col-md-12 col-lg-5">
+    <div class="col-md-12 col-lg-2">
       <nz-form-item>
         <nz-form-label>Revisão</nz-form-label>
         <nz-form-control>
@@ -30,12 +37,25 @@
       </nz-form-item>
     </div>
 
-    <div class="col-md-12 col-lg-3" style="justify-content: center; display: flex;">
+    <div class="col-md-12 col-lg-2" style="justify-content: center; display: flex;">
       <nz-form-item>
-        <nz-form-label></nz-form-label>
+        <nz-form-label>Comentários:</nz-form-label>
         <nz-form-control>
-          <span style="font-size: large;">Comentários:</span>&nbsp;&nbsp;
           <label nz-checkbox formControlName="comments"></label>
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+
+    <div class="col-md-12 col-lg-4" style="justify-content: center; display: flex;">
+      <nz-form-item>
+        <nz-form-label>Nâo notificar:</nz-form-label>
+        <nz-form-control>
+          <span>
+            Upload: <label nz-checkbox formControlName="notNotifyUpload"></label>
+          </span>
+          <span>
+            Sumário: <label nz-checkbox formControlName="notNotifySummary"></label>
+          </span>
         </nz-form-control>
       </nz-form-item>
     </div>
@@ -66,7 +86,7 @@
       <nz-form-item style="font-size: 12px">
         <b>Criado Em:</b>
         <nz-form-control>
-          {{ document.createdAt | date: "dd/MM/yyyy HH:mm:ss" }}
+          {{ document.createdAt | brDateTime: true }}
         </nz-form-control>
       </nz-form-item>
     </div>
@@ -82,7 +102,7 @@
       <nz-form-item style="font-size: 12px">
         <b>Atualizado Em:</b>
         <nz-form-control>
-          {{ document.updatedAt | date: "dd/MM/yyyy HH:mm:ss" }}
+          {{ document.updatedAt | brDateTime: true }}
         </nz-form-control>
       </nz-form-item>
     </div>
@@ -106,11 +126,10 @@
     </div>
   </div>
 
-  <div style=" width: 100%;
-  display: flex;
-  flex-flow: row wrap;
-  margin-top: 20px;">
-    <div style="width: 12%;" *ngFor="let file of fileList">
+  <nz-spin class="spinclass" *ngIf="getFileLoading()" nzSimple nzTip="Carregando..."></nz-spin>
+  
+  <div style=" width: 100%; display: flex; flex-flow: row wrap; margin-top: 20px;" *ngIf="!getFileLoading()"> 
+    <div style="width: 10%;" *ngFor="let file of fileList">
 
       <app-file-upload *ngIf="isImage(file.objectKey)" [initialImageUrl]="file.objectKey" [showUploadList]="false">
       </app-file-upload>
@@ -132,17 +151,17 @@
         nzTooltipTitle="Download">
         <span nz-icon nzType="download" nzTheme="outline"></span>
       </button>
-      <button nzType="link" nzSize="small" nz-button style="
-                  background-color: #e63757;
-                  border-color: #e63757;
-                  color: white;
-                " class="m-1" (click)="deleteFile(file)" nzDanger nz-tooltip nzTooltipTitle="Remover">
+      <button nzType="link" nzSize="small" nz-button 
+        style="background-color: #e63757; border-color: #e63757; color: white;" 
+        class="m-1" 
+        (click)="deleteFile(file)" 
+        nzDanger nz-tooltip nzTooltipTitle="Remover">
         <span nz-icon nzType="delete" nzTheme="outline"></span>
       </button>
 
     </div>
     <div style="width: 100%; text-align: center;" *ngIf="!fileList[0]">
-      <span style="font-size: 25px;">Nenhum arquivo adicionado</span>
+      <span style="font-size: 16px;">Nenhum arquivo adicionado</span>
     </div>
   </div>
 

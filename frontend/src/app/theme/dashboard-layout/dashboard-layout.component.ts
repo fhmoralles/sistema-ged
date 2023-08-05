@@ -9,13 +9,15 @@ import { AuthService } from 'src/app/auth/auth.service';
 })
 export class DashboardLayoutComponent implements OnInit {
 
-  menuDashboard = { name: 'Dashboard', link: '/dashboard', icon: 'dashboard', children: null };
-  menuClient = { name: 'Cliente', link: '/clientes', icon: 'idcard', children: null };
-  menuUser = { name: 'Usuário', link: '/usuarios', icon: 'user', children: null };
-  menuCategory = { name: 'Categoria', link: '/categorias', icon: 'group', children: null };
-  menuDocument = { name: 'Documento', link: '/documentos', icon: 'group', children: null };
-  menuLibrary = { name: this.authService.menuLibraryName, link: '/biblioteca', icon: 'book', children: null };
-  menuDocumentsClient = { name: this.authService.menuDocumentsClientName, link: '/documentos-cliente', icon: 'book', children: null };
+  menuDashboard = { name: 'Mural de Avisos', link: '/dashboard', icon: 'dashboard', children: null };
+  menuClient = { name: 'Cliente', link: '/client', icon: 'idcard', children: null };
+  menuUser = { name: 'Usuário', link: '/user', icon: 'user', children: null };
+  menuCategory = { name: 'Categoria', link: '/category', icon: 'group', children: null };
+  menuDocument = { name: 'Documento', link: '/document', icon: 'group', children: null };
+  menuLibrary = { name: 'Biblioteca', link: '/library', icon: 'book', children: null };
+  menuCollection = { name: 'Acervo', link: '/collection', icon: 'book', children: null };
+  menuSubject = { name: 'Assunto', link: '/subject', icon: 'book', children: null };
+  menuNews = { name: 'Notícias', link: '/news', icon: 'book', children: null };
 
   isCollapsed = false;
   isAdmin = false;
@@ -32,7 +34,8 @@ export class DashboardLayoutComponent implements OnInit {
   ngOnInit(): void {
     this.menusView = this.menus;
     this.currentUser = this.authService.currentUser;
-    console.log(this.authService.menuLibraryName)
+
+    this.menusView = this.filterMenus();
   }
 
   logout(): void {
@@ -45,9 +48,36 @@ export class DashboardLayoutComponent implements OnInit {
   }
 
   accountConfiguration() {
-    this.router.navigate(['/perfil', this.authService.currentUser?.id]);
+    this.router.navigate(['/user-config']);
   }
 
+
+  filterMenus() {
+
+    console.log('filter');
+    const menusFiltered: any[] = [];
+    for (const menu of this.menusView) {
+
+      if (this.hasLink(menu)) {
+        if (this.authService.hasMenuPermission(menu.link)) {
+          menusFiltered.push(menu);
+        }
+      } else {
+        const children = [];
+        for (const child of menu.children!) {
+          if (this.authService.hasMenuPermission(child.link)) {
+            children.push(child);
+          }
+        }
+        if (children.length > 0) {
+          menu.children = children;
+          menusFiltered.push(menu);
+        }
+      }
+
+    }
+    return menusFiltered;
+  }
   get menusToView() {
     return this.menusView;
   }
@@ -60,7 +90,9 @@ export class DashboardLayoutComponent implements OnInit {
       this.menuCategory,
       this.menuDocument,
       this.menuLibrary,
-      this.menuDocumentsClient
+      this.menuCollection,
+      this.menuSubject,
+      this.menuNews
     ];
   }
 

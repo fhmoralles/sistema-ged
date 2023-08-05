@@ -3,6 +3,7 @@ package br.com.qualyvet.ged.document;
 import br.com.qualyvet.ged.auth.CurrentUser;
 import br.com.qualyvet.ged.category.Category;
 import br.com.qualyvet.ged.category.CategoryService;
+import br.com.qualyvet.ged.category.CategoryType;
 import br.com.qualyvet.ged.client.Client;
 import br.com.qualyvet.ged.client.ClientService;
 import br.com.qualyvet.ged.document.file.DocumentFile;
@@ -12,8 +13,10 @@ import br.com.qualyvet.ged.infra.util.PaginationDTO;
 import br.com.qualyvet.ged.sysfile.SysFileService;
 import br.com.qualyvet.ged.user.User;
 import br.com.qualyvet.ged.user.UserService;
+import java.io.File;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 import javax.enterprise.context.ApplicationScoped;
 import javax.inject.Inject;
 import javax.transaction.Transactional;
@@ -43,23 +46,33 @@ public class DocumentService {
     @Inject
     @CurrentUser
     User user;
-    
+
+    Integer num1024 = 1024;
+    Integer num150 = 150;
+
     public Document findByIdOrThrow(long documentId) {
         return documentRepository.findByIdOptional(documentId)
-            .orElseThrow(() -> new BusinessException("Usuário não encontrado"));
+            .orElseThrow(() -> new BusinessException("Documento não encontrado"));
     }
 
     public List<Document> filter(DocumentFilter filters) {
         return documentRepository.filter(filters);
     }
 
+    public List<Document> filterCategory(DocumentFilter filters) {
+        return documentRepository.filterCategory(filters);
+    }
+    
     public PaginationDTO<DocumentBasicDTO> filterPagination(DocumentFilter filters) {
         return documentRepository.filterPagination(filters);
     }
 
+    public List<Document> filterByClient(Long clientId) {
+        return documentRepository.filterByClient(clientId);
+    }
+
     public Document create(DocumentParams params) {
 
-        System.out.println(this.user.getId());
         User userLogged = userService.findByIdOrThrow(this.user.getId());
         Category category = categoryService.findByIdOrThrow(params.getCategoryId());
 
@@ -75,7 +88,9 @@ public class DocumentService {
             category,
             client,
             params.getComments(),
-            userLogged
+            userLogged,
+            params.getNotNotifyUpload(),
+            params.getNotNotifySummary()
         );
 
         document = documentRepository.persist(document);
@@ -84,7 +99,7 @@ public class DocumentService {
         return document;
     }
 
-    public Document persist(Document document) {
+    public Document save(Document document) {
         return documentRepository.persist(document);
     }
 
@@ -106,31 +121,76 @@ public class DocumentService {
             category,
             client,
             params.getComments(),
-            userLogged
+            userLogged,
+            params.getNotNotifyUpload(),
+            params.getNotNotifySummary()
         );
         extractedUpdateReferences(params, document);
 
-        return documentRepository.persist(document);
+        return documentRepository.merge(document);
+    }
+
+    public void massUpdate(DocumentMassParams params) {
+
+        for (Long documentId: params.getDocumentsId()) {
+            Document document = findByIdOrThrow(documentId);
+            User userLogged = userService.findByIdOrThrow(this.user.getId());
+            Category category = categoryService.findByIdOrThrow(params.getCategoryId());
+
+            if (!category.getType().equals(CategoryType.COLLECTION)) {
+                document.setClient(null);
+            }
+
+            document.setCategory(category);
+            document.setUpdatedBy(userLogged);
+            document.setUpdatedAt(LocalDateTime.now());
+
+            documentRepository.merge(document);
+        }
+    }
+
+    public File createZipFile(Long documentId) {
+
+        List<File> filesToZip = new ArrayList<>();
+        List<DocumentFile> documentFiles = documentFileService.filterByDocument(documentId);
+        for (DocumentFile documentFile: documentFiles) {
+
+            if (!documentFile.getFile().getType().equals("mp4")
+                && !documentFile.getFile().getType().equals("mov")) {
+                File fileS3 = sysFileService.downloadFile(documentFile.getFile());
+                if (fileS3 != null) {
+                    filesToZip.add(fileS3);
+                }
+            }
+        }
+
+        //
+        if (filesToZip.size() > 0) {
+            documentRepository.createZipFile("document_" + documentId + ".zip", filesToZip);
+            return new File("document_" + documentId + ".zip");
+        } else {
+            return null;
+        }
     }
 
     private void extractedUpdateReferences(DocumentParams params, Document document) {
 
-        Long mbTotal = sysFileService
-                .fetchTotalSizeOfFiles(params.getSysFilesId()) / (SysFileService.I_1024 * SysFileService.I_1024);
+        Long mbTotal = sysFileService.fetchTotalSizeOfFiles(params.getSysFilesId());
         if (mbTotal > SysFileService.I_150) {
             throw new BusinessException("Atingiu o limite de 150mb em arquivos!");
         }
 
         for (DocumentFile documentFile : document.getFiles()) {
-            if (params.getSysFilesId().stream()
-                    .filter(fileId -> fileId == documentFile.getFile().getId())
-                    .collect(Collectors.toList()).isEmpty()) {
+            Boolean anyMatch = params.getSysFilesId().stream()
+                    .anyMatch(fileId -> fileId.equals(documentFile.getFile().getId()));
+            if (!anyMatch) {
                 documentFileService.delete(documentFile.getId());
             }
         }
 
+        document.getFiles().clear();
         params.getSysFilesId()
-            .forEach(sysId -> documentFileService.createOrUpdate(document.getId(), sysId));
+            .forEach(sysId -> documentFileService.createOrUpdate(document, sysId));
 
     }
 

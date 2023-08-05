@@ -2,24 +2,20 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { tap } from 'rxjs/operators';
 import { ApiService } from '../shared/services/api.service';
-
-enum Type {
-  ADMINISTRADOR = 'ADMINISTRADOR'
-}
+import { Type } from '../user/user.service';
 
 export interface AuthenticatedUser {
   id: number;
   email: string;
   token: string;
   type: Type;
+  name: string;
   clientsId?: number[];
 }
 
 export interface LoginParams {
   login: string;
   password: string;
-  library: string;
-  document: string;
 }
 
 @Injectable({
@@ -49,8 +45,8 @@ export class AuthService {
     return localStorage.getItem("library");
   }
 
-  public get menuDocumentsClientName(): string | null {
-    return localStorage.getItem("document-client");
+  public get menuCollectionName(): string | null {
+    return localStorage.getItem("collection");
   }
 
   private getCurrentUserFromLocalStorage(): any {
@@ -59,7 +55,7 @@ export class AuthService {
   }
 
 
-  private saveUserToLocalStorage(user: object): void {
+  public saveUserToLocalStorage(user: object): void {
     localStorage.setItem(this.currentUserLocalStorageKey, JSON.stringify(user));
   }
 
@@ -79,8 +75,6 @@ export class AuthService {
         tap(user => {
           this.saveUserToLocalStorage(user);
           this.currentUserSubject.next(user);
-          localStorage.setItem("library", params.library ? params.library : "Biblioteca");
-          localStorage.setItem("document-client", params.document ? params.document : "Documentos");
         })
       );
   }
@@ -109,7 +103,42 @@ export class AuthService {
   }
 
   public get isAdmin(): boolean {
-    return this.currentUser?.type === Type.ADMINISTRADOR;
+    return this.currentUser?.type === Type.ADMIN;
   }
+
+  hasRoutePermission(link: string) {
+    if (this.hasMenuPermission(link)) {
+      return true;
+    }
+    return false;
+  }
+
+  hasMenuPermission(link: string) {
+    const menuName = link.replace('/', '');
+
+    if (this.currentUser?.type === 'ADMIN') {
+      return true;
+    } else if (this.currentUser?.type === 'CLIENT') {
+      let menusClient: string[] = ['dashboard', 'collection', 'library'];
+     
+      if (menusClient.includes(menuName)) {
+        return true;
+      }
+
+      return false;
+    } else if (this.currentUser?.type === 'TECHNICAL') {
+      let menusTechinical: string[] = ['dashboard', 'document', 
+      'library', 'collection', 'news'];
+     
+      if (menusTechinical.includes(menuName)) {
+        return true;
+      }
+
+      return false;
+    }
+
+    return false;
+  }
+  
 
 }

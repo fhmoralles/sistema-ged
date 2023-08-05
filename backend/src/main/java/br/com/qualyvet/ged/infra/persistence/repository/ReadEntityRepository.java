@@ -130,14 +130,6 @@ public interface ReadEntityRepository<T extends BaseEntity<T>> {
         return entityQuery().where(predicates).fetchCount();
     }
 
-    //default JPAQuery<T> searchQuery(String search, StringPath... paths) {
-    //    return entityQuery().where(Queries.search(search, paths));
-    //}
-
-    //default List<T> search(String search, StringPath... paths) {
-    //    return searchQuery(search, paths).fetch();
-    //}
-
     default JPAQuery<T> fetchAssociations(JPAQuery<T> query, Path<?>... associationsToFetch) {
 
         for (Path<?> path : associationsToFetch) {

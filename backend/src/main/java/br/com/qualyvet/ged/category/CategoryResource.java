@@ -32,22 +32,51 @@ public class CategoryResource {
 
     @GET
     @Path("/{id}")
-    public CategoryDTO get(@PathParam("id") long categoryId) {
+    public CategoryHierarchyFullDTO get(@PathParam("id") long categoryId) {
         Category usuario = categoryService.findByIdOrThrow(categoryId);
-        return CategoryDTO.ofEntity(usuario);
+        return CategoryHierarchyFullDTO.ofEntity(usuario);
     }
 
     @GET
-    public List<CategoryDTO> list(@BeanParam @Valid CategoryFilter filters) {
+    public List<CategoryHierarchyBasicDTO> list(@BeanParam @Valid CategoryFilter filters) {
         var categorys = categoryService.filter(filters);
-        return CategoryDTO.ofEntities(categorys);
+        return CategoryHierarchyBasicDTO.ofEntities(categorys);
     }
 
     @GET
     @Path("/first/level")
-    public List<CategoryDTO> listFirstLevel(@BeanParam @Valid CategoryFilter filters) {
+    public List<CategoryHierarchyBasicDTO> listFirstLevel(@BeanParam @Valid CategoryFilter filters) {
         var categorys = categoryService.filterFirstLevel(filters);
-        return CategoryDTO.ofEntities(categorys);
+        return CategoryHierarchyBasicDTO.ofEntities(categorys);
+    }
+
+    @GET
+    @Path("/library/first/level")
+    public List<CategoryBasicDTO> listLibraryFirstLevel(@BeanParam @Valid CategoryFilter filters) {
+        var categorys = categoryService.filterLibraryFirstLevel(filters.getSearch());
+        return CategoryBasicDTO.ofEntities(categorys);
+    }
+
+    @GET
+    @Path("/library/children/{id}")
+    public List<CategoryBasicDTO> listLibraryChildren(
+            @PathParam("id") long categoryId, @BeanParam @Valid CategoryFilter filters) {
+        var categorys = categoryService.filterLibraryChildren(categoryId, filters.getSearch());
+        return CategoryBasicDTO.ofEntities(categorys);
+    }
+
+    @GET
+    @Path("/collection/first/level/{clientId}")
+    public List<CategoryBasicDTO> listCollectionFirstLevel(@PathParam("clientId") long clienteId) {
+        var categorys = categoryService.filterCollectionFirstLevel(clienteId);
+        return CategoryBasicDTO.ofEntities(categorys);
+    }
+
+    @GET
+    @Path("/collection/children/{id}")
+    public List<CategoryBasicDTO> listCollectionChildren(@PathParam("id") long categoryId) {
+        var categorys = categoryService.filterCollectionChildren(categoryId);
+        return CategoryBasicDTO.ofEntities(categorys);
     }
 
     @GET
@@ -58,16 +87,16 @@ public class CategoryResource {
     }
 
     @POST
-    public CategoryDTO create(@Valid CategoryParams params) {
+    public CategoryHierarchyFullDTO create(@Valid CategoryParams params) {
         var category = categoryService.create(params);
-        return CategoryDTO.ofEntity(category);
+        return CategoryHierarchyFullDTO.ofEntity(category);
     }
 
     @PUT
     @Path("/{id}")
-    public CategoryDTO update(@PathParam("id") long categoryId, @Valid CategoryParams params) {
+    public CategoryHierarchyFullDTO update(@PathParam("id") long categoryId, @Valid CategoryParams params) {
         var category = categoryService.update(categoryId, params);
-        return CategoryDTO.ofEntity(category);
+        return CategoryHierarchyFullDTO.ofEntity(category);
     }
 
     @DELETE

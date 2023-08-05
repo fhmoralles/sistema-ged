@@ -93,7 +93,7 @@
   </ng-template>
 
   <ng-template #lastLogin let-data>
-    <span *ngIf="data.lastLogin">{{data.lastLogin | date: "dd/MM/yyyy HH:mm:ss"}}</span>
+    <span *ngIf="data.lastLogin">{{data.lastLogin | brDateTime:true }}</span>
     <span *ngIf="!data.lastLogin">Usuário ainda não fez o login</span>
   </ng-template>
 

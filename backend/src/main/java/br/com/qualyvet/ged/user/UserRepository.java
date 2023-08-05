@@ -22,6 +22,7 @@ public class UserRepository extends CrudEntityRepository<User> {
     public List<User> filter(UserFilter filters) {
         return searchQuery(filters.getSearch(), USER.name, USER.email)
             .where(Queries.optional(USER.type::eq, filters.getUserType()))
+            .where(Queries.optional(USER.clients.any().client.id::in, filters.getClientId()))
             .orderBy(USER.id.asc())
             .fetch();
     }
@@ -30,7 +31,9 @@ public class UserRepository extends CrudEntityRepository<User> {
 
         JPAQuery query = searchQuery(filters.getSearch(), USER.name,
             USER.email).where(Queries.optional(USER.type::eq, filters.getUserType()))
-            .orderBy(USER.id.asc());
+            .orderBy(USER.id.asc())
+            .limit(filters.getPageSize())
+            .offset((filters.getPageIndex() - 1) * filters.getPageSize());
 
         long total = query.fetchCount();
         List<User> users = query.fetch();
@@ -45,6 +48,10 @@ public class UserRepository extends CrudEntityRepository<User> {
     public boolean existsUserWithEmail(User user, String email) {
         return existsWhere(USER.email.equalsIgnoreCase(email),
             Queries.optional(USER.id::ne, user.getId()));
+    }
+
+    public List<User> filterByClient(long clientId) {
+        return listWhere(USER.clients.any().client.id.in(clientId));
     }
 
 }

@@ -1,8 +1,8 @@
 package br.com.qualyvet.ged.document;
 
-import br.com.qualyvet.ged.category.CategoryDTO;
+import br.com.qualyvet.ged.category.CategoryHierarchyBasicDTO;
 import br.com.qualyvet.ged.client.ClientFullDTO;
-import br.com.qualyvet.ged.sysfile.SysFileDTO;
+import br.com.qualyvet.ged.document.file.DocumentFileDTO;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -16,26 +16,29 @@ public class DocumentFullDTO {
     private String name;
     private String description;
     private String revision;
-    private CategoryDTO category;
+    private CategoryHierarchyBasicDTO category;
     private ClientFullDTO client;
     private Boolean comments;
-    private List<SysFileDTO> files = new ArrayList<>();
+    private List<DocumentFileDTO> files = new ArrayList<>();
     private String createdBy;
     private LocalDateTime createdAt;
     private String updateBy;
     private LocalDateTime updatedAt;
+    private Boolean notNotifyUpload;
+    private Boolean notNotifySummary;
 
     public DocumentFullDTO(Document document) {
         this.id = document.getId();
         this.name = document.getName();
         this.description = document.getDescription();
         this.revision = document.getRevision();
-        this.category = new CategoryDTO(document.getCategory());
+        this.category = new CategoryHierarchyBasicDTO(document.getCategory());
         this.comments = document.getComments();
+        this.notNotifyUpload = document.getNotNotifyUpload();
+        this.notNotifySummary = document.getNotNotifySummary();
 
         if (!document.getFiles().isEmpty()) {
-            files = SysFileDTO.ofEntities(document.getFiles().stream()
-                .map(f -> f.getFile()).collect(Collectors.toList()));
+            files = DocumentFileDTO.ofEntities(document.getFiles());
         }
 
         if (document.getClient() != null) {

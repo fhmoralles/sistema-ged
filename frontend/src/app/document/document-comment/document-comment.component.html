@@ -1,0 +1,73 @@
+<nz-divider nzText="{{comments.length}} comentários"></nz-divider>
+
+<nz-comment>
+  <nz-avatar nz-comment-avatar nzIcon="user"></nz-avatar>
+  <nz-comment-content>
+    <nz-form-item>
+      <textarea [(ngModel)]="comment" nz-input rows="4"></textarea>
+    </nz-form-item>
+    <nz-form-item style="display: flex; justify-content: right;">
+      <button nz-button nzType="primary" [nzLoading]="loading" (click)="addComment()" style="margin-left: 10px;">
+        Comentar
+      </button>
+    </nz-form-item>
+  </nz-comment-content>
+</nz-comment>
+
+<nz-list *ngIf="comments" [nzDataSource]="comments" [nzRenderItem]="item" [nzItemLayout]="'horizontal'"
+  style="margin-bottom: 100px;">
+  <ng-template #item let-item>
+    <nz-comment>
+      <nz-comment-content>
+        <p style="font-size: 15px;"><b style="color: gray;">
+            {{item.createdBy.name}}</b></p>
+      </nz-comment-content>
+
+      <nz-avatar nz-comment-avatar nzIcon="user"></nz-avatar>
+      <nz-comment-content>
+        <p style="font-size: 20px;">{{ item.comment }}</p>
+        <span style="display: flex; margin-top: 10px;">{{item.createAt | brDateTime:true }}
+          <a (click)="answerComment(item)" style="margin-left: 10px;">Responder</a>
+        </span>
+      </nz-comment-content>
+    </nz-comment>
+
+    <!--Responder comentário-->
+    <nz-comment style="margin-left: 20px; margin-bottom: -50px;" *ngIf="item.replyExpand">
+      <nz-avatar nz-comment-avatar nzIcon="user"></nz-avatar>
+      <nz-comment-content>
+        <nz-form-item>
+          <textarea [(ngModel)]="commentAnswer" nz-input rows="4"></textarea>
+        </nz-form-item>
+        <nz-form-item style="display: flex; justify-content: right;">
+          <button nz-button nzType="primary" [nzLoading]="loading" (click)="addCommentAnswer(item.id)"
+            style="margin-left: 10px;">
+            Comentar
+          </button>
+        </nz-form-item>
+      </nz-comment-content>
+    </nz-comment>
+
+    <!--Respostas do comentário-->
+    <nz-list *ngIf="item.answersList.length > 0" [nzDataSource]="item.answersList" [nzRenderItem]="item2"
+      [nzItemLayout]="'horizontal'" style="margin-bottom: 20px; margin-left: 20px;">
+      <ng-template #item2 let-item2>
+        <nz-comment>
+          <nz-comment-content>
+            <p style="font-size: 13px;"><b style="color: gray;">
+                {{item2.createdBy.name}}</b></p>
+          </nz-comment-content>
+
+          <nz-avatar style="font-size: 13px;" nz-comment-avatar nzIcon="user"></nz-avatar>
+          <nz-comment-content>
+            <p style="font-size: 20px;">{{ item2.comment }}</p>
+            <span style="display: flex; margin-top: 10px;">
+              {{item2.createAt | brDateTime:true }}
+            </span>
+          </nz-comment-content>
+        </nz-comment>
+      </ng-template>
+    </nz-list>
+
+  </ng-template>
+</nz-list>

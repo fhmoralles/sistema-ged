@@ -7,6 +7,9 @@ import { CheckPermissoesPageComponent } from '../shared/utils/check-permissoes-p
 import { Location } from '@angular/common';
 import { AuthService } from '../auth/auth.service';
 import { ClientService } from '../client/client.service';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { CategoryFilter, CategorySelectTreeDTO, CategoryService, CategoryType } from '../category/category.service';
+import { isFormInvalid } from '../shared/utils/form-utils';
 
 @Component({
   selector: 'app-document-page',
@@ -27,12 +30,29 @@ export class DocumentPageComponent extends CheckPermissoesPageComponent implemen
 
   loading = false;
 
+  modalMassChange = false;
+  documentsSelect: any[] = [];
+  categoriesSelect: any[] = [];
+  formMassChange: FormGroup = this.fb.group({
+    documentsId: [null, [Validators.required]],
+    categoryId: [null, [Validators.required]]
+  });
+
+  clientSelect: any;
+  categoryOriginSelect: any[] = [];
+  clientsMass: any[] = [];
+  clientsSelect: any[] = [];
+  documentsMass: any[] = [];
+
   constructor(
     private documentService: DocumentService,
     protected message: NzMessageService,
     protected router: Router,
     protected location: Location,
-    protected authService: AuthService
+    protected authService: AuthService,
+    protected categoryService: CategoryService,
+    private fb: FormBuilder,
+    private clientService: ClientService,
   ) {
     super();
   }
@@ -43,34 +63,44 @@ export class DocumentPageComponent extends CheckPermissoesPageComponent implemen
   }
 
 
-  list() {
-      const filters: DocumentFilter = {
-        search: this.search,
-        pageIndex: this.pageIndex,
-        pageSize: this.pageSize
-      };
+  listFilter() {
+    this.pageIndex = 1;
+    this.list();
+  }
 
-      this.loading = true;
-      this.documentService.listPagination(filters)
-        .pipe(untilComponentDestroyed(this))
-        .subscribe(
-          (pagination) => {
-            this.documents = pagination.rows;
-            this.loading = false;
-            this.pageTotal = pagination.pageTotal;
-          },
-          () => {
-            this.loading = false;
-          }
-        );
+  list() {
+    const filters: DocumentFilter = {
+      search: this.search ? this.search : '',
+      pageIndex: this.pageIndex,
+      pageSize: this.pageSize
+    };
+
+    if (this.isTechnical) {
+      filters.clientsId = this.authService.currentUser?.clientsId;
+    }
+
+    this.loading = true;
+    this.documentService.listPagination(filters)
+      .pipe(untilComponentDestroyed(this))
+      .subscribe(
+        (pagination) => {
+          console.log(pagination);
+          this.documents = pagination.rows;
+          this.loading = false;
+          this.pageTotal = pagination.pageTotal;
+        },
+        () => {
+          this.loading = false;
+        }
+      );
   }
 
   create() {
-    this.router.navigate(['documentos', 'new']);
+    this.router.navigate(['document', 'new']);
   }
 
   edit(document: DocumentFullDTO) {
-    this.router.navigate(['documentos', document.id]);
+    this.router.navigate(['document', document.id]);
   }
 
   deleteFn = (document: DocumentFullDTO) => this.documentService.delete(document.id);
@@ -93,4 +123,102 @@ export class DocumentPageComponent extends CheckPermissoesPageComponent implemen
     this.list();
   }
 
+  openMassChange() {
+    this.loading = true;
+    this.formMassChange.reset();
+    this.documentService.list()
+      .pipe(untilComponentDestroyed(this))
+      .subscribe(
+        (documents) => {
+          this.modalMassChange = true;
+          this.documentsMass = documents;
+          this.documentsSelect = documents.map(d => ({ label: d.name, value: d.id }));
+          this.clientSelect = null;
+          this.categoryOriginSelect = [];
+          this.loading = false;
+        },
+        () => {
+          this.loading = false;
+        }
+      );
+    this.listCategories();
+    this.searchClients();
+  }
+
+  saveMassChange() {
+    if (isFormInvalid(this.formMassChange)) {
+      return;
+    }
+
+    this.documentService.massUpdate(this.formMassChange.value)
+      .pipe(untilComponentDestroyed(this))
+      .subscribe(
+        () => {
+          this.modalMassChange = false;
+          this.loading = false;
+          this.list();
+        },
+        () => {
+          this.loading = false;
+        }
+      );
+  }
+
+  listCategories() {
+    this.loading = true;
+    this.categoryService.listSelectTree({ search: "" })
+      .pipe(untilComponentDestroyed(this))
+      .subscribe(
+        (categories) => {
+          this.categoriesSelect = categories;
+          this.categoryService.
+            disableCategoriesWithChildren(this.categoriesSelect);
+          this.loading = false;
+        },
+        () => {
+          this.loading = false;
+        }
+      );
+  }
+
+  get isTechnical() {
+    return this.authService.currentUser?.type === Type.TECHNICAL;
+  }
+
+  searchClients() {
+    this.clientService.listActive({ search: '' })
+      .pipe(untilComponentDestroyed(this))
+      .subscribe(
+        (clients) => {
+          this.clientsMass = clients;
+          this.clientsSelect = clients.map(client => ({ label: client.socialName, value: client.id }));
+        },
+        () => {
+
+        }
+      );
+  }
+
+  filterForClient() {
+    if (this.clientSelect) {
+      this.documentsSelect = this.documentsMass
+        .filter(document => document.client?.id == this.clientSelect)
+        .map(d => ({ label: d.name, value: d.id }));
+    } else {
+      this.documentsSelect = this.documentsMass
+        .map(d => ({ label: d.name, value: d.id }));
+    }
+  }
+
+  addDocumentsByCategoryOrigin() {
+      this.formMassChange.controls.documentsId.setValue(
+        this.documentsMass
+          .filter(document => (this.categoryOriginSelect.includes(document.category?.id)))
+          .map(d => (d.id))
+      );
+
+      this.documentsSelect = this.documentsMass
+        .filter(document => this.categoryOriginSelect.includes(document.category?.id) )
+        .map(d => ({ label: d.name, value: d.id }));
+  }
 }

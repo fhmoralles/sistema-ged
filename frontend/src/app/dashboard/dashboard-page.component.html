@@ -1,5 +1,39 @@
 <app-page-header
-  title="Dashboard"
+  title="Mural de Avisos"
   [subtitle]="welcomeMessage"
 >
 </app-page-header>
+
+<div style="background: #ECECEC;padding:30px;" >
+  <nz-spin class="spinclass" *ngIf="loadingNews" nzSimple nzTip="Carregando..."></nz-spin>
+  <div nz-row [nzGutter]="12" >
+    <div nz-col [nzSpan]="12" *ngFor="let data of news">
+      <nz-card [nzTitle]="data.title" [nzExtra]="extraTemplate" [ngStyle]="{ 'background-color': data.backgroundColor }">
+        <div class="row">
+          <div class="col-12">
+            <span [innerHTML]="data?.description | safeHtml"></span><br>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-12">
+            <img [src]="images[data.id]" style="width: 100%;" />
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-6">
+            Criado por: {{ data.createdBy }}
+          </div>
+          <div class="col-6">
+            Criado em: {{ data.createdAt | brDate }}
+          </div>
+        </div>
+      </nz-card>
+      <ng-template #extraTemplate>
+        <button nz-button nzType="primary" (click)="markRead(data)" nzShape="round">
+          <span nz-icon nzType="read" nzTheme="outline"></span>
+          Marcar como lido
+        </button>
+      </ng-template>      
+    </div>
+  </div>
+</div>

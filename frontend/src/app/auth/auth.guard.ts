@@ -21,19 +21,30 @@ export class AuthGuard implements CanActivate {
 
     if (token != null && token !== '') {
       this.authService.authenticateWithToken(token)
-      .pipe()
-      .subscribe(
-        () => {
-          this.router.navigate([pathName]);
-          return true;
-        },
-        (error: ServiceError) => {
-          this.router.navigate(['/login']);
-          this.message.error(error.message);
-        }
-      );
+        .pipe()
+        .subscribe(
+          () => {
+            const documentId = route.queryParams.documentId;
+            if (documentId != null && documentId !== '') {
+              this.router.navigate([pathName, documentId]);
+            } else {
+              this.router.navigate([pathName]);
+            }
+            return true;
+          },
+          (error: ServiceError) => {
+            this.router.navigate(['/login']);
+            this.message.error(error.message);
+          }
+        );
     } else {
       if (this.authService.isLoggedIn) {
+        if (!this.authService.hasRoutePermission(pathName)) {
+          setTimeout(() => {
+            this.router.navigate(['/dashboard'])
+          }, 100);
+        }
+
         return true;
       }
     }

@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { untilComponentDestroyed } from '@w11k/ngx-componentdestroyed';
 import { Router } from '@angular/router';
 import { NzMessageService } from 'ng-zorro-antd/message';
-import { CategoryDTO, CategoryFilter, CategoryService } from './category.service';
+import { CategoryDTO, CategoryFilter, CategoryService, CategoryType } from './category.service';
 import { CheckPermissoesPageComponent } from '../shared/utils/check-permissoes-page-component.service';
 import { Location } from '@angular/common';
 import { AuthService } from '../auth/auth.service';
@@ -20,7 +20,6 @@ interface FlatNode {
   disabled: boolean;
 }
 
-
 @Component({
   selector: 'app-category-page',
   templateUrl: './category-page.component.html',
@@ -28,10 +27,14 @@ interface FlatNode {
 })
 export class CategoryPageComponent extends CheckPermissoesPageComponent implements OnInit {
 
-  categories: CategoryDTO[] = [];
- 
   search: string;
- 
+  type: string = CategoryType.COLLECTION;
+
+  types = [
+    { label: 'Acervo', value: CategoryType.COLLECTION },
+    { label: 'Biblioteca', value: CategoryType.LIBRARY }
+  ];
+
   loading = false;
   private transformer = (node: CategoryDTO, level: number): FlatNode => ({
     expandable: !!node.children && node.children.length > 0,
@@ -59,7 +62,7 @@ export class CategoryPageComponent extends CheckPermissoesPageComponent implemen
   hasChild = (_: number, node: FlatNode): boolean => node.expandable;
 
   categorySelected: FlatNode | null = null;
-  
+
   canEmitRowClick = true;
 
   constructor(
@@ -80,26 +83,45 @@ export class CategoryPageComponent extends CheckPermissoesPageComponent implemen
 
 
   list() {
-      const filters: CategoryFilter = {
-        search: this.search
-      };
+    
+    this.loading = true;
+    this.categoryService.listFirstLevel({})
+      .pipe(untilComponentDestroyed(this))
+      .subscribe(
+        (categories) => {
+          this.filterTreeCategories(categories);  
+        },
+        () => {
+          this.loading = false;
+        }
+      );
+  }
 
-      this.loading = true;
-      this.categoryService.listFirstLevel(filters)
-        .pipe(untilComponentDestroyed(this))
-        .subscribe(
-          (cotegories) => {
-            this.categories = cotegories;
-            this.dataSource.setData(cotegories);
-            this.treeControl.expandAll();
-            this.selectListSelection.clear();
-            this.categorySelected = null;
-            this.loading = false;
-          },
-          () => {
-            this.loading = false;
-          }
-        );
+  filterTreeCategories(data: CategoryDTO[]) {
+    const needsToExpanded = new Set<CategoryDTO>();
+    const _filter = (node: CategoryDTO, result: CategoryDTO[]): CategoryDTO[] => {
+      if (node.name.search(this.search) !== -1 && node.type === (this.type ? this.type : node.type)) {
+        result.push(node);
+        return result;
+      }
+      if (Array.isArray(node.children)) {
+        const nodes = node.children.reduce((a, b) => _filter(b, a), [] as CategoryDTO[]);
+        if (nodes.length) {
+          const parentNode = { ...node, children: nodes };
+          needsToExpanded.add(parentNode);
+          result.push(parentNode);
+        }
+      }
+      return result;
+    };
+    
+    const treeCategories = data.reduce((a, b) => _filter(b, a), [] as CategoryDTO[]);
+
+    this.dataSource.setData(treeCategories);
+    //this.treeControl.expandAll();
+    this.selectListSelection.clear();
+    this.categorySelected = null;
+    this.loading = false;
   }
 
   selectCategoria(node: FlatNode) {
@@ -117,25 +139,21 @@ export class CategoryPageComponent extends CheckPermissoesPageComponent implemen
 
   create() {
     if (this.categorySelected) {
-      this.router.navigate(['categorias', 'new', this.categorySelected?.id]);
+      this.router.navigate(['category', 'new', this.categorySelected?.id]);
     } else {
-      this.router.navigate(['categorias', 'new']);
+      this.router.navigate(['category', 'new']);
     }
   }
 
   edit(categoryId: number) {
-    this.router.navigate(['categorias', categoryId]);
-  }
-
-  handleRowClick(category: CategoryDTO) {
-    this.router.navigate(['categorias', 'view', category.id]);
+    this.router.navigate(['category', categoryId]);
   }
 
   delete(category: FlatNode) {
     this.modal.confirm({
       nzTitle: 'Remover registro',
       nzContent: `
-        <strong>Atenção</strong>: Tem certeza que deseja excluir a categoria: ` + category.name +`?
+        <strong>Atenção</strong>: Tem certeza que deseja excluir a categoria: ` + category.name + `?
         <br> <strong>Essa ação não pode ser desfeita.</strong>
         `,
       nzOnOk: () => this.doDelete(category.id),
@@ -163,6 +181,7 @@ export class CategoryPageComponent extends CheckPermissoesPageComponent implemen
 
   resetFilter() {
     this.search = '';
+    this.type = '';
     this.list();
   }
 

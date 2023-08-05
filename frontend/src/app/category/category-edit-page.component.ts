@@ -42,7 +42,7 @@ export class CategoryEditPageComponent extends OnDestroyMixin implements OnInit 
         },
         (e) => {
           this.loading = false;
-          this.router.navigate(['/categorias']);
+          this.router.navigate(['/category']);
           this.message.error(e.message);
         }
       );

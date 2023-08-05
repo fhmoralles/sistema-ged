@@ -44,7 +44,7 @@ export class CategoryCreatePageComponent extends OnDestroyMixin implements OnIni
         },
         (e) => {
           this.loading = false;
-          this.router.navigate(['/categorias']);
+          this.router.navigate(['/category']);
           this.message.error(e.message);
         }
       );

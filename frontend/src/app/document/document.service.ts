@@ -5,6 +5,9 @@ import { PaginationDTO, PaginationFilter } from '../theme/crud-table/crud-table.
 import { CategoryDTO } from '../category/category.service';
 import { SysFileDTO } from '../shared/services/sys-file.service';
 import { Client } from '../client/client.service';
+import { UserBasicDTO } from '../user/user.service';
+import { HttpClient } from '@angular/common/http';
+import { environment } from 'src/environments/environment';
 
 export enum Type {
   ADMIN = 'ADMIN',
@@ -20,20 +23,28 @@ export interface DocumentFullDTO {
   category: CategoryDTO;
   client: Client;
   comments: Boolean;
-  files: SysFileDTO[];
+  files: DocumentFileParams[];
   createdBy: string;
   createdAt: Date;
   updatedBy: string;
   updatedAt: Date;
+  notNotifyUpload: Boolean;
+  notNotifySummary: Boolean;
 }
 
 export interface DocumentBasicDTO {
   id: number;
   name: string;
-  category: string;
+  category: CategoryDTO;
   client: Client;
   createBy: string;
   updateBy: string;
+}
+
+export interface DocumentFileClickedDTO {
+  id: number;
+  user: UserBasicDTO;
+  clickedAt: Date;
 }
 
 export interface DocumentParams {
@@ -46,13 +57,25 @@ export interface DocumentParams {
   sysFilesId: number[];
 }
 
+export interface DocumentMassParams {
+  documentsId: number[];
+  categoryId: number;
+}
+
 export interface DocumentFileParams {
   id: number;
   file: SysFileDTO;
+  userClickIdList: number[];
 }
 
 export interface DocumentFilter extends PaginationFilter {
   search?: string;
+  categoryId?: number;
+  clientsId?: number[];
+  onlyWithoutClient?: Boolean;
+}
+
+export interface DocumentCategoryFilter {
   categoryId?: number;
   clientsId?: number[];
   onlyWithoutClient?: Boolean;
@@ -63,7 +86,10 @@ export interface DocumentFilter extends PaginationFilter {
 })
 export class DocumentService {
 
-  constructor(private apiService: ApiService) { }
+  constructor(
+    private apiService: ApiService,
+    private httpClient: HttpClient) 
+  { }
 
   public list(filters: DocumentFilter = {}): Observable<DocumentBasicDTO[]> {
     return this.apiService.get<DocumentBasicDTO[]>('document', filters);
@@ -71,6 +97,10 @@ export class DocumentService {
 
   public listPagination(filters: DocumentFilter): Observable<PaginationDTO> {
     return this.apiService.get<PaginationDTO>('document/paginated', filters);
+  }
+ 
+  public listCategory(filters: DocumentCategoryFilter): Observable<DocumentBasicDTO[]> {
+    return this.apiService.get<DocumentBasicDTO[]>('document/category', filters);
   }
 
   public get(documentId: number): Observable<DocumentFullDTO> {
@@ -85,8 +115,24 @@ export class DocumentService {
     return this.apiService.put<DocumentFullDTO>(`document/${documentId}`, params);
   }
 
+  public massUpdate(params: DocumentParams) {
+    return this.apiService.put(`document/mass-update`, params);
+  }
+
   public delete(documentId: number) {
     return this.apiService.delete(`document/${documentId}`);
+  }
+
+  public createClickFile(documentFileId: number) {
+    return this.apiService.post(`document/click/file/${documentFileId}`);
+  }
+
+  public getClicksFile(documentFileId: number): Observable<DocumentFileClickedDTO[]> {
+    return this.apiService.get<DocumentFileClickedDTO[]>(`document/file/clicked/file/${documentFileId}`);
+  }
+
+  public zipFile(documentId: number): Observable<Blob> {
+    return this.httpClient.get(`${environment.apiUrl}/document/zip/${documentId}`, { responseType: 'blob' });
   }
 
 }

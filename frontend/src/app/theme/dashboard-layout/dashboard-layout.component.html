@@ -10,9 +10,8 @@
     <div class="menu-sidebar-children">
       <div class="sidebar-logo">
         <a class="text-center" routerLink="/">
-          Sistema GED
-          <!-- <img src="assets/images/small_logo.png" *ngIf="!isCollapsed">
-          <img src="assets/images/title-icon-180x180-removebg-preview.png" *ngIf="isCollapsed"> -->
+          <img src="assets/images/qualyvet_05.png" *ngIf="!isCollapsed">
+          <!--<img src="assets/images/title-icon-180x180-removebg-preview.png" *ngIf="isCollapsed"> -->
           <!--
           <h2 *ngIf="!isCollapsed" class="text-white">MemorialMed Saúde</h2>
           <h2 *ngIf="isCollapsed" class="text-white"></h2>
@@ -26,6 +25,7 @@
         nzMode="inline"
         style="color: #6e84a3"
         [nzInlineCollapsed]="isCollapsed"
+        style="background-color: #2f6535;"
       >
         <ng-container
           *ngTemplateOutlet="
@@ -54,7 +54,8 @@
               [nzIcon]="menu.icon"
               nz-submenu
               style="color: #6e84a3;"
-              [nzTitle]="menu.name"
+              [nzTitle]="menu.name"  
+              style="background-color: #2f6535;"
             >
               <ul class="ml-3">
                 <ng-container
@@ -100,11 +101,11 @@
                 </div>
                 <span class="text-muted">{{ currentUser?.email }}</span
                 ><br />
-                <span style="font-size: smaller">{{ currentUser?.role }}</span>
+                <span style="font-size: smaller">{{ currentUser?.type }}</span>
               </li>
 
               <li nz-menu-item (click)="logout()">
-                <i nz-icon nzType="logout"></i> Sair
+                <i nz-icon nzType="logout" style="margin-right: 5px;"></i> Sair
               </li>
             </ul>
           </nz-dropdown-menu>

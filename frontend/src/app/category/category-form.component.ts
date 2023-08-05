@@ -7,7 +7,7 @@ import { CheckPermissoesFormComponent } from '../shared/utils/check-permissoes-f
 import { AuthService } from '../auth/auth.service';
 import { Location } from '@angular/common';
 import { untilComponentDestroyed } from '@w11k/ngx-componentdestroyed';
-import { DocumentFilter, DocumentFullDTO, DocumentService, Type } from '../document/document.service';
+import { DocumentBasicDTO, DocumentCategoryFilter, DocumentFilter, DocumentFullDTO, DocumentService, Type } from '../document/document.service';
 import { SysFileDTO } from '../shared/services/sys-file.service';
 import { StorageService } from '../shared/services/storage.service';
 
@@ -27,11 +27,11 @@ export class CategoryFormComponent extends CheckPermissoesFormComponent implemen
   categoriesHierarchy: CategorySelectTreeDTO[] = [];
 
   types = [
-    { label: 'Padrão', value: CategoryType.DEFAULT },
+    { label: 'Acervo', value: CategoryType.COLLECTION },
     { label: 'Biblioteca', value: CategoryType.LIBRARY }
   ];
 
-  documents: any[] = [];
+  documents: DocumentBasicDTO[] | undefined = [];
   search: string;
   pageIndexDocument = 1;
   pageSizeDocument = 10;
@@ -48,8 +48,7 @@ export class CategoryFormComponent extends CheckPermissoesFormComponent implemen
     protected location: Location,
     protected message: NzMessageService,
     private cdr: ChangeDetectorRef,
-    private documentService: DocumentService,
-    private storageService: StorageService
+    private documentService: DocumentService
   ) {
     super(message);
   }
@@ -63,9 +62,9 @@ export class CategoryFormComponent extends CheckPermissoesFormComponent implemen
     }
 
     this.listCategoriesHierarchy();
-    if (!this.isCreating) {
-      this.listDocuments();
-    }
+    //if (!this.isCreating) {
+    //  this.listDocuments();
+    //}
 
     this.changeSelectBuildDirectoryHierarchy();
   }
@@ -113,22 +112,25 @@ export class CategoryFormComponent extends CheckPermissoesFormComponent implemen
   }
 
   buildCreateForm() {
+    this.categoryDad = null;  
     this.form = this.fb.group({
       name: [null, [Validators.required]],
-      type: [this.categorySelected ? this.categorySelected.type : null, [Validators.required]],
+      type: [this.categorySelected ? this.categorySelected.type : CategoryType.COLLECTION, [Validators.required]],
+      order: [0, [Validators.required]],
       categoryHierarchyId: [this.categorySelected && !this.categorySelected.documents ? this.categorySelected.id : null, []],
     });
   }
 
   buildEditForm() {
-    console.log(this.category?.categoryHierarchyId)
     this.form = this.fb.group({
       name: [this.category?.name, [Validators.required]],
       type: [{ value: this.category?.type, disabled: true }, [Validators.required]],
-      categoryHierarchyId: [this.category?.categoryHierarchyId, []],
+      order: [this.category?.order, [Validators.required]],
+      categoryHierarchyId: [this.category?.categoryHierarchy?.id, []],
     });
 
     //
+    this.documents = this.category?.documents;
     this.cdr.detectChanges();
   }
 
@@ -141,7 +143,7 @@ export class CategoryFormComponent extends CheckPermissoesFormComponent implemen
   }
 
   handleGoBack() {
-    this.router.navigate(['categorias']);
+    this.router.navigate(['category']);
   }
 
   doSubmit() {
@@ -161,21 +163,15 @@ export class CategoryFormComponent extends CheckPermissoesFormComponent implemen
 
   afterSubmitSuccess(category: CategoryDTO, continuar: boolean): void {
     if (continuar) {
-      // this.router.navigate(['categorias', category.id]);
-      // new Promise(resolve => setTimeout(resolve, 500)).then(() => window.location.reload());
-      this.get(category.id);
+      this.category = null;
+      this.ngOnInit();
     } else {
-      this.router.navigate(['categorias']);
+      this.router.navigate(['category']);
     }
   }
 
   handlePreviousOrNext(categoryId: number) {
-    this.get(categoryId);
-    this.router.navigate(['categorias', categoryId]);
-  }
-
-  handleSelectTipo() {
-    //  this.handleSelectCompany(); 
+    this.router.navigate(['category', 'new']);
   }
 
   get(categoryId: number) {
@@ -197,36 +193,39 @@ export class CategoryFormComponent extends CheckPermissoesFormComponent implemen
   }
 
   changingSelectType() {
+    this.categoryDad = null;
     this.form.controls.categoryHierarchyId.setValue(null);
     this.listCategoriesHierarchy();
   }
 
-
+  /*
   listDocuments() {
-    const filters: DocumentFilter = {
-      search: this.search,
+    const filters: DocumentCategoryFilter = {
+      //search: this.search,
       categoryId: this.category?.id,
-      pageIndex: this.pageIndexDocument,
-      pageSize: this.pageSizeDocument
+      //pageIndex: this.pageIndexDocument,
+      //pageSize: this.pageSizeDocument
     };
 
-    this.loading = true;
-    this.documentService.listPagination(filters)
+    //this.loading = true;
+    this.documentService.listCategory(filters)
       .pipe(untilComponentDestroyed(this))
       .subscribe(
-        (pagination) => {
-          this.documents = pagination.rows;
+        (documents) => {
+          this.documents = documents;
           this.loading = false;
-          this.pageTotalDocument = pagination.pageTotal;
+          //this.pageTotalDocument = pagination.pageTotal;
         },
         () => {
           this.loading = false;
         }
       );
   }
+  */
 
   formatItemFnDocument = (document: DocumentFullDTO) => `Documento ${document.name}`;
 
+  /*
   pageIndexChangeDocument(pageIndex: number) {
     this.pageIndexDocument = pageIndex;
     this.listDocuments();
@@ -236,6 +235,7 @@ export class CategoryFormComponent extends CheckPermissoesFormComponent implemen
     this.pageSizeDocument = pageSize;
     this.pageIndexChangeDocument(1);
   }
+  */
 
   changeSelectBuildDirectoryHierarchy() {
     if (this.form.value.categoryHierarchyId) {
@@ -258,9 +258,8 @@ export class CategoryFormComponent extends CheckPermissoesFormComponent implemen
 
   openModalFilesDocument(documentId: number) {
     this.modalFilesDocument = true;
-console.log(documentId)
-      this.loading = true;
-      this.documentService.get(documentId)
+    this.loading = true;
+    this.documentService.get(documentId)
         .pipe(untilComponentDestroyed(this))
         .subscribe(
           (document) => {

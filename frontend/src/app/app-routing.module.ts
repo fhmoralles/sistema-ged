@@ -22,12 +22,16 @@ const routes: Routes = [
     children: [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
       { path: 'dashboard', loadChildren: () => import('./dashboard/dashboard.module').then(m => m.DashboardModule) },
-      { path: 'clientes', loadChildren: () => import('./client/client.module').then(m => m.ClientModule) },
-      { path: 'usuarios', loadChildren: () => import('./user/user.module').then(m => m.UserModule) },
-      { path: 'categorias', loadChildren: () => import('./category/category.module').then(m => m.CategoryModule) },
-      { path: 'documentos', loadChildren: () => import('./document/document.module').then(m => m.DocumentModule) },
-      { path: 'biblioteca', loadChildren: () => import('./library/library.module').then(m => m.LibraryModule) },
-      { path: 'documentos-cliente', loadChildren: () => import('./documents-client/documents-client.module').then(m => m.DocumentsClientModule) },
+      { path: 'client', loadChildren: () => import('./client/client.module').then(m => m.ClientModule) },
+      { path: 'user', loadChildren: () => import('./user/user.module').then(m => m.UserModule) },
+      { path: 'category', loadChildren: () => import('./category/category.module').then(m => m.CategoryModule) },
+      { path: 'document', loadChildren: () => import('./document/document.module').then(m => m.DocumentModule) },
+      { path: 'library', loadChildren: () => import('./library/library.module').then(m => m.LibraryModule) },
+      { path: 'collection', loadChildren: () => import('./collection/collection.module').then(m => m.CollectionModule) },
+      { path: 'news', loadChildren: () => import('./news/news.module').then(m => m.NewsModule) },
+      { path: 'subject', loadChildren: () => import('./subject/subject.module').then(m => m.SubjectModule) },
+      { path: 'user-config', loadChildren: () => import('./user-configuration/user-configuration.module')
+      .then(m => m.UserConfigurationModule) },
     ]
   },
   { path: '**', redirectTo: '' },

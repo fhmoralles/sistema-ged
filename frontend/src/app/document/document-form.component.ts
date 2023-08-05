@@ -11,6 +11,7 @@ import { ClientService } from '../client/client.service';
 import { CategoryDTO, CategoryFilter, CategorySelectTreeDTO, CategoryService, CategoryType } from '../category/category.service';
 import { SysFileDTO, SysFileService } from '../shared/services/sys-file.service';
 import { StorageService } from '../shared/services/storage.service';
+import { Type } from '../user/user.service';
 
 @Component({
   selector: 'app-document-form',
@@ -25,8 +26,11 @@ export class DocumentFormComponent extends CheckPermissoesFormComponent implemen
   clients: any[] = [];
 
   categories: any[] = [];
-
+  categorySelected: any = [];
   fileList: SysFileDTO[] = [];
+
+  fileIndex: number = 0;
+  fileLoading: Boolean[] = [];
 
   constructor(
     private documentService: DocumentService,
@@ -54,6 +58,7 @@ export class DocumentFormComponent extends CheckPermissoesFormComponent implemen
 
     this.searchClients();
     this.listCategories();
+    this.categorySelected = undefined;
   }
 
   ngAfterViewInit(): void {
@@ -65,6 +70,10 @@ export class DocumentFormComponent extends CheckPermissoesFormComponent implemen
       .pipe(untilComponentDestroyed(this))
       .subscribe(
         (clients) => {
+          if (this.isTechnical) {
+            clients = clients.filter(c => this.authService.currentUser?.clientsId?.includes(c.id));
+          }
+
           this.clients = clients.map(client => ({ label: client.socialName, value: client.id }));
         },
         () => {
@@ -84,7 +93,8 @@ export class DocumentFormComponent extends CheckPermissoesFormComponent implemen
       .subscribe(
         (categories) => {
           this.categories = categories;
-          this.disableCategoriesWithChildren(this.categories);
+          this.categoryService.disableCategoriesWithChildren(
+            this.categories);
           this.loading = false;
         },
         () => {
@@ -93,38 +103,33 @@ export class DocumentFormComponent extends CheckPermissoesFormComponent implemen
       );
   }
 
-  disableCategoriesWithChildren(categories: CategorySelectTreeDTO[]) {
-    categories.forEach(category => {
-      if (category?.children) {
-        category.disabled = true;
-        this.disableCategoriesWithChildren(category.children);
-      }
-    });
-  }
-
   buildCreateForm() {
     this.form = this.fb.group({
       name: [null, [Validators.required]],
       categoryId: [null, [Validators.required]],
-      revision: [null, [Validators.required]],
-      comments: [null],
+      revision: [null],
+      comments: [false],
       clientId: [{ value: null, disabled: true }],
-      description: [null, [Validators.required]],
+      description: [null],
+      notNotifyUpload: [false],
+      notNotifySummary: [false]
     });
   }
 
   buildEditForm() {
     if (this.document?.files) {
-      this.fileList = this.document?.files;
+      this.fileList = this.document?.files.map(df => df.file);
     }
 
     this.form = this.fb.group({
       name: [this.document?.name, [Validators.required]],
       categoryId: [this.document?.category.id, [Validators.required]],
-      revision: [this.document?.revision, [Validators.required]],
+      revision: [this.document?.revision],
       comments: [this.document?.comments],
-      clientId: [{ value: this.document?.client?.id, disabled: this.document?.category.type != CategoryType.LIBRARY }],
-      description: [this.document?.description, [Validators.required]],
+      clientId: [{ value: this.document?.client?.id, disabled: this.document?.category.type != CategoryType.COLLECTION }],
+      description: [this.document?.description],
+      notNotifyUpload: [this.document?.notNotifyUpload],
+      notNotifySummary: [this.document?.notNotifySummary]
     });
 
     //
@@ -140,7 +145,7 @@ export class DocumentFormComponent extends CheckPermissoesFormComponent implemen
   }
 
   handleGoBack() {
-    this.router.navigate(['documentos']);
+    this.router.navigate(['document']);
   }
 
   doSubmit() {
@@ -152,6 +157,14 @@ export class DocumentFormComponent extends CheckPermissoesFormComponent implemen
       lastLogin: undefined
     };
 
+    if (this.categorySelected && this.categorySelected.type == CategoryType.COLLECTION && !this.form.value.clientId) {
+      console.log("3")
+      //this.message.warning('');
+      this.loading = false;
+      this.message.warning('Necessário selecinoar um cliente!');
+      throw ('Necessário selecinoar um cliente!');
+    }
+
     if (this.isCreating) {
       return this.documentService.create(params);
     } else {
@@ -161,15 +174,16 @@ export class DocumentFormComponent extends CheckPermissoesFormComponent implemen
 
   afterSubmitSuccess(document: DocumentFullDTO, continuar: boolean): void {
     if (continuar) {
-      this.get(document.id);
+      //this.get(document.id);
+      this.router.navigate(['document', document.id]);
     } else {
-      this.router.navigate(['documentos']);
+      this.router.navigate(['document']);
     }
   }
 
   handlePreviousOrNext(documentId: number) {
     this.get(documentId);
-    this.router.navigate(['documentos', documentId]);
+    this.router.navigate(['document', documentId]);
   }
 
   get(documentId: number) {
@@ -197,7 +211,8 @@ export class DocumentFormComponent extends CheckPermissoesFormComponent implemen
       .subscribe(
         (category) => {
           this.loading = false;
-          if (category.type != CategoryType.LIBRARY) {
+          this.categorySelected = category;
+          if (category.type != CategoryType.COLLECTION) {
             this.form.controls.clientId.setValue(null);
             this.form.controls.clientId.disable();
           } else {
@@ -214,7 +229,10 @@ export class DocumentFormComponent extends CheckPermissoesFormComponent implemen
   }
 
   fileImageChange(file: any) {
-    this.loading = true;
+
+    this.fileIndex++;
+    var indexLocal = this.fileIndex;
+    this.fileLoading[indexLocal] = true;
 
     const sysFileDTO = {
       filePath: 'imagem',
@@ -227,19 +245,18 @@ export class DocumentFormComponent extends CheckPermissoesFormComponent implemen
       .pipe(untilComponentDestroyed(this))
       .subscribe(
         sysFile => {
-          this.loading = false;
+          this.fileLoading[indexLocal] = false;
           this.fileList.push(sysFile);
-          console.log(this.fileList)
-          //this.files = this.files.filter(f => f.file.id !== sysFileParams.file.id);
         },
         (e) => {
+          this.fileLoading[indexLocal] = false;
           this.message.error(e.message);
         }
       );
   }
 
   downLoadFile(file: SysFileDTO) {
-    this.storageService.getImage(file.objectKey)
+    this.storageService.getFile(file.objectKey)
       .pipe(untilComponentDestroyed(this))
       .subscribe(
         (response) => {
@@ -261,7 +278,7 @@ export class DocumentFormComponent extends CheckPermissoesFormComponent implemen
 
   isImage(url: any) {
     return url.indexOf('.jpg') >= 0 || url.indexOf('.png') >= 0 || url.indexOf('.PNG') >= 0
-     || url.indexOf('.jpeg') >= 0;
+      || url.indexOf('.jpeg') >= 0;
   }
 
   isVideo(url: any) {
@@ -269,7 +286,7 @@ export class DocumentFormComponent extends CheckPermissoesFormComponent implemen
   }
 
   isPdf(url: any) {
-    return url.indexOf('.pdf') >= 0;
+    return url.indexOf('.pdf') >= 0 || url.indexOf('.PDF') >= 0;
   }
 
   isDoc(url: any) {
@@ -284,4 +301,11 @@ export class DocumentFormComponent extends CheckPermissoesFormComponent implemen
     return !this.isImage(url) && !this.isPdf(url) && !this.isDoc(url) && !this.isExcel(url) && !this.isVideo(url);
   }
 
+  getFileLoading() {
+    return this.fileLoading.filter(l => l === true).length > 0;
+  }
+
+  get isTechnical() {
+    return this.authService.currentUser?.type === Type.TECHNICAL;
+  }
 }

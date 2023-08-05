@@ -1,7 +1,15 @@
 package br.com.qualyvet.ged.category;
 
+import br.com.qualyvet.ged.auth.CurrentUser;
+import br.com.qualyvet.ged.document.Document;
 import br.com.qualyvet.ged.infra.exceptions.BusinessException;
+import br.com.qualyvet.ged.user.User;
+import br.com.qualyvet.ged.user.UserService;
+import br.com.qualyvet.ged.user.UserType;
+import com.cronutils.utils.StringUtils;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 import javax.enterprise.context.ApplicationScoped;
 import javax.inject.Inject;
 import javax.transaction.Transactional;
@@ -14,7 +22,14 @@ public class CategoryService {
     CategoryRepository categoryRepository;
 
     Integer countLevel = 1;
-    Integer numTres = 3;
+    Integer num3 = 3;
+
+    @Inject
+    UserService userService;
+
+    @Inject
+    @CurrentUser
+    User user;
 
     public Category findByIdOrThrow(long categoryId) {
         return categoryRepository.findByIdOptional(categoryId)
@@ -26,9 +41,156 @@ public class CategoryService {
     }
 
     public List<Category> filterFirstLevel(CategoryFilter filters) {
+        if (user.getType().equals(UserType.TECHNICAL)) {
+            filters.setType(CategoryType.COLLECTION);
+        }
+
         return categoryRepository.filterAndCategoryHierarchyIsNull(filters);
     }
 
+    public List<Category> filterLibraryFirstLevel(String token) {
+
+        return categoryRepository.filterAndCategoryHierarchyIsNull(new CategoryFilter(CategoryType.LIBRARY))
+            .stream()
+            .filter(categoryFilter -> 
+                checkCategoryHasToken(categoryFilter, token)
+                || checkDocumentHasToken(categoryFilter, token))
+            .collect(Collectors.toList());
+        
+    }
+
+    public List<Category> filterLibraryChildren(Long categoryId, String token) {
+
+        // .filter(c -> checkHasDocument(c))
+        Category category = findByIdOrThrow(categoryId);
+        return category.getCategoriesChilds()
+            .stream()
+            .filter(categoryFilter -> 
+                checkCategoryHasToken(categoryFilter, token)
+                || checkDocumentHasToken(categoryFilter, token))
+            .collect(Collectors.toList());
+    }
+
+    public Boolean checkHasDocument(Category category) {
+        if (!category.getDocuments().isEmpty()) {
+            return true;
+        } else {
+            for (Category categoryChild : category.getCategoriesChilds()) {
+                if (checkHasDocument(categoryChild)) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    public List<Category> filterCollectionFirstLevel(Long clienteId) {
+        User user = userService.findByIdOrThrow(this.user.getId());
+        List<Long> clientIds;
+
+        if (clienteId != null && clienteId > 0) {
+            clientIds = new ArrayList<>();
+            clientIds.add(clienteId);
+        } else if (!user.getType().equals(UserType.ADMIN)) {
+            clientIds = user.getClients().stream().map(c -> c.getClient().getId())
+                .collect(Collectors.toList());
+        } else {
+            clientIds = null;
+        }
+
+        return categoryRepository.filterAndCategoryHierarchyIsNull(new CategoryFilter(CategoryType.COLLECTION))
+            .stream()
+            .filter(categoryFilter -> 
+                checkHasDocumentWithClient(categoryFilter, clientIds))
+            .collect(Collectors.toList());
+    }
+
+    public List<Category> filterCollectionChildren(Long categoryId) {
+
+        Category category = findByIdOrThrow(categoryId);
+        User user = userService.findByIdOrThrow(this.user.getId());
+        List<Long> clientIds;
+
+        if (!user.getType().equals(UserType.ADMIN)) {
+            clientIds = user.getClients().stream().map(c -> c.getClient().getId())
+                .collect(Collectors.toList());
+        } else {
+            clientIds = null;
+        }
+
+        return category.getCategoriesChilds()
+            .stream()
+            .filter(categoryFilter -> 
+                checkHasDocumentWithClient(categoryFilter, clientIds))
+            .collect(Collectors.toList());
+    }
+
+    private Boolean checkHasDocumentWithClient(Category category, List<Long> clientIds) {
+
+        List<Document> documentsClientList = category.getDocuments()
+            .stream()
+            .filter(d -> clientIds != null
+                ? d.getClient() != null
+                ? clientIds.contains(d.getClient().getId()) : false
+                : true)
+            .collect(Collectors.toList());
+
+        if (!documentsClientList.isEmpty()) {
+            return true;
+        } else {
+            for (Category categoryChild : category.getCategoriesChilds()) {
+                if (checkHasDocumentWithClient(categoryChild, clientIds)) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    private Boolean checkCategoryHasToken(Category category, String token) {
+
+        if (token != null && !token.equals(StringUtils.EMPTY)) {
+            if (category.getCategoriesChilds().size() > 0) {
+                for (Category categoryChildren: category.getCategoriesChilds()) {
+                    if (this.checkCategoryHasToken(categoryChildren, token)) {
+                        return true;
+                    }
+                }
+
+                return category.getName().toLowerCase().contains(token.toLowerCase());
+            } else {
+                return category.getName().toLowerCase().contains(token.toLowerCase());
+            }
+        }
+
+        return true;
+    }
+
+    private Boolean checkDocumentHasToken(Category category, String token) {
+        
+        if (token != null && !token.equals(StringUtils.EMPTY)) {
+            if (category.getCategoriesChilds().size() > 0) {
+                for (Category categoryChildren: category.getCategoriesChilds()) {
+                    if (this.checkDocumentHasToken(categoryChildren, token)) {
+                        return true;
+                    }
+                }
+            } else if (category.getDocuments().size() > 0) {
+                return category.getDocuments()
+                    .stream()
+                    .anyMatch(document -> 
+                        document.getName().contains(token) 
+                        || document.getFiles().stream()
+                            .anyMatch(file -> file.getFile().getName().contains(token))
+                    );
+            }
+        }
+
+        return false;
+    }
+    
     public Category create(CategoryParams params) {
 
         Category categoryHierarchy = null;
@@ -40,7 +202,8 @@ public class CategoryService {
         Category category = new Category(
             params.getName(),
             params.getType(),
-            categoryHierarchy
+            categoryHierarchy,
+            params.getOrder()
         );
 
         category = categoryRepository.persist(category);
@@ -63,7 +226,8 @@ public class CategoryService {
 
         category.update(
             params.getName(),
-            categoryHierarchy
+            categoryHierarchy,
+            params.getOrder()
         );
         return categoryRepository.persist(category);
     }
@@ -72,8 +236,7 @@ public class CategoryService {
         countLevel = 1;
         countLevel(categoryHierarchy);
 
-        System.out.println(countLevel);
-        if (countLevel > numTres) {
+        if (countLevel > num3) {
             throw new BusinessException("Já chegou no limite dos níveis dessa herança!");
         }
     }

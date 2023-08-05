@@ -3,6 +3,8 @@ package br.com.qualyvet.ged.user.client;
 import br.com.qualyvet.ged.client.Client;
 import br.com.qualyvet.ged.client.ClientService;
 import br.com.qualyvet.ged.infra.exceptions.BusinessException;
+import br.com.qualyvet.ged.user.User;
+import br.com.qualyvet.ged.user.UserService;
 import java.util.List;
 import java.util.stream.Collectors;
 import javax.enterprise.context.ApplicationScoped;
@@ -18,6 +20,9 @@ public class UserClientService {
 
     @Inject
     ClientService clientService;
+
+    @Inject
+    UserService userService;
 
     public UserClient findByIdOrThrow(long userClientId) {
         return userClientRepository.findByIdOptional(userClientId)
@@ -35,9 +40,10 @@ public class UserClientService {
     public UserClient create(Long userId, Long clientId) {
         UserClient userClient = filterByUserAndClient(userId, clientId);
         Client client = clientService.findByIdOrThrow(clientId);
+        User user = userService.findByIdOrThrow(userId);
 
         if (userClient == null) {
-            userClient = new UserClient(userId, client);
+            userClient = new UserClient(user, client);
         }
 
         return userClientRepository.persist(userClient);

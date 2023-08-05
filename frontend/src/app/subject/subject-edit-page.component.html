@@ -1,0 +1,9 @@
+<app-page-header
+  title="Assunto"
+  pretitle="{{ isEditing ? 'Editar' : 'Visualizar'}}"
+  subtitle="Indentificador #{{ subject?.id }}"
+></app-page-header>
+
+<nz-card class="form-card" [nzLoading]="loading">
+  <app-subject-form *ngIf="subject != null" [subject]="subject"></app-subject-form>
+</nz-card>

@@ -6,7 +6,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>com.sistema.ged</groupId>
     <artifactId>sistemaged</artifactId>
-    <version>0.0.0.1</version>
+    <version>1.0.4.2</version>
 
     <properties>
         <checkstyle-maven-plugin.version>3.1.1</checkstyle-maven-plugin.version>
@@ -33,13 +33,6 @@
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
-<!--            <dependency>-->
-<!--                <groupId>${quarkus.platform.group-id}</groupId>-->
-<!--                <artifactId>quarkus-amazon-services-bom</artifactId>-->
-<!--                <version>${quarkus.platform.version}</version>-->
-<!--                <type>pom</type>-->
-<!--                <scope>import</scope>-->
-<!--            </dependency>-->
         </dependencies>
     </dependencyManagement>
 
@@ -176,7 +169,12 @@
             <artifactId>hibernate-types-52</artifactId>
             <version>2.10.1</version>
         </dependency>
-
+        <!-- https://mvnrepository.com/artifact/org.apache.commons/commons-compress -->
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-compress</artifactId>
+            <version>1.23.0</version>
+        </dependency>
         <!-- PDF TO XML -->
         <!-- Jasperreports -->
         <!-- http://mvnrepository.com/artifact/jasperreports/jasperreports -->
@@ -241,6 +239,14 @@
                         </goals>
                     </execution>
                 </executions>
+            </plugin>
+
+            <plugin>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>${compiler-plugin.version}</version>
+                <configuration>
+                    <forceJavacCompilerUse>true</forceJavacCompilerUse>
+                </configuration>
             </plugin>
 
             <plugin>

@@ -1,6 +1,8 @@
 package br.com.qualyvet.ged.document;
 
+import br.com.qualyvet.ged.document.file.clicked.DocumentFileClickedService;
 import br.com.qualyvet.ged.infra.util.PaginationDTO;
+import java.io.File;
 import java.util.List;
 import javax.enterprise.context.RequestScoped;
 import javax.inject.Inject;
@@ -16,7 +18,10 @@ import javax.ws.rs.Path;
 import javax.ws.rs.PathParam;
 import javax.ws.rs.Produces;
 import javax.ws.rs.core.MediaType;
+import javax.ws.rs.core.Response;
+import javax.ws.rs.core.Response.ResponseBuilder;
 import org.eclipse.microprofile.openapi.annotations.tags.Tag;
+import org.jboss.logging.Logger;
 
 @Tag(name = "Document")
 @Path("/document")
@@ -28,8 +33,13 @@ import org.eclipse.microprofile.openapi.annotations.tags.Tag;
 //Role.PRESTADOR_ROLE})
 public class DocumentResource {
 
+    private static final Logger LOG = Logger.getLogger(DocumentResource.class);
+
     @Inject
     DocumentService documentService;
+
+    @Inject
+    DocumentFileClickedService documentFileClickedService;
 
     @GET
     @Path("/{id}")
@@ -50,6 +60,13 @@ public class DocumentResource {
         return documentService.filterPagination(filters);
     }
 
+    @GET
+    @Path("/category")
+    public List<DocumentBasicDTO> listCategory(@BeanParam @Valid DocumentFilter filters) {
+        var documents = documentService.filterCategory(filters);
+        return DocumentBasicDTO.ofEntities(documents);
+    }
+    
     @POST
     public DocumentFullDTO create(@Valid DocumentParams params) {
         var document = documentService.create(params);
@@ -63,10 +80,32 @@ public class DocumentResource {
         return DocumentFullDTO.ofEntity(document);
     }
 
+    @PUT
+    @Path("/mass-update")
+    public void massUpdate(@Valid DocumentMassParams params) {
+        documentService.massUpdate(params);
+    }
+
     @DELETE
     @Path("/{id}")
     public void delete(@PathParam("id") long documentId) {
         documentService.delete(documentId);
+    }
+
+    @POST
+    @Path("click/file/{id}")
+    public void createClickFile(@PathParam("id") long documentFileId) {
+        documentFileClickedService.create(documentFileId);
+    }
+
+    @GET
+    @Path("/zip/{id}")
+    @Produces(MediaType.APPLICATION_OCTET_STREAM)
+    public Response downloadFile(@PathParam("id") Long id) {
+        File fileZiped = documentService.createZipFile(id);
+        ResponseBuilder response = Response.ok(fileZiped, MediaType.APPLICATION_OCTET_STREAM);
+        response.header("Content-Disposition", "attachment;filename=" + fileZiped.getName());
+        return response.build();
     }
 
 }

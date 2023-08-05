@@ -7,6 +7,7 @@ import br.com.qualyvet.ged.infra.jaxrs.upload.MultipartFormData;
 import br.com.qualyvet.ged.infra.storage.StorageService;
 import br.com.qualyvet.ged.user.User;
 import br.com.qualyvet.ged.user.UserRepository;
+import java.io.File;
 import java.util.List;
 import javax.enterprise.context.ApplicationScoped;
 import javax.inject.Inject;
@@ -32,9 +33,9 @@ public class SysFileService {
 
     public static final Integer I_1024 = 1024;
     public static final Integer I_150 = 150;
-    
-    public SysFile findByIdOrThrow(long companyId) {
-        return sysFileRepository.findByIdOptional(companyId)
+
+    public SysFile findByIdOrThrow(long sysFileId) {
+        return sysFileRepository.findByIdOptional(sysFileId)
             .orElseThrow(() -> new BusinessException("Arquivo não encontrado"));
     }
 
@@ -58,7 +59,7 @@ public class SysFileService {
 
         long fileSize = file.getBytes().length;
         long mbTotal = fileSize / (I_1024 * I_1024);
-        System.out.println(mbTotal);
+
         if (mbTotal > I_150) {
             throw new BusinessException("Atingiu o limite de 150mb em arquivos!");
         }
@@ -70,7 +71,7 @@ public class SysFileService {
         String nameSysFile = getNameSysFile(file, name);
         SysFile sysFile = new SysFile(nameSysFile,
             storageService.getFileExtension(file.getFileName()),
-            fileSize, fileNameKey, userLogged);
+            (int)fileSize, fileNameKey, userLogged);
 
         return sysFileRepository.persist(sysFile);
     }
@@ -88,7 +89,7 @@ public class SysFileService {
         sysFile.update(
             nameSysFile,
             storageService.getFileExtension(file.getFileName()),
-            fileSize,
+            (int)fileSize,
             fileNameKey,
             userLogged
         );
@@ -108,7 +109,16 @@ public class SysFileService {
     }
 
     public Long fetchTotalSizeOfFiles(List<Long> sysFilesId) {
-        return sysFileRepository.fetchTotalSizeOfFiles(sysFilesId);
+        Long sumSize = sysFileRepository.fetchTotalSizeOfFiles(sysFilesId);
+        return sumSize / (SysFileService.I_1024 * SysFileService.I_1024);
+
+    }
+
+    public File downloadFile(SysFile sysFile) {
+        File fileObjectKey = storageService.downloadFile(sysFile.getObjectKey());
+        File fileNamed = new File(sysFile.getName() + "." + sysFile.getType());
+        fileObjectKey.renameTo(fileNamed);
+        return fileNamed;
     }
 
 }

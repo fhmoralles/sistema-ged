@@ -5,7 +5,7 @@ import { PaginationFilter } from '../theme/crud-table/crud-table.component';
 import { DocumentBasicDTO } from '../document/document.service';
 
 export enum CategoryType {
-  DEFAULT = 'DEFAULT',
+  COLLECTION = 'COLLECTION',
   LIBRARY = 'LIBRARY'
 }
 
@@ -13,7 +13,8 @@ export interface CategoryDTO {
   id: number;
   name: string;
   type: CategoryType;
-  categoryHierarchyId: number;
+  order: number;
+  categoryHierarchy: CategoryDTO;
   children: CategoryDTO[];
   documents: DocumentBasicDTO[];
   directoryHierarchy: String;
@@ -22,6 +23,8 @@ export interface CategoryDTO {
 export interface CategorySelectTreeDTO {
   key: number;
   title: string;
+  order: number;
+  type: CategoryType;
   disabled: Boolean;
   children: CategorySelectTreeDTO[];
   documents: DocumentBasicDTO[];
@@ -30,6 +33,7 @@ export interface CategorySelectTreeDTO {
 export interface CategoryParams {
   name: string;
   type: CategoryType;
+  order: number;
   categoryHierarchyId: number;
 }
 
@@ -53,6 +57,22 @@ export class CategoryService {
     return this.apiService.get<CategoryDTO[]>('category/first/level', filters);
   }
 
+  public listLibraryFirstLevel(filters: CategoryFilter = {}): Observable<CategoryDTO[]> {
+    return this.apiService.get<CategoryDTO[]>('category/library/first/level', filters);
+  }
+
+  public listLibraryChildren(categoryId: number, filters: CategoryFilter = {}): Observable<CategoryDTO[]> {
+    return this.apiService.get<CategoryDTO[]>(`category/library/children/${categoryId}`, filters);
+  }
+
+  public listCollectionFirstLevel(clientId: number): Observable<CategoryDTO[]> {
+    return this.apiService.get<CategoryDTO[]>(`category/collection/first/level/${clientId}`);
+  }
+
+  public listCollectionChildren(categoryId: number): Observable<CategoryDTO[]> {
+    return this.apiService.get<CategoryDTO[]>(`category/collection/children/${categoryId}`);
+  }
+
   public listSelectTree(filters: CategoryFilter = {}): Observable<CategorySelectTreeDTO[]> {
     return this.apiService.get<CategorySelectTreeDTO[]>('category/select/tree', filters);
   }
@@ -71,6 +91,15 @@ export class CategoryService {
 
   public delete(categoryId: number) {
     return this.apiService.delete(`category/${categoryId}`);
+  }
+
+  public disableCategoriesWithChildren(categories: CategorySelectTreeDTO[]) {
+    categories.forEach(category => {
+      if (category?.children) {
+        category.disabled = true;
+        this.disableCategoriesWithChildren(category.children);
+      }
+    });
   }
 
 }

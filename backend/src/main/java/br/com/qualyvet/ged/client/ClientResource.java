@@ -41,14 +41,14 @@ public class ClientResource {
     }
 
     @GET
-    public List<ClientFullDTO> list(@BeanParam @Valid ClientFilter filters) {
+    public List<ClientBasicDTO> list(@BeanParam @Valid ClientFilter filters) {
         var clients = clientService.filter(filters);
-        return ClientFullDTO.ofEntities(clients);
+        return ClientBasicDTO.ofEntities(clients);
     }
 
     @GET
     @Path("/paginated")
-    public PaginationDTO<ClientFullDTO> listPagination(@BeanParam @Valid ClientFilter filters) {
+    public PaginationDTO<ClientBasicDTO> listPagination(@BeanParam @Valid ClientFilter filters) {
         return clientService.filterPagination(filters);
     }
 

@@ -42,6 +42,10 @@ public class UserService {
         return userRepository.filter(filters);
     }
 
+    public List<User> filterByClient(Long clientId) {
+        return userRepository.filterByClient(clientId);
+    }
+
     public PaginationDTO<UserBasicDTO> filterPagination(UserFilter filters) {
         return userRepository.filterPagination(filters);
     }
@@ -49,7 +53,6 @@ public class UserService {
     public User create(UserParams params) {
 
         User userLogged = findByIdOrThrow(this.user.getId());
-        System.out.println(userLogged.getId());
 
         User user = new User(
             params.getName(),
@@ -60,8 +63,8 @@ public class UserService {
             params.getActive()
         );
 
-        user = userRepository.persist(user);
         validateUniqueEmail(user, params.getEmail());
+        user = userRepository.persist(user);
         extractedUpdateReferences(params, user);
 
         return user;
@@ -92,8 +95,24 @@ public class UserService {
         return userRepository.persist(user);
     }
 
+    public User updateProfile(long userId, UserProfileParams params) {
+        User user = findByIdOrThrow(userId);
+
+        validateUniqueEmail(user, params.getEmail());
+
+        user.updateProfile(
+            params.getName(),
+            params.getEmail(),
+            params.getPassword(),
+            user
+        );
+
+        return userRepository.persist(user);
+    }
+
     private void extractedUpdateReferences(UserParams params, User user) {
 
+        userClientService.deleteByUser(user.getId());
         if (params.getClients() != null) {
             params.getClients().forEach(customerId -> userClientService.create(user.getId(), customerId));
         }

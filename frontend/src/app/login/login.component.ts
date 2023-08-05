@@ -19,7 +19,7 @@ export class LoginComponent extends OnDestroyMixin implements OnInit {
 
   showResetPassword = false;
   loading = false;
-  qa = false;
+  hom = false;
 
   passwordVisible = false;
   password?: string;
@@ -38,7 +38,7 @@ export class LoginComponent extends OnDestroyMixin implements OnInit {
 
   ngOnInit(): void {
 
-    this.qa = location.host.indexOf('qa.') >= 0;
+    this.hom = location.host.indexOf('hom.') >= 0;
 
     this.loginForm = this.fb.group({
       login: [null, [Validators.required, Validators.email]],

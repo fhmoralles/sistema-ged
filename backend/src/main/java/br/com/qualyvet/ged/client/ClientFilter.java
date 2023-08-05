@@ -12,4 +12,8 @@ public class ClientFilter extends PaginationFilter {
     @QueryParam("search")
     private String search;
 
+    private Long subjectId;
+    
+    public ClientFilter() {
+    }
 }

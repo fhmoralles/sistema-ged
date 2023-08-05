@@ -1,6 +1,6 @@
 <form nz-form nzLayout="vertical" [formGroup]="form">
   <div class="row">
-    <div class="col-md-12 col-lg-6">
+    <div class="col-md-8 col-lg-8">
       <nz-form-item>
         <nz-form-label>Nome</nz-form-label>
         <nz-form-control>
@@ -9,16 +9,26 @@
       </nz-form-item>
     </div>
 
-    <div class="col-md-12 col-lg-6">
+    <div class="col-md-2 col-lg-2">
       <nz-form-item>
         <nz-form-label>Tipo</nz-form-label>
         <nz-form-control>
-          <nz-select formControlName="type" (ngModelChange)="handleSelectTipo()" nzShowSearch [nzOptions]="types"
+          <nz-select formControlName="type" nzShowSearch [nzOptions]="types"
             (ngModelChange)="changingSelectType()">
           </nz-select>
         </nz-form-control>
       </nz-form-item>
     </div>
+
+    <div class="col-md-2 col-lg-2">
+      <nz-form-item>
+        <nz-form-label>Ordem</nz-form-label>
+        <nz-form-control>
+          <input type="number" nz-input formControlName="order" />
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+
   </div>
 
   <div class="row">
@@ -47,48 +57,27 @@
   <div *ngIf="!this.isCreating && category?.documents">
     <nz-divider nzText="Documentos"></nz-divider>
 
-    <app-crud-table [fields]="[
-    { label: '#', key: 'id' },
-    { label: 'Nome', key: 'name' },
-    { label: 'Categoria', key: 'category' },
-    { label: 'Cliente', key: 'client' },
-    { label: 'Criado Por', key: 'createdBy' },
-    { label: 'Atualizado Por', key: 'updatedBy' },
-    { label: 'Arquivos', template: openModalFiles }
-  ]" [items]="documents" [pageIndex]="pageIndexDocument" [pageTotal]="pageTotalDocument"
-      [formatItemFn]="formatItemFnDocument" (pageIndexChange)="pageIndexChangeDocument($event)"
-      (pageSizeChange)="pageSizeChangeDocument($event)" [loading]="loading" [showSearch]="false" [showDeleteBtn]="false"
-      [showEditBtn]="false" [showActions]="false" [showPagination]="false" [frontPagination]="false"
-      [filters]="filtersTemplate">
-      <ng-template #filtersTemplate>
-        <form nz-form nzLayout="vertical">
-          <div class="row">
-            <div class="col-12 col-xl-10">
-              <nz-form-item>
-                <nz-form-label>Nome / Categoria / Cliente / Usuário</nz-form-label>
-                <input nz-input type="text" [(ngModel)]="search" [ngModelOptions]="{ standalone: true }" />
-              </nz-form-item>
-            </div>
-
-            <div class="col-12 col-xl-2" style="margin-top: 30px;">
-              <nz-form-item>
-                <button nz-button nzType="primary" (click)="listDocuments()">
-                  Pesquisar
-                </button>
-              </nz-form-item>
-            </div>
-          </div>
-        </form>
-      </ng-template>
-
-      <ng-template #openModalFiles let-data>
-        <button type="button" nz-button (click)="openModalFilesDocument(data.id)" class="m-1"
-        z-tooltip nzTooltipTitle="Ver Arquivos">
-        <span nz-icon nzType="folder-view" nzTheme="outline"  style="font-size: 30px;" ></span>
-        </button>
-      </ng-template>
-
-    </app-crud-table>
+    <nz-table #table nzShowSizeChanger nzSize="small" [nzSimple]="true" [nzData]="documents" [nzLoading]="loading">
+      <thead>
+        <tr>
+          <th width="40%">Nome</th>
+          <th width="40%">Cliente</th>
+          <th width="20%">Arquivos</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let data of table.data">
+          <td>{{data.name}}</td>
+          <td>{{data.client?.socialName}}</td>
+          <td>
+            <button type="button" nz-button (click)="openModalFilesDocument(data.id)" class="m-1"
+              z-tooltip nzTooltipTitle="Ver Arquivos">
+              <span nz-icon nzType="folder-view" nzTheme="outline"  style="font-size: 30px;" ></span>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </nz-table>
   </div>
 
   <app-form-footer [loading]="loading" [objectId]="category?.id" className="User" (goBack)="handleGoBack()"
@@ -96,11 +85,10 @@
 </form>
 
 
-
 <nz-modal [(nzVisible)]="modalFilesDocument" [nzContent]="modalContent" nzTitle=""
   (nzOnCancel)="closeModalFilesDocument()" (nzOnOk)="closeModalFilesDocument()" nzWidth="70%">
   <ng-template #modalContent>
-    <app-grid-files [files]="documentSelect?.files"></app-grid-files>
+    <app-grid-files [document]="documentSelect"></app-grid-files>
   </ng-template>
 
 </nz-modal>

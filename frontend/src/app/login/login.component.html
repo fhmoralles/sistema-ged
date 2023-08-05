@@ -1,9 +1,11 @@
 <div class="app-login">
-  <div class="container" style="background-color: #152e4d">
+  <div class="container" style="background-color: #2f6535">
     <div class="row justify-content-center">
       <div class="col-12 col-md-7 col-lg-5 my-5">
         <div class="logo text-center mb-4">
-          <h1 class="text-white">Sistema GED</h1>
+          <!-- <h1 class="text-white">Qualyvet</h1> -->
+          <img src="assets/images/qualyvet_05.png">
+          <h2 *ngIf="hom" style="color: red;">HOMOLOGAÇÃO</h2>
         </div>
 
         <nz-card class="shadow">
@@ -37,6 +39,7 @@
               </nz-form-control>
             </nz-form-item>
 
+            <!--
             <nz-form-item>
               <nz-form-label nzFor="library">Biblioteca</nz-form-label>
               <nz-form-control>
@@ -54,6 +57,7 @@
                 </nz-input-group>
               </nz-form-control>
             </nz-form-item>
+            -->
 
             <ng-template #suffixTemplate>
               <i
@@ -136,7 +140,9 @@
         </nz-card>
 
         <div class="text-muted text-center mt-2">
-          <small>Version: 0.0.0.1</small>
+          <small style="color: #fff;">© 2023 Qualyvet Consultoria E Assessoria LTDA - Todos os direitos reservados.</small>
+          <br>
+          <small style="color: #fff;">Versão: 1.0.4.2</small>
         </div>
       </div>
     </div>

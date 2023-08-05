@@ -42,7 +42,9 @@ import { NzProgressModule } from 'ng-zorro-antd/progress';
 import { NzSwitchModule } from 'ng-zorro-antd/switch';
 import { NzAffixModule } from 'ng-zorro-antd/affix';
 import { NzCarouselModule } from 'ng-zorro-antd/carousel';
-
+import { NzCommentModule } from 'ng-zorro-antd/comment';
+import { NzListModule } from 'ng-zorro-antd/list';
+import { NzBadgeModule } from 'ng-zorro-antd/badge';
 
 // Others
 import { QuillConfig, QuillModule } from 'ngx-quill';
@@ -69,7 +71,14 @@ import { NgxSummernoteModule } from 'ngx-summernote';
 import { NzTreeViewModule } from 'ng-zorro-antd/tree-view';
 import { NzTreeSelectModule } from 'ng-zorro-antd/tree-select';
 import { GridFilesComponent } from './grid-files/grid-files.component';
-import { NzBadgeModule } from 'ng-zorro-antd/badge';
+import { DocumentCommentComponent } from '../document/document-comment/document-comment.component';
+import { PdfJsViewerModule } from 'ng2-pdfjs-viewer'; // <-- Import PdfJsViewerModule module
+import { PdfViewerModule } from 'ng2-pdf-viewer';
+import { VgCoreModule } from '@videogular/ngx-videogular/core';
+import { VgControlsModule } from '@videogular/ngx-videogular/controls';
+import { VgOverlayPlayModule } from '@videogular/ngx-videogular/overlay-play';
+import { VgBufferingModule } from '@videogular/ngx-videogular/buffering';
+import { SafeHtmlPipe } from '../shared/pipes/safe-html.pipe';
 
 const publicComponents = [
   DashboardLayoutComponent,
@@ -84,6 +93,8 @@ const publicComponents = [
   FileUploadComponent,
   ImageUploadComponent,
   GridFilesComponent,
+  DocumentCommentComponent,
+  SafeHtmlPipe
 ];
 
 const publicModules = [
@@ -130,7 +141,9 @@ const publicModules = [
   NgxSummernoteModule,
   NzTreeViewModule,
   NzTreeSelectModule,
-  NzBadgeModule
+  NzBadgeModule,
+  NzCommentModule,
+  NzListModule
 ];
 
 const ngZorroConfig: NzConfig = {
@@ -163,6 +176,12 @@ const quillConfig: QuillConfig = {
       provide: DateAdapter,
       useFactory: adapterFactory,
     }),
+    PdfJsViewerModule,
+    PdfViewerModule,
+    VgCoreModule,
+    VgControlsModule,
+    VgOverlayPlayModule,
+    VgBufferingModule    
   ],
   exports: [
     ...publicModules,
