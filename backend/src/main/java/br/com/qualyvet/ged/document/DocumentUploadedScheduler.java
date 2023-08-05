@@ -56,7 +56,6 @@ public class DocumentUploadedScheduler {
     void notifyUploaded() {
 
         List<DocumentFile> documentFilesForClients = documentFileService.filterUploadedAndNotNotifiedwithClient();
-        LOG.info("documentFilesForClients: " + documentFilesForClients.size());
         List<Client> clients = documentFilesForClients
                 .stream()
                 .filter(dfFilter -> !dfFilter.getDocument().getClient().getUsers().isEmpty())
@@ -68,20 +67,18 @@ public class DocumentUploadedScheduler {
         for (Client client : clients) {
             Boolean allNotified = true;
             List<Document> documentsClientList = documentFilesForClients.stream()
-                    .filter(dfFilter -> dfFilter.getDocument().getClient().equals(client))
+                    .filter(dfFilter -> dfFilter.getDocument().getClient().getId().equals(client.getId()))
                     .map(dfMap -> dfMap.getDocument())
                     .collect(Collectors.toSet())
                     .stream()
                     .collect(Collectors.toList());
-            
+
             List<User> usersClientList = client.getUsers().stream()
                     .filter(userMap -> userMap.getUser().getType() == UserType.CLIENT)
                     .map(userMap -> userMap.getUser())
                     .collect(Collectors.toList());
-            
-            for (User user : usersClientList) {
-                LOG.info("user.getId(): " + user.getId());
 
+            for (User user : usersClientList) {
                 List<DocumentEmailParams> documentEmailParamsList = new ArrayList<>();
                 for (Document document : documentsClientList) {
 
@@ -113,7 +110,6 @@ public class DocumentUploadedScheduler {
                 }
                 
                 if (!documentEmailParamsList.isEmpty()) {
-                    LOG.info("Notificando arquivos para o email: " + user.getEmail());
                     emailService.sendEmailWithSummaryOfAllFiles(
                             "Arquvivos novos", user.getEmail(), documentEmailParamsList);
                 }

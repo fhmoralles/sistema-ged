@@ -62,6 +62,8 @@ export class LibraryPageComponent extends CheckPermissoesPageComponent implement
       .subscribe(
         (categories) => {
           this.categories = categories;
+          console.log(categories?.length > 0 && (this.documents || [])?.length < 1);
+          console.log(!this.loading && categories?.length < 1 && (this.documents || []).length < 1);
           this.directoryCategories = [];
           this.loading = false;
         },

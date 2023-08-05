@@ -150,24 +150,17 @@ public class CategoryService {
     }
 
     private Boolean checkCategoryHasToken(Category category, String token) {
-        //return (category.getCategoriesChilds().size() == 0 && category.getName().contains(token))
-        System.out.println("checkHasToken -> " + category.getName());
 
         if (token != null && !token.equals(StringUtils.EMPTY)) {
-            System.out.println("-------------");
-            System.out.println("Token -> " + token);
             if (category.getCategoriesChilds().size() > 0) {
-                System.out.println("Tem filhos -> " + category.getName());
                 for (Category categoryChildren: category.getCategoriesChilds()) {
                     if (this.checkCategoryHasToken(categoryChildren, token)) {
                         return true;
                     }
                 }
 
-                System.out.println("Os filhos não Tem -> " + category.getName());
                 return category.getName().toLowerCase().contains(token.toLowerCase());
             } else {
-                System.out.println("Não Tem filhos -> " + category.getName());
                 return category.getName().toLowerCase().contains(token.toLowerCase());
             }
         }
@@ -177,17 +170,14 @@ public class CategoryService {
 
     private Boolean checkDocumentHasToken(Category category, String token) {
         
-        System.out.println("checkDocumentHasToken -> 1 -> " + category.getName());
         if (token != null && !token.equals(StringUtils.EMPTY)) {
             if (category.getCategoriesChilds().size() > 0) {
-                System.out.println("Tem filhos -> " + category.getName());
                 for (Category categoryChildren: category.getCategoriesChilds()) {
                     if (this.checkDocumentHasToken(categoryChildren, token)) {
                         return true;
                     }
                 }
             } else if (category.getDocuments().size() > 0) {
-                System.out.println("checkDocumentHasToken -> 2 -> " + category.getDocuments().size());
                 return category.getDocuments()
                     .stream()
                     .anyMatch(document -> 
