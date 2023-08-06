@@ -33,7 +33,7 @@ public class ReportAccessService {
         );
         
         System.out.println(filesClicked.size());
-        for(DocumentFileClicked documentFileClicked: filesClicked) {
+        for (DocumentFileClicked documentFileClicked: filesClicked) {
             
             DocumentFileNotified documentFileNotified = documentFileNotifiedRepository.filterByFileAndUser(
                     documentFileClicked.getDocumentFile().getId(),

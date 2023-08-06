@@ -5,11 +5,9 @@ import br.com.qualyvet.ged.client.Client;
 import br.com.qualyvet.ged.document.file.DocumentFile;
 import br.com.qualyvet.ged.infra.persistence.repository.BaseEntity;
 import br.com.qualyvet.ged.user.User;
-
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
