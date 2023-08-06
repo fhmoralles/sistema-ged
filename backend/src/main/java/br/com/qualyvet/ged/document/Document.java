@@ -5,9 +5,11 @@ import br.com.qualyvet.ged.client.Client;
 import br.com.qualyvet.ged.document.file.DocumentFile;
 import br.com.qualyvet.ged.infra.persistence.repository.BaseEntity;
 import br.com.qualyvet.ged.user.User;
+
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
@@ -20,12 +22,14 @@ import javax.persistence.OneToMany;
 import javax.persistence.Table;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
-import lombok.Data;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 @Entity
 @Table(name = "document")
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
 public class Document implements BaseEntity<Document>, Comparable<Document> {
 
