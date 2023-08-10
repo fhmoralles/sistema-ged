@@ -58,7 +58,6 @@ export class DashboardLayoutComponent implements OnInit {
 
   filterMenus() {
 
-    console.log('filter');
     const menusFiltered: any[] = [];
     for (const menu of this.menusView) {
 
@@ -82,6 +81,7 @@ export class DashboardLayoutComponent implements OnInit {
     }
     return menusFiltered;
   }
+
   get menusToView() {
     return this.menusView;
   }

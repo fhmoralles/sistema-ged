@@ -3,17 +3,14 @@ import { Observable } from 'rxjs';
 import { ApiService } from 'src/app/shared/services/api.service';
 
 export interface ReportAccessDTO {
-  id: number;
-  title: string;
+  client: number;
+  document: string;
   description: string;
-  image: string;
-  backgroundColor: string;
-  clients: number[];
-  subjects: number[];
-  createdBy: string;
+  fileName: string;
   createdAt: Date;
-  updatedBy: string;
-  updatedAt: Date;
+  user: string;
+  notifiedAt: Date;
+  accessedAt: Date;
 }
 
 export interface ReportAccessFilter {

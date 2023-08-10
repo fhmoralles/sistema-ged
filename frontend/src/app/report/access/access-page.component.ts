@@ -125,16 +125,25 @@ export class ReportAccessPageComponent extends CheckPermissoesPageComponent impl
       return;
     }
 
-    //const cols = [];
-    //const objectKeysSize = Object.keys(this.mappedExcelObject[0]).length;
+    const report: any[] = [];
+    for (const rAccess of this.accesses) {
 
-    //for (let i = 0; i < objectKeysSize; i++) {
-    //  cols.push({width: 20});
-    //}
+      report.push(
+        {
+          'Cliente': rAccess.client,
+          'Documento': rAccess.document,
+          'Arquivo': rAccess.fileName,
+          'Criado Em': rAccess.createdAt,
+          'Usuário': rAccess.user,
+          'Notificado Em': rAccess.notifiedAt,
+          'Acessado Em': rAccess.accessedAt
+        }
+      );
+
+    }
 
     const wb: XLSX.WorkBook = XLSX.utils.book_new();
-    const ws: XLSX.WorkSheet = XLSX.utils.json_to_sheet(this.accesses);
-    //ws['!cols'] = cols;
+    const ws: XLSX.WorkSheet = XLSX.utils.json_to_sheet(report);
 
     XLSX.utils.book_append_sheet(wb, ws, 'data');
     XLSX.writeFile(wb, 'file_accesses.xlsx');
