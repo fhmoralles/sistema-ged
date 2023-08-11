@@ -24,6 +24,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import org.apache.commons.lang3.StringUtils;
+
 @Entity
 @Table(name = "document")
 @Getter
@@ -118,4 +120,17 @@ public class Document implements BaseEntity<Document>, Comparable<Document> {
         return this.getName().compareTo(u.name);
     }
 
+    public String getFullPath() {
+        return getFullPath(this.category) + " / " + this.name;
+    }
+    
+    private String getFullPath(Category category) {
+        if (category.getCategoryHierarchy() != null) {
+            String hierarchyPath = getFullPath(category.getCategoryHierarchy());
+            return hierarchyPath + " / " + category.getName();
+        } else {
+            return category.getName();
+        }
+    }
+    
 }

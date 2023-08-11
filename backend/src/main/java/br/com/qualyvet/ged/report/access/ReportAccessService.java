@@ -39,9 +39,11 @@ public class ReportAccessService {
                     documentFileClicked.getDocumentFile().getId(),
                     documentFileClicked.getUser().getId());
             
+            
+            
             ReportAccessDTO dto = new ReportAccessDTO(
                 documentFileClicked.getDocumentFile().getDocument().getClient().getSocialName(),
-                documentFileClicked.getDocumentFile().getDocument().getName(),
+                documentFileClicked.getDocumentFile().getDocument().getFullPath(),
                 documentFileClicked.getDocumentFile().getFile().getName(),
                 documentFileClicked.getDocumentFile().getFile().getCreatedAt(),
                 documentFileClicked.getUser().getName(),

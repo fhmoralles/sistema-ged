@@ -12,6 +12,7 @@ import { Type } from 'src/app/user/user.service';
 import { format as formatDate } from 'date-fns';
 
 import * as XLSX from 'xlsx';
+import { formatIsoToBrDateTime } from 'src/app/shared/utils/date-utils';
 
 @Component({
   selector: 'app-access-page',
@@ -128,15 +129,18 @@ export class ReportAccessPageComponent extends CheckPermissoesPageComponent impl
     const report: any[] = [];
     for (const rAccess of this.accesses) {
 
+      const dateCreatedAtFormatted = rAccess.createdAt ? formatIsoToBrDateTime(rAccess.createdAt.toString()) : '';
+      const dateNotifiedAtFormatted = rAccess.notifiedAt ? formatIsoToBrDateTime(rAccess.notifiedAt.toString()) : '';
+      const dateAccessedAtFormatted = rAccess.accessedAt ? formatIsoToBrDateTime(rAccess.accessedAt.toString()) : '';
       report.push(
         {
           'Cliente': rAccess.client,
           'Documento': rAccess.document,
           'Arquivo': rAccess.fileName,
-          'Criado Em': rAccess.createdAt,
+          'Criado Em': dateCreatedAtFormatted,
           'Usuário': rAccess.user,
-          'Notificado Em': rAccess.notifiedAt,
-          'Acessado Em': rAccess.accessedAt
+          'Notificado Em': dateNotifiedAtFormatted,
+          'Acessado Em': dateAccessedAtFormatted
         }
       );
 
