@@ -6,7 +6,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>com.sistema.ged</groupId>
     <artifactId>sistemaged</artifactId>
-    <version>1.0.5</version>
+    <version>1.0.6</version>
 
     <properties>
         <checkstyle-maven-plugin.version>3.1.1</checkstyle-maven-plugin.version>

@@ -58,7 +58,7 @@ export function formatDateToBrFormat(date: Date) {
   return `${dayString}/${monthString}/${year}`;
 }
 
-export function formatIsoToBrFormat(dateStr: string)  {
+export function formatIsoToBrDateFormat(dateStr: string)  {
 
   if (!dateStr) {
     return undefined;
@@ -78,6 +78,20 @@ export function formatBrFormatToDate(dateStr: string): any {
 
   const parts = dateStr.split('/');
   return new Date(Number(parts[2]), Number(parts[1]) - 1, Number(parts[0]));
+}
+
+export function formatIsoToBrDateTime(dateStr: string): any {
+
+  if (!dateStr) {
+    return undefined;
+  }
+
+  console.log(dateStr);
+  const parts = dateStr.split('T');
+  const partsDate = parts[0].split('-');
+  const partsTime = parts[1].split('.');
+  //return new Date(Number(parts[2]), Number(parts[1]) - 1, Number(parts[0]));
+  return partsDate[2] + '/' + partsDate[1] + '/' + partsDate[0] + ' ' + partsTime[0];
 }
 
 export function removeDateOffset(data: Date) {

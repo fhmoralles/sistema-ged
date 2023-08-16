@@ -1,0 +1,123 @@
+<app-page-header
+  [title]="'Relatório de Acesso'"
+  [pretitle]="'Listagem'"
+>
+</app-page-header>
+
+<form nz-form nzLayout="vertical">
+  <div class="row">
+    <div class="col-4">
+      <nz-form-item>
+        <nz-form-label>Cliente:</nz-form-label>
+          <nz-form-control>
+            <nz-select 
+              style="width: 100%;"
+              nzShowSearch 
+              nzAllowClear 
+              [nzOptions]="clients" 
+              nzPlaceHolder="Selecione o cliente" 
+              [(ngModel)]="clientId"
+              [ngModelOptions]="{ standalone: true }"
+              ></nz-select>
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+
+    <div class="col-4">
+      <nz-form-item>
+        <nz-form-label>Categoria:</nz-form-label>
+        <nz-form-control>
+          <nz-tree-select 
+            [nzExpandedKeys]="'[]'"
+            [nzDefaultExpandAll]="false"
+            [nzVirtualHeight]="'300px'"
+            [nzNodes]="categories" 
+            [nzAllowClear]="false"
+            nzShowSearch
+            nzPlaceHolder="Selecione a categoria"
+            [(ngModel)]="categoryId"
+            [ngModelOptions]="{ standalone: true }"
+            ></nz-tree-select>
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+    <div class="col-2" style="margin-top: 30px;">
+      <nz-form-item style="padding: 0%;">
+        <button nz-button nzType="primary" (click)="list()">
+          Pesquisar
+        </button>
+      </nz-form-item>
+    </div>
+    <div class="col-2" style="margin-top: 30px;">
+      <nz-form-item style="padding: 0%;">
+        <button nz-button nzType="btn-secondary" (click)="resetFilter()">
+          Limpar Filtros
+        </button>
+      </nz-form-item>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-8">
+      <nz-form-item>
+        <nz-form-label>Período:</nz-form-label>
+        <nz-form-control>
+          <nz-range-picker 
+            [(ngModel)]="period"
+            [ngModelOptions]="{ standalone: true }"
+            nzFormat="dd/MM/yyyy" 
+            style="width: 100%"></nz-range-picker>
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+    <div class="col-4" style="margin-top: 30px;">
+      <nz-form-item>
+        <button nz-button nzType="default" (click)="handleExport()" *ngIf="accesses.length > 0">
+          Exportar
+        </button>
+      </nz-form-item>
+    </div>
+  </div>
+</form>
+
+<nz-table
+    #parentTable
+    nzSize="small"
+    nzShowSizeChanger
+    [nzData]="accesses"
+    [nzLoading]="loading"
+    [nzPageSizeOptions]="[10, 20, 50, 100]"
+>
+  <thead>
+  <tr>
+    <th style="width: 25%;"><span style="color: #000;">Cliente/Documento</span></th>
+    <!-- <th style="width: 20%;"><span style="color: #000;">Documento</span></th> -->
+    <th style="width: 20%;"><span style="color: #000;">Arquivo</span></th>
+    <!-- <th style="width: 20%;"><span style="color: #000;">Criado Em</span></th> -->
+    <th style="width: 20%;"><span style="color: #000;">Usuario</span></th>
+    <!-- <th style="width: 20%;"><span style="color: #000;">Notificado Em</span></th> -->
+    <th style="width: 20%;"><span style="color: #000;">Acesso Em</span></th>
+  </tr>
+  </thead>
+  <tbody>
+    <ng-template ngFor let-parentData [ngForOf]="parentTable.data">
+      <tr>
+        <td>
+          {{ parentData.client }}<br>
+          <small>Documento: {{ parentData.document }}</small>
+        </td>
+        <td>
+          {{ parentData.fileName }}<br>
+          <small>Criado em: {{ parentData.createdAt | brDateTime }}</small>
+        </td>
+        <td>
+          {{ parentData.user }}<br>
+          <small>Notificado em: {{ parentData.notifiedAt | brDateTime }}</small>
+        </td>
+        <td>
+          {{ parentData.accessedAt | brDateTime }}
+        </td>
+      </tr>
+    </ng-template>
+  </tbody>
+</nz-table>

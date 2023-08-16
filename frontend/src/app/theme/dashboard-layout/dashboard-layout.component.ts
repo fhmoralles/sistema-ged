@@ -19,6 +19,9 @@ export class DashboardLayoutComponent implements OnInit {
   menuCollection = { name: 'Acervo', link: '/collection', icon: 'book', children: null };
   menuSubject = { name: 'Assunto', link: '/subject', icon: 'book', children: null };
   menuNews = { name: 'Notícias', link: '/news', icon: 'book', children: null };
+  menuReport = { name: 'Relatorios', link: '', icon: 'form', children: [
+    { name: 'Acesso', link: '/report-access', icon: 'file-text', children: null }
+  ]};
 
   isCollapsed = false;
   isAdmin = false;
@@ -55,7 +58,6 @@ export class DashboardLayoutComponent implements OnInit {
 
   filterMenus() {
 
-    console.log('filter');
     const menusFiltered: any[] = [];
     for (const menu of this.menusView) {
 
@@ -79,6 +81,7 @@ export class DashboardLayoutComponent implements OnInit {
     }
     return menusFiltered;
   }
+
   get menusToView() {
     return this.menusView;
   }
@@ -94,7 +97,8 @@ export class DashboardLayoutComponent implements OnInit {
       this.menuLibrary,
       this.menuCollection,
       this.menuSubject,
-      this.menuNews
+      this.menuNews,
+      this.menuReport
     ];
   }
 
