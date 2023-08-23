@@ -129,7 +129,7 @@
   <nz-spin class="spinclass" *ngIf="getFileLoading()" nzSimple nzTip="Carregando..."></nz-spin>
   
   <div style=" width: 100%; display: flex; flex-flow: row wrap; margin-top: 20px;" *ngIf="!getFileLoading()"> 
-    <div style="width: 10%;" *ngFor="let file of fileList">
+    <div style="min-width: 50px; margin-left: 10px;" *ngFor="let file of fileList">
 
       <app-file-upload *ngIf="isImage(file.objectKey)" [initialImageUrl]="file.objectKey" [showUploadList]="false">
       </app-file-upload>

@@ -63,14 +63,14 @@
       style="background: #f0f2f5;" >
   <h3> Pastas </h3>
   <div nz-row [nzGutter]="6" >
-    <div nz-col [nzSpan]="6" *ngFor="let data of categories" (click)="openCategory(data)">
+    <div nz-col *ngFor="let data of categories" (click)="openCategory(data)">
       <nz-card [nzTitle]="data.title" class="grid-style" [ngStyle]="{ 'background-color': data.backgroundColor }">
         <div class="row" >
           <div class="col-12">
             <nz-badge [nzCount]="countDocuments(data?.documents)" [nzOffset]="[15, 5]"
               [nzStyle]="{ backgroundColor: '#52c41a' }">
-              <span nz-icon nzType="folder" nzTheme="outline" style="font-size: 25px; margin-right: 10px;"></span>
-              {{data.name}}
+              <span nz-icon nzType="folder" nzTheme="outline" style="font-size: 25px; margin-right: 10px; "></span>
+              <span style="word-break: break-all;">{{data.name}}</span>
             </nz-badge>
     
           </div>
@@ -115,15 +115,16 @@
   </div>
 
   <div *ngIf="documentSelect">
+    <form nz-form nzLayout="vertical">
     <div class="row">
-      <div class="col-6">
+      <div class="col-md-6 col-xl-6" style="margin-top: 30px;">
         <button nz-button nzType="primary" (click)="listDocuments()" 
         z-tooltip nzTooltipTitle="Ver Arquivos">
         <span nz-icon nzType="arrow-left" nzTheme="outline"></span>
           Voltar para Lista de Documentos
         </button>
       </div>
-      <div class="col-6" style="text-align: right;">
+      <div class="col-md-6 col-xl-6" style="margin-top: 30px; text-align: right;">
         <button 
         style="right: 0px"
         nz-button
@@ -134,7 +135,6 @@
         </button>
       </div>
     </div>
-
     <div class="row">
       <div class="col-12" >
         <h2><b> Documento - {{documentSelect?.name}}</b></h2>
@@ -147,6 +147,7 @@
       </div>
     </div>
 
+  </form>
     <app-grid-files *ngIf="!loadingZip" [document]="documentSelect"></app-grid-files>
     <app-document-comment [document]="documentSelect" *ngIf="documentSelect?.comments && !loadingZip"></app-document-comment>
 

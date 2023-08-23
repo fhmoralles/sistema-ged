@@ -3,13 +3,13 @@
 
 <form nz-form nzLayout="vertical">
   <div class="row">
-    <div class="col-6 col-xl-6">
+    <div class="col-md-6 col-xl-6">
       <nz-form-item>
         <nz-form-label>Nome</nz-form-label>
         <input nz-input type="text" [(ngModel)]="search" [ngModelOptions]="{ standalone: true }" />
       </nz-form-item>
     </div>
-    <div class="col-md-2 col-lg-2">
+    <div class="col-md-6 col-xl-2">
       <nz-form-item>
         <nz-form-label>Tipo</nz-form-label>
         <nz-form-control>
@@ -23,14 +23,14 @@
       </nz-form-item>
     </div>
 
-    <div class="col-12 col-xl-2" style="margin-top: 30px;">
+    <div class="col-6 col-xl-2" style="margin-top: 30px;">
       <nz-form-item>
         <button nz-button nzType="primary" (click)="list()">
           Pesquisar
         </button>
       </nz-form-item>
     </div>
-    <div class="col-12 col-xl-2" style="margin-top: 30px;">
+    <div class="col-6 col-xl-2" style="margin-top: 30px;">
       <nz-form-item>
         <button nz-button class="btn-secondary" (click)="create()">
           Novo

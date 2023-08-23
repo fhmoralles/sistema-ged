@@ -102,4 +102,7 @@ export class DashboardLayoutComponent implements OnInit {
     ];
   }
 
+  checkIfMobile() {
+    return window.outerWidth < 768;
+  }
 }

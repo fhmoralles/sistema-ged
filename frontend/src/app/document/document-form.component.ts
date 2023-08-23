@@ -161,8 +161,8 @@ export class DocumentFormComponent extends CheckPermissoesFormComponent implemen
       console.log("3")
       //this.message.warning('');
       this.loading = false;
-      this.message.warning('Necessário selecinoar um cliente!');
-      throw ('Necessário selecinoar um cliente!');
+      this.message.warning('Necessário selecionar um cliente!');
+      throw ('Necessário selecionar um cliente!');
     }
 
     if (this.isCreating) {

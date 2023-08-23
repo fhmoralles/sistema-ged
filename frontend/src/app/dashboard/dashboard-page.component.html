@@ -7,8 +7,8 @@
 <div style="background: #ECECEC;padding:30px;" >
   <nz-spin class="spinclass" *ngIf="loadingNews" nzSimple nzTip="Carregando..."></nz-spin>
   <div nz-row [nzGutter]="12" >
-    <div nz-col [nzSpan]="12" *ngFor="let data of news">
-      <nz-card [nzTitle]="data.title" [nzExtra]="extraTemplate" [ngStyle]="{ 'background-color': data.backgroundColor }">
+    <div nz-col *ngFor="let data of news">
+      <nz-card style="min-width: 250px; margin-top: 10px;" [nzTitle]="data.title" [nzExtra]="extraTemplate" [ngStyle]="{ 'background-color': data.backgroundColor }">
         <div class="row">
           <div class="col-12">
             <span [innerHTML]="data?.description | safeHtml"></span><br>
@@ -31,7 +31,7 @@
       <ng-template #extraTemplate>
         <button nz-button nzType="primary" (click)="markRead(data)" nzShape="round">
           <span nz-icon nzType="read" nzTheme="outline"></span>
-          Marcar como lido
+            <span *ngIf="!checkIfMobile()">Marcar como lido</span>
         </button>
       </ng-template>      
     </div>
