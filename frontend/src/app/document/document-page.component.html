@@ -91,7 +91,7 @@
 (nzOnOk)="saveMassChange()"
 (nzOnCancel)="this.modalMassChange = false"
 nzOkText="Salvar"
-nzWidth="55%">
+nzWidth="50%">
 <ng-template #modalContent>
   <form nz-form nzLayout="vertical" [formGroup]="formMassChange">
   <div class="row">
@@ -106,7 +106,7 @@ nzWidth="55%">
             nzPlaceHolder="Selecione o cliente"
             [(ngModel)]="clientSelect"
             [ngModelOptions]="{ standalone: true }"
-            (ngModelChange)="filterForClient()"
+            (ngModelChange)="addDocumentsByFilter()"
           ></nz-select>
         </nz-form-control>
       </nz-form-item>
@@ -127,7 +127,7 @@ nzWidth="55%">
               nzPlaceHolder="Selecione a categoria origem" 
               [(ngModel)]="categoryOriginSelect"
               [ngModelOptions]="{ standalone: true }"
-              (ngModelChange)="addDocumentsByCategoryOrigin()">
+              (ngModelChange)="addDocumentsByFilter()">
             
             </nz-tree-select>
           </nz-form-control>
