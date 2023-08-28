@@ -12,6 +12,7 @@ import { Type } from 'src/app/user/user.service';
 import { format as formatDate } from 'date-fns';
 
 import * as XLSX from 'xlsx';
+import { formatIsoToBrDateTime } from 'src/app/shared/utils/date-utils';
 
 @Component({
   selector: 'app-access-page',
@@ -125,16 +126,28 @@ export class ReportAccessPageComponent extends CheckPermissoesPageComponent impl
       return;
     }
 
-    //const cols = [];
-    //const objectKeysSize = Object.keys(this.mappedExcelObject[0]).length;
+    const report: any[] = [];
+    for (const rAccess of this.accesses) {
 
-    //for (let i = 0; i < objectKeysSize; i++) {
-    //  cols.push({width: 20});
-    //}
+      const dateCreatedAtFormatted = rAccess.createdAt ? formatIsoToBrDateTime(rAccess.createdAt.toString()) : '';
+      const dateNotifiedAtFormatted = rAccess.notifiedAt ? formatIsoToBrDateTime(rAccess.notifiedAt.toString()) : '';
+      const dateAccessedAtFormatted = rAccess.accessedAt ? formatIsoToBrDateTime(rAccess.accessedAt.toString()) : '';
+      report.push(
+        {
+          'Cliente': rAccess.client,
+          'Documento': rAccess.document,
+          'Arquivo': rAccess.fileName,
+          'Criado Em': dateCreatedAtFormatted,
+          'Usuário': rAccess.user,
+          'Notificado Em': dateNotifiedAtFormatted,
+          'Acessado Em': dateAccessedAtFormatted
+        }
+      );
+
+    }
 
     const wb: XLSX.WorkBook = XLSX.utils.book_new();
-    const ws: XLSX.WorkSheet = XLSX.utils.json_to_sheet(this.accesses);
-    //ws['!cols'] = cols;
+    const ws: XLSX.WorkSheet = XLSX.utils.json_to_sheet(report);
 
     XLSX.utils.book_append_sheet(wb, ws, 'data');
     XLSX.writeFile(wb, 'file_accesses.xlsx');

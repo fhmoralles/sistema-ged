@@ -5,11 +5,9 @@ import br.com.qualyvet.ged.client.Client;
 import br.com.qualyvet.ged.document.file.DocumentFile;
 import br.com.qualyvet.ged.infra.persistence.repository.BaseEntity;
 import br.com.qualyvet.ged.user.User;
-
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
@@ -120,4 +118,17 @@ public class Document implements BaseEntity<Document>, Comparable<Document> {
         return this.getName().compareTo(u.name);
     }
 
+    public String getFullPath() {
+        return getFullPath(this.category) + " / " + this.name;
+    }
+    
+    private String getFullPath(Category category) {
+        if (category.getCategoryHierarchy() != null) {
+            String hierarchyPath = getFullPath(category.getCategoryHierarchy());
+            return hierarchyPath + " / " + category.getName();
+        } else {
+            return category.getName();
+        }
+    }
+    
 }

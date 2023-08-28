@@ -38,7 +38,10 @@ public class DocumentFileClickedRepository extends CrudEntityRepository<Document
             .orderBy(DOCUMENT_FILE_CLICKED.id.desc())
             .fetch()
             .stream()
-            .filter(documentFileClicked -> this.applyFilter(documentFileClicked, categoryId, clientId, accessStart, accessEnd))
+            .filter(documentFileClicked -> 
+                this.applyFilter(documentFileClicked, 
+                        categoryId, clientId, 
+                        accessStart, accessEnd))
             .collect(Collectors.toList());
 
     }
