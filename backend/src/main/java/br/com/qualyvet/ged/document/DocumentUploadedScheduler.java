@@ -8,6 +8,7 @@ import br.com.qualyvet.ged.document.file.DocumentFile;
 import br.com.qualyvet.ged.document.file.DocumentFileService;
 import br.com.qualyvet.ged.document.file.notified.DocumentFileNotifiedService;
 import br.com.qualyvet.ged.infra.mail.EmailService;
+import br.com.qualyvet.ged.notification.NotificationType;
 import br.com.qualyvet.ged.user.User;
 import br.com.qualyvet.ged.user.UserService;
 import br.com.qualyvet.ged.user.UserType;
@@ -108,10 +109,11 @@ public class DocumentUploadedScheduler {
                     }
 
                 }
-                
+
                 if (!documentEmailParamsList.isEmpty()) {
                     emailService.sendEmailWithSummaryOfAllFiles(
-                            "Arquvivos novos", user.getEmail(), documentEmailParamsList);
+                            "Arquvivos novos", user,
+                        documentEmailParamsList, NotificationType.UPLOADED);
                 }
             }
 

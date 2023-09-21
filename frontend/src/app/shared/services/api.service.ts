@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
-import { Observable, throwError } from 'rxjs';
+import { BehaviorSubject, Observable, throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { environment } from 'src/environments/environment';
 
@@ -28,6 +28,8 @@ export interface ServiceError {
   providedIn: 'root'
 })
 export class ApiService {
+
+  notificationsUpdate = new BehaviorSubject<any[]>([]);
 
   constructor(private httpClient: HttpClient) {
   }
@@ -69,6 +71,13 @@ export class ApiService {
   }
 
   public get<T>(url: string, params = {}) {
+    this.notificationsUpdate.next([]);
+    return this.httpClient
+      .get<T>(`${environment.apiUrl}/${url}`, {params: this.createHttpParams(params)})
+      .pipe(catchError(error => this.handleError(error)));
+  }
+
+  public getNotifications<T>(url: string, params = {}) {
     return this.httpClient
       .get<T>(`${environment.apiUrl}/${url}`, {params: this.createHttpParams(params)})
       .pipe(catchError(error => this.handleError(error)));
