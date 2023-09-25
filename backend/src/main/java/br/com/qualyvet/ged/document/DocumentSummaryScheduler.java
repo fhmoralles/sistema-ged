@@ -9,6 +9,7 @@ import br.com.qualyvet.ged.document.file.DocumentFile;
 import br.com.qualyvet.ged.document.file.DocumentFileService;
 import br.com.qualyvet.ged.document.file.notified.DocumentFileNotifiedService;
 import br.com.qualyvet.ged.infra.mail.EmailService;
+import br.com.qualyvet.ged.notification.NotificationType;
 import br.com.qualyvet.ged.user.User;
 import br.com.qualyvet.ged.user.UserService;
 import br.com.qualyvet.ged.user.UserType;
@@ -60,7 +61,7 @@ public class DocumentSummaryScheduler {
                     .filter(userMap -> userMap.getUser().getType() == UserType.CLIENT)
                     .map(userMap -> userMap.getUser())
                     .collect(Collectors.toList());
-            
+
             List<Document> documentsList = documentService.filterByClient(client.getId());
             documentsList = documentsList
                     .stream()
@@ -97,7 +98,8 @@ public class DocumentSummaryScheduler {
                         public void run() {
                             // TODO Auto-generated method stub
                             emailService.sendEmailWithSummaryOfAllFiles(
-                                    "Arquivos não visualizados", user.getEmail(), documentEmailParamsList);
+                                    "Arquivos não visualizados", user, documentEmailParamsList,
+                                    NotificationType.SUMMARY);
                         }
                     });
                     

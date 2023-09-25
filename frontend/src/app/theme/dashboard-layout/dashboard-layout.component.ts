@@ -1,6 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { NzMessageService } from 'ng-zorro-antd/message';
+import { NzModalService } from 'ng-zorro-antd/modal';
 import { AuthService } from 'src/app/auth/auth.service';
+import { Notification, NotificationsService } from 'src/app/notification/notification.service';
+import { ApiService, ServiceError } from 'src/app/shared/services/api.service';
 
 @Component({
   selector: 'app-dashboard-layout',
@@ -19,9 +23,11 @@ export class DashboardLayoutComponent implements OnInit {
   menuCollection = { name: 'Acervo', link: '/collection', icon: 'book', children: null };
   menuSubject = { name: 'Assunto', link: '/subject', icon: 'book', children: null };
   menuNews = { name: 'Notícias', link: '/news', icon: 'book', children: null };
-  menuReport = { name: 'Relatorios', link: '', icon: 'form', children: [
-    { name: 'Acesso', link: '/report-access', icon: 'file-text', children: null }
-  ]};
+  menuReport = {
+    name: 'Relatorios', link: '', icon: 'form', children: [
+      { name: 'Acesso', link: '/report-access', icon: 'file-text', children: null }
+    ]
+  };
 
   isCollapsed = false;
   isAdmin = false;
@@ -30,9 +36,17 @@ export class DashboardLayoutComponent implements OnInit {
 
   menusView: any[] = [];
 
+  notifications: Notification[] = [];
+  quantityNotifications = 0;
+  isVisibleNotification = false;
+
   constructor(
     private authService: AuthService,
     private router: Router,
+    private apiService: ApiService,
+    private notificationService: NotificationsService,
+    private message: NzMessageService,
+    private modal: NzModalService
   ) { }
 
   ngOnInit(): void {
@@ -40,6 +54,10 @@ export class DashboardLayoutComponent implements OnInit {
     this.currentUser = this.authService.currentUser;
 
     this.menusView = this.filterMenus();
+
+    this.apiService.notificationsUpdate.subscribe(() => {
+      this.searchQuantityNotifications();
+    });
   }
 
   logout(): void {
@@ -104,5 +122,77 @@ export class DashboardLayoutComponent implements OnInit {
 
   checkIfMobile() {
     return window.outerWidth < 768;
+  }
+
+  searchQuantityNotifications() {
+    this.notificationService.list().subscribe(
+      (quantityNotifications) => {
+        this.quantityNotifications = quantityNotifications.length;
+      },
+      (error: ServiceError) => {
+        this.message.error(error.message);
+      }
+    );
+  }
+
+  listNotifications() {
+    this.notificationService.list().subscribe(
+      (notifications) => {
+        this.notifications = notifications;
+        this.quantityNotifications = notifications.length;
+      },
+      (error: ServiceError) => {
+        this.message.error(error.message);
+      }
+    );
+  }
+
+  openModalNotification() {
+    this.listNotifications();
+    this.isVisibleNotification = true;
+  }
+
+
+  closeModalNotification() {
+    this.isVisibleNotification = false;
+  }
+
+  confirmMarkAsReadNotification(idNotification: number) {
+    this.modal.confirm({
+      nzTitle: 'Marcar como lida',
+      nzContent: `
+        <strong>Atenção</strong>: Tem certeza que deseja marcar como lida?
+        <br>Essa ação resulta na remoção da notificação.`,
+      nzOnOk: () => this.markAsReadNotification(idNotification),
+      nzOkText: 'Confirmar',
+    });
+  }
+
+  markAsReadNotification(idNotification: number) {
+    this.notificationService.markAsReadNotification(idNotification).subscribe(
+      () => {
+        this.listNotifications();
+      },
+      (error: ServiceError) => {
+        this.message.error(error.message);
+      }
+    );
+  }
+
+  confirmMarkAsReadAllNotification() {
+    this.modal.confirm({
+      nzTitle: 'Marcar como lida',
+      nzContent: `
+        <strong>Atenção</strong>: Tem certeza que deseja marcar todas as notificações como lidas?
+        <br>Essa ação resultará na remoção de todas as notificações.`,
+      nzOnOk: () => this.markAsReadAllNotification(),
+      nzOkText: 'Confirmar',
+    });
+  }
+
+  markAsReadAllNotification() {
+    this.notifications.forEach(notification => {
+      this.markAsReadNotification(notification.id);
+    });
   }
 }

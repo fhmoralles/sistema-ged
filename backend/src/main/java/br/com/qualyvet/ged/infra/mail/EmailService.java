@@ -1,6 +1,10 @@
 package br.com.qualyvet.ged.infra.mail;
 
 import br.com.qualyvet.ged.document.DocumentEmailParams;
+import br.com.qualyvet.ged.notification.NotificationParams;
+import br.com.qualyvet.ged.notification.NotificationService;
+import br.com.qualyvet.ged.notification.NotificationType;
+import br.com.qualyvet.ged.user.User;
 import io.quarkus.mailer.Mail;
 import io.quarkus.mailer.Mailer;
 import java.util.List;
@@ -15,6 +19,9 @@ public class EmailService {
     
     @Inject
     EmailContentService emailContentService;
+
+    @Inject
+    NotificationService notificationService;
 
     @Inject
     Mailer mailer;
@@ -33,9 +40,13 @@ public class EmailService {
     }
 
     public void sendEmailWithSummaryOfAllFiles(
-            String title, String email, List<DocumentEmailParams> documentEmailParamsList) {
-        LOG.info("title: " + title + " -- email: " + email + " -- documentEmailParamsList: " + documentEmailParamsList);
+        String title, User user, List<DocumentEmailParams> documentEmailParamsList,
+        NotificationType notificationType) {
+        //LOG.info("title: " + title + " -- email: " + email 
+        //+ " -- documentEmailParamsList: " + documentEmailParamsList);
         String content = emailContentService.createEmailWithSummaryOfAllFiles(documentEmailParamsList);
-        this.sendEmail(email, title, content);
+
+        notificationService.create(new NotificationParams(title, content, notificationType,user.getId()));
+        this.sendEmail(user.getEmail(), title, content);
     }
 }
