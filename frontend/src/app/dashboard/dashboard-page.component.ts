@@ -100,4 +100,8 @@ export class DashboardPageComponent extends CheckPermissoesPageComponent impleme
         }
       );
   }
+
+  checkIfMobile() {
+    return window.outerWidth < 768;
+  }
 }

@@ -36,20 +36,45 @@
     </div>
   </div>
 
-  <div class="header" [ngClass]="{'mb-0': true}" *ngIf="isAdmin">
+  <div class="header" [ngClass]="{'mb-0': true}" > <!-- *ngIf="isAdmin" -->
     <div class="header-body" [ngClass]="{'pb-0': true, 'border-0': true}">
-      <div class="row align-items-end">
-        <div class="col-10">
+      <form nz-form nzLayout="vertical">
+        <nz-divider></nz-divider>
+        <div class="row">
+          <div class="col-12 col-xl-9">
+            <nz-form-item>
+              <nz-form-label>Pesquisar</nz-form-label>
+              <input
+                nz-input
+                type="text"
+                [(ngModel)]="categorySearch"
+                [ngModelOptions]="{ standalone: true }"
+              />
+            </nz-form-item>
+          </div>
+  
+          <div class="col-12 col-xl-3" style="margin-top: 30px">
+            <nz-form-item>
+              <button nz-button nzType="primary" (click)="pesquisar()" style="width: 100%;">
+                Pesquisar
+              </button>
+            </nz-form-item>
+          </div>
+        </div>
+      </form>
+    
+      <!-- <div class="row">
+        <div class="col-9">
           <nz-divider></nz-divider>
           Pesquisar:<br>
           <input type="text" minlength="0" maxlength="200" nz-input [(ngModel)]="categorySearch" />
         </div>
-        <div class="col-2">
+        <div class="col-3" style="margin-top: 70px; ">
           <button nz-button nzType="primary" (click)="pesquisar()" style="width: 100%;">
             Pesquisar
           </button>
         </div>
-      </div>
+      </div> -->
     </div>
     <nz-divider></nz-divider>
   </div>
@@ -57,14 +82,14 @@
   <div *ngIf="categories?.length > 0 && documents?.length < 1"  style="background: #f0f2f5;" >
     <h3> Pastas </h3>
     <div nz-row [nzGutter]="6" >
-      <div nz-col [nzSpan]="6" *ngFor="let data of categories" (click)="openCategory(data)">
+      <div nz-col *ngFor="let data of categories" (click)="openCategory(data)">
         <nz-card [nzTitle]="data.title" class="grid-style" [ngStyle]="{ 'background-color': data.backgroundColor }">
           <div class="row">
             <div class="col-12">
               <nz-badge [nzCount]="countDocuments(data?.documents)" [nzOffset]="[15, 5]"
                 [nzStyle]="{ backgroundColor: '#52c41a' }">
                 <span nz-icon nzType="folder" nzTheme="outline" style="font-size: 25px; margin-right: 10px;"></span>
-                {{data.name}}
+                <span style="word-break: break-all;">{{data.name}}</span>
               </nz-badge>
 
             </div>
@@ -102,7 +127,7 @@
         <tr *ngFor="let data of table.data">
           <td>{{data.name}}</td>
           <td>
-            <button nz-button nzType="primary" (click)="openDocument(data.id)" z-tooltip nzTooltipTitle="Ver Arquivos"
+            <button nz-button nzType="primary" (click)="openDocument(data.id)" nz-tooltip nzTooltipTitle="Ver Arquivos"
               style="width: 100%;">
               Visualizar
             </button>
@@ -113,25 +138,26 @@
   </div>
 
   <div *ngIf="documentSelect">
-    <div class="row">
-      <div class="col-6">
-        <button nz-button nzType="primary" (click)="listDocuments()" 
-        z-tooltip nzTooltipTitle="Ver Arquivos">
-        <span nz-icon nzType="arrow-left" nzTheme="outline"></span>
-          Voltar para Lista de Documentos
-        </button>
+    <form nz-form nzLayout="vertical">
+      <div class="row">
+        <div class="col-md-6 col-xl-6" style="margin-top: 30px;">
+          <button nz-button nzType="primary" (click)="listDocuments()" 
+          z-tooltip nzTooltipTitle="Ver Arquivos">
+          <span nz-icon nzType="arrow-left" nzTheme="outline"></span>
+            Voltar para Lista de Documentos
+          </button>
+        </div>
+        <div class="col-md-6 col-xl-6" style="margin-top: 30px; text-align: right;">
+          <button 
+          style="right: 0px"
+          nz-button
+          [nzLoading]="loadingZip"
+          (click)="downloadAll(documentSelect)">
+          <span nz-icon nzType="menu" nzTheme="outline"></span>
+            Compactar e Baixar
+          </button>
+        </div>
       </div>
-      <div class="col-6" style="text-align: right;">
-        <button 
-        style="right: 0px"
-        nz-button
-        [nzLoading]="loadingZip"
-        (click)="downloadAll(documentSelect)">
-        <span nz-icon nzType="menu" nzTheme="outline"></span>
-          Compactar e Baixar
-        </button>
-      </div>
-    </div>
 
     <div class="row">
       <div class="col-12" >
@@ -144,6 +170,7 @@
         <span *ngIf="documentSelect?.description" [innerHTML]="documentSelect?.description | safeHtml"></span>
       </div>
     </div>
+  </form>
 
     <app-grid-files *ngIf="!loadingZip" [document]="documentSelect"></app-grid-files>
 

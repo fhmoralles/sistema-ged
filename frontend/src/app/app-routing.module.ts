@@ -26,12 +26,15 @@ const routes: Routes = [
       { path: 'user', loadChildren: () => import('./user/user.module').then(m => m.UserModule) },
       { path: 'category', loadChildren: () => import('./category/category.module').then(m => m.CategoryModule) },
       { path: 'document', loadChildren: () => import('./document/document.module').then(m => m.DocumentModule) },
+      { path: 'document-client', loadChildren: () => import('./document/client-page/document-client.module').then(m => m.DocumentClientModule) },
       { path: 'library', loadChildren: () => import('./library/library.module').then(m => m.LibraryModule) },
       { path: 'collection', loadChildren: () => import('./collection/collection.module').then(m => m.CollectionModule) },
       { path: 'news', loadChildren: () => import('./news/news.module').then(m => m.NewsModule) },
       { path: 'subject', loadChildren: () => import('./subject/subject.module').then(m => m.SubjectModule) },
-      { path: 'user-config', loadChildren: () => import('./user-configuration/user-configuration.module')
-      .then(m => m.UserConfigurationModule) },
+      { path: 'user-config', loadChildren: () => import('./user-configuration/user-configuration.module')      
+        .then(m => m.UserConfigurationModule) },
+        { path: 'report-access', loadChildren: () => import('./report/access/access.module')
+        .then(m => m.ReportAccessModule) },
     ]
   },
   { path: '**', redirectTo: '' },

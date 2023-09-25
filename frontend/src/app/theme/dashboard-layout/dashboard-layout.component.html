@@ -5,17 +5,14 @@
     nzWidth="256px"
     nzBreakpoint="md"
     [(nzCollapsed)]="isCollapsed"
-    [nzTrigger]="null"
-  >
+
+    [nzTrigger]="checkIfMobile() ? '' : null"
+    [nzCollapsedWidth]="checkIfMobile() ? 0 : 64"
+    >
     <div class="menu-sidebar-children">
       <div class="sidebar-logo">
         <a class="text-center" routerLink="/">
           <img src="assets/images/qualyvet_05.png" *ngIf="!isCollapsed">
-          <!--<img src="assets/images/title-icon-180x180-removebg-preview.png" *ngIf="isCollapsed"> -->
-          <!--
-          <h2 *ngIf="!isCollapsed" class="text-white">MemorialMed Saúde</h2>
-          <h2 *ngIf="isCollapsed" class="text-white"></h2>
-          -->
         </a>
       </div>
 

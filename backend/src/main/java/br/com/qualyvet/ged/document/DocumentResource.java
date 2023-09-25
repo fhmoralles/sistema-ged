@@ -61,6 +61,13 @@ public class DocumentResource {
     }
 
     @GET
+    @Path("/paginated-client")
+    public PaginationDTO<DocumentBasicDTO> listPaginationByLoggedInUserClients(
+        @BeanParam @Valid DocumentFilter filters) {
+        return documentService.filterPaginationByLoggedInUserClients(filters);
+    }
+
+    @GET
     @Path("/category")
     public List<DocumentBasicDTO> listCategory(@BeanParam @Valid DocumentFilter filters) {
         var documents = documentService.filterCategory(filters);

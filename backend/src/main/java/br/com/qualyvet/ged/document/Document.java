@@ -20,12 +20,14 @@ import javax.persistence.OneToMany;
 import javax.persistence.Table;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
-import lombok.Data;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 @Entity
 @Table(name = "document")
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
 public class Document implements BaseEntity<Document>, Comparable<Document> {
 
@@ -116,4 +118,17 @@ public class Document implements BaseEntity<Document>, Comparable<Document> {
         return this.getName().compareTo(u.name);
     }
 
+    public String getFullPath() {
+        return getFullPath(this.category) + " / " + this.name;
+    }
+    
+    private String getFullPath(Category category) {
+        if (category.getCategoryHierarchy() != null) {
+            String hierarchyPath = getFullPath(category.getCategoryHierarchy());
+            return hierarchyPath + " / " + category.getName();
+        } else {
+            return category.getName();
+        }
+    }
+    
 }

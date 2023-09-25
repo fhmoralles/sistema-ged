@@ -117,9 +117,14 @@ export class AuthService {
     const menuName = link.replace('/', '');
 
     if (this.currentUser?.type === 'ADMIN') {
+
+      if (menuName.includes('document-client')) {
+        return false;
+      }
+
       return true;
     } else if (this.currentUser?.type === 'CLIENT') {
-      let menusClient: string[] = ['dashboard', 'collection', 'library'];
+      let menusClient: string[] = ['dashboard', 'document-client','collection', 'library'];
      
       if (menusClient.includes(menuName)) {
         return true;
@@ -128,7 +133,7 @@ export class AuthService {
       return false;
     } else if (this.currentUser?.type === 'TECHNICAL') {
       let menusTechinical: string[] = ['dashboard', 'document', 
-      'library', 'collection', 'news'];
+      'library', 'collection', 'news', 'report-access'];
      
       if (menusTechinical.includes(menuName)) {
         return true;
@@ -139,6 +144,5 @@ export class AuthService {
 
     return false;
   }
-  
 
 }

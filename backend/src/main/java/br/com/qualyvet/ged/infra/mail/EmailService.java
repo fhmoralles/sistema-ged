@@ -6,10 +6,13 @@ import io.quarkus.mailer.Mailer;
 import java.util.List;
 import javax.enterprise.context.ApplicationScoped;
 import javax.inject.Inject;
+import org.jboss.logging.Logger;
 
 @ApplicationScoped
 public class EmailService {
 
+    private static final Logger LOG = Logger.getLogger(EmailService.class);
+    
     @Inject
     EmailContentService emailContentService;
 
@@ -31,6 +34,7 @@ public class EmailService {
 
     public void sendEmailWithSummaryOfAllFiles(
             String title, String email, List<DocumentEmailParams> documentEmailParamsList) {
+        LOG.info("title: " + title + " -- email: " + email + " -- documentEmailParamsList: " + documentEmailParamsList);
         String content = emailContentService.createEmailWithSummaryOfAllFiles(documentEmailParamsList);
         this.sendEmail(email, title, content);
     }

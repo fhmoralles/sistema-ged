@@ -199,26 +199,48 @@ export class DocumentPageComponent extends CheckPermissoesPageComponent implemen
       );
   }
 
-  filterForClient() {
-    if (this.clientSelect) {
-      this.documentsSelect = this.documentsMass
-        .filter(document => document.client?.id == this.clientSelect)
-        .map(d => ({ label: d.name, value: d.id }));
-    } else {
-      this.documentsSelect = this.documentsMass
-        .map(d => ({ label: d.name, value: d.id }));
-    }
-  }
+  // filterForClient() {
+  //   if (this.clientSelect) {
+  //     this.documentsSelect = this.documentsMass
+  //       .filter(document => document.client?.id == this.clientSelect)
+  //       .map(d => ({ label: d.name, value: d.id }));
+  //   } else {
+  //     this.documentsSelect = this.documentsMass
+  //       .map(d => ({ label: d.name, value: d.id }));
+  //   }
+  // }
 
-  addDocumentsByCategoryOrigin() {
+  // addDocumentsByCategoryOrigin() {
+  //     this.formMassChange.controls.documentsId.setValue(
+  //       this.documentsMass
+  //         .filter(document => (this.categoryOriginSelect.includes(document.category?.id)))
+  //         .map(d => (d.id))
+  //     );
+
+  //     this.documentsSelect = this.documentsMass
+  //       .filter(document => this.categoryOriginSelect.includes(document.category?.id) )
+  //       .map(d => ({ label: d.name, value: d.id }));
+  // }
+
+  addDocumentsByFilter() {
+    if (this.clientSelect || this.categoryOriginSelect.length > 0) {
       this.formMassChange.controls.documentsId.setValue(
         this.documentsMass
-          .filter(document => (this.categoryOriginSelect.includes(document.category?.id)))
+          .filter(document => (
+            (this.categoryOriginSelect.length > 0 ? this.categoryOriginSelect.includes(document.category?.id) : true)
+            && (this.clientSelect && document.client?.id !== null ?
+              document.client?.id == this.clientSelect : true)))
           .map(d => (d.id))
       );
+    } else {
+      this.formMassChange.controls.documentsId.setValue([]);
+    }
 
-      this.documentsSelect = this.documentsMass
-        .filter(document => this.categoryOriginSelect.includes(document.category?.id) )
-        .map(d => ({ label: d.name, value: d.id }));
+    this.documentsSelect = this.documentsMass
+      .filter(document => (
+        (this.categoryOriginSelect.length > 0 ? this.categoryOriginSelect.includes(document.category?.id) : true)
+        && (this.clientSelect && document.client?.id !== null ?
+          document.client?.id == this.clientSelect : true)))
+      .map(d => ({ label: d.name, value: d.id }));
   }
 }

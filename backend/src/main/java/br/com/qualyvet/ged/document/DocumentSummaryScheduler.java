@@ -91,8 +91,16 @@ public class DocumentSummaryScheduler {
 
                 if (!documentEmailParamsList.isEmpty()) {
                     LOG.info("Notificando arquivos não visualizados para o email: " + user.getEmail());
-                    emailService.sendEmailWithSummaryOfAllFiles(
-                            "Arquivos não visualizados", user.getEmail(), documentEmailParamsList);
+                    new Thread(new Runnable() {
+                        
+                        @Override
+                        public void run() {
+                            // TODO Auto-generated method stub
+                            emailService.sendEmailWithSummaryOfAllFiles(
+                                    "Arquivos não visualizados", user.getEmail(), documentEmailParamsList);
+                        }
+                    });
+                    
                 }
             }
         }

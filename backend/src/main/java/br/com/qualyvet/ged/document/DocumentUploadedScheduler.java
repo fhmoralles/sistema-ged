@@ -110,8 +110,16 @@ public class DocumentUploadedScheduler {
                 }
                 
                 if (!documentEmailParamsList.isEmpty()) {
-                    emailService.sendEmailWithSummaryOfAllFiles(
-                            "Arquvivos novos", user.getEmail(), documentEmailParamsList);
+                    
+                    new Thread(new Runnable() {
+                        
+                        @Override
+                        public void run() {
+                            // TODO Auto-generated method stub
+                            emailService.sendEmailWithSummaryOfAllFiles(
+                                    "Arquvivos novos", user.getEmail(), documentEmailParamsList);
+                        }
+                    }).run();;
                 }
             }
 

@@ -1,0 +1,79 @@
+<app-page-header [title]="'Documentos'" [pretitle]="'Listagem'">
+</app-page-header>
+
+<app-crud-table *ngIf="!documentSelect" [fields]="[
+    { label: '#', key: 'id' },
+    { label: 'Nome', key: 'name' },
+    { label: 'Categoria', template: category },
+    { label: 'Arquivos', template: viewFiles }
+  ]" [items]="documents" [pageIndex]="pageIndex" [pageTotal]="pageTotal" (list)="list()"
+  (pageIndexChange)="pageIndexChange($event)" (pageSizeChange)="pageSizeChange($event)" [loading]="loading"
+  [showSearch]="false" [showDeleteBtn]="false" [showEditBtn]="false" [showActions]="false" [showPagination]="false"
+  [frontPagination]="false" [filters]="filtersTemplate">
+  <ng-template #filtersTemplate>
+    <form nz-form nzLayout="vertical">
+      <div class="row">
+        <div class="col-12 col-xl-9">
+          <nz-form-item>
+            <nz-form-label>Nome / Arquivos</nz-form-label>
+            <input nz-input type="text" [(ngModel)]="search" [ngModelOptions]="{ standalone: true }" />
+          </nz-form-item>
+        </div>
+
+        <div class="col-12 col-xl-3" style="margin-top: 30px;">
+          <nz-form-item>
+            <button nz-button nzType="primary" (click)="listFilter()">
+              Pesquisar
+            </button>
+          </nz-form-item>
+        </div>
+      </div>
+    </form>
+  </ng-template>
+
+  <ng-template #category let-data>
+    {{data?.category?.directoryHierarchy}}
+  </ng-template>
+
+  <ng-template #viewFiles let-data>
+    <button nz-button class="m-1 btn-secondary"
+       (click)="openDocument(data.id)" nz-tooltip nzTooltipTitle="Ver Arquivos">
+      <i nz-icon nzType="folder-view" style="font-size: 25px;"></i>
+    </button>
+  </ng-template>
+</app-crud-table>
+
+<div *ngIf="documentSelect">
+  <div class="row">
+    <div class="col-6">
+      <button nz-button nzType="primary" (click)="list()" style="width: 100px;">
+        <span nz-icon nzType="arrow-left" nzTheme="outline"></span>
+        Voltar
+      </button>
+    </div>
+    <div class="col-6" style="text-align: right;">
+      <button style="right: 0px" nz-button [nzLoading]="loadingZip" (click)="downloadAll(documentSelect)">
+        <span nz-icon nzType="menu" nzTheme="outline"></span>
+        Compactar e Baixar
+      </button>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-12">
+      <h2><b> Documento - {{documentSelect?.name}}</b></h2>
+    </div>
+  </div>
+
+  <div class="row" style="margin-bottom: 10px;">
+    <div class="col-12">
+      <span *ngIf="documentSelect?.description" [innerHTML]="documentSelect?.description | safeHtml"></span>
+    </div>
+  </div>
+
+  <app-grid-files *ngIf="!loadingZip" [document]="documentSelect"></app-grid-files>
+
+  <app-document-comment [document]="documentSelect"
+    *ngIf="documentSelect?.comments && !loadingZip"></app-document-comment>
+
+</div>

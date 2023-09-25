@@ -17,6 +17,7 @@ import java.io.File;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 import javax.enterprise.context.ApplicationScoped;
 import javax.inject.Inject;
 import javax.transaction.Transactional;
@@ -65,6 +66,12 @@ public class DocumentService {
     
     public PaginationDTO<DocumentBasicDTO> filterPagination(DocumentFilter filters) {
         return documentRepository.filterPagination(filters);
+    }
+
+    public PaginationDTO<DocumentBasicDTO> filterPaginationByLoggedInUserClients(DocumentFilter filters) {
+        filters.setClientsId(user.getClients().stream().map(c -> c.getClient().getId())
+            .collect(Collectors.toList()));
+        return documentRepository.filterPaginationByLoggedInUserClients(filters);
     }
 
     public List<Document> filterByClient(Long clientId) {
