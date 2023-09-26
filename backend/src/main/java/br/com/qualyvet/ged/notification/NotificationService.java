@@ -8,6 +8,7 @@ import java.util.List;
 import javax.enterprise.context.ApplicationScoped;
 import javax.inject.Inject;
 import javax.transaction.Transactional;
+import javax.transaction.Transactional.TxType;
 
 @ApplicationScoped
 @Transactional
@@ -47,6 +48,11 @@ public class NotificationService {
         return notification;
     }
 
+    @Transactional(value = TxType.REQUIRES_NEW)
+    public void createFromScheduler(NotificationParams params) {
+        this.create(params);
+    }
+    
     public Notification persist(Notification notification) {
         return notificationRepository.persist(notification);
     }

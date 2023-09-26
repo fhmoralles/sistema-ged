@@ -10,6 +10,8 @@ import io.quarkus.mailer.Mailer;
 import java.util.List;
 import javax.enterprise.context.ApplicationScoped;
 import javax.inject.Inject;
+import javax.transaction.Transactional;
+import javax.transaction.Transactional.TxType;
 import org.jboss.logging.Logger;
 
 @ApplicationScoped
@@ -39,6 +41,7 @@ public class EmailService {
         }
     }
 
+    @Transactional(value = TxType.REQUIRES_NEW)
     public void sendEmailWithSummaryOfAllFiles(
         String title, User user, List<DocumentEmailParams> documentEmailParamsList,
         NotificationType notificationType) {
@@ -46,7 +49,7 @@ public class EmailService {
         //+ " -- documentEmailParamsList: " + documentEmailParamsList);
         String content = emailContentService.createEmailWithSummaryOfAllFiles(documentEmailParamsList);
 
-        notificationService.create(new NotificationParams(title, content, notificationType,user.getId()));
+        notificationService.createFromScheduler(new NotificationParams(title, content, notificationType,user.getId()));
         this.sendEmail(user.getEmail(), title, content);
     }
 }

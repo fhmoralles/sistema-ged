@@ -9,6 +9,7 @@ import br.com.qualyvet.ged.document.file.DocumentFile;
 import br.com.qualyvet.ged.document.file.DocumentFileService;
 import br.com.qualyvet.ged.document.file.notified.DocumentFileNotifiedService;
 import br.com.qualyvet.ged.infra.mail.EmailService;
+import br.com.qualyvet.ged.notification.NotificationService;
 import br.com.qualyvet.ged.notification.NotificationType;
 import br.com.qualyvet.ged.user.User;
 import br.com.qualyvet.ged.user.UserService;
@@ -53,6 +54,9 @@ public class DocumentSummaryScheduler {
     @Inject
     EmailService emailService;
 
+    @Inject
+    NotificationService notificationService;
+    
     @Scheduled(cron = "{cron.expr.summary}")
     void notifySummary() {
         List<Client> clients = clientService.filter(new ClientFilter());
