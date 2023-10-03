@@ -77,23 +77,9 @@ public class DocumentFile implements BaseEntity<DocumentFile>, Comparable<Docume
     }
 
     @Override
-    public int hashCode() {
-        return Objects.hash(id);
+    public String toString() {
+        return "DocumentFile [id=" + id + "]";
     }
 
-    @Override
-    public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null) {
-            return false;
-        }
-        if (getClass() != obj.getClass()) {
-            return false;
-        }
-        DocumentFile other = (DocumentFile) obj;
-        return Objects.equals(id, other.id);
-    }
 
 }

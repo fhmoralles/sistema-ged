@@ -37,7 +37,11 @@ public class EmailService {
 
     private void sendEmail(String email, String title, String content) {
         if (email != null) {
-            mailer.send(Mail.withHtml(email, title, content));
+            try {
+                mailer.send(Mail.withHtml(email, title, content));
+            } catch (Exception e) {
+                LOG.error(e.getMessage());
+            }
         }
     }
 
