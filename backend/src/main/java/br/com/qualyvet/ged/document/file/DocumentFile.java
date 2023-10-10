@@ -7,7 +7,6 @@ import br.com.qualyvet.ged.infra.persistence.repository.BaseEntity;
 import br.com.qualyvet.ged.sysfile.SysFile;
 import java.time.LocalDateTime;
 import java.util.HashSet;
-import java.util.Objects;
 import java.util.Set;
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
@@ -80,6 +79,5 @@ public class DocumentFile implements BaseEntity<DocumentFile>, Comparable<Docume
     public String toString() {
         return "DocumentFile [id=" + id + "]";
     }
-
 
 }

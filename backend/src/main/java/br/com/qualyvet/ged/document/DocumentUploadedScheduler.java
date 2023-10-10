@@ -7,7 +7,10 @@ import br.com.qualyvet.ged.client.ClientService;
 import br.com.qualyvet.ged.document.file.DocumentFile;
 import br.com.qualyvet.ged.document.file.DocumentFileService;
 import br.com.qualyvet.ged.document.file.notified.DocumentFileNotifiedService;
+import br.com.qualyvet.ged.infra.mail.EmailContentService;
 import br.com.qualyvet.ged.infra.mail.EmailService;
+import br.com.qualyvet.ged.notification.NotificationParams;
+import br.com.qualyvet.ged.notification.NotificationService;
 import br.com.qualyvet.ged.notification.NotificationType;
 import br.com.qualyvet.ged.user.User;
 import br.com.qualyvet.ged.user.UserService;
@@ -52,7 +55,13 @@ public class DocumentUploadedScheduler {
 
     @Inject
     EmailService emailService;
+    
+    @Inject
+    EmailContentService emailContentService;
 
+    @Inject
+    NotificationService notificationService;
+    
     @Scheduled(cron = "{cron.expr.uploaded}")
     void notifyUploaded() {
 
@@ -111,17 +120,29 @@ public class DocumentUploadedScheduler {
                 }
 
                 if (!documentEmailParamsList.isEmpty()) {
-                    
+
                     new Thread(new Runnable() {
                         
                         @Override
                         public void run() {
                             // TODO Auto-generated method stub
                             emailService.sendEmailWithSummaryOfAllFiles(
-                                    "Arquvivos novos", user, documentEmailParamsList,
-                                    NotificationType.UPLOADED);
+                                    "Arquvivos novos", user, documentEmailParamsList);
                         }
-                    }).run();;
+                    }).start();
+
+                    new Thread(new Runnable() {
+                        
+                        @Override
+                        public void run() {
+                            // TODO Auto-generated method stub
+                            String content = emailContentService
+                                    .createEmailWithSummaryOfAllFiles(documentEmailParamsList);
+                            notificationService.createFromScheduler(
+                                    new NotificationParams(
+                                            "Arquvivos novos", content, NotificationType.UPLOADED,user.getId()));
+                        }
+                    }).start();
                 }
             }
 
