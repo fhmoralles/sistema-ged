@@ -18,14 +18,13 @@
     <button *ngIf="clone" type="button" nz-button class="btn-copy" (click)="buttonCloneEmit.emit()">
       Clonar
     </button>
-      <button *ngIf="!disabledSave" type="button" nz-button class="btn-submit-continue" (click)="emitSubmitContinue(true)">
-        Salvar e continuar
+      <button *ngIf="saveContinue" type="button" nz-button class="btn-submit-continue" (click)="emitSubmitContinue()">
+        Salvar e Continuar
       </button>
-      <button *ngIf="disabledSave" [disabled]="disabledSave" type="button" nz-button (click)="emitSubmitContinue(true)">
-        Salvar e continuar
+      <button *ngIf="saveNew" type="button" nz-button (click)="emitSubmitContinue()">
+        Salvar e Novo
       </button>
-
-      <button [disabled]="disabledSave" nz-button nzType="primary" type="button" [nzLoading]="loading" (click)="emitSubmitContinue(false)">
+      <button *ngIf="!disabledSave" nz-button nzType="primary" type="button" [nzLoading]="loading" (click)="emitSubmit()">
         Salvar
       </button>
   </div>

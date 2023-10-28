@@ -11,6 +11,7 @@ import { isFormInvalid } from '../shared/utils/form-utils';
 import { ServiceError } from '../shared/services/api.service';
 import { AddressService } from '../address/address.service';
 import { SubjectService } from '../subject/subject.service';
+import { DocumentFullDTO, DocumentService } from '../document/document.service';
 
 @Component({
   selector: 'app-client-form',
@@ -28,6 +29,9 @@ export class ClientFormComponent extends CheckPermissoesFormComponent implements
 
   subjects: any[] = [];
 
+  modalDocument = false;
+  documents: any[] = [];
+
   constructor(
     private clientService: ClientService,
     private fb: FormBuilder,
@@ -36,7 +40,8 @@ export class ClientFormComponent extends CheckPermissoesFormComponent implements
     protected location: Location,
     message: NzMessageService,
     private addressService: AddressService,
-    private subjectService: SubjectService
+    private subjectService: SubjectService,
+    private documentService: DocumentService
   ) {
     super(message);
   }
@@ -189,5 +194,31 @@ export class ClientFormComponent extends CheckPermissoesFormComponent implements
     this.form.controls.image.setValue(file);
    // this.beforeUpload(file, 1);
   }
+
+  openModalDocument() {
+    this.modalDocument = true;
+  }
+
+  closeModalDocument() {
+    this.modalDocument = false;
+  }
+
+  searchDocuments() {
+
+    this.documentService.listClient(this.client?.id || -1)
+      .pipe(untilComponentDestroyed(this))
+      .subscribe(
+        (documents) => {
+          this.documents = documents;
+        },
+        () => {
+
+        }
+      );
+  }
+
+  deleteFn = (document: DocumentFullDTO) => this.documentService.delete(document.id);
+
+  formatItemFn = (document: DocumentFullDTO) => `Documento ${document.name}`;
 
 }

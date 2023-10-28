@@ -1,211 +1,292 @@
 <form nz-form nzLayout="vertical" [formGroup]="form">
-  <div class="row">
-    <div class="col-md-12 col-lg-10">
+
+  <nz-tabset nzSize="small">
+    <nz-tab nzTitle="Dados">
+
+      <div class="row">
+        <div class="col-md-12 col-lg-10">
+          <div class="row">
+            <div class="col-md-12 col-lg-12">
+              <nz-form-item>
+                <nz-form-label>Razão Social:</nz-form-label>
+                <nz-form-control>
+                  <input type="text" minlength="1" maxlength="255" nz-input formControlName="socialName" />
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-12 col-lg-4">
+              <nz-form-item>
+                <nz-form-label>Tipo:</nz-form-label>
+                <nz-select nzAllowClear formControlName="clientType">
+                  <nz-option nzLabel="FISICA" nzValue="FISICA"> </nz-option>
+                  <nz-option nzLabel="JURIDICA" nzValue="JURIDICA"> </nz-option>
+                </nz-select>
+              </nz-form-item>
+            </div>
+            <div class="col-md-12 col-lg-8">
+              <nz-form-item *ngIf="this.form.value.clientType === 'FISICA'">
+                <nz-form-label>CPF:</nz-form-label>
+                <nz-form-control>
+                  <app-cpf-input formControlName="cnpjCpf"></app-cpf-input>
+                </nz-form-control>
+              </nz-form-item>
+              <nz-form-item *ngIf="this.form.value.clientType === 'JURIDICA'">
+                <nz-form-label>CNPJ:</nz-form-label>
+                <nz-form-control>
+                  <app-cnpj-input formControlName="cnpjCpf"></app-cnpj-input>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-12 col-lg-2">
+          <div class="row">
+            <div class="col-md-12 col-lg-12">
+              <nz-form-label>Imagem</nz-form-label>
+              <nz-form-control>
+                <app-image-upload
+                  #imageUploadCompProfile
+                  (fileChange)="fileImageChange($event)"
+                  [initialImageUrl]="this.client?.image"
+                >
+                </app-image-upload>
+              </nz-form-control>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div class="row">
         <div class="col-md-12 col-lg-12">
           <nz-form-item>
-            <nz-form-label>Razão Social:</nz-form-label>
+            <nz-form-label>Fantasia:</nz-form-label>
             <nz-form-control>
-              <input type="text" minlength="1" maxlength="255" nz-input formControlName="socialName" />
+              <input type="text" minlength="1" maxlength="255" nz-input formControlName="tradeName" />
             </nz-form-control>
           </nz-form-item>
         </div>
       </div>
+    
+      <div class="row">
+        <div class="col-md-12 col-lg-12">
+          <nz-form-item>
+            <nz-form-label>Nome e N° do Serviço de Inspeção:</nz-form-label>
+            <nz-form-control>
+              <input type="text" minlength="1" maxlength="255" nz-input formControlName="inspectionInfo" />
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+
+      <div class="row">
+        <div
+          class="col-md-12 col-lg-12">
+          <nz-form-item>
+            <nz-form-label>Assuntos de interesse</nz-form-label>
+            <nz-form-control>
+              <nz-select
+                nzMode="multiple"
+                nzShowSearch
+                nzAllowClear
+                [nzOptions]="subjects"
+                formControlName="subjects"
+              ></nz-select>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-2 col-lg-3">
+          <nz-form-item>
+            <nz-form-label>Situação</nz-form-label>
+            <nz-form-control>
+              <nz-radio-group formControlName="active" nzButtonStyle="solid">
+                <label nz-radio-button nzValue="true">Ativo</label>
+                <label nz-radio-button nzValue="false">Inativo</label>
+              </nz-radio-group>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+            
+    </nz-tab>
+    <nz-tab nzTitle="Endereço">
       <div class="row">
         <div class="col-md-12 col-lg-4">
           <nz-form-item>
-            <nz-form-label>Tipo:</nz-form-label>
-            <nz-select nzAllowClear formControlName="clientType">
-              <nz-option nzLabel="FISICA" nzValue="FISICA"> </nz-option>
-              <nz-option nzLabel="JURIDICA" nzValue="JURIDICA"> </nz-option>
-            </nz-select>
+            <nz-form-label>CEP:</nz-form-label>
+            <nz-form-control>
+              <input type="text" 
+              [mask]="cepMask" nz-input formControlName="cep" />
+            </nz-form-control>
           </nz-form-item>
         </div>
         <div class="col-md-12 col-lg-8">
-          <nz-form-item *ngIf="this.form.value.clientType === 'FISICA'">
-            <nz-form-label>CPF:</nz-form-label>
+          <nz-form-item>
+            <nz-form-label>Logradouro:</nz-form-label>
             <nz-form-control>
-              <app-cpf-input formControlName="cnpjCpf"></app-cpf-input>
-            </nz-form-control>
-          </nz-form-item>
-          <nz-form-item *ngIf="this.form.value.clientType === 'JURIDICA'">
-            <nz-form-label>CNPJ:</nz-form-label>
-            <nz-form-control>
-              <app-cnpj-input formControlName="cnpjCpf"></app-cnpj-input>
+              <input type="text" minlength="1" maxlength="255" nz-input formControlName="address" />
             </nz-form-control>
           </nz-form-item>
         </div>
       </div>
-    </div>
-    <div class="col-md-12 col-lg-2">
+    
+      <div class="row">
+        <div class="col-md-12 col-lg-4">
+          <nz-form-item>
+            <nz-form-label>Número:</nz-form-label>
+            <nz-form-control>
+              <input type="text" minlength="1" maxlength="20" nz-input formControlName="number" />
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div class="col-md-12 col-lg-8">
+          <nz-form-item>
+            <nz-form-label>Bairro:</nz-form-label>
+            <nz-form-control>
+              <input type="text" minlength="1" maxlength="255" nz-input formControlName="neighborhood" />
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+    
+      <div class="row">
+        <div class="col-md-12 col-lg-4">
+          <nz-form-item>
+            <nz-form-label>Cidade:</nz-form-label>
+            <nz-form-control>
+              <input type="text" minlength="1" maxlength="255" nz-input formControlName="city" />
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div class="col-md-12 col-lg-8">
+          <nz-form-item>
+            <nz-form-label>Estado:</nz-form-label>
+            <nz-form-control>
+              <nz-select
+              nzAllowClear
+              nzShowSearch
+              formControlName="state"
+              [nzOptions]="states"
+              class="uppercase"
+            >
+            </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+    
+      
       <div class="row">
         <div class="col-md-12 col-lg-12">
-          <nz-form-label>Imagem</nz-form-label>
-          <nz-form-control>
-            <app-image-upload
-              #imageUploadCompProfile
-              (fileChange)="fileImageChange($event)"
-              [initialImageUrl]="this.client?.image"
-            >
-            </app-image-upload>
-          </nz-form-control>
+          <nz-form-item>
+            <nz-form-label>Complemento:</nz-form-label>
+            <nz-form-control>
+              <input type="text" minlength="1" maxlength="255" nz-input formControlName="complement" />
+            </nz-form-control>
+          </nz-form-item>
         </div>
       </div>
-    </div>
-  </div>
+    
+      <div class="row">
+        <div class="col-md-12 col-lg-6">
+          <nz-form-item>
+            <nz-form-label>Telefone:</nz-form-label>
+            <nz-form-control>
+              <input type="text" [mask]="tellMask" nz-input formControlName="phone" />
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div class="col-md-12 col-lg-6">
+          <nz-form-item>
+            <nz-form-label>Celular:</nz-form-label>
+            <nz-form-control>
+              <input type="text" [mask]="cellMask" nz-input formControlName="cellphone" />
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+    </nz-tab>
 
-  <div class="row">
-    <div class="col-md-12 col-lg-12">
-      <nz-form-item>
-        <nz-form-label>Fantasia:</nz-form-label>
-        <nz-form-control>
-          <input type="text" minlength="1" maxlength="255" nz-input formControlName="tradeName" />
-        </nz-form-control>
-      </nz-form-item>
-    </div>
-  </div>
-
-  <div class="row">
-    <div class="col-md-12 col-lg-12">
-      <nz-form-item>
-        <nz-form-label>Nome e N° do Serviço de Inspeção:</nz-form-label>
-        <nz-form-control>
-          <input type="text" minlength="1" maxlength="255" nz-input formControlName="inspectionInfo" />
-        </nz-form-control>
-      </nz-form-item>
-    </div>
-  </div>
-
-  <div class="row">
-    <div
-      class="col-md-12 col-lg-12">
-      <nz-form-item>
-        <nz-form-label>Assuntos de interesse</nz-form-label>
-        <nz-form-control>
-          <nz-select
-            nzMode="multiple"
-            nzShowSearch
-            nzAllowClear
-            [nzOptions]="subjects"
-            formControlName="subjects"
-          ></nz-select>
-        </nz-form-control>
-      </nz-form-item>
-    </div>
-  </div>
-
-  <div class="row">
-    <div class="col-md-12 col-lg-4">
-      <nz-form-item>
-        <nz-form-label>CEP:</nz-form-label>
-        <nz-form-control>
-          <input type="text" 
-          [mask]="cepMask" nz-input formControlName="cep" />
-        </nz-form-control>
-      </nz-form-item>
-    </div>
-    <div class="col-md-12 col-lg-8">
-      <nz-form-item>
-        <nz-form-label>Logradouro:</nz-form-label>
-        <nz-form-control>
-          <input type="text" minlength="1" maxlength="255" nz-input formControlName="address" />
-        </nz-form-control>
-      </nz-form-item>
-    </div>
-  </div>
-
-  <div class="row">
-    <div class="col-md-12 col-lg-4">
-      <nz-form-item>
-        <nz-form-label>Número:</nz-form-label>
-        <nz-form-control>
-          <input type="text" minlength="1" maxlength="20" nz-input formControlName="number" />
-        </nz-form-control>
-      </nz-form-item>
-    </div>
-    <div class="col-md-12 col-lg-8">
-      <nz-form-item>
-        <nz-form-label>Bairro:</nz-form-label>
-        <nz-form-control>
-          <input type="text" minlength="1" maxlength="255" nz-input formControlName="neighborhood" />
-        </nz-form-control>
-      </nz-form-item>
-    </div>
-  </div>
-
-  <div class="row">
-    <div class="col-md-12 col-lg-4">
-      <nz-form-item>
-        <nz-form-label>Cidade:</nz-form-label>
-        <nz-form-control>
-          <input type="text" minlength="1" maxlength="255" nz-input formControlName="city" />
-        </nz-form-control>
-      </nz-form-item>
-    </div>
-    <div class="col-md-12 col-lg-8">
-      <nz-form-item>
-        <nz-form-label>Estado:</nz-form-label>
-        <nz-form-control>
-          <nz-select
-          nzAllowClear
-          nzShowSearch
-          formControlName="state"
-          [nzOptions]="states"
-          class="uppercase"
+    <nz-tab nzTitle="Documentos" (nzClick)="searchDocuments()">
+      <button
+        style="width: 100%;"
+        nz-button
+        class="btn-secondary"
+        nzSize="large"
+        nz-tooltip
+        nzTooltipTitle="Documentos"
+        (click)="openModalDocument()"
+      >
+        <i nz-icon nzType="file"></i>
+        Adicionar Documento
+      </button>
+      
+      <app-crud-table
+        [fields]="[
+          { label: '#', key: 'id' },
+          { label: 'Nome', key: 'name' },
+          { label: 'Categoria', template: category },
+          { label: 'Criado Por', key: 'createdBy' },
+          { label: 'Atualizado Por', key: 'updatedBy' }
+        ]"
+        [items]="documents"
+        [formatItemFn]="formatItemFn"
+        [deleteFn]="deleteFn"
+        [loading]="loading"
+        [showSearch]="false"
+        [showDeleteBtn]="true"
+        [showEditBtn]="false"
+        [showActions]="true"
+        [showPagination]="true"
+        [frontPagination]="true"      
+      >
+        <ng-template #category let-data>
+          {{data?.category?.name}}
+        </ng-template>
+      </app-crud-table>
+    
+      <!--
+      <nz-table
+        #parentTable
+        nzSize="small"
+        nzShowSizeChanger
+        [nzData]="documents"
+        [nzLoading]="loading"
+        [nzPageSizeOptions]="[10, 20, 50, 100]"
         >
-        </nz-select>
-        </nz-form-control>
-      </nz-form-item>
-    </div>
-  </div>
+        <thead>
+        <tr>
+          <th style="width: 25%;"><span style="color: #000;">#</span></th>
+          <th style="width: 25%;"><span style="color: #000;">Nome</span></th>
+        </tr>
+        </thead>
+        <tbody>
+          <ng-template ngFor let-parentData [ngForOf]="parentTable.data">
+            <tr>
+              <td>
+                {{ parentData.id }}
+              </td>
+            </tr>
+          </ng-template>
+        </tbody>
+      </nz-table>
+      -->
 
-  
-  <div class="row">
-    <div class="col-md-12 col-lg-12">
-      <nz-form-item>
-        <nz-form-label>Complemento:</nz-form-label>
-        <nz-form-control>
-          <input type="text" minlength="1" maxlength="255" nz-input formControlName="complement" />
-        </nz-form-control>
-      </nz-form-item>
-    </div>
-  </div>
-
-  <div class="row">
-    <div class="col-md-12 col-lg-6">
-      <nz-form-item>
-        <nz-form-label>Telefone:</nz-form-label>
-        <nz-form-control>
-          <input type="text" [mask]="tellMask" nz-input formControlName="phone" />
-        </nz-form-control>
-      </nz-form-item>
-    </div>
-    <div class="col-md-12 col-lg-6">
-      <nz-form-item>
-        <nz-form-label>Celular:</nz-form-label>
-        <nz-form-control>
-          <input type="text" [mask]="cellMask" nz-input formControlName="cellphone" />
-        </nz-form-control>
-      </nz-form-item>
-    </div>
-  </div>
-
-  <div class="row">
-    <div class="col-md-2 col-lg-3">
-      <nz-form-item>
-        <nz-form-label>Situação</nz-form-label>
-        <nz-form-control>
-          <nz-radio-group formControlName="active" nzButtonStyle="solid">
-            <label nz-radio-button nzValue="true">Ativo</label>
-            <label nz-radio-button nzValue="false">Inativo</label>
-          </nz-radio-group>
-        </nz-form-control>
-      </nz-form-item>
-    </div>
-  </div>
-
-
+    </nz-tab>
+  </nz-tabset>
 
   <app-form-footer [loading]="loading" [objectId]="client?.id" className="Client"
     (goBack)="handleGoBack()" (buttonSubmitEmit)="submit($event)"></app-form-footer>
 </form>
+
+<nz-modal [(nzVisible)]="modalDocument" [nzContent]="modalContent" nzTitle=""
+  (nzOnCancel)="closeModalDocument()" nzCancelText="Fechar" nzOkDisabled="true" nzWidth="70%">
+  <ng-template #modalContent>
+    <app-document-form [clientInput]="client"></app-document-form>
+  </ng-template>
+
+</nz-modal>
