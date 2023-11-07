@@ -95,6 +95,10 @@ export class DocumentService {
     return this.apiService.get<DocumentBasicDTO[]>('document', filters);
   }
 
+  public listClient(clientId: number): Observable<DocumentBasicDTO[]> {
+    return this.apiService.get<DocumentBasicDTO[]>(`document/client/${clientId}`);
+  }
+
   public listPagination(filters: DocumentFilter): Observable<PaginationDTO> {
     return this.apiService.get<PaginationDTO>('document/paginated', filters);
   }

@@ -29,7 +29,7 @@ import { NzSelectModule } from 'ng-zorro-antd/select';
 import { NzOutletModule } from 'ng-zorro-antd/core/outlet';
 import { NzDatePickerModule } from 'ng-zorro-antd/date-picker';
 import { NzTimePickerModule } from 'ng-zorro-antd/time-picker';
-import { NzTabsModule } from 'ng-zorro-antd/tabs';
+import { NzTabSetComponent, NzTabsModule } from 'ng-zorro-antd/tabs';
 import { NzPopoverModule } from 'ng-zorro-antd/popover';
 import { NzSpinModule } from 'ng-zorro-antd/spin';
 import { NzResultModule } from 'ng-zorro-antd/result';
@@ -79,6 +79,7 @@ import { VgControlsModule } from '@videogular/ngx-videogular/controls';
 import { VgOverlayPlayModule } from '@videogular/ngx-videogular/overlay-play';
 import { VgBufferingModule } from '@videogular/ngx-videogular/buffering';
 import { SafeHtmlPipe } from '../shared/pipes/safe-html.pipe';
+import { DocumentFormComponent } from '../document/document-form.component';
 
 const publicComponents = [
   DashboardLayoutComponent,
@@ -93,8 +94,9 @@ const publicComponents = [
   FileUploadComponent,
   ImageUploadComponent,
   GridFilesComponent,
+  SafeHtmlPipe,
   DocumentCommentComponent,
-  SafeHtmlPipe
+  DocumentFormComponent  
 ];
 
 const publicModules = [

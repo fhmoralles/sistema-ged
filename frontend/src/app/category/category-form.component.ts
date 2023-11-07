@@ -225,18 +225,6 @@ export class CategoryFormComponent extends CheckPermissoesFormComponent implemen
 
   formatItemFnDocument = (document: DocumentFullDTO) => `Documento ${document.name}`;
 
-  /*
-  pageIndexChangeDocument(pageIndex: number) {
-    this.pageIndexDocument = pageIndex;
-    this.listDocuments();
-  }
-
-  pageSizeChangeDocument(pageSize: number) {
-    this.pageSizeDocument = pageSize;
-    this.pageIndexChangeDocument(1);
-  }
-  */
-
   changeSelectBuildDirectoryHierarchy() {
     if (this.form.value.categoryHierarchyId) {
       this.loading = true;

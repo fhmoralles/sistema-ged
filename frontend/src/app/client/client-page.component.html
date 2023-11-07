@@ -10,7 +10,8 @@
     { label: 'Nome', template: name },
     { label: 'CNPJ/CPF', template: cnpjCpf },
     { label: 'Inspeção', key: 'inspectionInfo' },
-    { label: 'Situação', template: status }
+    { label: 'Situação', template: status },
+    { label: 'Documentos', template: docs }
   ]"
   [items]="clients"
   [pageIndex]="pageIndex"
@@ -74,7 +75,31 @@
   </ng-template>
 
   <ng-template #cnpjCpf let-data>
-    <span *ngIf="data.cnpjCpf.length === 14">{{data.cnpjCpf | cnpj}}</span>    
+    <span *ngIf="data.cnpjCpf.length === 14">{{data.cnpjCpf | cnpj}}</span> 
     <span *ngIf="data.cnpjCpf.length === 11">{{data.cnpjCpf | cpf}}</span>
   </ng-template>
+
+  <!-- (click)="emitView(data)" -->
+  <ng-template #docs let-data>
+    <button
+      nz-button
+      class="btn-secondary"
+      nzSize="small"
+      nz-tooltip
+      nzTooltipTitle="Documentos"
+      (click)="openModalDocument(data)"
+    >
+      <i nz-icon nzType="file"></i>
+      Adicionar Documento
+    </button>
+  </ng-template>
+
 </app-crud-table>
+
+<nz-modal [(nzVisible)]="modalDocument" [nzContent]="modalContent" nzTitle=""
+  (nzOnCancel)="closeModalDocument()" nzCancelText="Fechar" nzOkDisabled="true" nzWidth="70%">
+  <ng-template #modalContent>
+    <app-document-form [clientInput]="clientInput"></app-document-form>
+  </ng-template>
+
+</nz-modal>

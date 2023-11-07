@@ -14,6 +14,8 @@ export class FormFooterComponent implements OnInit {
 
   @Input() loading = false;
   @Input() disabledSave = false;
+  @Input() saveContinue = false;
+  @Input() saveNew = false;
   @Input() clone = false;
   @Input() objectId = -1;
   @Input() className: string;
@@ -44,7 +46,7 @@ export class FormFooterComponent implements OnInit {
       .pipe()
       .subscribe(
         (idDestiny) => {
-          if (idDestiny > -1) {
+          if (idDestiny.valueOf() > -1) {
             this.previousOrNext.emit(idDestiny);
             } else {
             this.message.error('Não há registros para edição');
@@ -56,8 +58,12 @@ export class FormFooterComponent implements OnInit {
       );
   }
 
-  emitSubmitContinue(submitContinue: Boolean) {
-    this.buttonSubmitEmit.emit(submitContinue);
+  emitSubmit() {
+    this.buttonSubmitEmit.emit(false);
+  }
+
+  emitSubmitContinue() {
+    this.buttonSubmitEmit.emit(true);
   }
 
 }

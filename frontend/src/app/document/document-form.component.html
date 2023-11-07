@@ -169,5 +169,7 @@
   </div>
 
   <app-form-footer [loading]="loading" [objectId]="document?.id" className="Document" (goBack)="handleGoBack()"
+    [saveNew]="this.clientInput != null"
+    [disabledSave]="this.clientInput != null"
     (previousOrNext)="handlePreviousOrNext($event)" (buttonSubmitEmit)="submit($event)"></app-form-footer>
 </form>
