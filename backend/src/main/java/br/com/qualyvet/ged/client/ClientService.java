@@ -48,7 +48,7 @@ public class ClientService {
             params.getSocialName(), params.getTradeName(), params.getClientType(), params.getCnpjCpf(),
             params.getInspectionInfo(), params.getCep(), params.getAddress(), params.getNumber(),
             params.getNeighborhood(), params.getCity(), params.getState(), params.getComplement(),
-            params.getPhone(), params.getCellphone(), params.getActive()
+            params.getPhone(), params.getCellphone(), params.getActive(), params.getDisallowDownload()
         );
 
         validateUniqueCpfCnpj(client, params.getCnpjCpf());
@@ -82,7 +82,7 @@ public class ClientService {
             params.getSocialName(), params.getTradeName(), params.getClientType(), params.getCnpjCpf(),
             params.getInspectionInfo(), params.getCep(), params.getAddress(), params.getNumber(),
             params.getNeighborhood(), params.getCity(), params.getState(), params.getComplement(),
-            params.getPhone(), params.getCellphone(), params.getActive()
+            params.getPhone(), params.getCellphone(), params.getActive(), params.getDisallowDownload()
         );
 
         if (params.getImageFile() != null) {

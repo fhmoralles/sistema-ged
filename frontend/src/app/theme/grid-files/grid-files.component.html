@@ -34,10 +34,6 @@
             <span nz-icon nzType="eye" nzTheme="outline"></span>
             Visualizar
           </span>
-          <!-- <span *ngIf="isDoc(documentfile.file.objectKey) || isExcel(documentfile.file.objectKey) || isFile(documentfile.file.objectKey)">
-            <span nz-icon nzType="download" nzTheme="outline"></span>
-            Baixar
-          </span> -->
           <span *ngIf="isPdf(documentfile.file.objectKey)">
             <span nz-icon nzType="eye" nzTheme="outline"></span>
             Abrir
@@ -50,6 +46,7 @@
         </button>
         <br>
         <button 
+          *ngIf="!disallowDownload"
           nz-button 
           class="btn-secondary" 
           nzSize="small" 
@@ -67,7 +64,7 @@
           style="margin-top: 10px;"
           (click)="documentHistory(documentfile.id)">
           <span nz-icon nzType="menu" nzTheme="outline"></span>
-          Leitura
+            Leitura
         </button>
       </div>
     </div>
@@ -79,18 +76,12 @@
   nzWidth="1024px"
   [nzVisible]="pdfPreview"
   [nzContent]="modalContentPdf"
+  [nzOkDisabled]="disallowDownload"
   [nzOkText]="'Baixar'"
   (nzOnCancel)="closePreview()"
   (nzOnOk)="downLoadPdf()">
 
   <ng-template #modalContentPdf>
-    <!-- <pdf-viewer
-      [src]="pdfSrc"
-      [render-text]="true"
-      [original-size]="true"
-      style="width: 100%; height: 600px">
-    </pdf-viewer> -->
-
     <pdf-viewer
     [src]="pdfSrc"
     [render-text]="true"

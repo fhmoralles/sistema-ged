@@ -88,6 +88,7 @@ export class ClientFormComponent extends CheckPermissoesFormComponent implements
       cellphone: [null],
       image: [null],
       active: ['true', [Validators.required]],
+      disallowDownload: ['false', [Validators.required]],
       subjects: [[]],
     });
   }
@@ -110,6 +111,7 @@ export class ClientFormComponent extends CheckPermissoesFormComponent implements
       cellphone: [this.client?.cellphone],
       image: [null],
       active: [this.client?.active ? 'true' : 'false', [Validators.required]],
+      disallowDownload: [this.client?.disallowDownload ? 'true' : 'false', [Validators.required]],
       subjects: [this.client?.subjects, []],
     });
   }
@@ -190,6 +192,7 @@ export class ClientFormComponent extends CheckPermissoesFormComponent implements
         }
       );
   }
+  
   fileImageChange(file: File | null) {
     this.form.controls.image.setValue(file);
    // this.beforeUpload(file, 1);

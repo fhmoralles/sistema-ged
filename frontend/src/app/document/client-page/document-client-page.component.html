@@ -52,7 +52,7 @@
       </button>
     </div>
     <div class="col-6" style="text-align: right;">
-      <button style="right: 0px" nz-button [nzLoading]="loadingZip" (click)="downloadAll(documentSelect)">
+      <button style="right: 0px" nz-button [nzLoading]="loadingZip" (click)="downloadAll(documentSelect)" *ngIf="!disallowDownload">
         <span nz-icon nzType="menu" nzTheme="outline"></span>
         Compactar e Baixar
       </button>

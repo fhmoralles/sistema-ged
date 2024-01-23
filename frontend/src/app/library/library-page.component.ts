@@ -213,4 +213,8 @@ export class LibraryPageComponent extends CheckPermissoesPageComponent implement
     return this.authService.isAdmin;
   }
 
+  get disallowDownload() {
+    return this.authService.currentUser?.disallowDownload;
+  }
+
 }

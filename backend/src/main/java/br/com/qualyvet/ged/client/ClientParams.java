@@ -29,6 +29,7 @@ public class ClientParams {
     private String cellphone;
     private String image;
     private Boolean active;
+    private Boolean disallowDownload;
 
     private List<Long> subjects = new ArrayList<>();
 

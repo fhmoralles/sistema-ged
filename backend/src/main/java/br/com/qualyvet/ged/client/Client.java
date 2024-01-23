@@ -5,7 +5,6 @@ import br.com.qualyvet.ged.infra.persistence.repository.BaseEntity;
 import br.com.qualyvet.ged.user.client.UserClient;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.EnumType;
@@ -88,6 +87,10 @@ public class Client implements BaseEntity<Client>, Comparable<Client> {
     @Column(name = "active", nullable = false)
     private Boolean active;
 
+    @NotNull
+    @Column(name = "disallow_download", nullable = false)
+    private Boolean disallowDownload;
+    
     @OneToMany(fetch = FetchType.LAZY)
     @JoinColumn(name = "client_id")
     private List<UserClient> users = new ArrayList<>();
@@ -99,7 +102,7 @@ public class Client implements BaseEntity<Client>, Comparable<Client> {
     public Client(String socialName, String tradeName, ClientType clientType, String cnpjCpf,
                   String inspectionInfo, String cep, String address, String number,
                   String neighborhood, String city, String state, String complement,
-                  String phone, String cellphone, Boolean active) {
+                  String phone, String cellphone, Boolean active, Boolean disallowDownload) {
         this.socialName = socialName;
         this.tradeName = tradeName;
         this.clientType = clientType;
@@ -115,12 +118,13 @@ public class Client implements BaseEntity<Client>, Comparable<Client> {
         this.phone = phone;
         this.cellphone = cellphone;
         this.active = active;
+        this.disallowDownload = disallowDownload;
     }
 
     public void update(String socialName, String tradeName, ClientType clientType, String cnpjCpf,
                        String inspectionInfo, String cep, String address, String number,
                        String neighborhood, String city, String state, String complement,
-                       String phone, String cellphone, Boolean active) {
+                       String phone, String cellphone, Boolean active, Boolean disallowDownload) {
         this.socialName = socialName;
         this.tradeName = tradeName;
         this.clientType = clientType;
@@ -136,31 +140,12 @@ public class Client implements BaseEntity<Client>, Comparable<Client> {
         this.phone = phone;
         this.cellphone = cellphone;
         this.active = active;
+        this.disallowDownload = disallowDownload;
     }
 
     @Override
     public int compareTo(Client o) {
         return this.id.compareTo(o.getId());
-    }
-
-    @Override
-    public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null) {
-            return false;
-        }
-        if (getClass() != obj.getClass()) {
-            return false;
-        }
-        Client other = (Client) obj;
-        return Objects.equals(id, other.id);
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(id);
     }
 
 }

@@ -10,6 +10,7 @@ export interface AuthenticatedUser {
   token: string;
   type: Type;
   name: string;
+  disallowDownload: boolean;
   clientsId?: number[];
 }
 

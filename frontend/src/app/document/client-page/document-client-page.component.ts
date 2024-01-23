@@ -173,4 +173,7 @@ export class DocumentClientPageComponent extends CheckPermissoesPageComponent im
       );
   }
 
+  get disallowDownload() {
+    return this.authService.currentUser?.disallowDownload;
+  }
 }

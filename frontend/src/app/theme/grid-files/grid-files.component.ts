@@ -305,4 +305,9 @@ export class GridFilesComponent implements OnInit {
       this.generateImageLink(this.document.files[x]);
     }
   }
+
+  get disallowDownload() {
+    return this.authService.currentUser?.disallowDownload;
+  }
+
 }
