@@ -78,8 +78,7 @@
   nzWidth="1024px"
   [nzVisible]="pdfPreview"
   [nzContent]="modalContentPdf"
-  [nzOkDisabled]="disallowDownload"
-  [nzOkText]="'Baixar'"
+  [nzOkText]="!disallowDownload ? 'Baixar' : 'Imprimir'"
   (nzOnCancel)="closePreview()"
   (nzOnOk)="downLoadPdf()">
 
