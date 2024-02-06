@@ -46,16 +46,16 @@
         </button>
         <br>
         <button 
-          *ngIf="!disallowDownload"
           nz-button 
           class="btn-secondary" 
           nzSize="small" 
           style="margin-top: 10px;"
           (click)="downLoadFile(documentfile)">
           <span nz-icon nzType="download" nzTheme="outline"></span>
-            Baixar
-          </button>
-          <br>
+            <span *ngIf="!disallowDownload">Baixar</span>
+            <span *ngIf="disallowDownload">Imprimir</span>
+        </button>
+        <br>
         <button 
           *ngIf="showHistory()"
           nz-button 
@@ -66,12 +66,14 @@
           <span nz-icon nzType="menu" nzTheme="outline"></span>
             Leitura
         </button>
+        <br>
       </div>
     </div>
   </div>
 </nz-spin>
 
 <!-- PDF -->
+<!-- [nzFooter]="modalFooter" -->
 <nz-modal
   nzWidth="1024px"
   [nzVisible]="pdfPreview"
@@ -82,14 +84,30 @@
   (nzOnOk)="downLoadPdf()">
 
   <ng-template #modalContentPdf>
-    <pdf-viewer
-    [src]="pdfSrc"
-    [render-text]="true"
-    [original-size]="false"
-    style="height: 600px; max-width: 100%;">
-  </pdf-viewer>
+    <div id="pdfviewer">
+'    <pdf-viewer
+      [src]="pdfSrc"
+      [render-text]="true"
+      [original-size]="false"
+      style="height: 600px; max-width: 100%;">
+    </pdf-viewer>'
+    </div>
   </ng-template>
-
+  <!--
+  <ng-template #modalFooter>
+    <button nz-button type="button" (click)="exportAsPDF()"
+      style="width: 100%; margin-bottom: 10px;">
+      <span nz-icon nzType="file-pdf" nzTheme="outline"></span>
+      Exportar para PDF
+    </button>
+    <button nz-button ngxPrint type="button" nz-tooltip="Exportar PDF" [useExistingCss]="true"
+      printSectionId="certificado" printTitle=""
+      style="width: 100%; margin-bottom: 10px;">
+      <span nz-icon nzType="file-pdf" nzTheme="outline"></span>
+      Exportar para PDF
+    </button>
+  </ng-template>
+  -->
 </nz-modal>
 <!-- PDF -->
 
