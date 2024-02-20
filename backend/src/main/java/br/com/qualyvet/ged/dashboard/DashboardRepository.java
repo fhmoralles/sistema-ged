@@ -34,7 +34,7 @@ public class DashboardRepository {
             connection = dataSource.getConnection();
             stmt = connection.createStatement();
             rs = stmt.executeQuery(
-                "select EXTRACT(month FROM ua.access_at) mes, " +
+                "select EXTRACT(month FROM ua.access_at) mes," +
                 "EXTRACT(year FROM ua.access_at) ano " +
                 "from public.user_access ua " + 
                 "group by EXTRACT(month FROM ua.access_at), EXTRACT(year FROM ua.access_at)"
