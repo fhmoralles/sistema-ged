@@ -107,6 +107,10 @@ export class AuthService {
     return this.currentUser?.type === Type.ADMIN;
   }
 
+  public get isClient(): boolean {
+    return this.currentUser?.type === Type.CLIENT;
+  }
+
   hasRoutePermission(link: string) {
     if (this.hasMenuPermission(link)) {
       return true;
