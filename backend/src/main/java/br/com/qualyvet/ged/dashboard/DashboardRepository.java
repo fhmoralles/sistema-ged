@@ -83,7 +83,7 @@ public class DashboardRepository {
                 "   on ua.user_id = u.id " +
                 "where " +
                 "ua.user_id is not null and " + 
-                "EXTRACT(month FROM ua.access_at) = " + month + " and " + 
+                ((month >= 0) ? "EXTRACT(month FROM ua.access_at) = " + month + " and " : " ") + 
                 "EXTRACT(year FROM ua.access_at) = " + year + " " + 
                 "group by EXTRACT(month FROM ua.access_at), EXTRACT(year FROM ua.access_at), ua.user_id, u.name"
             );
@@ -134,7 +134,7 @@ public class DashboardRepository {
                 "   on ua.client_id = c.id " +
                 "where " +
                 "ua.client_id is not null and " + 
-                "EXTRACT(month FROM ua.access_at) = " + month + " and " + 
+                ((month >= 0) ? "EXTRACT(month FROM ua.access_at) = " + month + " and " : " ") + 
                 "EXTRACT(year FROM ua.access_at) = " + year + " " + 
                 "group by EXTRACT(month FROM ua.access_at), EXTRACT(year FROM ua.access_at), ua.client_id, c.trade_name"
             );

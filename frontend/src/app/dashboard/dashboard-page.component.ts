@@ -157,7 +157,9 @@ export class DashboardPageComponent extends CheckPermissoesPageComponent impleme
               const existMonth = this.usersFilterMonth.filter(option => option.value === data[x].month);
               if (existMonth && existMonth.length === 0) {
                 this.usersFilterMonth.push({
-                  label: (data[x].month === 1 ? 'Janeiro' :
+                  label: (
+                        data[x].month === -1 ? 'Todos' :
+                        data[x].month === 1 ? 'Janeiro' :
                         data[x].month === 2 ? 'Fevereiro' :
                         data[x].month === 3 ? 'Março' :
                         data[x].month === 4 ? 'Abril' :
@@ -173,7 +175,7 @@ export class DashboardPageComponent extends CheckPermissoesPageComponent impleme
               }
 
               const existYear = this.usersFilterYear.filter(option => option.value === data[x].year);
-              if (existYear && existYear.length === 0) {
+              if (existYear && existYear.length === 0 && data[x].year >= 0) {
                 this.usersFilterYear.push({ label: data[x].year, value: data[x].year});
               }
 

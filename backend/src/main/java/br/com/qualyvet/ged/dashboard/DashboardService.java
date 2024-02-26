@@ -19,6 +19,9 @@ public class DashboardService {
 
     public List<ChartFilterDTO> getDataChatFilters() {
         List<ChartFilterDTO> dtos = dashboardRepository.getDataChatFilters();
+        
+        ChartFilterDTO dtoAll = new ChartFilterDTO(-1, -1);
+        dtos.add(dtoAll);
         Collections.sort(dtos);
         return dtos;
     }

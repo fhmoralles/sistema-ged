@@ -40,9 +40,6 @@
 
 <div style="background: #ECECEC;padding:30px;" *ngIf="!isClient()" >
   <div class="row">
-    <div class="col-lg-8 col-sm-12" style="text-align: center; font-size: 20px;">
-      Total Acessos/Mês
-    </div>
     <div class="col-lg-2 col-sm-12">
       <nz-select
         style="width: 100%;"
@@ -68,8 +65,22 @@
   </div>
   <div class="row">
     <div class="col-lg-12 col-12">
+      <div style="text-align: center; font-size: 20px;">
+        TOTAL DE ACESSO POR USUÁRIO
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-lg-12 col-12">
       <nz-spin nzSimple *ngIf="loadingUserMonthByYear"></nz-spin>
       <div #userMonthByYear style="width: 100%; height: 600px;"></div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-lg-12 col-12">
+      <div style="text-align: center; font-size: 20px;">
+        TOTAL DE ACESSO POR CLIENTE
+      </div>
     </div>
   </div>
   <div class="row">
