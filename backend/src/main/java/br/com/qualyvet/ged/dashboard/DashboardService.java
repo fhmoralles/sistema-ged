@@ -11,6 +11,8 @@ import javax.transaction.Transactional;
 @Transactional
 public class DashboardService {
 
+    private static Integer NUMBER_DEFAULT = -1;
+    
     @Inject
     DashboardRepository dashboardRepository;
     
@@ -20,7 +22,7 @@ public class DashboardService {
     public List<ChartFilterDTO> getDataChatFilters() {
         List<ChartFilterDTO> dtos = dashboardRepository.getDataChatFilters();
         
-        ChartFilterDTO dtoAll = new ChartFilterDTO(-1, -1);
+        ChartFilterDTO dtoAll = new ChartFilterDTO(NUMBER_DEFAULT, NUMBER_DEFAULT);
         dtos.add(dtoAll);
         Collections.sort(dtos);
         return dtos;
