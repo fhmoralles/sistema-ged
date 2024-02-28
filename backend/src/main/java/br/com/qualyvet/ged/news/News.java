@@ -60,7 +60,7 @@ public class News implements BaseEntity<News>, Comparable<News> {
 
     @Column(name = "background_color", nullable = false)
     private String backgroundColor;
-    
+
     @OneToMany(fetch = FetchType.LAZY)
     @JoinColumn(name = "news_id")
     private List<NewsClient> clients = new ArrayList<>();
@@ -72,7 +72,7 @@ public class News implements BaseEntity<News>, Comparable<News> {
     @OneToMany(fetch = FetchType.LAZY)
     @JoinColumn(name = "news_id")
     private List<NewsRead> reads = new ArrayList<>();
-    
+
     public News(String title, String description, String image, String backgroundColor, User createdBy) {
         this.title = title;
         this.description = description;

@@ -55,6 +55,13 @@ public class DocumentResource {
     }
 
     @GET
+    @Path("/client/{id}")
+    public List<DocumentBasicDTO> listClient(@PathParam("id") long clientId) {
+        var documents = documentService.filterByClient(clientId);
+        return DocumentBasicDTO.ofEntities(documents);
+    }
+    
+    @GET
     @Path("/paginated")
     public PaginationDTO<DocumentBasicDTO> listPagination(@BeanParam @Valid DocumentFilter filters) {
         return documentService.filterPagination(filters);

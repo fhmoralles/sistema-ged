@@ -1,11 +1,14 @@
 package br.com.qualyvet.ged.infra.mail;
 
 import br.com.qualyvet.ged.document.DocumentEmailParams;
+import br.com.qualyvet.ged.user.User;
 import io.quarkus.mailer.Mail;
 import io.quarkus.mailer.Mailer;
 import java.util.List;
 import javax.enterprise.context.ApplicationScoped;
 import javax.inject.Inject;
+import javax.transaction.Transactional;
+import javax.transaction.Transactional.TxType;
 import org.jboss.logging.Logger;
 
 @ApplicationScoped
@@ -32,10 +35,12 @@ public class EmailService {
         }
     }
 
+    @Transactional(value = TxType.REQUIRES_NEW)
     public void sendEmailWithSummaryOfAllFiles(
-            String title, String email, List<DocumentEmailParams> documentEmailParamsList) {
-        LOG.info("title: " + title + " -- email: " + email + " -- documentEmailParamsList: " + documentEmailParamsList);
+        String title, User user, List<DocumentEmailParams> documentEmailParamsList) {
+        //LOG.info("title: " + title + " -- email: " + email 
+        //+ " -- documentEmailParamsList: " + documentEmailParamsList);
         String content = emailContentService.createEmailWithSummaryOfAllFiles(documentEmailParamsList);
-        this.sendEmail(email, title, content);
+        this.sendEmail(user.getEmail(), title, content);
     }
 }

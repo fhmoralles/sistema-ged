@@ -72,7 +72,6 @@ export class NewsFormComponent extends CheckPermissoesFormComponent implements O
   }
 
   clearClients() {
-    console.log('clearClients');
     this.form.controls.clients.setValue(null);
   }
 

@@ -6,6 +6,8 @@ import { GetObjectCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import { s3Client } from 'src/environments/environment';
 
+import { jsPDF } from "jspdf";
+
 @Component({
   selector: 'app-grid-files',
   templateUrl: './grid-files.component.html',
@@ -165,11 +167,19 @@ export class GridFilesComponent implements OnInit {
           const blob = new Blob([response], { type: 'application/' + this.documentFilePdf.file.type });
           const url = window.URL.createObjectURL(blob);
 
-          Object.assign(document.createElement('a'), {
-            target: '_blank',
-            download: this.documentFilePdf.file.name + '.' + this.documentFilePdf.file.type,
-            href: url,
-          }).click();
+          if (this.disallowDownload) {
+            Object.assign(document.createElement('a'), {
+              target: '_blank',
+              href: url,
+              print: this.documentFilePdf.file.name + '.' + this.documentFilePdf.file.type,
+            }).click();
+          } else {
+            Object.assign(document.createElement('a'), {
+              target: '_blank',
+              download: this.documentFilePdf.file.name + '.' + this.documentFilePdf.file.type,
+              href: url,
+            }).click();
+          }
           this.loading = false;
         },
         (e) => {
@@ -305,4 +315,9 @@ export class GridFilesComponent implements OnInit {
       this.generateImageLink(this.document.files[x]);
     }
   }
+
+  get disallowDownload() {
+    return this.authService.currentUser?.disallowDownload;
+  }
+
 }

@@ -8,7 +8,11 @@ import br.com.qualyvet.ged.client.ClientService;
 import br.com.qualyvet.ged.document.file.DocumentFile;
 import br.com.qualyvet.ged.document.file.DocumentFileService;
 import br.com.qualyvet.ged.document.file.notified.DocumentFileNotifiedService;
+import br.com.qualyvet.ged.infra.mail.EmailContentService;
 import br.com.qualyvet.ged.infra.mail.EmailService;
+import br.com.qualyvet.ged.notification.NotificationParams;
+import br.com.qualyvet.ged.notification.NotificationService;
+import br.com.qualyvet.ged.notification.NotificationType;
 import br.com.qualyvet.ged.user.User;
 import br.com.qualyvet.ged.user.UserService;
 import br.com.qualyvet.ged.user.UserType;
@@ -52,6 +56,12 @@ public class DocumentSummaryScheduler {
     @Inject
     EmailService emailService;
 
+    @Inject
+    EmailContentService emailContentService;
+
+    @Inject
+    NotificationService notificationService;
+
     @Scheduled(cron = "{cron.expr.summary}")
     void notifySummary() {
         List<Client> clients = clientService.filter(new ClientFilter());
@@ -60,7 +70,7 @@ public class DocumentSummaryScheduler {
                     .filter(userMap -> userMap.getUser().getType() == UserType.CLIENT)
                     .map(userMap -> userMap.getUser())
                     .collect(Collectors.toList());
-            
+
             List<Document> documentsList = documentService.filterByClient(client.getId());
             documentsList = documentsList
                     .stream()
@@ -91,16 +101,29 @@ public class DocumentSummaryScheduler {
 
                 if (!documentEmailParamsList.isEmpty()) {
                     LOG.info("Notificando arquivos não visualizados para o email: " + user.getEmail());
+
                     new Thread(new Runnable() {
                         
                         @Override
                         public void run() {
                             // TODO Auto-generated method stub
                             emailService.sendEmailWithSummaryOfAllFiles(
-                                    "Arquivos não visualizados", user.getEmail(), documentEmailParamsList);
+                                    "Arquivos não visualizados", user, documentEmailParamsList);
                         }
-                    });
+                    }).start();
                     
+                    new Thread(new Runnable() {
+                        
+                        @Override
+                        public void run() {
+                            // TODO Auto-generated method stub
+                            String content = emailContentService
+                                    .createEmailWithSummaryOfAllFiles(documentEmailParamsList);
+                            notificationService.createFromScheduler(new NotificationParams("Arquivos não visualizados", 
+                                    content, 
+                                    NotificationType.SUMMARY,user.getId()));
+                        }
+                    }).start();
                 }
             }
         }

@@ -12,7 +12,7 @@ import { DocumentRoutingModule } from './document-routing.module';
     DocumentPageComponent,
     DocumentCreatePageComponent,
     DocumentEditPageComponent,
-    DocumentFormComponent
+    //DocumentFormComponent
   ],
   imports: [
     SharedModule,

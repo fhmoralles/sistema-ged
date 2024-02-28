@@ -25,6 +25,7 @@ public class ClientFullDTO {
     private String cellphone;
     private String image;
     private Boolean active;
+    private Boolean disallowDownload;
 
     private List<Long> subjects = new ArrayList<>();
     
@@ -46,6 +47,7 @@ public class ClientFullDTO {
         this.cellphone = client.getCellphone();
         this.image = client.getImage();
         this.active = client.getActive();
+        this.disallowDownload = client.getDisallowDownload();
 
         if (client.getSubjects() != null) {
             this.subjects = client.getSubjects()

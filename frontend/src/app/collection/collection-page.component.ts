@@ -301,4 +301,8 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
   filterCollectionClient() {
     this.listCategories();
   }
+
+  get disallowDownload() {
+    return this.authService.currentUser?.disallowDownload;
+  }
 }

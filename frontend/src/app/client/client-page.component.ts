@@ -25,6 +25,9 @@ export class ClientPageComponent extends CheckPermissoesPageComponent implements
   pageTotal = 20;
   loading = false;
 
+  modalDocument = false;
+  clientInput: Client | null = null;
+
   constructor(
     private clientService: ClientService,
     protected message: NzMessageService,
@@ -88,6 +91,15 @@ export class ClientPageComponent extends CheckPermissoesPageComponent implements
     this.search = '';
     this.companyId = undefined;
     this.list();
+  }
+
+  openModalDocument(data: any) {
+    this.modalDocument = true;
+    this.clientInput = data;
+  }
+
+  closeModalDocument() {
+    this.modalDocument = false;
   }
 
 }

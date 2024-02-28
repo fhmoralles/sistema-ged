@@ -81,6 +81,12 @@
           ></i>
         </span>
 
+        <a nz-button nzType="link" (click)="openModalNotification()">
+          <nz-badge [nzCount]="quantityNotifications" style="font-size: 20px; color: white">
+            <i nz-icon nzType="bell" nzTheme="outline"></i>
+          </nz-badge>
+        </a>
+
         <div>
           <a nz-dropdown [nzDropdownMenu]="menu">
             <nz-avatar nz-dropdown nzIcon="user"> </nz-avatar>
@@ -117,3 +123,51 @@
     </nz-content>
   </nz-layout>
 </nz-layout>
+
+
+<nz-modal
+  [(nzVisible)]="isVisibleNotification"
+  nzTitle="Notificações"
+  nzWidth="1000px"
+  (nzOnCancel)="closeModalNotification()"
+  (nzOnOk)="closeModalNotification()"
+>
+  <ng-container *nzModalContent>
+    <div style="max-height: 500px; overflow-y: scroll">
+      <div *ngIf="quantityNotifications === 0" style="display: flex; justify-content: center; opacity: 0.2">
+        <h1>Sem notificações no momento!</h1>
+      </div>
+      <nz-list [nzDataSource]="notifications" [nzRenderItem]="notification" [nzItemLayout]="'horizontal'">
+        <ng-template #notification let-notification>
+          <nz-comment [nzDatetime]="notification.notificationDate | brDateTime">  <!-- [nzAuthor]="notification.notificationType" -->
+            <nz-avatar nz-comment-avatar nzIcon="bell"></nz-avatar>
+            <nz-comment-content>
+              <h4>{{ notification.title }}</h4>
+              <span [innerHTML]="notification.content | safeHtml"></span>
+              <!-- <h5>{{ notification.content }}</h5> -->
+            </nz-comment-content>
+
+            <nz-comment-action (click)="confirmMarkAsReadNotification(notification.id)">
+              <span  (click)="confirmMarkAsReadNotification(notification.id)"
+                >Marcar como lida
+            </span></nz-comment-action
+            >
+          </nz-comment>
+        </ng-template>
+      </nz-list>
+    </div>
+    <nz-divider></nz-divider>
+
+    <div *ngIf="quantityNotifications > 1">
+      <button
+        (click)="confirmMarkAsReadAllNotification()"
+        nz-button
+        nzType="warn"
+        class="btn btn-warning text-white"
+        nzBlock
+      >
+        Marcar todas como lidas
+      </button>
+    </div>
+  </ng-container>
+</nz-modal>
