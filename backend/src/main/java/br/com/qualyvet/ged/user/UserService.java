@@ -3,6 +3,8 @@ package br.com.qualyvet.ged.user;
 import br.com.qualyvet.ged.auth.CurrentUser;
 import br.com.qualyvet.ged.infra.exceptions.BusinessException;
 import br.com.qualyvet.ged.infra.util.PaginationDTO;
+import br.com.qualyvet.ged.user.access.UserAccess;
+import br.com.qualyvet.ged.user.access.UserAccessRepository;
 import br.com.qualyvet.ged.user.client.UserClientService;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -18,6 +20,9 @@ public class UserService {
     @Inject
     UserRepository userRepository;
 
+    @Inject
+    UserAccessRepository userAccessRepository;
+    
     @Inject
     UserClientService userClientService;
 
@@ -131,6 +136,15 @@ public class UserService {
 
     public void updateLastLoginToNow(User user) {
         user.setLastLogin(LocalDateTime.now());
+        //user.setCountLong(user.getCountLong() + 1);
+        if (user.getType() == UserType.CLIENT) {
+            UserAccess userAccess = new UserAccess(user.getId(), 
+                    user.getClients().get(0).getClient().getId());
+            userAccessRepository.merge(userAccess);
+        } else {
+            UserAccess userAccess = new UserAccess(user.getId(), null);
+            userAccessRepository.merge(userAccess);
+        }
         persist(user);
     }
 
