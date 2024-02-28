@@ -22,6 +22,7 @@ const routes: Routes = [
     children: [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
       { path: 'dashboard', loadChildren: () => import('./dashboard/dashboard.module').then(m => m.DashboardModule) },
+      { path: 'resume', loadChildren: () => import('./dashboard-resume/dashboard-resume.module').then(m => m.DashboardResumeModule) },
       { path: 'client', loadChildren: () => import('./client/client.module').then(m => m.ClientModule) },
       { path: 'user', loadChildren: () => import('./user/user.module').then(m => m.UserModule) },
       { path: 'category', loadChildren: () => import('./category/category.module').then(m => m.CategoryModule) },

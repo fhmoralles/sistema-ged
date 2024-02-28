@@ -14,6 +14,7 @@ import { ApiService, ServiceError } from 'src/app/shared/services/api.service';
 export class DashboardLayoutComponent implements OnInit {
 
   menuDashboard = { name: 'Mural de Avisos', link: '/dashboard', icon: 'dashboard', children: null };
+  menuDashboard2 = { name: 'Resumo de Acessos', link: '/resume', icon: 'dashboard', children: null };
   menuClient = { name: 'Cliente', link: '/client', icon: 'idcard', children: null };
   menuUser = { name: 'Usuário', link: '/user', icon: 'user', children: null };
   menuCategory = { name: 'Categoria', link: '/category', icon: 'group', children: null };
@@ -107,6 +108,7 @@ export class DashboardLayoutComponent implements OnInit {
   get menus() {
     return [
       this.menuDashboard,
+      this.menuDashboard2,
       this.menuClient,
       this.menuUser,
       this.menuCategory,

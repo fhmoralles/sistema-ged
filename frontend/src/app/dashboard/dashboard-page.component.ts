@@ -60,11 +60,7 @@ export class DashboardPageComponent extends CheckPermissoesPageComponent impleme
   ngOnInit(): void {
     super.ngOnInit();
     this.user = this.authService.currentUser;
-    if (this.isClient()) {
-      this.searchNews();
-    } else {
-      this.getUsersFilters();
-    }
+    this.searchNews();
   }
 
   get welcomeMessage() {

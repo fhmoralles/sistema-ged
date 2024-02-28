@@ -137,7 +137,7 @@ export class AuthService {
 
       return false;
     } else if (this.currentUser?.type === 'TECHNICAL') {
-      let menusTechinical: string[] = ['dashboard', 'client', 'document', 
+      let menusTechinical: string[] = ['dashboard', 'dashboard2', 'client', 'document', 
       'library', 'collection', 'news', 'report-access'];
      
       if (menusTechinical.includes(menuName)) {
