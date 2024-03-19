@@ -64,7 +64,7 @@ public class DocumentService {
         return documentRepository.filterCategory(filters);
     }
     
-    public PaginationDTO<DocumentBasicDTO> filterPagination(DocumentFilter filters) {
+    public PaginationDTO<DocumentFullDTO> filterPagination(DocumentFilter filters) {
         return documentRepository.filterPagination(filters);
     }
 
@@ -208,4 +208,16 @@ public class DocumentService {
         Document document = findByIdOrThrow(documentId);
         documentRepository.delete(document);
     }
+    
+    @Transactional(value = Transactional.TxType.REQUIRES_NEW)
+    public void massDelete(String ids) {
+        System.out.println(ids);
+        String[] arrayIds = ids.split(",");
+        for (String id: arrayIds) {
+            documentFileService.deleteByDocument(Long.parseLong(id));
+            Document document = findByIdOrThrow(Long.parseLong(id));
+            documentRepository.delete(document);
+        }
+    }
+    
 }

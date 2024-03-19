@@ -6,12 +6,13 @@
 
 <app-crud-table
   [fields]="[
-    { label: '#', key: 'id' },
+    { label: '#', template: id },
     { label: 'Nome', key: 'name' },
     { label: 'Categoria', template: category },
     { label: 'Cliente', template: client },
     { label: 'Criado Por', key: 'createdBy' },
-    { label: 'Atualizado Por', key: 'updatedBy' }
+    { label: 'Atualizado Por', key: 'updatedBy' },
+    { label: 'Documentos', template: docs }
   ]"
   [items]="documents"
   [pageIndex]="pageIndex"
@@ -34,7 +35,7 @@
   <ng-template #filtersTemplate>
     <form nz-form nzLayout="vertical">
       <div class="row">
-        <div class="col-12 col-xl-8">
+        <div class="col-5">
           <nz-form-item>
             <nz-form-label>Nome / Categoria / Usuário Criador</nz-form-label>
             <input
@@ -45,20 +46,48 @@
             />
           </nz-form-item>
         </div>
-       
-        <div class="col-12 col-xl-2" style="margin-top: 30px;">
+        <div class="col-5">
           <nz-form-item>
-            <button nz-button nzType="primary" (click)="listFilter()">
-              Pesquisar
-            </button>
+            <nz-form-label>Período</nz-form-label>
+            <nz-range-picker 
+              [(ngModel)]="period"
+              [ngModelOptions]="{ standalone: true }"
+              nzFormat="dd/MM/yyyy" 
+              style="width: 100%"></nz-range-picker>
+
           </nz-form-item>
         </div>
-        <div class="col-12 col-xl-2" style="margin-top: 30px;">
+        <div class="col-2" style="margin-top: 30px;">
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-10">
           <nz-form-item>
-            <button nz-button class="btn-secondary" (click)="create()">
-              Novo
-            </button>
+            <nz-form-label>Cliente</nz-form-label>
+            <nz-select
+              nzMode="multiple"
+              nzShowSearch
+              nzAllowClear
+              [nzOptions]="clientsSelect"
+              [(ngModel)]="clientsFilter"
+              [ngModelOptions]="{ standalone: true }">
+            </nz-select>
+
           </nz-form-item>
+        </div>
+        <div class="col-2" style="margin-top: 30px;">
+          <div class="row">
+            <div class="col-6" style="padding: 2px">
+              <button nz-button nzType="primary" (click)="listFilter()" style="width: 100%;">
+                Pesquisar
+              </button>
+            </div>
+            <div class="col-6" style="padding: 2px">
+              <button nz-button class="btn-secondary" (click)="create()" style="width: 100%;">
+                Novo
+              </button>
+            </div>
+          </div>
         </div>
       </div>
       <div class="row">
@@ -71,9 +100,29 @@
             </button>
           </nz-form-item>
         </div>
+        <div class="col-12 col-xl-2" >
+          <nz-form-item>
+            <button nz-button (click)="documentAllChecked()" >
+            <span *ngIf="!documentsAllChecked">Marcar Todos</span>
+            <span *ngIf="documentsAllChecked">Desmarcar Todos</span>
+            </button>
+          </nz-form-item>
+        </div>
+        <div class="col-12 col-xl-2" >
+          <nz-form-item>
+            <button nz-button nzDanger (click)="deleteAllChecked()" *ngIf="this.documentsToDelete && this.documentsToDelete.length > 0">
+              Excluir Selecionados
+            </button>
+          </nz-form-item>
+        </div>
+
       </div>
 
     </form>
+  </ng-template>
+
+  <ng-template #id let-data>
+    <label nz-checkbox [(ngModel)]="data.selected" (ngModelChange)="selectDocument(data)"></label>
   </ng-template>
 
   <ng-template #client let-data>
@@ -83,94 +132,116 @@
   <ng-template #category let-data>
     {{data?.category?.name}}
   </ng-template>
+
+  <!-- (click)="emitView(data)" -->
+  <ng-template #docs let-data>
+    <button
+      nz-button
+      class="btn-secondary"
+      nzSize="small"
+      nz-tooltip
+      nzTooltipTitle="Documentos"
+      (click)="openModalDocument(data)"
+    >
+      <i nz-icon nzType="eye"></i>
+    </button>
+  </ng-template>
+
 </app-crud-table>
 
 <nz-modal
-[nzVisible]="modalMassChange"
-[nzContent]="modalContent"
-(nzOnOk)="saveMassChange()"
-(nzOnCancel)="this.modalMassChange = false"
-nzOkText="Salvar"
-nzWidth="50%">
-<ng-template #modalContent>
-  <form nz-form nzLayout="vertical" [formGroup]="formMassChange">
-  <div class="row">
-    <div class="col-md-12 col-lg-12">
-      <nz-form-item>
-        <nz-form-label>Clientes:</nz-form-label>
-        <nz-form-control>
-          <nz-select
-            nzShowSearch
-            nzAllowClear
-            [nzOptions]="clientsSelect"
-            nzPlaceHolder="Selecione o cliente"
-            [(ngModel)]="clientSelect"
-            [ngModelOptions]="{ standalone: true }"
-            (ngModelChange)="addDocumentsByFilter()"
-          ></nz-select>
-        </nz-form-control>
-      </nz-form-item>
-    </div>
-  </div>
-
-  <div class="row">
-    <div class="col-md-12 col-lg-12">
+  [nzVisible]="modalMassChange"
+  [nzContent]="modalContent"
+  (nzOnOk)="saveMassChange()"
+  (nzOnCancel)="this.modalMassChange = false"
+  nzOkText="Salvar"
+  nzWidth="50%">
+  <ng-template #modalContent>
+    <form nz-form nzLayout="vertical" [formGroup]="formMassChange">
+    <div class="row">
+      <div class="col-md-12 col-lg-12">
         <nz-form-item>
-          <nz-form-label>Categoria Origem</nz-form-label>
+          <nz-form-label>Clientes:</nz-form-label>
           <nz-form-control>
-            <nz-tree-select 
-              nzCheckable
-              [nzVirtualHeight]="'300px'"
-              [nzNodes]="categoriesSelect" 
-              [nzAllowClear]="false"
+            <nz-select
               nzShowSearch
-              nzPlaceHolder="Selecione a categoria origem" 
-              [(ngModel)]="categoryOriginSelect"
+              nzAllowClear
+              [nzOptions]="clientsSelect"
+              nzPlaceHolder="Selecione o cliente"
+              [(ngModel)]="clientSelect"
               [ngModelOptions]="{ standalone: true }"
-              (ngModelChange)="addDocumentsByFilter()">
-            
-            </nz-tree-select>
+              (ngModelChange)="addDocumentsByFilter()"
+            ></nz-select>
           </nz-form-control>
         </nz-form-item>
+      </div>
     </div>
-  </div>
 
-  <div class="row">
-    <div class="col-md-12 col-lg-12">
-      <nz-form-item>
-        <nz-form-label>Documentos</nz-form-label>
-        <nz-form-control>
-          <nz-select
-            nzMode="multiple"
-            nzShowSearch
-            nzAllowClear
-            [nzOptions]="documentsSelect"
-            nzPlaceHolder="Selecione o documento"
-            formControlName="documentsId"
-          ></nz-select>
-        </nz-form-control>
-      </nz-form-item>
+    <div class="row">
+      <div class="col-md-12 col-lg-12">
+          <nz-form-item>
+            <nz-form-label>Categoria Origem</nz-form-label>
+            <nz-form-control>
+              <nz-tree-select 
+                nzCheckable
+                [nzVirtualHeight]="'300px'"
+                [nzNodes]="categoriesSelect" 
+                [nzAllowClear]="false"
+                nzShowSearch
+                nzPlaceHolder="Selecione a categoria origem" 
+                [(ngModel)]="categoryOriginSelect"
+                [ngModelOptions]="{ standalone: true }"
+                (ngModelChange)="addDocumentsByFilter()">
+              
+              </nz-tree-select>
+            </nz-form-control>
+          </nz-form-item>
+      </div>
     </div>
-  </div>
 
-  <div class="row">
-    <div class="col-md-12 col-lg-12">
+    <div class="row">
+      <div class="col-md-12 col-lg-12">
         <nz-form-item>
-          <nz-form-label>Categoria Destino</nz-form-label>
+          <nz-form-label>Documentos</nz-form-label>
           <nz-form-control>
-            <nz-tree-select 
-              [nzExpandedKeys]="'[]'"
-              [nzDefaultExpandAll]="false"
-              [nzVirtualHeight]="'300px'"
-              [nzNodes]="categoriesSelect" 
-              [nzAllowClear]="false"
+            <nz-select
+              nzMode="multiple"
               nzShowSearch
-              nzPlaceHolder="Selecione a categoria destino" 
-              formControlName="categoryId"></nz-tree-select>
+              nzAllowClear
+              [nzOptions]="documentsSelect"
+              nzPlaceHolder="Selecione o documento"
+              formControlName="documentsId"
+            ></nz-select>
           </nz-form-control>
         </nz-form-item>
+      </div>
     </div>
-  </div>
-</form>
-</ng-template>
+
+    <div class="row">
+      <div class="col-md-12 col-lg-12">
+          <nz-form-item>
+            <nz-form-label>Categoria Destino</nz-form-label>
+            <nz-form-control>
+              <nz-tree-select 
+                [nzExpandedKeys]="'[]'"
+                [nzDefaultExpandAll]="false"
+                [nzVirtualHeight]="'300px'"
+                [nzNodes]="categoriesSelect" 
+                [nzAllowClear]="false"
+                nzShowSearch
+                nzPlaceHolder="Selecione a categoria destino" 
+                formControlName="categoryId"></nz-tree-select>
+            </nz-form-control>
+          </nz-form-item>
+      </div>
+    </div>
+  </form>
+  </ng-template>
+</nz-modal>
+
+<nz-modal [(nzVisible)]="modalDocument" [nzContent]="modalContent2" nzTitle=""
+  (nzOnCancel)="closeModalDocument()" nzCancelText="Fechar" nzOkDisabled="true" nzWidth="70%">
+  <ng-template #modalContent2>
+    <app-document-form [document]="documentInput"></app-document-form>
+  </ng-template>
 </nz-modal>

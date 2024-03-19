@@ -10,6 +10,8 @@ import { ClientService } from '../client/client.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { CategoryFilter, CategorySelectTreeDTO, CategoryService, CategoryType } from '../category/category.service';
 import { isFormInvalid } from '../shared/utils/form-utils';
+import { format as formatDate } from 'date-fns';
+import { NzModalService } from 'ng-zorro-antd/modal';
 
 @Component({
   selector: 'app-document-page',
@@ -22,7 +24,10 @@ export class DocumentPageComponent extends CheckPermissoesPageComponent implemen
   documents: any[] = [];
 
   search: string;
+  clientsFilter: any[] = [];
+  clientsSearch: any[] = [];
   documentType: Type;
+  period: Date[] | undefined;
 
   pageIndex = 1;
   pageSize = 10;
@@ -44,6 +49,11 @@ export class DocumentPageComponent extends CheckPermissoesPageComponent implemen
   clientsSelect: any[] = [];
   documentsMass: any[] = [];
 
+  modalDocument = false;
+  documentInput: DocumentFullDTO;
+  documentsToDelete: number[] = [];
+  documentsAllChecked = false;
+
   constructor(
     private documentService: DocumentService,
     protected message: NzMessageService,
@@ -53,6 +63,7 @@ export class DocumentPageComponent extends CheckPermissoesPageComponent implemen
     protected categoryService: CategoryService,
     private fb: FormBuilder,
     private clientService: ClientService,
+    private modal: NzModalService
   ) {
     super();
   }
@@ -60,23 +71,41 @@ export class DocumentPageComponent extends CheckPermissoesPageComponent implemen
   ngOnInit(): void {
     super.ngOnInit();
     this.list();
+    this.searchClients();
   }
 
 
   listFilter() {
     this.pageIndex = 1;
     this.list();
+    this.searchClients();
   }
 
   list() {
+
+    this.documentsAllChecked = true;
+    this.documentAllChecked();
+    let dateStart = undefined;
+    let dateEnd = undefined;
+    console.log(this.period);
+    if (this.period && this.period.length > 0) {
+      dateStart = formatDate(this.period[0], 'yyyy-MM-dd');
+      dateEnd = formatDate(this.period[1], 'yyyy-MM-dd');
+    }
+
     const filters: DocumentFilter = {
       search: this.search ? this.search : '',
       pageIndex: this.pageIndex,
-      pageSize: this.pageSize
+      pageSize: this.pageSize,
+      dateStart: dateStart ? dateStart + 'T00:00:00' : undefined,
+      dateEnd: dateEnd ? dateEnd + 'T00:00:00' : undefined,
     };
 
     if (this.isTechnical) {
       filters.clientsId = this.authService.currentUser?.clientsId;
+    } else {
+      console.log(this.clientsFilter);
+      filters.clientsId = this.clientsFilter;
     }
 
     this.loading = true;
@@ -242,5 +271,60 @@ export class DocumentPageComponent extends CheckPermissoesPageComponent implemen
         && (this.clientSelect && document.client?.id !== null ?
           document.client?.id == this.clientSelect : true)))
       .map(d => ({ label: d.name, value: d.id }));
+  }
+
+  openModalDocument(data: any) {
+    this.modalDocument = true;
+    this.documentInput = data;
+  }
+
+  closeModalDocument() {
+    this.modalDocument = false;
+  }
+
+  selectDocument(document: any) {
+    if (document.selected) {
+      this.documentsToDelete.push(document.id);
+    } else {
+      this.documentsToDelete = this.documentsToDelete.filter(id => id !== document.id);
+    }
+  }
+
+  documentAllChecked() {
+
+    this.documentsAllChecked = !this.documentsAllChecked;
+    if (this.documentsAllChecked) {
+      this.documents.forEach(document => { document.selected = true; this.selectDocument(document); });
+    } else {
+      this.documents.forEach(document => { document.selected = false; this.selectDocument(document); });
+    }
+  }
+
+  deleteAllChecked() {
+    this.modal.confirm({
+      nzTitle: 'Remover registros',
+      nzContent: `
+        <strong>Atenção</strong>: Tem certeza que deseja excluir os itens selecionados?
+        <br> <strong>Essa ação não pode ser desfeita.</strong>
+        `,
+      nzOnOk: () => this.doDeleteAllChecked(),
+      nzOkText: 'Confirmar',
+    });
+  }
+
+  doDeleteAllChecked() {
+
+    this.documentService.massDelete(this.documentsToDelete.toString())
+      .pipe(untilComponentDestroyed(this))
+      .subscribe(
+        () => {
+          this.message.success('Documentos excluídos com sucesso!');
+          this.list();
+        },
+        () => {
+          this.message.error('Não foi possível excluir documentos!');
+        }
+      );
+    
   }
 }
