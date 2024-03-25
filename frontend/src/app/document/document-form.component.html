@@ -154,6 +154,18 @@
         nzTooltipTitle="Download">
         <span nz-icon nzType="download" nzTheme="outline"></span>
       </button>
+      <button 
+      *ngIf="!isDoc(file.objectKey) || 
+        !isExcel(file.objectKey) || 
+        !isFile(file.objectKey)"
+       nz-button 
+       class="btn-secondary" 
+       nzSize="small" 
+       style="margin-top: 10px;"
+       (click)="viewFile(file)">
+        <span nz-icon nzType="eye" nzTheme="outline"></span>
+     </button>
+
       <button nzType="link" nzSize="small" nz-button 
         style="background-color: #e63757; border-color: #e63757; color: white;" 
         class="m-1" 
@@ -173,3 +185,100 @@
     [disabledSave]="this.clientInput != null"
     (previousOrNext)="handlePreviousOrNext($event)" (buttonSubmitEmit)="submit($event)"></app-form-footer>
 </form>
+
+<!-- PDF -->
+<!-- [nzFooter]="modalFooter" -->
+<nz-modal
+  nzWidth="1024px"
+  [nzVisible]="pdfPreview"
+  [nzContent]="modalContentPdf"
+  [nzOkText]="!disallowDownload ? 'Baixar' : 'Imprimir'"
+  (nzOnCancel)="closePreview()"
+  > <!-- (nzOnOk)="downLoadPdf()" -->
+
+  <ng-template #modalContentPdf>
+    <div id="pdfviewer">
+'    <pdf-viewer
+      [src]="pdfSrc"
+      [render-text]="true"
+      [original-size]="false"
+      style="height: 600px; max-width: 100%;">
+    </pdf-viewer>'
+    </div>
+  </ng-template>
+</nz-modal>
+<!-- PDF -->
+
+<!-- VIDEO 
+<nz-modal
+  nzWidth="1024px"
+  [nzVisible]="videoPreview"
+  [nzContent]="modalContentVideo"
+  [nzOkText]="'Fechar'"
+  (nzOnCancel)="closeVideoPreview()">
+
+  <ng-template #modalContentVideo>
+    <div class="video-player-wrapper">
+      <video width="100%" height="600px" controls oncontextmenu="return false;">
+        <source [src]="videoUrl" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+  </ng-template>
+
+</nz-modal>
+-->
+<!-- VIDEO -->
+
+<!-- IMAGE -->
+<nz-modal
+  nzWidth="1024px"
+  [nzVisible]="imagePreview"
+  [nzContent]="modalContentImg"
+  [nzOkText]="'Fechar'"
+  (nzOnCancel)="closeImagePreview()">
+
+  <ng-template #modalContentImg>
+    <div>
+      <img [src]="imageUrl" style="width: 100%;" />
+    </div>
+  </ng-template>
+
+</nz-modal>
+<!-- IMAGE -->
+
+<!-- HISTORY 
+<nz-modal
+  nzWidth="25%"
+  [nzVisible]="historyPreview"
+  [nzContent]="modalContentHistory"
+  [nzOkText]="'Fechar'"
+  [nzCancelText]="'Cancelar'"
+  (nzOnOk)="closeHistoryPreview()"
+  (nzOnCancel)="closeHistoryPreview()">
+
+  <ng-template #modalContentHistory>
+
+    Histórico de acessos:<br>
+    <nz-table #table nzShowSizeChanger nzSize="small" [nzSimple]="true" [nzData]="history" [nzLoading]="loading">
+      <thead>
+        <tr>
+          <th width="50%">Em</th>
+          <th width="50%">Por</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let data of table.data">
+          <td>{{ data.clickedAt | brDateTime }}</td>
+          <td>
+            {{ data.user.name }}
+          </td>
+        </tr>
+      </tbody>
+    </nz-table>
+
+  </ng-template>
+
+</nz-modal>
+-->
+<!-- PDF -->

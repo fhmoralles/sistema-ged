@@ -12,6 +12,9 @@ import { CategoryDTO, CategoryFilter, CategorySelectTreeDTO, CategoryService, Ca
 import { SysFileDTO, SysFileService } from '../shared/services/sys-file.service';
 import { StorageService } from '../shared/services/storage.service';
 import { Type } from '../user/user.service';
+import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
+import { s3Client } from 'src/environments/environment';
+import { GetObjectCommand } from '@aws-sdk/client-s3';
 
 @Component({
   selector: 'app-document-form',
@@ -37,6 +40,18 @@ export class DocumentFormComponent extends CheckPermissoesFormComponent implemen
 
   fileIndex: number = 0;
   fileLoading: Boolean[] = [];
+
+  pdfPreview = false;
+  //videoPreview = false;
+  //historyPreview = false;
+  imagePreview = false;  
+
+  pdfSrc: Blob;
+  imageUrl: string;  
+  videoUrl: string;
+  //imageUrl: string;
+  //documentFilePdf: DocumentFileParams;
+
 
   constructor(
     private documentService: DocumentService,
@@ -331,4 +346,79 @@ export class DocumentFormComponent extends CheckPermissoesFormComponent implemen
   get isTechnical() {
     return this.authService.currentUser?.type === Type.TECHNICAL;
   }
+
+  viewFile(file: SysFileDTO) {
+
+    this.loading = true;
+    //this.createClickFile(documentFile.id)
+
+    if (file.type === 'mp4' || file.type === 'mov') {
+      //this.videoTempLink(documentFile.file.objectKey);
+    } else if (file.type === 'jpg' || file.type === 'jpeg' ||
+      file.type === 'png' || file.type === 'PNG') {
+      this.imageTempLink(file.objectKey);
+    } else {
+      this.storageService.getFile(file.objectKey)
+        .pipe()
+        .subscribe(
+          (response) => {
+            const blob = new Blob([response], { type: 'application/' + file.type });
+            const url = window.URL.createObjectURL(blob);
+
+            if (file.type === 'pdf' ||
+              file.type === 'PDF') {
+              //this.documentFilePdf = documentFile;
+              this.openPdfPreview(url);
+            }
+            this.loading = false;
+          },
+          (e) => {
+            this.loading = false;
+          });
+    }
+  }
+  
+  public openPdfPreview(res: any) {
+    this.pdfPreview = true;
+    this.pdfSrc = res;
+  }
+
+  imageTempLink(keyToLink: string) {
+
+    const bucketParams = {
+      Bucket: 'thinkproject',
+      Key: keyToLink // 'video 2.mp4'
+    };
+
+    const run = async () => {
+      try {
+        const url = await getSignedUrl(s3Client, new GetObjectCommand(bucketParams), { expiresIn: 15 * 60 }); // Adjustable expiration.
+        //this.videoUrl = url;
+        this.imageUrl = url;
+        this.loading = false;
+        //this.videoPreview = false;
+        this.pdfPreview = false;
+        //this.imagePreview = true;
+        return url;
+      } catch (err) {
+        this.loading = false;
+        return '';
+      }
+    };
+
+    run();
+  }
+
+  public closeImagePreview() {
+    this.imagePreview = false;
+  }
+
+  get disallowDownload() {
+    return this.authService.currentUser?.disallowDownload;
+  }
+
+  public closePreview() {
+    this.pdfPreview = false;
+  }
+
 }
