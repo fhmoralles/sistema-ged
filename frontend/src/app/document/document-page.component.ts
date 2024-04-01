@@ -101,12 +101,12 @@ export class DocumentPageComponent extends CheckPermissoesPageComponent implemen
       dateEnd: dateEnd ? dateEnd + 'T00:00:00' : undefined,
     };
 
-    if (this.isTechnical) {
-      filters.clientsId = this.authService.currentUser?.clientsId;
-    } else {
-      console.log(this.clientsFilter);
-      filters.clientsId = this.clientsFilter;
-    }
+    //if (this.isTechnical) {
+    //  filters.clientsId = this.authService.currentUser?.clientsId;
+    //} else {
+    console.log(this.clientsFilter);
+    filters.clientsId = this.clientsFilter;
+    //}
 
     this.loading = true;
     this.documentService.listPagination(filters)
