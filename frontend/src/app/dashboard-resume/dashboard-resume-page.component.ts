@@ -70,6 +70,7 @@ export class DashboardResumePageComponent extends CheckPermissoesPageComponent i
     return `Olá, ${this.user.name}!`;
   }
 
+  /*
   searchNews() {
 
     this.loadingNews = true;
@@ -124,6 +125,7 @@ export class DashboardResumePageComponent extends CheckPermissoesPageComponent i
         }
       );
   }
+  */
 
   checkIfMobile() {
     return window.outerWidth < 768;
@@ -185,6 +187,11 @@ export class DashboardResumePageComponent extends CheckPermissoesPageComponent i
           this.getClientsByMonthByYear();
         }
       );
+  }
+
+  getByMonthByYear() {
+    this.getUsersByMonthByYear();
+    this.getClientsByMonthByYear();
   }
 
   getUsersByMonthByYear() {

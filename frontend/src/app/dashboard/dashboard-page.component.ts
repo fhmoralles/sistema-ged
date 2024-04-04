@@ -133,7 +133,7 @@ export class DashboardPageComponent extends CheckPermissoesPageComponent impleme
     return this.authService.isClient;
   }
 
-  /** */
+  /*
   getUsersFilters() {
 
     this.dashboardService.getDataChatFilter()
@@ -218,7 +218,6 @@ export class DashboardPageComponent extends CheckPermissoesPageComponent impleme
 
     const chart = am4core.create(this.chartUserMonthByYear.nativeElement, am4charts.XYChart);
 
-    /* Create axes */
     const categoryAxis = chart.xAxes.push(new am4charts.CategoryAxis());
     categoryAxis.dataFields.category = 'name';
     categoryAxis.renderer.minGridDistance = 0;
@@ -236,7 +235,6 @@ export class DashboardPageComponent extends CheckPermissoesPageComponent impleme
     const valueAxis1 = chart.yAxes.push(new am4charts.ValueAxis());
     valueAxis1.min = 0;
 
-    /* Create series */
     const columnSeries = chart.series.push(new am4charts.ColumnSeries());
     columnSeries.name = 'Total';
     columnSeries.dataFields.valueY = 'total';
@@ -280,7 +278,6 @@ export class DashboardPageComponent extends CheckPermissoesPageComponent impleme
 
     const chart = am4core.create(this.chartClientMonthByYear.nativeElement, am4charts.XYChart);
 
-    /* Create axes */
     const categoryAxis = chart.xAxes.push(new am4charts.CategoryAxis());
     categoryAxis.dataFields.category = 'name';
     categoryAxis.renderer.minGridDistance = 0;
@@ -298,7 +295,6 @@ export class DashboardPageComponent extends CheckPermissoesPageComponent impleme
     const valueAxis1 = chart.yAxes.push(new am4charts.ValueAxis());
     valueAxis1.min = 0;
 
-    /* Create series */
     const columnSeries = chart.series.push(new am4charts.ColumnSeries());
     columnSeries.name = 'Total';
     columnSeries.dataFields.valueY = 'total';
@@ -315,7 +311,6 @@ export class DashboardPageComponent extends CheckPermissoesPageComponent impleme
     chart.data = this.clientsMonthByYear;
 
   }
-
-  /** */
+  */
 
 }
