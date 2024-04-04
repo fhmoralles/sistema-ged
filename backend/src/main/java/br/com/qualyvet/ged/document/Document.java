@@ -94,6 +94,8 @@ public class Document implements BaseEntity<Document>, Comparable<Document> {
         this.comments = comments;
         this.createdBy = createdBy;
         this.createdAt = LocalDateTime.now();
+        this.updatedBy = createdBy;
+        this.updatedAt = LocalDateTime.now();
         this.notNotifyUpload = notNotifyUpload;
         this.notNotifySummary = notNotifySummary;
     }

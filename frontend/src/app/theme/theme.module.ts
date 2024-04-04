@@ -183,7 +183,7 @@ const quillConfig: QuillConfig = {
     VgCoreModule,
     VgControlsModule,
     VgOverlayPlayModule,
-    VgBufferingModule    
+    VgBufferingModule
   ],
   exports: [
     ...publicModules,

@@ -49,9 +49,9 @@ public class DocumentResource {
     }
 
     @GET
-    public List<DocumentBasicDTO> list(@BeanParam @Valid DocumentFilter filters) {
+    public List<DocumentFullDTO> list(@BeanParam @Valid DocumentFilter filters) {
         var documents = documentService.filter(filters);
-        return DocumentBasicDTO.ofEntities(documents);
+        return DocumentFullDTO.ofEntities(documents);
     }
 
     @GET
@@ -63,7 +63,7 @@ public class DocumentResource {
     
     @GET
     @Path("/paginated")
-    public PaginationDTO<DocumentBasicDTO> listPagination(@BeanParam @Valid DocumentFilter filters) {
+    public PaginationDTO<DocumentFullDTO> listPagination(@BeanParam @Valid DocumentFilter filters) {
         return documentService.filterPagination(filters);
     }
 
@@ -106,6 +106,12 @@ public class DocumentResource {
         documentService.delete(documentId);
     }
 
+    @DELETE
+    @Path("/mass-delete/{ids}")
+    public void delete(@PathParam("ids") String ids) {
+        documentService.massDelete(ids);
+    }
+    
     @POST
     @Path("click/file/{id}")
     public void createClickFile(@PathParam("id") long documentFileId) {

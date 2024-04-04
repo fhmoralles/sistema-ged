@@ -49,17 +49,23 @@ public class DocumentRepository extends CrudEntityRepository<Document> {
             .fetch();
     }
     
-    public PaginationDTO<DocumentBasicDTO> filterPagination(DocumentFilter filters) {
+    public PaginationDTO<DocumentFullDTO> filterPagination(DocumentFilter filters) {
         
+        System.out.println(filters.getClientsId());
         JPAQuery query = searchQuery(filters.getSearch(), DOCUMENT.name, DOCUMENT.category.name,
                 DOCUMENT.createdBy.name)
-            .orderBy(DOCUMENT.name.asc())
+            .where(filters.getClientsId() != null && filters.getClientsId().size() > 0
+                ? Queries.optional(DOCUMENT.client.id::in, filters.getClientsId()) : null)
+            .where(filters.getDateStart() != null
+                ? DOCUMENT.createdAt.between(filters.getDateStart(), filters.getDateEnd())
+                : null)
+            .orderBy(DOCUMENT.updatedAt.desc())
             .limit(filters.getPageSize())
             .offset((filters.getPageIndex() - 1) * filters.getPageSize());
 
         long total = query.fetchCount();
         List<Document> documents = query.fetch();
-        List<DocumentBasicDTO> documentDTOs = DocumentBasicDTO.ofEntities(documents);
+        List<DocumentFullDTO> documentDTOs = DocumentFullDTO.ofEntities(documents);
         return new PaginationDTO<>(filters.getPageIndex(), filters.getPageSize(), total, documentDTOs);
     }
 

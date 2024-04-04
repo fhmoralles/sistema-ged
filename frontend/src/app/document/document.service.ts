@@ -73,6 +73,8 @@ export interface DocumentFilter extends PaginationFilter {
   categoryId?: number;
   clientsId?: number[];
   onlyWithoutClient?: Boolean;
+  dateStart?: string;
+  dateEnd?: string;
 }
 
 export interface DocumentCategoryFilter {
@@ -129,6 +131,10 @@ export class DocumentService {
 
   public delete(documentId: number) {
     return this.apiService.delete(`document/${documentId}`);
+  }
+
+  public massDelete(documentIds: string) {
+    return this.apiService.delete(`document/mass-delete/${documentIds}`);
   }
 
   public createClickFile(documentFileId: number) {
