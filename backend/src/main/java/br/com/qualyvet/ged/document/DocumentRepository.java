@@ -59,7 +59,7 @@ public class DocumentRepository extends CrudEntityRepository<Document> {
             .where(filters.getDateStart() != null
                 ? DOCUMENT.createdAt.between(filters.getDateStart(), filters.getDateEnd())
                 : null)
-            .orderBy(DOCUMENT.name.asc())
+            .orderBy(DOCUMENT.updatedAt.desc())
             .limit(filters.getPageSize())
             .offset((filters.getPageIndex() - 1) * filters.getPageSize());
 

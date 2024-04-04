@@ -46,7 +46,7 @@
         nzPlaceHolder="Selecionar o mês"
         [(ngModel)]="selectedMonthUsersByMonthByYear"
         [ngModelOptions]="{ standalone: true }"
-        (ngModelChange)="getUsersByMonthByYear()"
+        (ngModelChange)="getByMonthByYear()"
       >
         <nz-option *ngFor="let option of usersFilterMonth" [nzLabel]="option.label" [nzValue]="option.value"></nz-option>
       </nz-select>
@@ -57,7 +57,7 @@
         nzPlaceHolder="Selecionar o ano"
         [(ngModel)]="selectedYearUsersByMonthByYear"
         [ngModelOptions]="{ standalone: true }"
-        (ngModelChange)="getUsersByMonthByYear()"
+        (ngModelChange)="getByMonthByYear()"
       >
         <nz-option *ngFor="let option of usersFilterYear" [nzLabel]="option.label" [nzValue]="option.value"></nz-option>
       </nz-select>

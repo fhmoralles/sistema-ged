@@ -191,6 +191,11 @@ export class DashboardPageComponent extends CheckPermissoesPageComponent impleme
       );
   }
 
+  getByMonthByYear() {
+    this.getUsersByMonthByYear();
+    this.getClientsByMonthByYear();
+  }
+
   getUsersByMonthByYear() {
 
     if (!this.selectedYearUsersByMonthByYear || !this.selectedMonthUsersByMonthByYear) {
