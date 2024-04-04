@@ -71,7 +71,7 @@ public class DocumentRepository extends CrudEntityRepository<Document> {
             .where(filters.getClientsId() != null && filters.getClientsId().size() > 0
                 ? Queries.optional(DOCUMENT.client.id::in, filters.getClientsId()) : null)
             .where(filters.getDateStart() != null
-                ? DOCUMENT.createdAt.between(filters.getDateStart(), filters.getDateEnd())
+                ? DOCUMENT.createdAt.between(dateStart, dateEnd)
                 : null)
             .orderBy(DOCUMENT.updatedAt.desc())
             .limit(filters.getPageSize())

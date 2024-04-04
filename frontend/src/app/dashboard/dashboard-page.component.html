@@ -4,7 +4,7 @@
 >
 </app-page-header>
 
-<div style="background: #ECECEC;padding:30px;"  *ngIf="isClient()">
+<div style="background: #ECECEC;padding:30px;" > <!-- *ngIf="isClient()" -->
   <nz-spin class="spinclass" *ngIf="loadingNews" nzSimple nzTip="Carregando..."></nz-spin>
   <div nz-row [nzGutter]="12" >
     <div nz-col *ngFor="let data of news">
@@ -38,6 +38,7 @@
   </div>
 </div>
 
+<!--
 <div style="background: #ECECEC;padding:30px;" *ngIf="!isClient()" >
   <div class="row">
     <div class="col-lg-2 col-sm-12">
@@ -90,3 +91,4 @@
     </div>
   </div>
 </div>
+-->
