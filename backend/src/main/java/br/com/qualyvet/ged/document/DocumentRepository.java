@@ -8,6 +8,8 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 import javax.enterprise.context.ApplicationScoped;
 import javax.transaction.Transactional;
@@ -21,6 +23,9 @@ public class DocumentRepository extends CrudEntityRepository<Document> {
 
     private static final QDocument DOCUMENT = QDocument.document;
 
+    private static Integer NUMBER_23 = 23;
+    private static Integer NUMBER_59 = 59;
+    
     DocumentRepository() {
         super(Document.class, DOCUMENT);
     }
@@ -51,7 +56,16 @@ public class DocumentRepository extends CrudEntityRepository<Document> {
     
     public PaginationDTO<DocumentFullDTO> filterPagination(DocumentFilter filters) {
         
-        System.out.println(filters.getClientsId());
+        System.out.println(filters.getDateStart());
+        System.out.println(filters.getDateEnd());
+        
+        LocalDateTime dateStart = filters.getDateStart() != null 
+                ? filters.getDateStart().toLocalDate().atTime(0, 0, 0)
+                : LocalDate.now().atTime(0, 0, 0);
+        LocalDateTime dateEnd = filters.getDateEnd() != null 
+                ? filters.getDateEnd().toLocalDate().atTime(NUMBER_23, NUMBER_59, NUMBER_59)
+                : LocalDate.now().atTime(NUMBER_23, NUMBER_59, NUMBER_59);
+        
         JPAQuery query = searchQuery(filters.getSearch(), DOCUMENT.name, DOCUMENT.category.name,
                 DOCUMENT.createdBy.name)
             .where(filters.getClientsId() != null && filters.getClientsId().size() > 0
