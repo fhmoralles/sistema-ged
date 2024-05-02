@@ -162,7 +162,7 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
       if (this.clientId && this.clientId > 0) {
         clientsIdFilter[0] = this.clientId;
       } else if (this.authService.currentUser?.type == Type.ADMIN) {
-        clientsIdFilter = this.clients.map(client => client.value);
+        //clientsIdFilter = this.clients.map(client => client.value);
       } else {
         clientsIdFilter = this.authService.currentUser?.clientsId;        
       }
