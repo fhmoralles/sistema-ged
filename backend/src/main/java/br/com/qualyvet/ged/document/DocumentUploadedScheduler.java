@@ -66,27 +66,12 @@ public class DocumentUploadedScheduler {
     void notifyUploaded() {
 
         List<DocumentFile> documentFilesForClients = documentFileService.filterUploadedAndNotNotifiedwithClient();
-        List<Client> clients = documentFilesForClients
-                .stream()
-                .filter(dfFilter -> !dfFilter.getDocument().getClient().getUsers().isEmpty())
-                .map(dfMap -> dfMap.getDocument().getClient())
-                .collect(Collectors.toSet())
-                .stream()
-                .collect(Collectors.toList());
+        List<Client> clients = extractedClients(documentFilesForClients);
 
         for (Client client : clients) {
             Boolean allNotified = true;
-            List<Document> documentsClientList = documentFilesForClients.stream()
-                    .filter(dfFilter -> dfFilter.getDocument().getClient().getId().equals(client.getId()))
-                    .map(dfMap -> dfMap.getDocument())
-                    .collect(Collectors.toSet())
-                    .stream()
-                    .collect(Collectors.toList());
-
-            List<User> usersClientList = client.getUsers().stream()
-                    .filter(userMap -> userMap.getUser().getType() == UserType.CLIENT)
-                    .map(userMap -> userMap.getUser())
-                    .collect(Collectors.toList());
+            List<Document> documentsClientList = extractedDocumentsClientList(documentFilesForClients, client);
+            List<User> usersClientList = extractedUsersClientList(client);
 
             for (User user : usersClientList) {
                 List<DocumentEmailParams> documentEmailParamsList = new ArrayList<>();
@@ -158,6 +143,37 @@ public class DocumentUploadedScheduler {
             }
 
         }
+    }
+
+    private List<Client> extractedClients(List<DocumentFile> documentFilesForClients) {
+        List<Client> clients = documentFilesForClients
+                .stream()
+                .filter(dfFilter -> dfFilter.getDocument().getClient().getActive() 
+                    && !dfFilter.getDocument().getClient().getUsers().isEmpty())
+                .map(dfMap -> dfMap.getDocument().getClient())
+                .collect(Collectors.toSet())
+                .stream()
+                .collect(Collectors.toList());
+        return clients;
+    }
+
+    private List<User> extractedUsersClientList(Client client) {
+        List<User> usersClientList = client.getUsers().stream()
+                .filter(userMap -> userMap.getUser().getType() == UserType.CLIENT
+                    && userMap.getUser().getActive())
+                .map(userMap -> userMap.getUser())
+                .collect(Collectors.toList());
+        return usersClientList;
+    }
+
+    private List<Document> extractedDocumentsClientList(List<DocumentFile> documentFilesForClients, Client client) {
+        List<Document> documentsClientList = documentFilesForClients.stream()
+                .filter(dfFilter -> dfFilter.getDocument().getClient().getId().equals(client.getId()))
+                .map(dfMap -> dfMap.getDocument())
+                .collect(Collectors.toSet())
+                .stream()
+                .collect(Collectors.toList());
+        return documentsClientList;
     }
 
 }
