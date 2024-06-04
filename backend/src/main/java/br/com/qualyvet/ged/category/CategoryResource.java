@@ -73,9 +73,10 @@ public class CategoryResource {
     }
 
     @GET
-    @Path("/collection/children/{id}")
-    public List<CategoryBasicDTO> listCollectionChildren(@PathParam("id") long categoryId) {
-        var categorys = categoryService.filterCollectionChildren(categoryId);
+    @Path("/collection/children/{id}/client/{clientId}")
+    public List<CategoryBasicDTO> listCollectionChildren(@PathParam("id") long categoryId, 
+            @PathParam("id") long clientId) {
+        var categorys = categoryService.filterCollectionChildren(categoryId, clientId);
         return CategoryBasicDTO.ofEntities(categorys);
     }
 

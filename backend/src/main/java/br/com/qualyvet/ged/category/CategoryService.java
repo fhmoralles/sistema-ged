@@ -106,13 +106,16 @@ public class CategoryService {
             .collect(Collectors.toList());
     }
 
-    public List<Category> filterCollectionChildren(Long categoryId) {
+    public List<Category> filterCollectionChildren(Long categoryId, Long clienteId) {
 
         Category category = findByIdOrThrow(categoryId);
         User user = userService.findByIdOrThrow(this.user.getId());
         List<Long> clientIds;
 
-        if (!user.getType().equals(UserType.ADMIN)) {
+        if (clienteId != null && clienteId > 0) {
+            clientIds = new ArrayList<>();
+            clientIds.add(clienteId);
+        } else if (!user.getType().equals(UserType.ADMIN)) {
             clientIds = user.getClients().stream().map(c -> c.getClient().getId())
                 .collect(Collectors.toList());
         } else {
