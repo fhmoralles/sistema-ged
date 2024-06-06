@@ -132,6 +132,8 @@ public class CategoryService {
     private Boolean checkHasDocumentWithClient(Category category, List<Long> clientIds) {
 
         System.out.println("checkHasDocumentWithClient -> 1 -> " + category.getId() + " - " + category.getName());
+        System.out.println("checkHasDocumentWithClient -> 1 -> " + clientIds + " - " + 
+                (category.getCategoryHierarchy() != null ? category.getCategoryHierarchy().getId() : "raiz"));
         List<Document> documentsClientList = category.getDocuments()
             .stream()
             .filter(d -> clientIds != null
