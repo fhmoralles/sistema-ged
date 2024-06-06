@@ -110,8 +110,8 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
 
   openCategory(category: CategoryDTO, clearSelectDocument: Boolean = true) {
 
-    this.loading = true;
-    this.categoryService.listCollectionChildren(category.id)
+    this.loading = true;    
+    this.categoryService.listCollectionChildren(category.id, this.clientId || -1)
       .pipe(untilComponentDestroyed(this))
       .subscribe(
         (categories) => {

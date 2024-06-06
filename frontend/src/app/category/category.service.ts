@@ -69,8 +69,8 @@ export class CategoryService {
     return this.apiService.get<CategoryDTO[]>(`category/collection/first/level/${clientId}`);
   }
 
-  public listCollectionChildren(categoryId: number): Observable<CategoryDTO[]> {
-    return this.apiService.get<CategoryDTO[]>(`category/collection/children/${categoryId}`);
+  public listCollectionChildren(categoryId: number, clientId: number): Observable<CategoryDTO[]> {
+    return this.apiService.get<CategoryDTO[]>(`category/collection/children/${categoryId}/client/${clientId}`);
   }
 
   public listSelectTree(filters: CategoryFilter = {}): Observable<CategorySelectTreeDTO[]> {
