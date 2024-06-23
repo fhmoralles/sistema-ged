@@ -139,6 +139,7 @@ public class DocumentService {
 
     public void massUpdate(DocumentMassParams params) {
 
+        System.out.println(params);
         for (Long documentId: params.getDocumentsId()) {
             Document document = findByIdOrThrow(documentId);
             User userLogged = userService.findByIdOrThrow(this.user.getId());
