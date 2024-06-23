@@ -75,6 +75,7 @@ export interface DocumentFilter extends PaginationFilter {
   onlyWithoutClient?: Boolean;
   dateStart?: string;
   dateEnd?: string;
+  userId?: number;
 }
 
 export interface DocumentCategoryFilter {

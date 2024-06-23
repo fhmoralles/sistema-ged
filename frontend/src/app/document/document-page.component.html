@@ -10,8 +10,8 @@
     { label: 'Nome', key: 'name' },
     { label: 'Categoria', template: category },
     { label: 'Cliente', template: client },
-    { label: 'Criado Por', key: 'createdBy' },
-    { label: 'Atualizado Por', key: 'updatedBy' },
+    { label: 'Criado Por', template: createdBy },
+    { label: 'Atualizado Por', template: updatedBy },
     { label: 'Documentos', template: docs }
   ]"
   [items]="documents"
@@ -61,7 +61,7 @@
         </div>
       </div>
       <div class="row">
-        <div class="col-10">
+        <div class="col-5">
           <nz-form-item>
             <nz-form-label>Cliente</nz-form-label>
             <nz-select
@@ -70,6 +70,19 @@
               nzAllowClear
               [nzOptions]="clientsSelect"
               [(ngModel)]="clientsFilter"
+              [ngModelOptions]="{ standalone: true }">
+            </nz-select>
+
+          </nz-form-item>
+        </div>
+        <div class="col-5">
+          <nz-form-item>
+            <nz-form-label>Usuário</nz-form-label>
+            <nz-select
+              nzShowSearch
+              nzAllowClear
+              [nzOptions]="usersSelect"
+              [(ngModel)]="userFilter"
               [ngModelOptions]="{ standalone: true }">
             </nz-select>
 
@@ -127,6 +140,16 @@
 
   <ng-template #client let-data>
     {{data?.client?.socialName}}
+  </ng-template>
+
+  <ng-template #createdBy let-data>
+    {{data?.createdBy}}<br>
+    <small>{{data?.createdAt|brDateTime}}</small>
+  </ng-template>
+
+  <ng-template #updatedBy let-data>
+    {{data?.updatedBy}}<br>
+    <small>{{data?.updatedAt|brDateTime}}</small>
   </ng-template>
 
   <ng-template #category let-data>

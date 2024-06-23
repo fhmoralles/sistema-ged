@@ -3,6 +3,7 @@ package br.com.qualyvet.ged.document;
 import br.com.qualyvet.ged.infra.persistence.query.Queries;
 import br.com.qualyvet.ged.infra.persistence.repository.CrudEntityRepository;
 import br.com.qualyvet.ged.infra.util.PaginationDTO;
+import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import java.io.File;
 import java.io.FileInputStream;
@@ -59,6 +60,8 @@ public class DocumentRepository extends CrudEntityRepository<Document> {
                 DOCUMENT.createdBy.name)
             .where(filters.getClientsId() != null && filters.getClientsId().size() > 0
                 ? Queries.optional(DOCUMENT.client.id::in, filters.getClientsId()) : null)
+            .where(filters.getUserId() != null
+                ? checkUserFilter(filters.getUserId()) : null)
             .where(filters.getDateStart() != null
                 ? DOCUMENT.createdAt.between(filters.getDateStart(), filters.getDateEnd())
                 : null)
@@ -70,6 +73,11 @@ public class DocumentRepository extends CrudEntityRepository<Document> {
         List<Document> documents = query.fetch();
         List<DocumentFullDTO> documentDTOs = DocumentFullDTO.ofEntities(documents);
         return new PaginationDTO<>(filters.getPageIndex(), filters.getPageSize(), total, documentDTOs);
+    }
+
+    private Predicate checkUserFilter(Long userId) {
+        return DOCUMENT.createdBy.id.eq(userId)
+            .or(DOCUMENT.updatedBy.id.eq(userId));
     }
 
     public PaginationDTO<DocumentBasicDTO> filterPaginationByLoggedInUserClients(DocumentFilter filters) {

@@ -12,6 +12,7 @@ import { CategoryFilter, CategorySelectTreeDTO, CategoryService, CategoryType } 
 import { isFormInvalid } from '../shared/utils/form-utils';
 import { format as formatDate } from 'date-fns';
 import { NzModalService } from 'ng-zorro-antd/modal';
+import { UserService } from '../user/user.service';
 
 @Component({
   selector: 'app-document-page',
@@ -28,6 +29,7 @@ export class DocumentPageComponent extends CheckPermissoesPageComponent implemen
   clientsSearch: any[] = [];
   documentType: Type;
   period: Date[] | undefined;
+  userFilter: number;
 
   pageIndex = 1;
   pageSize = 10;
@@ -48,6 +50,7 @@ export class DocumentPageComponent extends CheckPermissoesPageComponent implemen
   clientsMass: any[] = [];
   clientsSelect: any[] = [];
   documentsMass: any[] = [];
+  usersSelect: any[] = [];
 
   modalDocument = false;
   documentInput: DocumentFullDTO;
@@ -63,7 +66,8 @@ export class DocumentPageComponent extends CheckPermissoesPageComponent implemen
     protected categoryService: CategoryService,
     private fb: FormBuilder,
     private clientService: ClientService,
-    private modal: NzModalService
+    private modal: NzModalService,
+    private userService: UserService
   ) {
     super();
   }
@@ -72,6 +76,7 @@ export class DocumentPageComponent extends CheckPermissoesPageComponent implemen
     super.ngOnInit();
     this.list();
     this.searchClients();
+    this.searchUsers();
   }
 
 
@@ -99,6 +104,8 @@ export class DocumentPageComponent extends CheckPermissoesPageComponent implemen
       pageSize: this.pageSize,
       dateStart: dateStart ? dateStart + 'T00:00:00' : undefined,
       dateEnd: dateEnd ? dateEnd + 'T00:00:00' : undefined,
+      userId: this.userFilter
+
     };
 
     //if (this.isTechnical) {
@@ -228,28 +235,18 @@ export class DocumentPageComponent extends CheckPermissoesPageComponent implemen
       );
   }
 
-  // filterForClient() {
-  //   if (this.clientSelect) {
-  //     this.documentsSelect = this.documentsMass
-  //       .filter(document => document.client?.id == this.clientSelect)
-  //       .map(d => ({ label: d.name, value: d.id }));
-  //   } else {
-  //     this.documentsSelect = this.documentsMass
-  //       .map(d => ({ label: d.name, value: d.id }));
-  //   }
-  // }
+  searchUsers() {
+    this.userService.list({ userType: Type.TECHNICAL })
+      .pipe(untilComponentDestroyed(this))
+      .subscribe(
+        (clients) => {
+          this.usersSelect = clients.map(user => ({ label: user.name, value: user.id }));
+        },
+        () => {
 
-  // addDocumentsByCategoryOrigin() {
-  //     this.formMassChange.controls.documentsId.setValue(
-  //       this.documentsMass
-  //         .filter(document => (this.categoryOriginSelect.includes(document.category?.id)))
-  //         .map(d => (d.id))
-  //     );
-
-  //     this.documentsSelect = this.documentsMass
-  //       .filter(document => this.categoryOriginSelect.includes(document.category?.id) )
-  //       .map(d => ({ label: d.name, value: d.id }));
-  // }
+        }
+      );
+  }
 
   addDocumentsByFilter() {
     if (this.clientSelect || this.categoryOriginSelect.length > 0) {
