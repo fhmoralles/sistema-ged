@@ -77,7 +77,8 @@ public class DocumentSummaryScheduler {
             List<Document> documentsList = documentService.filterByClient(client.getId());
             documentsList = documentsList
                     .stream()
-                    .filter(document -> !document.getNotNotifySummary()).collect(Collectors.toList());
+                    .filter(document -> document.getNotNotifySummary() != null
+                        && !document.getNotNotifySummary()).collect(Collectors.toList());
 
             for (User user : users) {
                 List<DocumentEmailParams> documentEmailParamsList = new ArrayList<>();

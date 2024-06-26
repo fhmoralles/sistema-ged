@@ -30,5 +30,8 @@ public class DocumentFilter extends PaginationFilter {
 
     @QueryParam("dateEnd")
     private LocalDateTime dateEnd;
+
+    @QueryParam("userId")
+    private Long userId;
     
 }

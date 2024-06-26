@@ -22,7 +22,7 @@ public class DocumentFullDTO {
     private List<DocumentFileDTO> files = new ArrayList<>();
     private String createdBy;
     private LocalDateTime createdAt;
-    private String updateBy;
+    private String updatedBy;
     private LocalDateTime updatedAt;
     private Boolean notNotifyUpload;
     private Boolean notNotifySummary;
@@ -49,7 +49,7 @@ public class DocumentFullDTO {
         this.createdAt = document.getCreatedAt();
 
         if (document.getUpdatedBy() != null) {
-            this.updateBy = document.getUpdatedBy().getName();
+            this.updatedBy = document.getUpdatedBy().getName();
             this.updatedAt = document.getUpdatedAt();
         }
     }
