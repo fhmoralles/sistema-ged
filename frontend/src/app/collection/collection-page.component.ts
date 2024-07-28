@@ -84,6 +84,8 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
       .pipe(untilComponentDestroyed(this))
       .subscribe(
         (clients) => {
+          this.clients = clients.map(client => ({ label: client.socialName, value: client.id }));
+          /*
           if (this.authService.isAdmin) {
             this.clients = clients.map(client => ({ label: client.socialName, value: client.id }));
           } else {
@@ -91,6 +93,7 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
             this.clients = clients.filter(c => this.clientsUser.includes(c.id))
               .map(client => ({ label: client.socialName, value: client.id }));
           }
+          */
           this.listCategories();
         },
         () => {

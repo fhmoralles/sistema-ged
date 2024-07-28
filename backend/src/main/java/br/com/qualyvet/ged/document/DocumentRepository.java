@@ -43,6 +43,13 @@ public class DocumentRepository extends CrudEntityRepository<Document> {
             .orderBy(DOCUMENT.id.asc())
             .fetch();
     }
+
+    public List<Document> listByClient(Long clientId) {
+        return entityQuery()
+            .where(DOCUMENT.client.id.eq(clientId))
+            .orderBy(DOCUMENT.id.asc())
+            .fetch();
+    }
     
     public List<Document> filterCategory(DocumentFilter filters) {
         

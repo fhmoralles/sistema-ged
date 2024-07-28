@@ -87,9 +87,11 @@ export class DocumentFormComponent extends CheckPermissoesFormComponent implemen
       .pipe(untilComponentDestroyed(this))
       .subscribe(
         (clients) => {
+          /*
           if (this.isTechnical) {
             clients = clients.filter(c => this.authService.currentUser?.clientsId?.includes(c.id));
           }
+          */
           this.clients = clients.map(client => ({ label: client.socialName, value: client.id }));
           if (this.clientInput) {
             this.form.controls.clientId.setValue(this.clientInput.id);

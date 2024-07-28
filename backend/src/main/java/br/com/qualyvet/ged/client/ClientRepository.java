@@ -21,6 +21,8 @@ public class ClientRepository extends CrudEntityRepository<Client> {
     public List<Client> filter(ClientFilter filters) {
 
         return searchQuery(filters.getSearch(), CLIENT.socialName, CLIENT.tradeName, CLIENT.inspectionInfo)
+            .where(Queries.optional(CLIENT.users.any().user.id::eq, filters.getUserId()))
+            .where(Queries.optional(CLIENT.active::eq, filters.getActive()))
             .orderBy(CLIENT.id.asc())
             .fetch();
     }
@@ -29,6 +31,8 @@ public class ClientRepository extends CrudEntityRepository<Client> {
 
         JPAQuery query = searchQuery(filters.getSearch(), CLIENT.socialName,
             CLIENT.tradeName, CLIENT.inspectionInfo)
+                .where(Queries.optional(CLIENT.users.any().user.id::eq, filters.getUserId()))
+                .where(Queries.optional(CLIENT.active::eq, filters.getActive()))
                 .orderBy(CLIENT.id.asc())
                 .limit(filters.getPageSize())
                 .offset((filters.getPageIndex() - 1) * filters.getPageSize());

@@ -103,9 +103,9 @@ export class DocumentService {
     return this.apiService.get<DocumentBasicDTO[]>('document', filters);
   }
 
-  public listForMassChange(filters: DocumentFilter = {}): Observable<DocumentMassChangeDTO[]> {
-    return this.apiService.get<DocumentMassChangeDTO[]>('document/mass-change', filters);
-  }
+  //public listForMassChange(filters: DocumentFilter = {}): Observable<DocumentMassChangeDTO[]> {
+  //  return this.apiService.get<DocumentMassChangeDTO[]>('document/mass-change', filters);
+  //}
 
   public listClient(clientId: number): Observable<DocumentBasicDTO[]> {
     return this.apiService.get<DocumentBasicDTO[]>(`document/client/${clientId}`);

@@ -1,9 +1,13 @@
 package br.com.qualyvet.ged.client;
 
+import br.com.qualyvet.ged.auth.CurrentUser;
 import br.com.qualyvet.ged.client.subject.ClientSubjectService;
 import br.com.qualyvet.ged.infra.exceptions.BusinessException;
 import br.com.qualyvet.ged.infra.storage.StorageService;
 import br.com.qualyvet.ged.infra.util.PaginationDTO;
+import br.com.qualyvet.ged.user.User;
+import br.com.qualyvet.ged.user.UserType;
+
 import java.util.List;
 import java.util.stream.Collectors;
 import javax.enterprise.context.ApplicationScoped;
@@ -23,20 +27,34 @@ public class ClientService {
     @Inject
     StorageService storageService;
 
+    @Inject
+    @CurrentUser
+    User user;
+
     public Client findByIdOrThrow(long clientId) {
         return clientRepository.findByIdOptional(clientId)
             .orElseThrow(() -> new BusinessException("Cliente não encontrado"));
     }
 
     public List<Client> filter(ClientFilter filters) {
+        if (!user.getType().equals(UserType.ADMIN)) {
+            filters.setUserId(user.getId());
+        }
         return clientRepository.filter(filters);
     }
 
     public PaginationDTO<ClientBasicDTO> filterPagination(ClientFilter filters) {
+        if (!user.getType().equals(UserType.ADMIN)) {
+            filters.setUserId(user.getId());
+        }
         return clientRepository.filterPagination(filters);
     }
 
     public List<Client> filterActive(ClientFilter filters) {
+        if (!user.getType().equals(UserType.ADMIN)) {
+            filters.setUserId(user.getId());
+        }
+        filters.setActive(true);
         var clients = clientRepository.filter(filters);
         return clients.stream()
             .filter(client -> client.getActive()).collect(Collectors.toList());

@@ -56,10 +56,11 @@ export class ReportAccessPageComponent extends CheckPermissoesPageComponent impl
       .pipe(untilComponentDestroyed(this))
       .subscribe(
         (clients) => {
+          /*
           if (this.isTechnical) {
             clients = clients.filter(c => this.authService.currentUser?.clientsId?.includes(c.id));
           }
-
+          */
           this.clients = clients.map(client => ({ label: client.socialName, value: client.id }));
         },
         () => {

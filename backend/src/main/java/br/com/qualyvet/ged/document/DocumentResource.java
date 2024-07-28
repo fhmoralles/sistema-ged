@@ -54,12 +54,12 @@ public class DocumentResource {
         return DocumentFullDTO.ofEntities(documents);
     }
 
-    @GET
-    @Path("/mass-change")
-    public List<DocumentMassChangeDTO> listMassChange() {
-        var documents = documentService.listForMassChange();
-        return DocumentMassChangeDTO.ofEntities(documents);
-    }
+    //@GET
+    //@Path("/mass-change/{clientId}")
+    //public List<DocumentMassChangeDTO> listMassChange(Long clientId) {
+    //    var documents = documentService.listForMassChange(clientId);
+    //    return DocumentMassChangeDTO.ofEntities(documents);
+    //}
     
     @GET
     @Path("/client/{id}")

@@ -39,7 +39,9 @@ export class DocumentPageComponent extends CheckPermissoesPageComponent implemen
 
   modalMassChange = false;
   documentsSelect: any[] = [];
-  categoriesSelect: any[] = [];
+  //categoriesSelect: any[] = [];
+  categoriesOriginSelect: any[] = [];
+  categoriesDestinySelect: any[] = [];
   formMassChange: FormGroup = this.fb.group({
     documentsId: [null, [Validators.required]],
     categoryId: [null, [Validators.required]]
@@ -162,6 +164,9 @@ export class DocumentPageComponent extends CheckPermissoesPageComponent implemen
   openMassChange() {
     this.loading = true;
     this.formMassChange.reset();
+    this.clientSelect = null;
+    this.categoryOriginSelect = [];
+    /*
     this.documentService.listForMassChange()
       .pipe(untilComponentDestroyed(this))
       .subscribe(
@@ -179,6 +184,8 @@ export class DocumentPageComponent extends CheckPermissoesPageComponent implemen
         }
       );
     this.listCategories();
+    */
+    this.modalMassChange = true;   
     this.searchClients();
   }
 
@@ -207,15 +214,45 @@ export class DocumentPageComponent extends CheckPermissoesPageComponent implemen
       .pipe(untilComponentDestroyed(this))
       .subscribe(
         (categories) => {
-          this.categoriesSelect = categories;
+          this.categoriesDestinySelect = categories;
+          this.categoriesOriginSelect = categories.filter(category => this.categoryHasDocument(category));
+          //console.log(this.categoriesSelect);
           this.categoryService.
-            disableCategoriesWithChildren(this.categoriesSelect);
+            disableCategoriesWithChildren(this.categoriesDestinySelect);
+          this.categoryService.
+            disableCategoriesWithChildren(this.categoriesOriginSelect);
           this.loading = false;
         },
         () => {
           this.loading = false;
         }
       );
+  }
+
+  categoryHasDocument(category: any): boolean {
+    //console.log("1");
+    console.log(category);
+    if (category.children && category.children.length > 0) {
+      for (var y in category.children) {
+        return this.categoryHasDocument(category.children[y]);
+      }
+    }
+
+    console.log("2");
+    if (category.documents && category.documents.length > 0) {    
+      for (var x in category.documents) {
+        var document = category.documents[x];
+        var index = this.documentsMass.findIndex(doc => doc.id === document.id);
+        console.log(category);
+        console.log(this.documentsMass);
+        console.log(index);
+        if (index >= 0) {
+          return true;
+        };
+      }
+    }
+
+    return false;
   }
 
   get isTechnical() {
@@ -249,16 +286,43 @@ export class DocumentPageComponent extends CheckPermissoesPageComponent implemen
       );
   }
 
-  addDocumentsByFilter() {
+  addDocumentsByClient() {
+
+    this.loading = true;
+    this.documentService.listClient(this.clientSelect)
+      .pipe(untilComponentDestroyed(this))
+      .subscribe(
+        (documents) => {
+          console.log(documents.length);
+          //this.modalMassChange = true;
+          this.documentsMass = documents;
+          this.documentsSelect = documents.map(d => ({ label: d.name, value: d.id }));
+          //var categories: any[] = [];
+          //for (var x in this.documentsMass) {
+          //  categories.push(this.documentsMass[x].category);
+          //}
+          //this.categoriesSelect = categories;
+          //this.categoryService.
+          //  disableCategoriesWithChildren(this.categoriesSelect);
+          //this.clientSelect = null;
+          this.listCategories();
+          //this.categoryOriginSelect = [];
+          this.loading = false;
+        },
+        () => {
+          this.loading = false;
+        }
+      );
+  }
+
+  addDocumentsByCategory() {
 
     console.log(this.documentsMass);
-    if (this.clientSelect || this.categoryOriginSelect.length > 0) {
+    if (this.categoryOriginSelect.length > 0) {
       this.formMassChange.controls.documentsId.setValue(
         this.documentsMass
           .filter(document => (
-            (this.categoryOriginSelect.length > 0 ? this.categoryOriginSelect.includes(document.category?.id) : true)
-            && (this.clientSelect && document.client?.id !== null ?
-              document.client?.id == this.clientSelect : true)))
+            this.categoryOriginSelect.length > 0 ? this.categoryOriginSelect.includes(document.category?.id) : true))
           .map(d => (d.id))
       );
     } else {
@@ -267,10 +331,9 @@ export class DocumentPageComponent extends CheckPermissoesPageComponent implemen
 
     this.documentsSelect = this.documentsMass
       .filter(document => (
-        (this.categoryOriginSelect.length > 0 ? this.categoryOriginSelect.includes(document.category?.id) : true)
-        && (this.clientSelect && document.client?.id !== null ?
-          document.client?.id == this.clientSelect : true)))
+        this.categoryOriginSelect.length > 0 ? this.categoryOriginSelect.includes(document.category?.id) : true))
       .map(d => ({ label: d.name, value: d.id }));
+
   }
 
   openModalDocument(data: any) {
