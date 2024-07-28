@@ -162,10 +162,11 @@ export class DocumentPageComponent extends CheckPermissoesPageComponent implemen
   openMassChange() {
     this.loading = true;
     this.formMassChange.reset();
-    this.documentService.list()
+    this.documentService.listForMassChange()
       .pipe(untilComponentDestroyed(this))
       .subscribe(
         (documents) => {
+          console.log(documents.length);
           this.modalMassChange = true;
           this.documentsMass = documents;
           this.documentsSelect = documents.map(d => ({ label: d.name, value: d.id }));
@@ -249,6 +250,8 @@ export class DocumentPageComponent extends CheckPermissoesPageComponent implemen
   }
 
   addDocumentsByFilter() {
+
+    console.log(this.documentsMass);
     if (this.clientSelect || this.categoryOriginSelect.length > 0) {
       this.formMassChange.controls.documentsId.setValue(
         this.documentsMass

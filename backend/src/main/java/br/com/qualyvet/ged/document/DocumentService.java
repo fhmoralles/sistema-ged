@@ -60,6 +60,10 @@ public class DocumentService {
         return documentRepository.filter(filters);
     }
 
+    public List<Document> listForMassChange() {
+        return documentRepository.listAll();
+    }
+    
     public List<Document> filterCategory(DocumentFilter filters) {
         return documentRepository.filterCategory(filters);
     }

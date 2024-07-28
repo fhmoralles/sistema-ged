@@ -55,12 +55,19 @@ public class DocumentResource {
     }
 
     @GET
+    @Path("/mass-change")
+    public List<DocumentMassChangeDTO> listMassChange() {
+        var documents = documentService.listForMassChange();
+        return DocumentMassChangeDTO.ofEntities(documents);
+    }
+    
+    @GET
     @Path("/client/{id}")
     public List<DocumentBasicDTO> listClient(@PathParam("id") long clientId) {
         var documents = documentService.filterByClient(clientId);
         return DocumentBasicDTO.ofEntities(documents);
     }
-    
+
     @GET
     @Path("/paginated")
     public PaginationDTO<DocumentFullDTO> listPagination(@BeanParam @Valid DocumentFilter filters) {

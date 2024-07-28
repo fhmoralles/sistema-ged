@@ -41,6 +41,11 @@ export interface DocumentBasicDTO {
   updateBy: string;
 }
 
+export interface DocumentMassChangeDTO {
+  id: number;
+  name: string;
+}
+
 export interface DocumentFileClickedDTO {
   id: number;
   user: UserBasicDTO;
@@ -96,6 +101,10 @@ export class DocumentService {
 
   public list(filters: DocumentFilter = {}): Observable<DocumentBasicDTO[]> {
     return this.apiService.get<DocumentBasicDTO[]>('document', filters);
+  }
+
+  public listForMassChange(filters: DocumentFilter = {}): Observable<DocumentMassChangeDTO[]> {
+    return this.apiService.get<DocumentMassChangeDTO[]>('document/mass-change', filters);
   }
 
   public listClient(clientId: number): Observable<DocumentBasicDTO[]> {

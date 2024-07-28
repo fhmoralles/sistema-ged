@@ -38,15 +38,18 @@ public class DocumentRepository extends CrudEntityRepository<Document> {
             .fetch();
     }
 
+    public List<Document> listAll() {
+        return entityQuery()
+            .orderBy(DOCUMENT.id.asc())
+            .fetch();
+    }
+    
     public List<Document> filterCategory(DocumentFilter filters) {
         
         if (filters.getClientsId().isEmpty()) {
             filters.setClientsId(null);
         }
 
-        System.out.println("filterCategory");
-        System.out.println(filters);
-        System.out.println("---");
         return entityQuery()
             .where(Queries.optional(DOCUMENT.category.id::eq, filters.getCategoryId()))
             .where(filters.getOnlyWithoutClient() != null

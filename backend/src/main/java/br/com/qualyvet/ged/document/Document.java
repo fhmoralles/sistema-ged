@@ -58,7 +58,6 @@ public class Document implements BaseEntity<Document>, Comparable<Document> {
     private Boolean comments;
 
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "document")
-    //@JoinColumn(name = "document_id")
     private List<DocumentFile> files = new ArrayList<>();
 
     @NotNull
