@@ -7,7 +7,6 @@ import br.com.qualyvet.ged.infra.storage.StorageService;
 import br.com.qualyvet.ged.infra.util.PaginationDTO;
 import br.com.qualyvet.ged.user.User;
 import br.com.qualyvet.ged.user.UserType;
-
 import java.util.List;
 import java.util.stream.Collectors;
 import javax.enterprise.context.ApplicationScoped;

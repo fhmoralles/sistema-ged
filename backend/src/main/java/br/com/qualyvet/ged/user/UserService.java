@@ -36,7 +36,11 @@ public class UserService {
     }
 
     public Optional<User> findByEmail(String email) {
-        return userRepository.findByEmail(email);
+        if (email != null) {
+            return userRepository.findByEmail(email);
+        } else {
+            return Optional.empty();
+        }
     }
 
     public User findByEmailOrThrow(String email) {
