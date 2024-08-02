@@ -234,7 +234,9 @@ export class DocumentPageComponent extends CheckPermissoesPageComponent implemen
     console.log(category);
     if (category.children && category.children.length > 0) {
       for (var y in category.children) {
-        return this.categoryHasDocument(category.children[y]);
+        if(this.categoryHasDocument(category.children[y])) {
+          return true;
+        }
       }
     }
 
