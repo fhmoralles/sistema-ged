@@ -9,6 +9,7 @@ import { untilComponentDestroyed } from '@w11k/ngx-componentdestroyed';
 import { ServiceError } from '../shared/services/api.service';
 import { DirectLinkDTO, DirectLinkService } from './direct-link.service';
 import { DocumentFullDTO, DocumentService } from '../document/document.service';
+import { StorageService } from '../shared/services/storage.service';
 
 @Component({
   selector: 'app-direct-link-page',
@@ -30,6 +31,7 @@ export class DirectLinkPageComponent extends AbstractFormComponent implements On
     private fb: UntypedFormBuilder,
     private directLinkService: DirectLinkService,
     private documentService: DocumentService,
+    private storageService: StorageService,
     message: NzMessageService,
   ) {
     super(message);
@@ -108,20 +110,11 @@ export class DirectLinkPageComponent extends AbstractFormComponent implements On
         (response) => {
           console.log(response);
           this.directLinkDTO = response;
-          this.documentService.get(Number( this.directLinkDTO?.id) || -1)
-            .pipe(untilComponentDestroyed(this))
-            .subscribe(
-              (document) => {
-                this.loading = false;
-                this.isVisible = false;
-                this.documentSelect = document;
-              },
-              (error: ServiceError) => {
-                this.loading = false;
-                this.message.error(error.message);
-              }
-            );
-    
+          if (this.directLinkDTO.type == 'DOCUMENT') {
+            this.getDocument();
+          } else {
+            this.getFile();
+          }
         },
         (error: ServiceError) => {
           this.message.error(error.message);
@@ -130,4 +123,48 @@ export class DirectLinkPageComponent extends AbstractFormComponent implements On
       );
   }
 
+  getDocument(){
+    this.documentService.get(Number( this.directLinkDTO?.id) || -1)
+    .pipe(untilComponentDestroyed(this))
+    .subscribe(
+      (document) => {
+        this.loading = false;
+        this.isVisible = false;
+        this.documentSelect = document;
+      },
+      (error: ServiceError) => {
+        this.loading = false;
+        this.message.error(error.message);
+      }
+    );
+  }
+
+  getFile() {
+
+    this.directLinkService.getDocumentFile(Number(this.directLinkDTO?.id))
+      .pipe()
+      .subscribe(
+        (documentFile) => {
+          this.storageService.getFile(this.directLinkDTO?.id || '')
+          .pipe()
+          .subscribe(
+            (response) => {
+              const blob = new Blob([response], { type: 'application/' + documentFile.file.type });
+              const url = window.URL.createObjectURL(blob);
+    
+              Object.assign(document.createElement('a'), {
+                target: '_blank',
+                download: documentFile.file.name + '.' + documentFile.file.type,
+                href: url,
+              }).click();
+              this.loading = false;
+            },
+            (e) => {
+              this.loading = false;
+            });
+        },
+        (e) => {
+          this.loading = false;
+        });
+  }
 }

@@ -1,4 +1,4 @@
-<nz-divider nzText="{{document.files?.length}} arquivos"></nz-divider>
+<nz-divider nzText="{{document?.files?.length}} arquivos"></nz-divider>
 
 <nz-spin [nzSpinning]="loading">
 
@@ -65,6 +65,16 @@
           (click)="documentHistory(documentfile.id)">
           <span nz-icon nzType="menu" nzTheme="outline"></span>
             Leitura
+        </button>
+        <br>
+        <button 
+          class="btn-secondary" 
+          nz-button 
+          nzSize="small"
+          style="margin-top: 10px;"
+          (click)="gerarLinkAcesso(documentfile)">
+          <span nz-icon nzType="link" nzTheme="outline"></span>
+          Link Download
         </button>
         <br>
       </div>

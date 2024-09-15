@@ -8,6 +8,7 @@ import { Client } from '../client/client.service';
 import { UserBasicDTO } from '../user/user.service';
 import { HttpClient } from '@angular/common/http';
 import { environment } from 'src/environments/environment';
+import { DocumentFileDTO } from '../document/document.service';
 
 export enum Type {
   DOCUMENT = 'ADMIN',
@@ -42,6 +43,10 @@ export class DirectLinkService {
 
   public validateToken(params: DirectLinkParams): Observable<DirectLinkDTO> {
     return this.apiService.post<DirectLinkDTO>(`direct-link/token-validate`, params);
+  }
+
+  public getDocumentFile(documentId: number): Observable<DocumentFileDTO> {
+    return this.apiService.get<DocumentFileDTO>(`document-file/${documentId}`);
   }
 
 }

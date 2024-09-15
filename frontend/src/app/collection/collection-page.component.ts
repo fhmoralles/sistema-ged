@@ -313,7 +313,7 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
           */
           navigator.clipboard.writeText(response?.link || '')
           .then(() => {
-            this.message.success('Link copiada com sucesso!');
+            this.message.success('Link copiado com sucesso!');
           })
           .catch((err) => {
             this.message.success('Erro ao copiar Link ' + err);
