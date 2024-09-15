@@ -16,6 +16,11 @@ const routes: Routes = [
     loadChildren: () => import('./password-reset/password-reset.module').then(m => m.PasswordResetModule)
   },
   {
+    path: 'direct-link',
+    canActivate: [NotLoggedInGuard],
+    loadChildren: () => import('./direct-link/direct-link.module').then(m => m.DirectLinkResetModule)
+  },
+  {
     path: '',
     component: DashboardLayoutComponent,
     canActivate: [AuthGuard],

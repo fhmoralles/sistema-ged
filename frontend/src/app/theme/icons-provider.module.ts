@@ -78,7 +78,8 @@ import {
   FlagOutline,
   FolderOutline,
   ArrowLeftOutline,
-  BellOutline
+  BellOutline,
+  LinkOutline
 } from '@ant-design/icons-angular/icons';
 
 const icons = [
@@ -158,7 +159,8 @@ const icons = [
   FlagOutline,
   FolderOutline,
   ArrowLeftOutline,
-  BellOutline
+  BellOutline,
+  LinkOutline
 ];
 
 @NgModule({

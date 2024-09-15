@@ -9,6 +9,8 @@ import { DocumentBasicDTO, DocumentCategoryFilter, DocumentFileParams, DocumentF
 import { Type } from '../user/user.service';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { ClientService } from '../client/client.service';
+import { DirectLinkDTO, DirectLinkService } from '../direct-link/direct-link.service';
+import { NzModalService } from 'ng-zorro-antd/modal';
 
 @Component({
   selector: 'app-collection-page',
@@ -30,6 +32,7 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
 
   loading = false;
   loadingZip = false;
+  loadingLink = false;
 
   clients: any[] = [];
   clientId: number = -1;
@@ -42,7 +45,9 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
     private categoryService: CategoryService,
     private documentService: DocumentService,
     public route: ActivatedRoute,
-    private clientService: ClientService
+    private clientService: ClientService,
+    private direcLinkService: DirectLinkService,
+    private modal: NzModalService
   ) {
     super();
   }
@@ -288,6 +293,36 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
         (e) => {
           this.loadingZip = false;
           this.message.error('Não foi possível gerar o arquivo para donwload!');
+        });
+  }
+
+  gerarLinkAcesso(documentSelect: DocumentFullDTO) {
+    this.loadingLink = true;
+    this.direcLinkService.generateLink({ type: 'DOCUMENT', id: documentSelect.id.toString() })
+      .pipe()
+      .subscribe(
+        (response) => {
+          this.loadingLink = false;
+          console.log(response);
+          /*
+          this.modal.info({
+              nzTitle: 'Link gerado com sucesso!',
+              nzContent: '<a href="' + response.link + '">Link</></p>',
+              nzOnOk: () => console.log('Info OK')
+          });
+          */
+          navigator.clipboard.writeText(response?.link || '')
+          .then(() => {
+            this.message.success('Link copiada com sucesso!');
+          })
+          .catch((err) => {
+            this.message.success('Erro ao copiar Link ' + err);
+          });
+               
+        },
+        (e) => {
+          this.loadingLink = false;
+          this.message.error('Não foi possível gerar o link para donwload!');
         });
   }
 

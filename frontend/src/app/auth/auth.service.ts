@@ -80,6 +80,16 @@ export class AuthService {
       );
   }
 
+  public loginDirectLink(params: LoginParams): Observable<AuthenticatedUser> {
+    return this.apiService.post<AuthenticatedUser>('auth/login', params)
+      .pipe(
+        tap(user => {
+          //this.saveUserToLocalStorage(user);
+          //this.currentUserSubject.next(user);
+        })
+      );
+  }
+
   public logout(): void {
     localStorage.removeItem(this.currentUserLocalStorageKey);
     this.currentUserSubject.next(null);

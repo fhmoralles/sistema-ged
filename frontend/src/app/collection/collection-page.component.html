@@ -124,14 +124,25 @@
           Voltar para Lista de Documentos
         </button>
       </div>
-      <div class="col-md-6 col-xl-6" style="margin-top: 30px; text-align: right;">
+      <div class="col-md-3 col-xl-3" style="margin-top: 30px; text-align: right;">
         <button 
-        *ngIf="!disallowDownload"
-        style="right: 0px"
-        nz-button
-        [nzLoading]="loadingZip"
-        (click)="downloadAll(documentSelect)">
-        <span nz-icon nzType="menu" nzTheme="outline"></span>
+          *ngIf="!disallowDownload"
+          style="right: 0px"
+          nz-button
+          [nzLoading]="loadingLink"
+          (click)="gerarLinkAcesso(documentSelect)">
+          <span nz-icon nzType="link" nzTheme="outline"></span>
+          Gerar Link de Acesso
+        </button>
+      </div>
+      <div class="col-md-3 col-xl-3" style="margin-top: 30px; text-align: right;">
+        <button 
+          *ngIf="!disallowDownload"
+          style="right: 0px"
+          nz-button
+          [nzLoading]="loadingZip"
+          (click)="downloadAll(documentSelect)">
+          <span nz-icon nzType="menu" nzTheme="outline"></span>
           Compactar e Baixar
         </button>
       </div>
