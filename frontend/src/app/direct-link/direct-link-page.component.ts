@@ -87,7 +87,7 @@ export class DirectLinkPageComponent extends AbstractFormComponent implements On
   handleOk() {
 
     this.loading = true;
-    this.authService.loginDirectLink(this.form.value)
+    this.authService.login(this.form.value)
       .pipe(untilComponentDestroyed(this))
       .subscribe(
         () => {
@@ -109,12 +109,16 @@ export class DirectLinkPageComponent extends AbstractFormComponent implements On
       .subscribe(
         (response) => {
           console.log(response);
+          this.router.navigate(['/document-link', 'DOCUMENT', response.id]);
+          //this.router.navigate(['client', client.id]);
+          /*
           this.directLinkDTO = response;
           if (this.directLinkDTO.type == 'DOCUMENT') {
             this.getDocument();
           } else {
             this.getFile();
           }
+          */
         },
         (error: ServiceError) => {
           this.message.error(error.message);
@@ -123,6 +127,7 @@ export class DirectLinkPageComponent extends AbstractFormComponent implements On
       );
   }
 
+  /*
   getDocument(){
     this.documentService.get(Number( this.directLinkDTO?.id) || -1)
     .pipe(untilComponentDestroyed(this))
@@ -167,4 +172,5 @@ export class DirectLinkPageComponent extends AbstractFormComponent implements On
           this.loading = false;
         });
   }
+  */
 }

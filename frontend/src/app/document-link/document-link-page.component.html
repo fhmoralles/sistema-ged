@@ -1,0 +1,79 @@
+<app-page-header
+  [title]="'Documento Cliente'"
+  [subtitle]="welcomeMessage"
+>
+</app-page-header>
+
+<div class="row justify-content-center">
+  <div class="col-12">
+    <div class="row" *ngIf="typeSelected == 'DOCUMENT'">
+      <div class="col-12" >
+        <h2><b> Documento - {{documentSelect?.name}}</b></h2>
+      </div>
+    </div>
+
+    <div class="row" style="margin-bottom: 10px;" *ngIf="typeSelected == 'DOCUMENT'">
+      <div class="col-12">
+        <span *ngIf="documentSelect?.description" [innerHTML]="documentSelect?.description | safeHtml"></span>
+      </div>
+    </div>
+
+    <app-grid-files *ngIf="typeSelected == 'DOCUMENT'" [document]="documentSelect"></app-grid-files>
+    <!--<app-document-comment [document]="documentSelect" *ngIf="directLinkDTO?.type == 'DOCUMENT'"></app-document-comment>-->
+    <!--
+    <nz-card class="shadow">
+      <form
+        nz-form
+        nzLayout="vertical"
+        [formGroup]="form"
+        (ngSubmit)="submit()"
+      >
+        <h2 class="text-center">Change your password</h2>
+
+        <nz-form-item>
+          <nz-form-label>New Password</nz-form-label>
+          <nz-form-control>
+            <nz-input-group nzPrefixIcon="lock">
+              <input
+                type="password"
+                nz-input
+                formControlName="newPassword"
+              />
+            </nz-input-group>
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-label>Confirm Your New Password</nz-form-label>
+          <nz-form-control>
+            <nz-input-group nzPrefixIcon="lock">
+              <input
+                type="password"
+                nz-input
+                formControlName="passwordConfirmation"
+              />
+            </nz-input-group>
+          </nz-form-control>
+        </nz-form-item>
+
+        <button
+          nz-button
+          nzType="primary"
+          nzBlock
+          nzSize="large"
+          class="mt-4"
+          [nzLoading]="loading"
+        >
+          Change Password
+        </button>
+
+        <div class="text-center mt-4">
+          <button type="button" nz-button nzType="link" (click)="goBack()">
+            Back to login
+          </button>
+        </div>
+      </form>
+    </nz-card>
+    -->
+  </div>
+</div>
