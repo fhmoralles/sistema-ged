@@ -17,7 +17,7 @@ const routes: Routes = [
   },
   {
     path: 'direct-link',
-    canActivate: [NotLoggedInGuard],
+    canActivate: [NotLoggedInGuard, AuthGuard],
     loadChildren: () => import('./direct-link/direct-link.module').then(m => m.DirectLinkResetModule)
   },
   {

@@ -106,4 +106,10 @@ public class CategoryResource {
         categoryService.delete(categoryId);
     }
 
+    @POST
+    @Path("/link-generate")
+    public CategoryLinkDTO linkGenerate(@Valid CategoryLinkParams params) {
+        return categoryService.linkGenerate(params.getDocumentId(), params.getUserId());
+    }
+    
 }

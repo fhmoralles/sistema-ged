@@ -130,6 +130,7 @@ export class AuthService {
 
   hasMenuPermission(link: string) {
     const menuName = link.replace('/', '');
+    //console.log(menuName);
 
     if (this.currentUser?.type === 'ADMIN') {
 
@@ -139,7 +140,7 @@ export class AuthService {
 
       return true;
     } else if (this.currentUser?.type === 'CLIENT') {
-      let menusClient: string[] = ['dashboard', 'document-client','collection', 'library'];
+      let menusClient: string[] = ['dashboard', 'document-client', 'direct-link', 'document-link', 'collection', 'library'];
      
       if (menusClient.includes(menuName)) {
         return true;
@@ -147,7 +148,7 @@ export class AuthService {
 
       return false;
     } else if (this.currentUser?.type === 'TECHNICAL') {
-      let menusTechinical: string[] = ['dashboard', 'dashboard2', 'client', 'document', 
+      let menusTechinical: string[] = ['dashboard', 'dashboard2', 'client', 'document', 'direct-link', 'document-link',
       'library', 'collection', 'news', 'report-access'];
      
       if (menusTechinical.includes(menuName)) {

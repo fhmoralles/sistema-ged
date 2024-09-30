@@ -10,11 +10,6 @@ import { HttpClient } from '@angular/common/http';
 import { environment } from 'src/environments/environment';
 import { DocumentFileDTO } from '../document/document.service';
 
-export enum Type {
-  DOCUMENT = 'ADMIN',
-  FILE = 'CLIENT'
-}
-
 export interface DirectLinkParams {
   type?: string;
   id?: string;

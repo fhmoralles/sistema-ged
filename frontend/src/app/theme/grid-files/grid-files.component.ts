@@ -313,8 +313,10 @@ export class GridFilesComponent implements OnInit {
   }
 
   updateLinkFile() {
-    for (var x in this.document.files) {
-      this.generateImageLink(this.document.files[x]);
+    if (this.document && this.document.files.length > 0) {
+      for (var x in this.document.files) {
+        this.generateImageLink(this.document.files[x]);
+      }
     }
   }
 

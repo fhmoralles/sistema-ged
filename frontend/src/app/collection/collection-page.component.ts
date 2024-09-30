@@ -6,7 +6,7 @@ import { Location } from '@angular/common';
 import { AuthService } from '../auth/auth.service'; import { CategoryDTO, CategoryFilter, CategoryService } from '../category/category.service';
 import { untilComponentDestroyed } from '@w11k/ngx-componentdestroyed';
 import { DocumentBasicDTO, DocumentCategoryFilter, DocumentFileParams, DocumentFilter, DocumentFullDTO, DocumentService } from '../document/document.service';
-import { Type } from '../user/user.service';
+import { Type, UserService } from '../user/user.service';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { ClientService } from '../client/client.service';
 import { DirectLinkDTO, DirectLinkService } from '../direct-link/direct-link.service';
@@ -36,6 +36,9 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
 
   clients: any[] = [];
   clientId: number = -1;
+  
+  usersSelect: any[] = [];
+  userFilter: number;
 
   constructor(
     protected message: NzMessageService,
@@ -46,8 +49,7 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
     private documentService: DocumentService,
     public route: ActivatedRoute,
     private clientService: ClientService,
-    private direcLinkService: DirectLinkService,
-    private modal: NzModalService
+    private userService: UserService
   ) {
     super();
   }
@@ -64,6 +66,7 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
       this.openDocumentLink(documentId);
     } else {
       this.searchClients();
+      //this.searchUsers();
     }
   }
 
@@ -90,15 +93,6 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
       .subscribe(
         (clients) => {
           this.clients = clients.map(client => ({ label: client.socialName, value: client.id }));
-          /*
-          if (this.authService.isAdmin) {
-            this.clients = clients.map(client => ({ label: client.socialName, value: client.id }));
-          } else {
-            this.clientId = this.clientsUser.length === 1 ? this.clientsUser[0] : -1;
-            this.clients = clients.filter(c => this.clientsUser.includes(c.id))
-              .map(client => ({ label: client.socialName, value: client.id }));
-          }
-          */
           this.listCategories();
         },
         () => {
@@ -158,7 +152,6 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
 
   listDocuments(clearSelectDocument: Boolean = true) {
 
-    console.log('listDocuments');
     this.documents = null;
     if (clearSelectDocument) {
       this.documentSelect = null;
@@ -207,6 +200,7 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
         (document) => {
           this.loading = false;
           this.documentSelect = document;
+          this.searchUsers();
         },
         (e) => {
           this.loading = false;
@@ -297,8 +291,15 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
   }
 
   gerarLinkAcesso(documentSelect: DocumentFullDTO) {
+
+    if (!this.userFilter) {
+      this.message.info("Selecione um usuário para gerar o link!");
+      return;
+    }
+
     this.loadingLink = true;
-    this.direcLinkService.generateLink({ type: 'DOCUMENT', id: documentSelect.id.toString() })
+    this.categoryService.generateLink({ documentId: documentSelect.id, 
+        userId: this.userFilter ? this.userFilter : -1 })
       .pipe()
       .subscribe(
         (response) => {
@@ -343,4 +344,22 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
   get disallowDownload() {
     return this.authService.currentUser?.disallowDownload;
   }
+
+  get isAdmin() {
+    return this.authService.isAdmin;
+  }
+
+  searchUsers() {
+    this.userService.list({ userType: Type.CLIENT, clientId: this.documentSelect?.client.id })
+      .pipe(untilComponentDestroyed(this))
+      .subscribe(
+        (users) => {
+          this.usersSelect = users.map(user => ({ label: user.name, value: user.id }));
+        },
+        () => {
+
+        }
+      );
+  }
+
 }

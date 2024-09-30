@@ -124,8 +124,18 @@
           Voltar para Lista de Documentos
         </button>
       </div>
-      <div class="col-md-3 col-xl-3" style="margin-top: 30px; text-align: right;">
+      <div class="col-md-4 col-xl-4" style="margin-top: 30px; text-align: right;">
+        <nz-select
+          style="width: 100%;"
+          nzShowSearch
+          nzAllowClear
+          [nzOptions]="usersSelect"
+          [(ngModel)]="userFilter"
+          [ngModelOptions]="{ standalone: true }">
+        </nz-select>
+        <br>
         <button 
+          *ngIf="isAdmin"
           style="right: 0px"
           nz-button
           [nzLoading]="loadingLink"
@@ -134,7 +144,7 @@
           Gerar Link de Acesso
         </button>
       </div>
-      <div class="col-md-3 col-xl-3" style="margin-top: 30px; text-align: right;">
+      <div class="col-md-2 col-xl-2" style="margin-top: 30px; text-align: right;">
         <button 
           *ngIf="!disallowDownload"
           style="right: 0px"

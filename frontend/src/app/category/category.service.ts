@@ -42,6 +42,15 @@ export interface CategoryFilter extends PaginationFilter {
   type?: string;
 }
 
+export interface CategoryLinkParams {
+  documentId?: number;
+  userId?: number;
+}
+
+export interface CategoryLinkDTO {
+  link?: string;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -100,6 +109,10 @@ export class CategoryService {
         this.disableCategoriesWithChildren(category.children);
       }
     });
+  }
+
+  public generateLink(params: CategoryLinkParams): Observable<CategoryLinkDTO> {
+    return this.apiService.post<CategoryLinkDTO>(`category/link-generate`, params);
   }
 
 }

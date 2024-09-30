@@ -72,9 +72,9 @@ export class DirectLinkPageComponent extends AbstractFormComponent implements On
     return this.authService.updatePassword(this.token, this.form.value.newPassword);
   }
 
-  goBack() {
-    this.router.navigate(['/']);
-  }
+  //goBack() {
+  //  this.router.navigate(['/']);
+  //}
 
   afterSubmitSuccess() {
     this.router.navigate(['/login']);
@@ -91,9 +91,6 @@ export class DirectLinkPageComponent extends AbstractFormComponent implements On
       .pipe(untilComponentDestroyed(this))
       .subscribe(
         () => {
-          //localStorage.setItem('language', JSON.stringify(this.translations));
-          //this.router.navigate(['/dashboard']);
-          //this.loading = false;
           this.validateToken();
         },
         (error: ServiceError) => {
@@ -110,15 +107,6 @@ export class DirectLinkPageComponent extends AbstractFormComponent implements On
         (response) => {
           console.log(response);
           this.router.navigate(['/document-link', 'DOCUMENT', response.id]);
-          //this.router.navigate(['client', client.id]);
-          /*
-          this.directLinkDTO = response;
-          if (this.directLinkDTO.type == 'DOCUMENT') {
-            this.getDocument();
-          } else {
-            this.getFile();
-          }
-          */
         },
         (error: ServiceError) => {
           this.message.error(error.message);

@@ -60,13 +60,15 @@ export class DocumentLinkPageComponent implements OnInit {
     return `Olá, ${this.authService.currentUser?.name}!`;
   }
 
-  getDocument(id: number){
+  getDocument(id: number) {
+
+    console.log('getDocument');
     this.documentService.get(id)
     .pipe()
     .subscribe(
       (document) => {
         this.loading = false;
-        this.isVisible = false;
+        //this.isVisible = false;
         this.documentSelect = document;
       },
       (error: ServiceError) => {
