@@ -171,7 +171,57 @@
   </form>
     <app-grid-files *ngIf="!loadingZip" [document]="documentSelect"></app-grid-files>
     <app-document-comment [document]="documentSelect" *ngIf="documentSelect?.comments && !loadingZip"></app-document-comment>
-
   </div>
-
 </div>
+
+<nz-modal 
+  nzClosable="false"
+  nzKeyboard="false"
+  [(nzVisible)]="isVisibleLogin" 
+  (nzOnCancel)="handleCancel()" 
+  (nzOnOk)="handleOk()" 
+  nzOkText="Confirmar Identidade" 
+  [nzOkLoading]="loading">
+  <ng-container *nzModalContent>
+
+    <nz-card class="shadow">
+      <!-- LOGIN -->
+      <form
+        nz-form
+        nzLayout="vertical"
+        [formGroup]="formLogin"
+      >
+        <nz-form-item>
+          <nz-form-label nzFor="email">Login</nz-form-label>
+          <nz-form-control>
+            <nz-input-group nzPrefixIcon="user">
+              <input type="text" nz-input formControlName="login" />
+            </nz-input-group>
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-label nzFor="password">Senha</nz-form-label>
+          <nz-form-control>
+            <nz-input-group nzPrefixIcon="lock" [nzSuffix]="suffixTemplate">
+              <input
+                [type]="passwordVisibleLogin ? 'text' : 'password'"
+                nz-input
+                formControlName="password"
+              />
+            </nz-input-group>
+          </nz-form-control>
+        </nz-form-item>
+
+        <ng-template #suffixTemplate>
+          <i
+            nz-icon
+            [nzType]="passwordVisibleLogin ? 'eye-invisible' : 'eye'"
+            (click)="passwordVisibleLogin = !passwordVisibleLogin"
+          ></i>
+        </ng-template>
+      </form>
+    </nz-card>
+
+  </ng-container>
+</nz-modal>
