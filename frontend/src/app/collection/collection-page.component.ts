@@ -394,8 +394,15 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
     this.authService.loginDirectLink(this.formLogin.value)
       .pipe(untilComponentDestroyed(this))
       .subscribe(
-        () => {
-          this.isVisibleLogin = false;
+        (user) => {
+          if (user.id !== this.authService.currentUser?.id) {
+            this.message.error("Loing inválido para acesso!!!");
+            this.handleCancel();
+            //this.authService.logout();
+            //this.router.navigate(['/logout']);
+          } else {
+            this.isVisibleLogin = false;
+          }
         },
         (error: ServiceError) => {
           this.message.error(error.message);
