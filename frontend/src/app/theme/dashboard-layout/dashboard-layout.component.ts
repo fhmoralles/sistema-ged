@@ -74,7 +74,6 @@ export class DashboardLayoutComponent implements OnInit {
     this.router.navigate(['/user-config']);
   }
 
-
   filterMenus() {
 
     const menusFiltered: any[] = [];

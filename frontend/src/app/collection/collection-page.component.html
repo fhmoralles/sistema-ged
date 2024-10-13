@@ -124,14 +124,34 @@
           Voltar para Lista de Documentos
         </button>
       </div>
-      <div class="col-md-6 col-xl-6" style="margin-top: 30px; text-align: right;">
+      <div class="col-md-4 col-xl-4" style="margin-top: 30px; text-align: right;">
+        <nz-select
+          style="width: 100%;"
+          nzShowSearch
+          nzAllowClear
+          [nzOptions]="usersSelect"
+          [(ngModel)]="userFilter"
+          [ngModelOptions]="{ standalone: true }">
+        </nz-select>
+        <br>
         <button 
-        *ngIf="!disallowDownload"
-        style="right: 0px"
-        nz-button
-        [nzLoading]="loadingZip"
-        (click)="downloadAll(documentSelect)">
-        <span nz-icon nzType="menu" nzTheme="outline"></span>
+          *ngIf="isAdmin"
+          style="right: 0px"
+          nz-button
+          [nzLoading]="loadingLink"
+          (click)="gerarLinkAcesso(documentSelect)">
+          <span nz-icon nzType="link" nzTheme="outline"></span>
+          Gerar Link de Acesso
+        </button>
+      </div>
+      <div class="col-md-2 col-xl-2" style="margin-top: 30px; text-align: right;">
+        <button 
+          *ngIf="!disallowDownload"
+          style="right: 0px"
+          nz-button
+          [nzLoading]="loadingZip"
+          (click)="downloadAll(documentSelect)">
+          <span nz-icon nzType="menu" nzTheme="outline"></span>
           Compactar e Baixar
         </button>
       </div>
@@ -151,7 +171,57 @@
   </form>
     <app-grid-files *ngIf="!loadingZip" [document]="documentSelect"></app-grid-files>
     <app-document-comment [document]="documentSelect" *ngIf="documentSelect?.comments && !loadingZip"></app-document-comment>
-
   </div>
-
 </div>
+
+<nz-modal 
+  nzClosable="false"
+  nzKeyboard="false"
+  [(nzVisible)]="isVisibleLogin" 
+  (nzOnCancel)="handleCancel()" 
+  (nzOnOk)="handleOk()" 
+  nzOkText="Confirmar Identidade" 
+  [nzOkLoading]="loading">
+  <ng-container *nzModalContent>
+
+    <nz-card class="shadow">
+      <!-- LOGIN -->
+      <form
+        nz-form
+        nzLayout="vertical"
+        [formGroup]="formLogin"
+      >
+        <nz-form-item>
+          <nz-form-label nzFor="email">Login</nz-form-label>
+          <nz-form-control>
+            <nz-input-group nzPrefixIcon="user">
+              <input type="text" nz-input formControlName="login" />
+            </nz-input-group>
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-label nzFor="password">Senha</nz-form-label>
+          <nz-form-control>
+            <nz-input-group nzPrefixIcon="lock" [nzSuffix]="suffixTemplate">
+              <input
+                [type]="passwordVisibleLogin ? 'text' : 'password'"
+                nz-input
+                formControlName="password"
+              />
+            </nz-input-group>
+          </nz-form-control>
+        </nz-form-item>
+
+        <ng-template #suffixTemplate>
+          <i
+            nz-icon
+            [nzType]="passwordVisibleLogin ? 'eye-invisible' : 'eye'"
+            (click)="passwordVisibleLogin = !passwordVisibleLogin"
+          ></i>
+        </ng-template>
+      </form>
+    </nz-card>
+
+  </ng-container>
+</nz-modal>

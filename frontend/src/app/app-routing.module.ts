@@ -16,6 +16,11 @@ const routes: Routes = [
     loadChildren: () => import('./password-reset/password-reset.module').then(m => m.PasswordResetModule)
   },
   {
+    path: 'direct-link',
+    canActivate: [NotLoggedInGuard, AuthGuard],
+    loadChildren: () => import('./direct-link/direct-link.module').then(m => m.DirectLinkResetModule)
+  },
+  {
     path: '',
     component: DashboardLayoutComponent,
     canActivate: [AuthGuard],
@@ -28,6 +33,7 @@ const routes: Routes = [
       { path: 'category', loadChildren: () => import('./category/category.module').then(m => m.CategoryModule) },
       { path: 'document', loadChildren: () => import('./document/document.module').then(m => m.DocumentModule) },
       { path: 'document-client', loadChildren: () => import('./document/client-page/document-client.module').then(m => m.DocumentClientModule) },
+      { path: 'document-link', loadChildren: () => import('./document-link/document-link.module').then(m => m.DocumentLinkModule) },
       { path: 'library', loadChildren: () => import('./library/library.module').then(m => m.LibraryModule) },
       { path: 'collection', loadChildren: () => import('./collection/collection.module').then(m => m.CollectionModule) },
       { path: 'news', loadChildren: () => import('./news/news.module').then(m => m.NewsModule) },

@@ -15,6 +15,7 @@ public class UserFilter extends PaginationFilter {
     @QueryParam("userType")
     private UserType userType;
 
+    @QueryParam("clientId")
     private Long clientId;
 
     public UserFilter() {

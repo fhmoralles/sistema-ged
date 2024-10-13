@@ -6,9 +6,14 @@ import { Location } from '@angular/common';
 import { AuthService } from '../auth/auth.service'; import { CategoryDTO, CategoryFilter, CategoryService } from '../category/category.service';
 import { untilComponentDestroyed } from '@w11k/ngx-componentdestroyed';
 import { DocumentBasicDTO, DocumentCategoryFilter, DocumentFileParams, DocumentFilter, DocumentFullDTO, DocumentService } from '../document/document.service';
-import { Type } from '../user/user.service';
+import { Type, UserService } from '../user/user.service';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { ClientService } from '../client/client.service';
+import { DirectLinkDTO, DirectLinkService } from '../direct-link/direct-link.service';
+import { NzModalService } from 'ng-zorro-antd/modal';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
+import { ServiceError } from '../shared/services/api.service';
+import { isFormInvalid } from '../shared/utils/form-utils';
 
 @Component({
   selector: 'app-collection-page',
@@ -30,9 +35,17 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
 
   loading = false;
   loadingZip = false;
+  loadingLink = false;
 
   clients: any[] = [];
   clientId: number = -1;
+  
+  usersSelect: any[] = [];
+  userFilter: number;
+
+  isVisibleLogin = false;
+  formLogin: UntypedFormGroup;
+  passwordVisibleLogin = false;
 
   constructor(
     protected message: NzMessageService,
@@ -42,7 +55,9 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
     private categoryService: CategoryService,
     private documentService: DocumentService,
     public route: ActivatedRoute,
-    private clientService: ClientService
+    private clientService: ClientService,
+    private userService: UserService,
+    private fb: UntypedFormBuilder,
   ) {
     super();
   }
@@ -56,9 +71,18 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
     });
 
     if (documentId != null && documentId != "") {
+
+      this.formLogin = this.fb.group({
+        login: [null, [Validators.required, Validators.email]],
+        password: [null, [Validators.required]],
+        library: [null, []],
+        document: [null, []],
+      });
+  
       this.openDocumentLink(documentId);
     } else {
       this.searchClients();
+      //this.searchUsers();
     }
   }
 
@@ -85,15 +109,6 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
       .subscribe(
         (clients) => {
           this.clients = clients.map(client => ({ label: client.socialName, value: client.id }));
-          /*
-          if (this.authService.isAdmin) {
-            this.clients = clients.map(client => ({ label: client.socialName, value: client.id }));
-          } else {
-            this.clientId = this.clientsUser.length === 1 ? this.clientsUser[0] : -1;
-            this.clients = clients.filter(c => this.clientsUser.includes(c.id))
-              .map(client => ({ label: client.socialName, value: client.id }));
-          }
-          */
           this.listCategories();
         },
         () => {
@@ -153,7 +168,6 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
 
   listDocuments(clearSelectDocument: Boolean = true) {
 
-    console.log('listDocuments');
     this.documents = null;
     if (clearSelectDocument) {
       this.documentSelect = null;
@@ -202,6 +216,7 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
         (document) => {
           this.loading = false;
           this.documentSelect = document;
+          this.searchUsers();
         },
         (e) => {
           this.loading = false;
@@ -224,6 +239,7 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
             this.createDirCategory(document.category);
             this.openCategory(document.category, false);
             this.documentSelect = document;
+            this.isVisibleLogin = true;
           } else {
             this.message.error('Documento não pode ser acessado por esse usuário!');
             this.router.navigate(['collection']);
@@ -291,6 +307,43 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
         });
   }
 
+  gerarLinkAcesso(documentSelect: DocumentFullDTO) {
+
+    if (!this.userFilter) {
+      this.message.info("Selecione um usuário para gerar o link!");
+      return;
+    }
+
+    this.loadingLink = true;
+    this.categoryService.generateLink({ documentId: documentSelect.id, 
+        userId: this.userFilter ? this.userFilter : -1 })
+      .pipe()
+      .subscribe(
+        (response) => {
+          this.loadingLink = false;
+          console.log(response);
+          /*
+          this.modal.info({
+              nzTitle: 'Link gerado com sucesso!',
+              nzContent: '<a href="' + response.link + '">Link</></p>',
+              nzOnOk: () => console.log('Info OK')
+          });
+          */
+          navigator.clipboard.writeText(response?.link || '')
+          .then(() => {
+            this.message.success('Link copiado com sucesso!');
+          })
+          .catch((err) => {
+            this.message.success('Erro ao copiar Link ' + err);
+          });
+               
+        },
+        (e) => {
+          this.loadingLink = false;
+          this.message.error('Não foi possível gerar o link para donwload!');
+        });
+  }
+
   createClickFile(documentFileId: number) {
     this.documentService.createClickFile(documentFileId)
       .pipe()
@@ -308,4 +361,54 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
   get disallowDownload() {
     return this.authService.currentUser?.disallowDownload;
   }
+
+  get isAdmin() {
+    return this.authService.isAdmin;
+  }
+
+  searchUsers() {
+    this.userService.list({ userType: Type.CLIENT, clientId: this.documentSelect?.client.id })
+      .pipe(untilComponentDestroyed(this))
+      .subscribe(
+        (users) => {
+          this.usersSelect = users.map(user => ({ label: user.name, value: user.id }));
+        },
+        () => {
+
+        }
+      );
+  }
+
+  handleCancel() {
+    this.authService.logout();
+    this.router.navigate(['login']);
+  }
+
+  handleOk() {
+
+    if (isFormInvalid(this.formLogin)) {
+      this.message.warning("Preencha dos dados de confirmação de acesso!")
+      return;
+    }
+
+    this.authService.loginDirectLink(this.formLogin.value)
+      .pipe(untilComponentDestroyed(this))
+      .subscribe(
+        (user) => {
+          if (user.id !== this.authService.currentUser?.id) {
+            this.message.error("Loing inválido para acesso!!!");
+            this.handleCancel();
+            //this.authService.logout();
+            //this.router.navigate(['/logout']);
+          } else {
+            this.isVisibleLogin = false;
+          }
+        },
+        (error: ServiceError) => {
+          this.message.error(error.message);
+          this.authService.logout();
+        }
+      );
+  }
+
 }

@@ -1,0 +1,23 @@
+<app-page-header
+  [title]="'Documento Cliente'"
+  [subtitle]="welcomeMessage"
+>
+</app-page-header>
+
+<div class="row justify-content-center">
+  <div class="col-12">
+    <div class="row" *ngIf="typeSelected == 'DOCUMENT'">
+      <div class="col-12" >
+        <h2><b> Documento - {{documentSelect?.name}}</b></h2>
+      </div>
+    </div>
+
+    <div class="row" style="margin-bottom: 10px;" *ngIf="typeSelected == 'DOCUMENT'">
+      <div class="col-12">
+        <span *ngIf="documentSelect?.description" [innerHTML]="documentSelect?.description | safeHtml"></span>
+      </div>
+    </div>
+
+    <app-grid-files *ngIf="typeSelected == 'DOCUMENT'" [document]="documentSelect"></app-grid-files>
+  </div>
+</div>

@@ -1,6 +1,7 @@
 package br.com.qualyvet.ged.category;
 
 import br.com.qualyvet.ged.auth.CurrentUser;
+import br.com.qualyvet.ged.auth.TokenIssuer;
 import br.com.qualyvet.ged.document.Document;
 import br.com.qualyvet.ged.infra.exceptions.BusinessException;
 import br.com.qualyvet.ged.user.User;
@@ -13,6 +14,7 @@ import java.util.stream.Collectors;
 import javax.enterprise.context.ApplicationScoped;
 import javax.inject.Inject;
 import javax.transaction.Transactional;
+import org.eclipse.microprofile.config.inject.ConfigProperty;
 
 @ApplicationScoped
 @Transactional
@@ -31,6 +33,12 @@ public class CategoryService {
     @CurrentUser
     User user;
 
+    @ConfigProperty(name = "painel.url")
+    String painelUrl;
+    
+    @Inject
+    TokenIssuer tokenIssuer;
+    
     public Category findByIdOrThrow(long categoryId) {
         return categoryRepository.findByIdOptional(categoryId)
             .orElseThrow(() -> new BusinessException("Categoria não encontrado"));
@@ -271,4 +279,14 @@ public class CategoryService {
 
         categoryRepository.delete(category);
     }
+
+    public CategoryLinkDTO linkGenerate(Long documentId, Long userId) {
+        User userLink = userService.findByIdOrThrow(userId);
+        String token = tokenIssuer.issueForLogin(userLink, true);
+        String link = String.format("%s/collection?token=%s&documentId=%s",
+            painelUrl, token, documentId);
+
+        return new CategoryLinkDTO(link);
+    }
+
 }

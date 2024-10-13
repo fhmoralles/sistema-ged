@@ -5,6 +5,8 @@ import { StorageService } from 'src/app/shared/services/storage.service';
 import { GetObjectCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import { s3Client } from 'src/environments/environment';
+import { DirectLinkService } from 'src/app/direct-link/direct-link.service';
+import { NzMessageService } from 'ng-zorro-antd/message';
 
 @Component({
   selector: 'app-grid-files',
@@ -32,7 +34,9 @@ export class GridFilesComponent implements OnInit {
   constructor(
     private storageService: StorageService,
     private documentService: DocumentService,
-    private authService: AuthService
+    private authService: AuthService,
+    private direcLinkService: DirectLinkService,
+    private message: NzMessageService
   ) {
   }
 
@@ -309,13 +313,36 @@ export class GridFilesComponent implements OnInit {
   }
 
   updateLinkFile() {
-    for (var x in this.document.files) {
-      this.generateImageLink(this.document.files[x]);
+    if (this.document && this.document.files.length > 0) {
+      for (var x in this.document.files) {
+        this.generateImageLink(this.document.files[x]);
+      }
     }
   }
 
   get disallowDownload() {
     return this.authService.currentUser?.disallowDownload;
+  }
+
+  gerarLinkAcesso(documentFile: DocumentFileParams) {
+
+    this.direcLinkService.generateLink({ type: 'FILE', id: documentFile.id.toString() })
+      .pipe()
+      .subscribe(
+        (response) => {
+          console.log(response);
+          navigator.clipboard.writeText(response?.link || '')
+          .then(() => {
+            this.message.success('Link copiado com sucesso!');
+          })
+          .catch((err) => {
+            this.message.success('Erro ao copiar Link ' + err);
+          });
+               
+        },
+        (e) => {
+          this.message.error('Não foi possível gerar o link para donwload!');
+        });
   }
 
 }

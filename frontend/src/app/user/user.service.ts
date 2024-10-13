@@ -43,6 +43,7 @@ export interface UserFilter extends PaginationFilter {
   userType?: Type;
   companyId?: number;
   customerId?: number;
+  clientId?: number;
 }
 
 @Injectable({

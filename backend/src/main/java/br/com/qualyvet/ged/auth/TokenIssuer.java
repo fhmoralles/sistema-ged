@@ -39,6 +39,10 @@ public class TokenIssuer {
         return generateToken(usuario.getEmail(), RESET_PASSWORD_TOKEN_DURATION);
     }
 
+    public String issueForDirectLink(String tipo, String id) {
+        return generateToken(tipo + "&" + id, RESET_PASSWORD_TOKEN_DURATION);
+    }
+    
     public String issueForFormResultFill(User usuario) {
         return generateToken(usuario.getEmail(), FORM_RESULT_FILL_DURATION);
     }

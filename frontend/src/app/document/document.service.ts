@@ -46,6 +46,11 @@ export interface DocumentMassChangeDTO {
   name: string;
 }
 
+export interface DocumentFileDTO {
+  id: number;
+  file: SysFileDTO;
+}
+
 export interface DocumentFileClickedDTO {
   id: number;
   user: UserBasicDTO;

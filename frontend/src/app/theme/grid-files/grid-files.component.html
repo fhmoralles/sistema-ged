@@ -1,9 +1,9 @@
-<nz-divider nzText="{{document.files?.length}} arquivos"></nz-divider>
+<nz-divider nzText="{{document?.files?.length}} arquivos"></nz-divider>
 
 <nz-spin [nzSpinning]="loading">
 
   <div class="row">
-    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-2" style="padding: 10px;" *ngFor="let documentfile of document.files">
+    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-2" style="padding: 10px;" *ngFor="let documentfile of document?.files">
       <div class="col-12" style="background-color: white; text-align: center; padding: 10px; border: 1px solid lightgrey;">
         <nz-ribbon nzText="Novo" style="left: 10px; top: -20px" nzColor="yellow" *ngIf="checkIfFileWasClicked(documentfile.userClickIdList)"> </nz-ribbon>
 
@@ -67,6 +67,18 @@
             Leitura
         </button>
         <br>
+        <!--
+        <button 
+          class="btn-secondary" 
+          nz-button 
+          nzSize="small"
+          style="margin-top: 10px;"
+          (click)="gerarLinkAcesso(documentfile)">
+          <span nz-icon nzType="link" nzTheme="outline"></span>
+          Link Download
+        </button>
+        <br>
+        -->
       </div>
     </div>
   </div>
