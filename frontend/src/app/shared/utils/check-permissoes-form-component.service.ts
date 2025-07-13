@@ -16,9 +16,9 @@ export abstract class CheckPermissoesFormComponent extends AbstractFormComponent
     placeholder: '',
     tabsize: 2,
     height: '200px',
-    uploadImagePath: '/api/upload',
+    //uploadImagePath: '/api/upload',
+    disableDragAndDrop: true,
     toolbar: [
-        ['misc', ['codeview', 'undo', 'redo']],
         ['font', ['bold', 'italic', 'underline', 'strikethrough']],
         ['fontsize', ['fontname', 'fontsize', 'color']],
         ['para', ['style', 'ul', 'ol', 'paragraph', 'height']],
