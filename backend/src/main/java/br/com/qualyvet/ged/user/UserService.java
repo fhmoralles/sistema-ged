@@ -5,6 +5,7 @@ import br.com.qualyvet.ged.infra.exceptions.BusinessException;
 import br.com.qualyvet.ged.infra.util.PaginationDTO;
 import br.com.qualyvet.ged.user.access.UserAccess;
 import br.com.qualyvet.ged.user.access.UserAccessRepository;
+import br.com.qualyvet.ged.user.category.UserCategoryService;
 import br.com.qualyvet.ged.user.client.UserClientService;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -26,6 +27,9 @@ public class UserService {
     @Inject
     UserClientService userClientService;
 
+    @Inject
+    UserCategoryService userCategoryService;
+    
     @Inject
     @CurrentUser
     User user;
@@ -124,6 +128,11 @@ public class UserService {
         userClientService.deleteByUser(user.getId());
         if (params.getClients() != null) {
             params.getClients().forEach(customerId -> userClientService.create(user.getId(), customerId));
+        }
+        
+        userCategoryService.deleteByUser(user.getId());
+        if (params.getCategories() != null) {
+            params.getCategories().forEach(customerId -> userCategoryService.create(user.getId(), customerId));
         }
     }
 

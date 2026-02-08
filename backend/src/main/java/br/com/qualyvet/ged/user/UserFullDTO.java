@@ -23,7 +23,8 @@ public class UserFullDTO {
     private LocalDateTime lastLogin;
 
     private List<Long> clients = new ArrayList<>();
-    
+    private List<Long> categories = new ArrayList<>();
+
     public UserFullDTO(User user) {
         this.id = user.getId();
         this.name = user.getName();
@@ -34,6 +35,11 @@ public class UserFullDTO {
             this.clients = user.getClients()
                 .stream().map(c -> c.getClient().getId()).collect(Collectors.toList());
         }
+        if (user.getCategories() != null) {
+            this.categories = user.getCategories()
+                .stream().map(c -> c.getCategory().getId()).collect(Collectors.toList());
+        }
+
         this.active = user.getActive();
 
         if (user.getCreatedBy() != null) {

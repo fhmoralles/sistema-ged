@@ -2,6 +2,7 @@ package br.com.qualyvet.ged.user;
 
 import br.com.qualyvet.ged.infra.persistence.converters.StringTrimConverter;
 import br.com.qualyvet.ged.infra.persistence.repository.BaseEntity;
+import br.com.qualyvet.ged.user.category.UserCategory;
 import br.com.qualyvet.ged.user.client.UserClient;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -58,6 +59,10 @@ public class User implements BaseEntity<User>, Comparable<User> {
     @JoinColumn(name = "user_id")
     private List<UserClient> clients = new ArrayList<>();
 
+    @OneToMany(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id")
+    private List<UserCategory> categories = new ArrayList<>();
+    
     @NotNull
     @Column(name = "active", nullable = false)
     private Boolean active;

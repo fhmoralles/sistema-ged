@@ -49,7 +49,7 @@ public class CategoryService {
     }
 
     public List<Category> filterFirstLevel(CategoryFilter filters) {
-        if (user.getType().equals(UserType.TECHNICAL)) {
+        if (user.getType().equals(UserType.TECHNICAL) || user.getType().equals(UserType.FISCAL)) {
             filters.setType(CategoryType.COLLECTION);
         }
 
@@ -110,7 +110,8 @@ public class CategoryService {
         return categoryRepository.filterAndCategoryHierarchyIsNull(new CategoryFilter(CategoryType.COLLECTION))
             .stream()
             .filter(categoryFilter -> 
-                checkHasDocumentWithClient(categoryFilter, clientIds))
+                checkHasDocumentWithClient(categoryFilter, clientIds) &&
+                checkUserCategoryIsPermited(categoryFilter))
             .collect(Collectors.toList());
     }
 
@@ -133,7 +134,8 @@ public class CategoryService {
         return category.getCategoriesChilds()
             .stream()
             .filter(categoryFilter -> 
-                checkHasDocumentWithClient(categoryFilter, clientIds))
+                checkHasDocumentWithClient(categoryFilter, clientIds) &&
+                checkUserCategoryIsPermited(categoryFilter))
             .collect(Collectors.toList());
     }
 
@@ -166,6 +168,29 @@ public class CategoryService {
         return false;
     }
 
+    private boolean checkUserCategoryIsPermited(Category categoryFilter) {
+        if (!user.getType().equals(UserType.FISCAL)) {
+            return true;
+        }
+
+        // O usuario do tipo FISCAL tem acesso a categoria.
+        if (!categoryFilter.getCategoriesChilds().isEmpty()) {
+            for (Category categoryChildren: categoryFilter.getCategoriesChilds()) {
+                boolean categoryPermited = this.checkUserCategoryIsPermited(categoryChildren);
+                if (categoryPermited) {
+                    return true;
+                }
+            }
+
+            return false;
+        } else {
+            return user.getCategories()
+                .stream()
+                .anyMatch(userCategory -> userCategory.getCategory().getId()
+                    .equals(categoryFilter.getId()));
+        }
+    }
+    
     private Boolean checkCategoryHasToken(Category category, String token) {
 
         if (token != null && !token.equals(StringUtils.EMPTY)) {

@@ -65,7 +65,7 @@
           <div class="row">
             <div
               class="col-md-12 col-lg-12"
-              *ngIf="this.form.get('type')?.value == 'TECHNICAL' || this.form.get('type')?.value == 'CLIENT'"
+              *ngIf="this.form.get('type')?.value != 'ADMIN'"
             >
               <nz-form-item>
                 <nz-form-label>
@@ -85,6 +85,34 @@
                 </nz-form-control>
               </nz-form-item>
             </div>
+          </div>
+
+          <div class="row">
+            <div
+              class="col-md-12 col-lg-12"
+              *ngIf="this.form.get('type')?.value == 'FISCAL'"
+            >
+              <div class="row">
+                <div class="col-md-12 col-lg-12">
+                  <nz-form-item>
+                    <nz-form-label>Categoria</nz-form-label>
+                    <nz-form-control>
+                      <nz-tree-select 
+                        nzMultiple="true"
+                        [nzExpandedKeys]="'[]'"
+                        [nzDefaultExpandAll]="false"
+                        [nzVirtualHeight]="'300px'"
+                        [nzNodes]="categories" 
+                        [nzAllowClear]="false"
+                        nzShowSearch
+                        nzPlaceHolder="Selecione a categoria" 
+                        formControlName="categories"></nz-tree-select>
+                    </nz-form-control>
+                  </nz-form-item>
+                </div>
+              </div>
+
+          </div>
           </div>
 
       <div class="row">
