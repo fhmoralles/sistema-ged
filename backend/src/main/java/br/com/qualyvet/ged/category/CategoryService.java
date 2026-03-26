@@ -110,7 +110,7 @@ public class CategoryService {
         return categoryRepository.filterAndCategoryHierarchyIsNull(new CategoryFilter(CategoryType.COLLECTION))
             .stream()
             .filter(categoryFilter -> 
-                   checkHasDocumentWithClient(categoryFilter, clientIds) 
+                checkHasDocumentWithClient(categoryFilter, clientIds) 
                 && checkUserCategoryIsPermited(categoryFilter))
             .collect(Collectors.toList());
     }
@@ -134,7 +134,7 @@ public class CategoryService {
         return category.getCategoriesChilds()
             .stream()
             .filter(categoryFilter -> 
-                   checkHasDocumentWithClient(categoryFilter, clientIds)
+                checkHasDocumentWithClient(categoryFilter, clientIds) 
                 && checkUserCategoryIsPermited(categoryFilter))
             .collect(Collectors.toList());
     }

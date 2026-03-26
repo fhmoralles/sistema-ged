@@ -67,6 +67,10 @@ public class User implements BaseEntity<User>, Comparable<User> {
     @Column(name = "active", nullable = false)
     private Boolean active;
 
+    @NotNull
+    @Column(name = "disallow_download", nullable = false)
+    private Boolean disallowDownload;
+
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "created_by", nullable = true)
     private User createdBy;
@@ -84,7 +88,8 @@ public class User implements BaseEntity<User>, Comparable<User> {
     @Column(name = "last_login", nullable = true)
     private LocalDateTime lastLogin;
 
-    public User(String name, UserType type, String email, String password, User createdBy, Boolean active) {
+    public User(String name, UserType type, String email, String password, User createdBy, Boolean active,
+        Boolean disallowDownload) {
         this.name = name;
         this.type = type;
         this.email = email;
@@ -92,9 +97,11 @@ public class User implements BaseEntity<User>, Comparable<User> {
         this.createdBy = createdBy;
         this.createdAt = LocalDateTime.now();
         this.active = active;
+        this.disallowDownload = disallowDownload;
     }
 
-    public void update(String name, UserType type, String email, String password, User updatedBy, Boolean active) {
+    public void update(String name, UserType type, String email, String password, User updatedBy, Boolean active,
+        Boolean disallowDownload) {
         this.name = name;
         this.email = email;
         if (StringUtils.isNotBlank(password)) {
@@ -104,6 +111,7 @@ public class User implements BaseEntity<User>, Comparable<User> {
         this.updatedBy = updatedBy;
         this.updatedAt = LocalDateTime.now();
         this.active = active;
+        this.disallowDownload = disallowDownload;
     }
 
     public void updateProfile(String name, String email, String password, User updatedBy) {

@@ -18,6 +18,7 @@ export interface UserFullDTO {
   clients: number[];
   categories: number[];
   active: boolean;
+  disallowDownload: boolean;
   contact: string;
   lastLogin: Date;
   createdBy: string;
@@ -31,12 +32,14 @@ export interface UserBasicDTO {
   type: Type;
   name: string;
   active: boolean;
+  disallowDownload: boolean;
 }
 
 export interface UserParams {
   type: Type;
   name: string;
   active: boolean;
+  disallowDownload: boolean;
   contact: string;
 }
 

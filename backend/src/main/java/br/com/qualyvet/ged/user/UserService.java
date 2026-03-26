@@ -73,7 +73,8 @@ public class UserService {
             params.getEmail(),
             params.getPassword(),
             userLogged,
-            params.getActive()
+            params.getActive(),
+            params.getDisallowDownload()
         );
 
         validateUniqueEmail(user, params.getEmail());
@@ -101,7 +102,8 @@ public class UserService {
             params.getEmail(),
             params.getPassword(),
             userLogged,
-            params.getActive()
+            params.getActive(),
+            params.getDisallowDownload()
         );
         extractedUpdateReferences(params, user);
 

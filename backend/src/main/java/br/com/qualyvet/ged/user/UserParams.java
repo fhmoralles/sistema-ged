@@ -26,6 +26,9 @@ public class UserParams {
     
     @NotNull
     private Boolean active;
+    
+    @NotNull
+    private Boolean disallowDownload;
 
     public boolean hasPassword() {
         return this.password != null && !this.password.isBlank();
