@@ -123,6 +123,7 @@ export class UserFormComponent extends CheckPermissoesFormComponent implements O
       password: [, [Validators.required, Validators.minLength(1)]],
       passwordConfirmation: [null, [Validators.required, passwordConfirmationValidation('password')]],
       active: ['true', [Validators.required]],
+      disallowDownload: ['false', [Validators.required]],
       clients: [[]],
       categories: [[]],
     });
@@ -136,6 +137,7 @@ export class UserFormComponent extends CheckPermissoesFormComponent implements O
       password: [null, []],
       passwordConfirmation: [null, [passwordConfirmationValidation('password')]],
       active: [this.user?.active ? 'true' : 'false', [Validators.required]],
+      disallowDownload: [this.user?.disallowDownload ? 'true' : 'false', [Validators.required]],
       lastLogin: [this.user?.lastLogin],
       clients: [this.user?.clients, []],
       categories: [this.user?.categories, []],

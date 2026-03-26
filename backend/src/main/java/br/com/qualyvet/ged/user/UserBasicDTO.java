@@ -12,6 +12,7 @@ public class UserBasicDTO {
     private String name;
     private String type;
     private Boolean active;
+    private Boolean disallowDownload;
     private LocalDateTime lastLogin;
 
     public UserBasicDTO(User user) {
@@ -19,6 +20,7 @@ public class UserBasicDTO {
         this.name = user.getName();
         this.type = user.getType().toString();
         this.active = user.getActive();
+        this.disallowDownload = user.getDisallowDownload();
         this.lastLogin = user.getLastLogin();
     }
 

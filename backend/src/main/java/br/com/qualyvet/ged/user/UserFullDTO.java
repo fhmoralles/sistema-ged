@@ -16,6 +16,7 @@ public class UserFullDTO {
     private String email;
     private ClientBasicDTO client;
     private Boolean active;
+    private Boolean disallowDownload;
     private String createdBy;
     private LocalDateTime createdAt;
     private String updatedBy;
@@ -41,6 +42,7 @@ public class UserFullDTO {
         }
 
         this.active = user.getActive();
+        this.disallowDownload = user.getDisallowDownload();
 
         if (user.getCreatedBy() != null) {
             this.createdBy = user.getCreatedBy().getName();
