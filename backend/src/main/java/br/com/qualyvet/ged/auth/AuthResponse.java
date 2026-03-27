@@ -34,10 +34,8 @@ public class AuthResponse {
             if (UserType.CLIENT.equals(user.getType())) {
                 this.disallowDownload = 
                     user.getClients().get(0).getClient().getDisallowDownload();
-            } else if (UserType.FISCAL.equals(user.getType())) {
-                this.disallowDownload = user.getDisallowDownload();
             } else {
-                this.disallowDownload = false;
+                this.disallowDownload = user.getDisallowDownload();
             }
         }
     }
