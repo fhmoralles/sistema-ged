@@ -87,7 +87,7 @@
 <!-- PDF -->
 <!-- [nzFooter]="modalFooter" -->
 <nz-modal
-  nzWidth="1024px"
+  nzWidth="90%"
   [nzVisible]="pdfPreview"
   [nzContent]="modalContentPdf"
   [nzOkText]="!disallowDownload ? 'Baixar' : 'Imprimir'"
@@ -100,7 +100,7 @@
       [src]="pdfSrc"
       [render-text]="true"
       [original-size]="false"
-      style="height: 600px; max-width: 100%;">
+      style="max-width: 100%;">
     </pdf-viewer>'
     </div>
   </ng-template>
@@ -109,7 +109,7 @@
 
 <!-- VIDEO -->
 <nz-modal
-  nzWidth="1024px"
+  nzWidth="90%"
   [nzVisible]="videoPreview"
   [nzContent]="modalContentVideo"
   [nzOkText]="'Fechar'"
@@ -129,7 +129,7 @@
 
 <!-- IMAGE -->
 <nz-modal
-  nzWidth="1024px"
+  nzWidth="90%"
   [nzVisible]="imagePreview"
   [nzContent]="modalContentImg"
   [nzOkText]="'Fechar'"
@@ -146,7 +146,7 @@
 
 <!-- HISTORY -->
 <nz-modal
-  nzWidth="25%"
+  nzWidth="50%"
   [nzVisible]="historyPreview"
   [nzContent]="modalContentHistory"
   [nzOkText]="'Fechar'"
@@ -177,4 +177,4 @@
   </ng-template>
 
 </nz-modal>
-<!-- PDF -->
+<!-- HISTORY -->
