@@ -46,14 +46,15 @@
         </button>
         <br>
         <button 
+          *ngIf="!disallowDownload"
           nz-button 
           class="btn-secondary" 
           nzSize="small" 
           style="margin-top: 10px;"
           (click)="downLoadFile(documentfile)">
           <span nz-icon nzType="download" nzTheme="outline"></span>
-            <span *ngIf="!disallowDownload">Baixar</span>
-            <span *ngIf="disallowDownload">Imprimir</span>
+            <!-- <span *ngIf="!disallowDownload">Baixar</span> -->
+            <span *ngIf="!disallowDownload">Baixar/Imprimir</span>
         </button>
         <br>
         <button 
