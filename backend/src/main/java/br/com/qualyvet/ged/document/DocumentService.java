@@ -143,7 +143,6 @@ public class DocumentService {
 
     public void massUpdate(DocumentMassParams params) {
 
-        System.out.println(params);
         for (Long documentId: params.getDocumentsId()) {
             Document document = findByIdOrThrow(documentId);
             User userLogged = userService.findByIdOrThrow(this.user.getId());
@@ -216,7 +215,6 @@ public class DocumentService {
     
     @Transactional(value = Transactional.TxType.REQUIRES_NEW)
     public void massDelete(String ids) {
-        System.out.println(ids);
         String[] arrayIds = ids.split(",");
         for (String id: arrayIds) {
             documentFileService.deleteByDocument(Long.parseLong(id));

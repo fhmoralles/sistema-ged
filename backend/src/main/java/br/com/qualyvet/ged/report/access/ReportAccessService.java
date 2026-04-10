@@ -32,7 +32,6 @@ public class ReportAccessService {
             filter.getAccessEnd()
         );
         
-        System.out.println(filesClicked.size());
         for (DocumentFileClicked documentFileClicked: filesClicked) {
             
             DocumentFileNotified documentFileNotified = documentFileNotifiedRepository.filterByFileAndUser(
