@@ -49,7 +49,6 @@ export class GridFilesComponent implements OnInit {
     this.loading = true;
     this.createClickFile(documentFile.id)
 
-    console.log(documentFile);
     if (documentFile.file.type === 'mp4' || documentFile.file.type === 'mov') {
       this.videoTempLink(documentFile.file.objectKey);
     } else if (documentFile.file.type === 'jpg' || documentFile.file.type === 'jpeg' ||
