@@ -46,14 +46,15 @@
         </button>
         <br>
         <button 
+          *ngIf="!disallowDownload"
           nz-button 
           class="btn-secondary" 
           nzSize="small" 
           style="margin-top: 10px;"
           (click)="downLoadFile(documentfile)">
           <span nz-icon nzType="download" nzTheme="outline"></span>
-            <span *ngIf="!disallowDownload">Baixar</span>
-            <span *ngIf="disallowDownload">Imprimir</span>
+            <!-- <span *ngIf="!disallowDownload">Baixar</span> -->
+            <span *ngIf="!disallowDownload">Baixar/Imprimir</span>
         </button>
         <br>
         <button 
@@ -87,10 +88,11 @@
 <!-- PDF -->
 <!-- [nzFooter]="modalFooter" -->
 <nz-modal
-  nzWidth="1024px"
+  nzWidth="90%"
   [nzVisible]="pdfPreview"
   [nzContent]="modalContentPdf"
   [nzOkText]="!disallowDownload ? 'Baixar' : 'Imprimir'"
+  [nzOkDisabled]="disallowDownload"
   (nzOnCancel)="closePreview()"
   (nzOnOk)="downLoadPdf()">
 
@@ -109,7 +111,7 @@
 
 <!-- VIDEO -->
 <nz-modal
-  nzWidth="1024px"
+  nzWidth="90%"
   [nzVisible]="videoPreview"
   [nzContent]="modalContentVideo"
   [nzOkText]="'Fechar'"
@@ -129,7 +131,7 @@
 
 <!-- IMAGE -->
 <nz-modal
-  nzWidth="1024px"
+  nzWidth="90%"
   [nzVisible]="imagePreview"
   [nzContent]="modalContentImg"
   [nzOkText]="'Fechar'"
@@ -146,7 +148,7 @@
 
 <!-- HISTORY -->
 <nz-modal
-  nzWidth="25%"
+  nzWidth="50%"
   [nzVisible]="historyPreview"
   [nzContent]="modalContentHistory"
   [nzOkText]="'Fechar'"
@@ -177,4 +179,4 @@
   </ng-template>
 
 </nz-modal>
-<!-- PDF -->
+<!-- HISTORY -->

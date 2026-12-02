@@ -20,7 +20,6 @@ public class UserRepository extends CrudEntityRepository<User> {
     }
 
     public List<User> filter(UserFilter filters) {
-        System.out.println(filters);
         return searchQuery(filters.getSearch(), USER.name, USER.email)
             .where(Queries.optional(USER.type::eq, filters.getUserType()))
             .where(Queries.optional(USER.clients.any().client.id::in, filters.getClientId()))

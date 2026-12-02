@@ -14,6 +14,7 @@ import { FileUploadComponent } from '../theme/file-upload/file-upload.component'
 import { PasswordGeneratorService } from '../shared/utils/password-generator.service';
 import { isFormInvalid } from '../shared/utils/form-utils';
 import { ServiceError } from '../shared/services/api.service';
+import { CategoryFilter, CategoryService } from '../category/category.service';
 
 @Component({
   selector: 'app-user-form',
@@ -26,6 +27,7 @@ export class UserFormComponent extends CheckPermissoesFormComponent implements O
 
   companies: any[] = [];
   clients: any[] = [];
+  categories: any[] = [];
   clientsAux: Client[] = [];
 
   passwordVisible = false;
@@ -35,7 +37,8 @@ export class UserFormComponent extends CheckPermissoesFormComponent implements O
   types = [
     { label: 'Admin', value: Type.ADMIN },
     { label: 'Cliente', value: Type.CLIENT },
-    { label: 'Técnico', value: Type.TECHNICAL }
+    { label: 'Técnico', value: Type.TECHNICAL },
+    { label: 'Fiscal', value: Type.FISCAL }
   ];
 
   menus = [
@@ -53,6 +56,7 @@ export class UserFormComponent extends CheckPermissoesFormComponent implements O
     protected router: Router,
     protected location: Location,
     private clientService: ClientService,
+    private categoryService: CategoryService,
     protected message: NzMessageService,
     private cdr: ChangeDetectorRef
   ) {
@@ -68,6 +72,7 @@ export class UserFormComponent extends CheckPermissoesFormComponent implements O
     }
 
     this.searchClients();
+    this.listCategories();
   }
 
   ngAfterViewInit(): void {
@@ -88,6 +93,28 @@ export class UserFormComponent extends CheckPermissoesFormComponent implements O
       );
   }
 
+  listCategories() {
+    const filters: CategoryFilter = {
+      search: "",
+      type: "COLLECTION"
+    };
+
+    this.loading = true;
+    this.categoryService.listSelectTree(filters)
+      .pipe(untilComponentDestroyed(this))
+      .subscribe(
+        (categories) => {
+          this.categories = categories;
+          this.categoryService.disableCategoriesWithChildren(
+            this.categories);
+          this.loading = false;
+        },
+        () => {
+          this.loading = false;
+        }
+      );
+  }
+
   buildCreateForm() {
     this.form = this.fb.group({
       name: [null, [Validators.required]],
@@ -96,8 +123,9 @@ export class UserFormComponent extends CheckPermissoesFormComponent implements O
       password: [, [Validators.required, Validators.minLength(1)]],
       passwordConfirmation: [null, [Validators.required, passwordConfirmationValidation('password')]],
       active: ['true', [Validators.required]],
+      disallowDownload: ['false', [Validators.required]],
       clients: [[]],
-      clientId: [null, []],
+      categories: [[]],
     });
   }
 
@@ -109,8 +137,10 @@ export class UserFormComponent extends CheckPermissoesFormComponent implements O
       password: [null, []],
       passwordConfirmation: [null, [passwordConfirmationValidation('password')]],
       active: [this.user?.active ? 'true' : 'false', [Validators.required]],
+      disallowDownload: [this.user?.disallowDownload ? 'true' : 'false', [Validators.required]],
       lastLogin: [this.user?.lastLogin],
       clients: [this.user?.clients, []],
+      categories: [this.user?.categories, []],
     });
 
     //

@@ -27,6 +27,7 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
   categorySelected: CategoryDTO | null = null;
 
   documents: DocumentBasicDTO[] | null = null;
+  documentsFiltered: DocumentBasicDTO[] = [];
   search: string;
   pageIndexDocument = 1;
   pageSizeDocument = 10;
@@ -122,12 +123,15 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
     this.directoryCategories = [];
     this.categorySelected = null;
     this.documents = null;
+    this.documentsFiltered = [];
+    this.search = '';
     this.documentSelect = null;
     this.listCategories();
   }
 
   openCategory(category: CategoryDTO, clearSelectDocument: Boolean = true) {
 
+    this.search = '';
     this.loading = true;    
     this.categoryService.listCollectionChildren(category.id, this.clientId || -1)
       .pipe(untilComponentDestroyed(this))
@@ -169,6 +173,7 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
   listDocuments(clearSelectDocument: Boolean = true) {
 
     this.documents = null;
+    this.documentsFiltered = [];
     if (clearSelectDocument) {
       this.documentSelect = null;
     }
@@ -185,12 +190,9 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
       }
 
       const filters: DocumentCategoryFilter = {
-        //search: this.search,
         categoryId: this.categorySelected?.id,
         onlyWithoutClient: false,
         clientsId: clientsIdFilter?.length == 0 ? undefined : clientsIdFilter,
-        //pageIndex: this.pageIndexDocument,
-        //pageSize: this.pageSizeDocument
       };
 
       this.loading = true;
@@ -199,6 +201,7 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
         .subscribe(
           (documents) => {
             this.documents = documents;
+            this.filterDocuments();
             this.loading = false;
           },
           () => {
@@ -206,6 +209,23 @@ export class CollectionPageComponent extends CheckPermissoesPageComponent implem
           }
         );
     }
+  }
+
+  filterDocuments() {
+    const term = (this.search || '').trim().toLowerCase();
+    const source = this.documents || [];
+    this.pageIndexDocument = 1;
+
+    if (!term) {
+      this.documentsFiltered = source;
+      return;
+    }
+
+    this.documentsFiltered = source.filter((document) => {
+      const name = (document?.name || '').toLowerCase();
+      const client = (document?.client?.socialName || '').toLowerCase();
+      return name.includes(term) || client.includes(term);
+    });
   }
 
   openDocument(documentId: number) {

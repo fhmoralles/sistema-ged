@@ -6,7 +6,8 @@ import { PaginationDTO, PaginationFilter } from '../theme/crud-table/crud-table.
 export enum Type {
   ADMIN = 'ADMIN',
   CLIENT = 'CLIENT',
-  TECHNICAL = 'TECHNICAL'
+  TECHNICAL = 'TECHNICAL',
+  FISCAL = 'FISCAL'
 }
 
 export interface UserFullDTO {
@@ -15,7 +16,9 @@ export interface UserFullDTO {
   type: Type;
   email: string;
   clients: number[];
+  categories: number[];
   active: boolean;
+  disallowDownload: boolean;
   contact: string;
   lastLogin: Date;
   createdBy: string;
@@ -29,12 +32,14 @@ export interface UserBasicDTO {
   type: Type;
   name: string;
   active: boolean;
+  disallowDownload: boolean;
 }
 
 export interface UserParams {
   type: Type;
   name: string;
   active: boolean;
+  disallowDownload: boolean;
   contact: string;
 }
 

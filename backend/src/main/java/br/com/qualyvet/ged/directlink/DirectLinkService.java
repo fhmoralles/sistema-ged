@@ -23,7 +23,6 @@ public class DirectLinkService {
 
     public DirectLinkDTO tokenValidate(String token) {
         String dados = tokenIssuer.validateAndGetSubjectEmail(token);
-        System.out.println(dados);
         if (links.contains(token)) {
             //links.remove(token);
             return new DirectLinkDTO(dados.split("&")[0], dados.split("&")[1]);

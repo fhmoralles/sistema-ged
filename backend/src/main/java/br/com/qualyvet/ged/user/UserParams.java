@@ -22,8 +22,13 @@ public class UserParams {
 
     private List<Long> clients = new ArrayList<>();
 
+    private List<Long> categories = new ArrayList<>();
+    
     @NotNull
     private Boolean active;
+    
+    @NotNull
+    private Boolean disallowDownload;
 
     public boolean hasPassword() {
         return this.password != null && !this.password.isBlank();

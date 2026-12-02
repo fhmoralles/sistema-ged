@@ -88,14 +88,15 @@
 <div *ngIf="categories?.length < 1 && documents?.length > 0" style="margin-top: 10px;">
   <div *ngIf="!documentSelect">
     <nz-divider nzText="Documentos"></nz-divider>
-    <nz-table #table nzShowSizeChanger nzSize="small" [nzSimple]="true" [nzData]="documents" [nzLoading]="loading">
+    <nz-table #table nzShowSizeChanger nzSize="small" [nzSimple]="true" [nzData]="documentsFiltered"
+      [nzPageIndex]="pageIndexDocument" (nzPageIndexChange)="pageIndexDocument = $event" [nzLoading]="loading">
       <thead>
         <tr>
           <th width="40%">Nome</th>
           <th width="40%">Cliente</th>
           <th width="20%">
             <input nz-input type="text" [(ngModel)]="search" placeholder="Buscar..."
-              [ngModelOptions]="{ standalone: true }" (ngModelChange)="listDocuments()" />
+              [ngModelOptions]="{ standalone: true }" (ngModelChange)="filterDocuments()" />
           </th>
         </tr>
       </thead>

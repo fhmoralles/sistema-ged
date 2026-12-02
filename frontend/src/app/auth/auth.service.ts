@@ -115,6 +115,10 @@ export class AuthService {
     return this.currentUser?.type === Type.CLIENT;
   }
 
+  public get isFiscal(): boolean {
+    return this.currentUser?.type === Type.FISCAL;
+  }
+
   hasRoutePermission(link: string) {
     if (this.hasMenuPermission(link)) {
       return true;
@@ -144,6 +148,14 @@ export class AuthService {
     } else if (this.currentUser?.type === 'TECHNICAL') {
       let menusTechinical: string[] = ['dashboard', 'dashboard2', 'client', 'document', 'direct-link', 'document-link',
       'library', 'collection', 'news', 'report-access'];
+     
+      if (menusTechinical.includes(menuName)) {
+        return true;
+      }
+
+      return false;
+    } else if (this.currentUser?.type === 'FISCAL') {
+      let menusTechinical: string[] = ['dashboard', 'collection'];
      
       if (menusTechinical.includes(menuName)) {
         return true;

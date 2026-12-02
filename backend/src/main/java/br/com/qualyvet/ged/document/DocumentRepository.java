@@ -69,10 +69,7 @@ public class DocumentRepository extends CrudEntityRepository<Document> {
     }
     
     public PaginationDTO<DocumentFullDTO> filterPagination(DocumentFilter filters) {
-        
-        System.out.println(filters.getDateStart());
-        System.out.println(filters.getDateEnd());
-        
+
         LocalDateTime dateStart = filters.getDateStart() != null 
                 ? filters.getDateStart().toLocalDate().atTime(0, 0, 0)
                 : LocalDate.now().atTime(0, 0, 0);
