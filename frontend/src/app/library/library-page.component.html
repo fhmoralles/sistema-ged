@@ -109,7 +109,7 @@
 <div *ngIf="categories?.length < 1 && documents?.length > 0" style="margin-top: 10px;">
   <div *ngIf="!documentSelect">
     <nz-divider nzText="Documentos"></nz-divider>
-    <nz-table #table nzSize="small" [nzSimple]="true" [nzData]="documents" [nzLoading]="loading"
+    <nz-table #table nzSize="small" [nzSimple]="true" [nzData]="documentsFiltered" [nzLoading]="loading"
       [nzShowPagination]="false">
       <thead>
         <tr>
@@ -119,7 +119,7 @@
 
           <th width="20%">
             <input nz-input type="text" [(ngModel)]="search" placeholder="Buscar..."
-              [ngModelOptions]="{ standalone: true }" (ngModelChange)="listDocuments()" />
+              [ngModelOptions]="{ standalone: true }" (ngModelChange)="filterDocuments()" />
           </th>
         </tr>
       </thead>

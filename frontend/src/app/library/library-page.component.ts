@@ -21,6 +21,7 @@ export class LibraryPageComponent extends CheckPermissoesPageComponent implement
   categorySelected: CategoryDTO | null = null;
 
   documents: any[] | null = null;
+  documentsFiltered: any[] = [];
   search: string;
   pageIndexDocument = 1;
   pageSizeDocument = 10;
@@ -78,12 +79,15 @@ export class LibraryPageComponent extends CheckPermissoesPageComponent implement
     this.directoryCategories = [];
     this.categorySelected = null;
     this.documents = null;
+    this.documentsFiltered = [];
+    this.search = '';
     this.documentSelect = null;
     this.listCategories();
   }
 
   openCategory(category: CategoryDTO) {
 
+    this.search = '';
     this.loading = true;
 
     const params = {
@@ -128,6 +132,7 @@ export class LibraryPageComponent extends CheckPermissoesPageComponent implement
 
   listDocuments() {
     this.documents = null;
+    this.documentsFiltered = [];
     this.documentSelect = null;
     if (this.categorySelected) {
 
@@ -141,6 +146,7 @@ export class LibraryPageComponent extends CheckPermissoesPageComponent implement
         .subscribe(
           (documents) => {
             this.documents = documents;
+            this.filterDocuments();
             this.loading = false;
           },
           () => {
@@ -148,6 +154,20 @@ export class LibraryPageComponent extends CheckPermissoesPageComponent implement
           }
         );
     }
+  }
+
+  filterDocuments() {
+    const term = (this.search || '').trim().toLowerCase();
+    const source = this.documents || [];
+
+    if (!term) {
+      this.documentsFiltered = source;
+      return;
+    }
+
+    this.documentsFiltered = source.filter((document) =>
+      (document?.name || '').toLowerCase().includes(term)
+    );
   }
 
   openDocument(documentId: number) {
